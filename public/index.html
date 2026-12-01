@@ -1343,6 +1343,10 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-part{display:none;gap:8px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px dashed #a5b4fc;border-radius:8px;padding:8px;margin-top:8px}
 .er-part label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-part input{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
+.er-dates{background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.er-dates .er-planned{font-size:11.5px;color:#475569;margin-bottom:6px;line-height:1.5}
+.er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
 .er-cancel{background:none;border:none;color:#6366f1;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;margin-top:4px}
 .bm-sec-btn:hover{filter:brightness(0.97)}
@@ -3596,6 +3600,13 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
       <input type="checkbox" id="bm-early-return" style="display:none">
+      <div class="er-dates">
+        <div class="er-planned" id="er-planned-line"></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+          <div style="width:170px"><label>Фактично повернув — дата</label><input type="date" id="er-actual-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
+          <div style="width:96px"><label>Час</label><select id="er-actual-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
+        </div>
+      </div>
       <div class="er-chips">
         <button type="button" class="er-chip" id="er-chip-none" onclick="setEarlyRefundType('none')">🚫 Кошти не повертались</button>
         <button type="button" class="er-chip" id="er-chip-partial" onclick="setEarlyRefundType('partial')">↩ Частково</button>
@@ -5468,7 +5479,7 @@ function showTooltip(e,bid,subContext){
     ${nameRow}
     ${pickupBarHtml}
     ${hasExtPeriods?'':retRow}
-    ${(earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">⏪ Дострокове</span><span class="tt-val" style="color:#3730a3">план до ${fmt(b.earlyReturn.plannedEnd)} · ${earlyRefundLabel(b)}</span></div>`:''}
+    ${(earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">⏪ Дострокове</span><span class="tt-val" style="color:#3730a3">план до ${fmt(b.earlyReturn.plannedEnd)} · повернув ${fmt(b.ret?.date || b.end)}${b.ret?.time ? ' ' + b.ret.time : ''} · ${earlyRefundLabel(b)}</span></div>`:''}
     ${hasExtPeriods?'':servicesBlock}
     ${!isSpecialStatus?`
     <div class="tt-divider"></div>
@@ -6698,7 +6709,7 @@ function saveBooking(){
     depositMixedNote: document.getElementById('bm-deposit-mixed-note')?.value.trim() || '',
     daysOverride:parseFloat(document.getElementById('bm-days-override')?.value)||0,
     earlyReturn: earlyReturnEnabled()
-      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : 0, date: earlyRefund.type==='none' ? '' : earlyRefund.date, comment: earlyRefund.type==='partial' ? earlyRefund.comment : ''}} : null)
+      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, plannedTime: earlyReturnPlannedTime, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : 0, date: earlyRefund.type==='none' ? '' : earlyRefund.date, comment: earlyRefund.type==='partial' ? earlyRefund.comment : ''}} : null)
       : ((editBid && bookings.find(x=>x.id===editBid)?.earlyReturn) || null), // flag off: keep whatever is already stored, never lose it
     discount:parseFloat(document.getElementById('bm-discount').value)||0,
 
@@ -13870,7 +13881,7 @@ function fmtSmart(n){
 // b.earlyReturn = {active, plannedEnd, plannedDays, refund:{type,amount,date,comment}}
 // where refund.type is 'none' (money not returned) | 'partial' | 'full'.
 // UI: the «Достроково» button of the sections row (#bm-sec-btn-er) + #bm-early-return-section.
-let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0;
+let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0, earlyReturnPlannedTime = '';
 let earlyRefund = {type:'none', amount:0, date:'', comment:''};
 // ДП is switched on only on the test site (port 3003) for now. The code is the
 // same everywhere; on production it stays dormant, so it can be tested without
@@ -13923,6 +13934,7 @@ function onEarlyReturnToggle(){
     const billed = parseFloat(daysInput?.value) || Math.max(1, Math.round((new Date(end) - new Date(start)) / 86400000));
     earlyReturnPlannedEnd = end;
     earlyReturnPlannedDays = billed;
+    earlyReturnPlannedTime = document.getElementById('bm-return-time')?.value || '';
     if(daysInput) daysInput.value = billed;
     daysOverrideTouched = true; // freeze billed days — changing the return date must not shrink the price
   } else {
@@ -13931,10 +13943,12 @@ function onEarlyReturnToggle(){
       document.getElementById('bm-end').value = earlyReturnPlannedEnd;
       syncDateDisplay('bm-return-date');
     }
+    if(earlyReturnPlannedTime) setTimeSelectValue('bm-return-time', earlyReturnPlannedTime);
     const daysInput = document.getElementById('bm-days-override');
     if(earlyReturnPlannedDays && daysInput) daysInput.value = earlyReturnPlannedDays; // a full refund had shrunk it — restore
     earlyReturnPlannedEnd = null;
     earlyReturnPlannedDays = 0;
+    earlyReturnPlannedTime = '';
     daysOverrideTouched = false;
   }
   updateVatPreview();
@@ -13966,6 +13980,18 @@ function cancelEarlyReturn(){
   earlyRefund = {type:'none', amount:0, date:'', comment:''};
   erSyncInputs();
   updateBmSectionButtons();
+}
+// the operator edits the ACTUAL return date/time in the panel → it is written into the main «Повернення» row
+function erActualChanged(){
+  if(!isEarlyReturnActive()) return;
+  const d = document.getElementById('er-actual-date')?.value;
+  const t = document.getElementById('er-actual-time')?.value;
+  if(t){
+    const ts = document.getElementById('bm-return-time');
+    if(ts && ts.value !== t){ setTimeSelectValue('bm-return-time', t); ts.dispatchEvent(new Event('input')); }
+  }
+  if(d && d !== document.getElementById('bm-return-date')?.value) setBmReturnDate(d);
+  else updateVatPreview();
 }
 function setEarlyRefundType(t){
   if(!isEarlyReturnActive()) return;
@@ -14000,7 +14026,7 @@ function erSyncInputs(){
   if(cur) cur.textContent = document.getElementById('bm-currency')?.value || '$';
 }
 function resetEarlyReturnState(){
-  earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0;
+  earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = '';
   earlyRefund = {type:'none', amount:0, date:'', comment:''};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
@@ -14011,6 +14037,7 @@ function loadEarlyReturnState(b){
   if(cb) cb.checked = !!er;
   earlyReturnPlannedEnd = er ? er.plannedEnd : null;
   earlyReturnPlannedDays = er ? (er.plannedDays || 0) : 0;
+  earlyReturnPlannedTime = er ? (er.plannedTime || '') : '';
   const r = (er && er.refund) || {};
   earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || ''};
   erSyncInputs();
@@ -14025,7 +14052,7 @@ function updateEarlyReturnUI(){
   const isOrder = statusVal ? (SM[statusVal]?.isBooking !== false) : true;
   const eligible = type === 'individual' && isOrder;
   const cb = document.getElementById('bm-early-return');
-  if(!eligible && cb && cb.checked){ cb.checked = false; earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; if(typeof updateBmSectionButtons === 'function') updateBmSectionButtons(); } // e.g. client switched to a business type
+  if(!eligible && cb && cb.checked){ cb.checked = false; earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = ''; if(typeof updateBmSectionButtons === 'function') updateBmSectionButtons(); } // e.g. client switched to a business type
   btn.style.display = eligible ? '' : 'none';
   if(grid) grid.style.gridTemplateColumns = 'repeat(' + (eligible ? 6 : 5) + ',1fr)';
   const info = document.getElementById('bm-early-return-info');
@@ -14036,6 +14063,19 @@ function updateEarlyReturnUI(){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const curEl = document.getElementById('er-refund-cur'); if(curEl) curEl.textContent = cur;
   const end = document.getElementById('bm-end').value;
+  // planned period (as rented) + the ACTUAL return date/time, mirrored from the «Повернення» row
+  const startVal = document.getElementById('bm-start')?.value;
+  const pickT = document.getElementById('bm-pickup-time')?.value || '';
+  const retT = document.getElementById('bm-return-time')?.value || '';
+  const plannedLine = document.getElementById('er-planned-line');
+  if(plannedLine) plannedLine.innerHTML = `Брав на: <b>${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}</b> → <b>${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}</b> (${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)})`;
+  const actDate = document.getElementById('er-actual-date');
+  if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
+  const actTime = document.getElementById('er-actual-time');
+  if(actTime){
+    if(!actTime.options.length) actTime.innerHTML = timeOptionsHtml();
+    if(retT && actTime.value !== retT) setTimeSelectValue('er-actual-time', retT);
+  }
   const unusedDays = earlyUnusedDays();
   const unusedVal = earlyUnusedValue();
   const money = v => fmtSmart(v) + ' ' + cur;
