@@ -1334,6 +1334,17 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #bm-sec-btn-fine{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
 #bm-sec-btn-rep{background:#fff7ed;border-color:#fdba74;color:#c2410c}
 #bm-sec-btn-ded{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+#bm-sec-btn-er{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
+#bm-sec-btn-er .bm-sec-badge{background:#4f46e5;}
+.msec-er{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.07);border-left:3px solid #4f46e5;background:#eef2ff;}
+.er-chips{display:flex;gap:6px;flex-wrap:wrap}
+.er-chip{flex:1;min-width:110px;text-align:center;font-family:inherit;font-size:12px;font-weight:700;border:1px solid #c7d2fe;background:#fff;color:#4338ca;border-radius:8px;padding:8px 6px;cursor:pointer;transition:background .15s,color .15s}
+.er-chip.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.er-part{display:none;gap:8px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px dashed #a5b4fc;border-radius:8px;padding:8px;margin-top:8px}
+.er-part label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.er-part input{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
+.er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
+.er-cancel{background:none;border:none;color:#6366f1;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;margin-top:4px}
 .bm-sec-btn:hover{filter:brightness(0.97)}
 .bm-sec-btn.active,.bm-sec-btn.locked-active{box-shadow:0 0 0 2px currentColor inset}
 .bm-sec-btn.locked-active{cursor:default}
@@ -3287,7 +3298,7 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
 
     <div class="msec" id="bm-sections-nav-row" style="margin-top:14px;position:relative">
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+      <div id="bm-sec-nav-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-ext" onclick="activateBmSection('ext')"><span class="bm-sec-badge" id="bm-sec-badge-ext"></span>
           <span style="font-size:18px">↷</span><span>Продовження</span>
         </button>
@@ -3302,6 +3313,9 @@ input.dm-pf-val.tel{font-size:14px;}
         </button>
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-ded" onclick="activateBmSection('ded')"><span class="bm-sec-badge" id="bm-sec-badge-ded"></span>
           <span style="font-size:18px">💰</span><span>Утримання</span>
+        </button>
+        <button type="button" class="bm-sec-btn" id="bm-sec-btn-er" style="display:none" onclick="activateBmSection('er')"><span class="bm-sec-badge" id="bm-sec-badge-er"></span>
+          <span style="font-size:18px">⏪</span><span>Достроково</span>
         </button>
       </div>
       <div id="bm-ext-hover-popup" style="display:none;position:absolute;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:40;min-width:260px;padding:10px;font-size:11.5px"></div>
@@ -3570,13 +3584,7 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
         </div>
-        <div id="bm-early-return-wrap" style="display:none;margin-top:6px">
-          <label class="ded-row" style="cursor:pointer;margin:0">
-            <input type="checkbox" id="bm-early-return" onchange="onEarlyReturnToggle()" style="width:16px;height:16px;margin:0;cursor:pointer;flex-shrink:0">
-            <span class="ded-icon">⏪</span><span class="ded-name">Дострокове повернення <span style="font-weight:400;color:#94a3b8">(оплата за невикористані доби залишається у нас)</span></span>
-          </label>
-          <div id="bm-early-return-info" style="display:none;margin-top:6px;padding:6px 8px;border-radius:6px;background:rgba(148,163,184,.12);font-size:11px;line-height:1.5;color:#475569"></div>
-        </div>
+        
         <div id="ded-damage-list" style="display:none;margin:8px 0 4px 0"></div>
         <div id="bm-ded-custom-list" style="margin-top:6px"></div>
         <button type="button" class="case-add-btn" style="margin-top:6px" onclick="addDedCustomRow()">+ Додати інше утримання</button>
@@ -3585,6 +3593,22 @@ input.dm-pf-val.tel{font-size:14px;}
           <span id="bm-ded-total-val" style="font-family:var(--font-head);font-weight:700;color:#991b1b;font-size:14px"></span>
         </div>
       </div>
+    </div>
+    <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
+      <input type="checkbox" id="bm-early-return" style="display:none">
+      <div class="er-chips">
+        <button type="button" class="er-chip" id="er-chip-none" onclick="setEarlyRefundType('none')">🚫 Кошти не повертались</button>
+        <button type="button" class="er-chip" id="er-chip-partial" onclick="setEarlyRefundType('partial')">↩ Частково</button>
+        <button type="button" class="er-chip" id="er-chip-full" onclick="setEarlyRefundType('full')">💸 Повернуто повністю</button>
+      </div>
+      <div class="er-part" id="er-partial-wrap">
+        <div style="width:140px"><label>Повернуто клієнту</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div>
+        <div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur">$</div>
+        <div style="width:160px"><label>Дата повернення коштів</label><input type="date" id="er-refund-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erRefundInput()" oninput="erRefundInput()"></div>
+        <div style="flex:1;min-width:140px"><label>Коментар</label><input type="text" id="er-refund-comment" placeholder="напр.: на карту" oninput="erRefundInput()"></div>
+      </div>
+      <div class="er-info" id="bm-early-return-info"></div>
+      <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
     </div>
     <div class="msec msec-b4" id="bm-block-4">
       <div class="km-row-compact">
@@ -5444,7 +5468,7 @@ function showTooltip(e,bid,subContext){
     ${nameRow}
     ${pickupBarHtml}
     ${hasExtPeriods?'':retRow}
-    ${(earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">Дострокове повернення</span><span class="tt-val" style="color:#475569">план до ${fmt(b.earlyReturn.plannedEnd)} · оплачено ${b.daysOverride||''} діб</span></div>`:''}
+    ${(earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">⏪ Дострокове</span><span class="tt-val" style="color:#3730a3">план до ${fmt(b.earlyReturn.plannedEnd)} · ${earlyRefundLabel(b)}</span></div>`:''}
     ${hasExtPeriods?'':servicesBlock}
     ${!isSpecialStatus?`
     <div class="tt-divider"></div>
@@ -6504,6 +6528,13 @@ function saveBooking(){
     if(!(parseFloat(document.getElementById('bm-days-override')?.value) > 0)){
       errors.push({fields:'bm-days-override', message:'Дострокове повернення: вкажіть кількість діб, за які залишається оплата.'});
     }
+    if(earlyRefund.type === 'partial'){
+      if(!(earlyRefund.amount > 0)){
+        errors.push({fields:'er-refund-amount', message:'Дострокове повернення: вкажіть суму, яку повернули клієнту (або оберіть «Кошти не повертались»).', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
+      } else if(earlyRefund.amount > earlyUnusedValue() + 0.005){
+        errors.push({fields:'er-refund-amount', message:'Дострокове повернення: сума повернення більша за вартість невикористаних діб (' + fmtSmart(earlyUnusedValue()) + ' ' + (document.getElementById('bm-currency')?.value||'$') + ').', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
+      }
+    }
   }
 
   // Finance fields that become mandatory once the status is «В оренді»
@@ -6667,7 +6698,7 @@ function saveBooking(){
     depositMixedNote: document.getElementById('bm-deposit-mixed-note')?.value.trim() || '',
     daysOverride:parseFloat(document.getElementById('bm-days-override')?.value)||0,
     earlyReturn: earlyReturnEnabled()
-      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays} : null)
+      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : 0, date: earlyRefund.type==='none' ? '' : earlyRefund.date, comment: earlyRefund.type==='partial' ? earlyRefund.comment : ''}} : null)
       : ((editBid && bookings.find(x=>x.id===editBid)?.earlyReturn) || null), // flag off: keep whatever is already stored, never lose it
     discount:parseFloat(document.getElementById('bm-discount').value)||0,
 
@@ -9776,7 +9807,7 @@ function bmFineHasData(){ return (currentFines||[]).length > 0; }
 function bmRepHasData(){ return !!currentRepairPause; }
 function bmDedHasData(){
   const countEl = document.getElementById('ded-active-count');
-  return !!(countEl && countEl.style.display !== 'none') || isEarlyReturnActive();
+  return !!(countEl && countEl.style.display !== 'none');
 }
 // Auto-open any section that already has data when a booking is loaded,
 // so it's visible right away rather than needing a click every time —
@@ -9803,7 +9834,7 @@ function autoOpenBmSectionsWithData(savedCollapsed){
 function updateBmSectionAvailability(){
   const currentStatus = document.getElementById('bm-status')?.value;
   const isRented = isRentedLikeStatus(currentStatus);
-  ['bm-sec-btn-ext','bm-sec-btn-sub','bm-sec-btn-fine','bm-sec-btn-rep','bm-sec-btn-ded'].forEach(id => {
+  ['bm-sec-btn-ext','bm-sec-btn-sub','bm-sec-btn-fine','bm-sec-btn-rep','bm-sec-btn-ded','bm-sec-btn-er'].forEach(id => {
     document.getElementById(id)?.classList.toggle('bm-sec-locked', !isRented);
   });
   const startKm = document.getElementById('bm-start-km');
@@ -9814,15 +9845,16 @@ function updateBmSectionAvailability(){
 // Sections of the booking form (Продовження / Підмінне / Штрафи / Ремонт / Утримання) can be
 // collapsed while they hold data: a click on the section's button hides the body (data stays in
 // the form and in the badge), another click shows it again. View state only — never saved.
-const bmCollapsed = {ext:false, sub:false, fine:false, rep:false, ded:false};
+const bmCollapsed = {ext:false, sub:false, fine:false, rep:false, ded:false, er:false};
 function bmExpandAllSections(){ Object.keys(bmCollapsed).forEach(k => bmCollapsed[k] = false); }
 function bmSectionOpen(id){
   if(id==='ext') return !!(document.getElementById('bm-ext-active')?.checked || extPanelOpen || currentExtHistory.length>0);
+  if(id==='er') return isEarlyReturnActive();
   const panel = {sub:'bm-substitute-panel', fine:'bm-fines-panel', rep:'bm-repair-panel', ded:'ded-panel'}[id];
   return document.getElementById(panel)?.style.display !== 'none';
 }
 function bmSectionHasData(id){
-  return {ext:bmExtHasData, sub:bmSubHasData, fine:bmFineHasData, rep:bmRepHasData, ded:bmDedHasData}[id]();
+  return {ext:bmExtHasData, sub:bmSubHasData, fine:bmFineHasData, rep:bmRepHasData, ded:bmDedHasData, er:isEarlyReturnActive}[id]();
 }
 function activateBmSection(id){
   const currentStatus = document.getElementById('bm-status')?.value;
@@ -9845,7 +9877,10 @@ function activateBmSection(id){
 
   if(id !== 'ext' && !bmExtHasData()) extPanelOpen = false;
 
-  if(id === 'ext'){
+  if(id === 'er'){
+    // not active yet (an active one was handled above as collapse/expand): switch the early return on
+    activateEarlyReturn();
+  } else if(id === 'ext'){
     if(!extPanelOpen) extPanelOpen = true;
     else if(!bmExtHasData()) extPanelOpen = false; // second click on an empty panel closes it
     else document.getElementById('bm-block-ext-section').scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -9873,7 +9908,7 @@ function activateBmSection(id){
 }
 function updateBmSectionButtons(){
   // a section that is no longer open/has no data cannot stay "collapsed"; chevron + tooltip on the buttons
-  const _st = {ext:[bmSectionOpen('ext'),bmExtHasData()], sub:[bmSectionOpen('sub'),bmSubHasData()], fine:[bmSectionOpen('fine'),bmFineHasData()], rep:[bmSectionOpen('rep'),bmRepHasData()], ded:[bmSectionOpen('ded'),bmDedHasData()]};
+  const _st = {ext:[bmSectionOpen('ext'),bmExtHasData()], sub:[bmSectionOpen('sub'),bmSubHasData()], fine:[bmSectionOpen('fine'),bmFineHasData()], rep:[bmSectionOpen('rep'),bmRepHasData()], ded:[bmSectionOpen('ded'),bmDedHasData()], er:[bmSectionOpen('er'),isEarlyReturnActive()]};
   Object.keys(_st).forEach(k => {
     const [o,d] = _st[k];
     if(!(o && d)) bmCollapsed[k] = false;
@@ -9908,6 +9943,9 @@ function updateBmSectionButtons(){
   const dedLocked = bmDedHasData();
   const btnDed = document.getElementById('bm-sec-btn-ded');
   if(btnDed){ btnDed.classList.toggle('locked-active', dedLocked && !bmCollapsed.ded); btnDed.classList.toggle('active', dedOpen && !dedLocked); }
+  const erActive = isEarlyReturnActive();
+  const btnEr = document.getElementById('bm-sec-btn-er');
+  if(btnEr){ btnEr.classList.toggle('locked-active', erActive && !bmCollapsed.er); }
 
   // The outer msec wrapper for each section has its own padding/border/
   // background (for the colored side-strip look) that renders regardless
@@ -9924,6 +9962,8 @@ function updateBmSectionButtons(){
   if(secRep) secRep.style.display = ((repOpen || repLocked) && !bmCollapsed.rep) ? '' : 'none';
   const secDed = document.getElementById('bm-block-5');
   if(secDed) secDed.style.display = ((dedOpen || dedLocked) && !bmCollapsed.ded) ? '' : 'none';
+  const secEr = document.getElementById('bm-early-return-section');
+  if(secEr) secEr.style.display = (erActive && !bmCollapsed.er) ? '' : 'none';
 
   // Badges — while a section is collapsed, its button shows how many entries it holds
   const extCount = currentExtHistory.length + ((extFormOpen && getExtDateField('bm-ext-from') && getExtDateField('bm-ext-to')) ? 1 : 0);
@@ -9934,7 +9974,8 @@ function updateBmSectionButtons(){
     sub: (currentSubstitutes||[]).length,
     fine: (currentFines||[]).length,
     rep: currentRepairPause ? 1 : 0,
-    ded: dedCount
+    ded: dedCount,
+    er: erActive ? Math.max(1, Math.ceil(earlyUnusedDays() - 1e-9)) : 0
   };
   Object.keys(badgeCounts).forEach(k => {
     const el = document.getElementById('bm-sec-badge-'+k);
@@ -13825,14 +13866,52 @@ function fmtSmart(n){
 // The client brings the car back before the planned end, but we keep the
 // payment for the unused days. Model: b.end = ACTUAL return date (so the
 // calendar frees the car right away), b.daysOverride = BILLED days (frozen at
-// the planned count, editable for partial refunds), b.earlyReturn = {active,
-// plannedEnd, plannedDays} for display (hatched "paid, car free" cells).
+// the planned count; with a full refund = the days actually used),
+// b.earlyReturn = {active, plannedEnd, plannedDays, refund:{type,amount,date,comment}}
+// where refund.type is 'none' (money not returned) | 'partial' | 'full'.
+// UI: the «Достроково» button of the sections row (#bm-sec-btn-er) + #bm-early-return-section.
 let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0;
+let earlyRefund = {type:'none', amount:0, date:'', comment:''};
 // ДП is switched on only on the test site (port 3003) for now. The code is the
 // same everywhere; on production it stays dormant, so it can be tested without
 // affecting daily work — remove this one condition to launch it for everyone.
 function earlyReturnEnabled(){ return location.port === '3003'; }
 function isEarlyReturnActive(){ return earlyReturnEnabled() && !!document.getElementById('bm-early-return')?.checked; }
+function earlyUsedDays(){
+  const start = document.getElementById('bm-start')?.value;
+  const end = document.getElementById('bm-end')?.value;
+  return (start && end) ? Math.max(0, Math.round((new Date(end) - new Date(start)) / 86400000)) : 0;
+}
+// days paid for but not used (relative to the planned count)
+function earlyUnusedDays(){ return Math.max(0, earlyReturnPlannedDays - earlyUsedDays()); }
+function earlyUnusedValue(){
+  const rate = parseThousands(document.getElementById('bm-rate')?.value) || 0;
+  return Math.round(earlyUnusedDays() * rate * 100) / 100;
+}
+// 1 доба / 2-4 доби / 5+ діб
+function erDaysWord(n){
+  const x = Math.abs(n), i = Math.floor(x);
+  if(x !== i) return 'доби';
+  const m10 = i % 10, m100 = i % 100;
+  if(m10 === 1 && m100 !== 11) return 'доба';
+  if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'доби';
+  return 'діб';
+}
+function earlyRefundLabel(b){
+  const er = b.earlyReturn || {};
+  const r = er.refund || {type:'none'};
+  const cur = b.currency || '$';
+  if(r.type === 'full') return 'кошти повернуто повністю';
+  if(r.type === 'partial') return 'повернуто ' + fmtSmart(r.amount || 0) + ' ' + cur + (r.date ? ' (' + fmt(r.date) + ')' : '');
+  return 'кошти не повертались';
+}
+function setBmReturnDate(iso){
+  const ret = document.getElementById('bm-return-date');
+  if(!ret) return;
+  ret.value = iso;
+  syncDateDisplay('bm-return-date');
+  ret.dispatchEvent(new Event('input')); // same chain as a manual change: bm-end, days, extras, preview
+}
 function onEarlyReturnToggle(){
   const cb = document.getElementById('bm-early-return');
   if(!cb) return;
@@ -13852,6 +13931,8 @@ function onEarlyReturnToggle(){
       document.getElementById('bm-end').value = earlyReturnPlannedEnd;
       syncDateDisplay('bm-return-date');
     }
+    const daysInput = document.getElementById('bm-days-override');
+    if(earlyReturnPlannedDays && daysInput) daysInput.value = earlyReturnPlannedDays; // a full refund had shrunk it — restore
     earlyReturnPlannedEnd = null;
     earlyReturnPlannedDays = 0;
     daysOverrideTouched = false;
@@ -13859,9 +13940,70 @@ function onEarlyReturnToggle(){
   updateVatPreview();
   if(typeof updateBmSectionButtons === 'function') updateBmSectionButtons();
 }
+// «Достроково» button: switch the early return on. If today is inside the rental (before the
+// planned end) it becomes the actual return date — the operator can change it in «Повернення».
+function activateEarlyReturn(){
+  const cb = document.getElementById('bm-early-return');
+  if(!cb || cb.checked) return;
+  cb.checked = true;
+  onEarlyReturnToggle();
+  if(!cb.checked) return;
+  earlyRefund = {type:'none', amount:0, date:'', comment:''};
+  erSyncInputs();
+  const start = document.getElementById('bm-start').value;
+  const today = new Date().toISOString().slice(0,10);
+  if(start && earlyReturnPlannedEnd && today >= start && today < earlyReturnPlannedEnd) setBmReturnDate(today);
+  updateVatPreview();
+  updateBmSectionButtons();
+  document.getElementById('bm-early-return-section')?.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function cancelEarlyReturn(){
+  const cb = document.getElementById('bm-early-return');
+  if(!cb || !cb.checked) return;
+  if(!confirm('Скасувати дострокове повернення? Дата повернення стане запланованою.')) return;
+  cb.checked = false;
+  onEarlyReturnToggle();
+  earlyRefund = {type:'none', amount:0, date:'', comment:''};
+  erSyncInputs();
+  updateBmSectionButtons();
+}
+function setEarlyRefundType(t){
+  if(!isEarlyReturnActive()) return;
+  earlyRefund.type = t;
+  if(t === 'partial' && !earlyRefund.date) earlyRefund.date = new Date().toISOString().slice(0,10);
+  if(t === 'full' && !earlyRefund.date) earlyRefund.date = new Date().toISOString().slice(0,10);
+  // billed days: planned count while the money stays with us (none/partial); only the used days after a full refund
+  const daysInput = document.getElementById('bm-days-override');
+  if(daysInput){
+    daysInput.value = (t === 'full') ? Math.max(1, earlyUsedDays()) : earlyReturnPlannedDays;
+    daysOverrideTouched = true;
+  }
+  erSyncInputs();
+  updateVatPreview();
+  updateBmSectionButtons();
+}
+function erRefundInput(){
+  earlyRefund.amount = parseThousands(document.getElementById('er-refund-amount')?.value) || 0;
+  earlyRefund.date = document.getElementById('er-refund-date')?.value || '';
+  earlyRefund.comment = document.getElementById('er-refund-comment')?.value.trim() || '';
+  updateEarlyReturnUI();
+}
+// push the state into the panel's inputs (only on load / type change — never while typing)
+function erSyncInputs(){
+  const amt = document.getElementById('er-refund-amount');
+  const dt = document.getElementById('er-refund-date');
+  const cm = document.getElementById('er-refund-comment');
+  if(amt) amt.value = earlyRefund.amount ? fmtSmart(earlyRefund.amount) : '';
+  if(dt) dt.value = earlyRefund.date || '';
+  if(cm) cm.value = earlyRefund.comment || '';
+  const cur = document.getElementById('er-refund-cur');
+  if(cur) cur.textContent = document.getElementById('bm-currency')?.value || '$';
+}
 function resetEarlyReturnState(){
   earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0;
+  earlyRefund = {type:'none', amount:0, date:'', comment:''};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
+  erSyncInputs();
 }
 function loadEarlyReturnState(b){
   const er = b && b.earlyReturn && b.earlyReturn.active ? b.earlyReturn : null;
@@ -13869,37 +14011,40 @@ function loadEarlyReturnState(b){
   if(cb) cb.checked = !!er;
   earlyReturnPlannedEnd = er ? er.plannedEnd : null;
   earlyReturnPlannedDays = er ? (er.plannedDays || 0) : 0;
+  const r = (er && er.refund) || {};
+  earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || ''};
+  erSyncInputs();
 }
 function updateEarlyReturnUI(){
-  const wrap = document.getElementById('bm-early-return-wrap');
-  if(!wrap) return;
-  if(!earlyReturnEnabled()){ wrap.style.display = 'none'; return; }
+  const btn = document.getElementById('bm-sec-btn-er');
+  const grid = document.getElementById('bm-sec-nav-grid');
+  if(!btn) return;
+  if(!earlyReturnEnabled()){ btn.style.display = 'none'; return; }
   const type = document.getElementById('bm-client-type')?.value;
   const statusVal = document.getElementById('bm-status')?.value;
   const isOrder = statusVal ? (SM[statusVal]?.isBooking !== false) : true;
   const eligible = type === 'individual' && isOrder;
   const cb = document.getElementById('bm-early-return');
-  if(!eligible && cb && cb.checked){ cb.checked = false; earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; } // e.g. client switched to a business type
-  wrap.style.display = eligible ? 'block' : 'none';
+  if(!eligible && cb && cb.checked){ cb.checked = false; earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; if(typeof updateBmSectionButtons === 'function') updateBmSectionButtons(); } // e.g. client switched to a business type
+  btn.style.display = eligible ? '' : 'none';
+  if(grid) grid.style.gridTemplateColumns = 'repeat(' + (eligible ? 6 : 5) + ',1fr)';
   const info = document.getElementById('bm-early-return-info');
-  if(!info) return;
-  if(!eligible || !cb || !cb.checked){ info.style.display = 'none'; return; }
-  const start = document.getElementById('bm-start').value;
-  const end = document.getElementById('bm-end').value;
-  const billed = parseFloat(document.getElementById('bm-days-override')?.value) || 0;
-  const used = (start && end) ? Math.max(0, Math.round((new Date(end) - new Date(start)) / 86400000)) : 0;
-  const kept = Math.max(0, billed - used);
-  const refundDays = Math.max(0, earlyReturnPlannedDays - billed);
-  const rate = parseThousands(document.getElementById('bm-rate')?.value) || 0;
+  if(!info || !eligible || !cb || !cb.checked) return;
+  ['none','partial','full'].forEach(t => document.getElementById('er-chip-'+t)?.classList.toggle('on', earlyRefund.type === t));
+  const partWrap = document.getElementById('er-partial-wrap');
+  if(partWrap) partWrap.style.display = earlyRefund.type === 'partial' ? 'flex' : 'none';
   const cur = document.getElementById('bm-currency')?.value || '$';
-  const money = d => rate ? ' ≈ ' + fmtSmart(Math.round(d * rate * 100) / 100) + ' ' + cur : '';
-  let html = `Заплановано: до <b>${fmt(earlyReturnPlannedEnd)}</b> (${earlyReturnPlannedDays} діб). Фактично користувались: <b>${used}</b> діб. `
-    + `Оплата залишається за <b>${billed}</b> діб → без повернення <b>${kept}</b> діб${money(kept)}.`;
-  if(refundDays > 0) html += ` Повернуто клієнту: <b>${refundDays}</b> діб${money(refundDays)}.`;
-  html += `<br><span style="color:#94a3b8">Вкажіть фактичну дату у полі «Повернення». Якщо частину коштів повертаєте — зменште «Кільк.» (діб до оплати) або додайте «Повернення клієнту» вище.</span>`;
-  if(earlyReturnPlannedEnd && end && end >= earlyReturnPlannedEnd) html += `<br><span style="color:#dc2626;font-weight:600">Фактична дата повернення має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).</span>`;
+  const curEl = document.getElementById('er-refund-cur'); if(curEl) curEl.textContent = cur;
+  const end = document.getElementById('bm-end').value;
+  const unusedDays = earlyUnusedDays();
+  const unusedVal = earlyUnusedValue();
+  const money = v => fmtSmart(v) + ' ' + cur;
+  let html = `Заплановано до <b>${fmt(earlyReturnPlannedEnd)}</b> · повернув <b>${end ? fmt(end) : '—'}</b> · невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}${unusedVal ? ' (' + money(unusedVal) + ')' : ''}</b>`;
+  if(earlyRefund.type === 'none') html += ` → залишається у нас <b>${money(unusedVal)}</b>`;
+  else if(earlyRefund.type === 'partial') html += ` → повернуто <b>${money(earlyRefund.amount)}</b>, залишається у нас <b>${money(Math.max(0, unusedVal - earlyRefund.amount))}</b>`;
+  else html += ` → кошти повернуто повністю, оплата лише за <b>${document.getElementById('bm-days-override')?.value || 0}</b> ${erDaysWord(parseFloat(document.getElementById('bm-days-override')?.value) || 0)}`;
+  if(!end || end >= earlyReturnPlannedEnd) html += `<br><span style="color:#dc2626;font-weight:600">Вкажіть фактичну дату у полі «Повернення» — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).</span>`;
   info.innerHTML = html;
-  info.style.display = 'block';
 }
 function updateVatPreview(){
   try{ updateEarlyReturnUI(); }catch(e){ console.error(e); }

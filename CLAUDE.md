@@ -109,8 +109,11 @@ Notes:
 
 - Striped bar + "🧪 ТЕСТОВИЙ САЙТ" tag + title prefix (script at the end of
   `index.html`).
-- **Early return (ДП, "Дострокове повернення")** — individuals only, lives in the
-  «Утримання» panel of the booking modal. Gated by `earlyReturnEnabled()`; on
+- **Early return (ДП, "Дострокове повернення")** — individuals only, the sixth section button
+  «Достроково» (#bm-sec-btn-er, panel #bm-early-return-section) of the booking modal; records
+  whether the unused days were not refunded / partially refunded / fully refunded
+  (`b.earlyReturn.refund = {type:'none'|'partial'|'full', amount, date, comment}`; a full refund
+  shrinks `daysOverride` to the used days). Gated by `earlyReturnEnabled()`; on
   production it is dormant (user wants to test it first). To launch it for
   everyone, remove the port condition in `earlyReturnEnabled()`.
   Model: `b.end` = actual return date; `b.daysOverride` = billed days (frozen,
