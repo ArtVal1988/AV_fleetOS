@@ -1344,7 +1344,11 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-part label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-part input{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-dates{background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 10px;margin-bottom:8px}
-.er-dates .er-planned{font-size:11.5px;color:#475569;margin-bottom:6px;line-height:1.5}
+.er-plan-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.er-plan-box{flex:1;min-width:230px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:6px 10px}
+.er-plan-box i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.er-plan-box b{display:block;font-size:13.5px;color:#312e81;line-height:1.4}
+.er-plan-box b small{font-size:11px;font-weight:700;color:#64748b}
 .er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
@@ -3601,7 +3605,7 @@ input.dm-pf-val.tel{font-size:14px;}
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
       <input type="checkbox" id="bm-early-return" style="display:none">
       <div class="er-dates">
-        <div class="er-planned" id="er-planned-line"></div>
+        <div class="er-plan-grid"><div class="er-plan-box"><i>🗓 Період за договором</i><b id="er-plan-period"></b></div><div class="er-plan-box"><i>💵 Вартість за договором</i><b id="er-plan-cost"></b></div></div>
         <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
           <div style="width:170px"><label>Фактично повернув — дата</label><input type="date" id="er-actual-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
           <div style="width:96px"><label>Час</label><select id="er-actual-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
@@ -14124,8 +14128,21 @@ function updateEarlyReturnUI(){
   const startVal = document.getElementById('bm-start')?.value;
   const pickT = document.getElementById('bm-pickup-time')?.value || '';
   const retT = document.getElementById('bm-return-time')?.value || '';
-  const plannedLine = document.getElementById('er-planned-line');
-  if(plannedLine) plannedLine.innerHTML = `Брав на: <b>${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}</b> → <b>${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}</b> (${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)})`;
+  const pPeriod = document.getElementById('er-plan-period');
+  if(pPeriod) pPeriod.innerHTML = `${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''} → ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''} <small>· ${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)}</small>`;
+  const pCost = document.getElementById('er-plan-cost');
+  if(pCost){
+    const pRate = earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0;
+    const pCur = document.getElementById('bm-currency')?.value || '$';
+    const exR = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
+    const pTotal = Math.round(earlyReturnPlannedDays * pRate * 100) / 100;
+    const cc = (v, c) => `<span style="color:${curColor(c)}">${fmtSmart(v)} ${c}</span>`;
+    let costHtml = `${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${cc(pRate, pCur)}`;
+    if(pCur === '$' && exR > 0) costHtml += ` <small>(${fmtSmart(exR)})</small>`;
+    costHtml += ` = ${cc(pTotal, pCur)}`;
+    if(pCur === '$' && exR > 0) costHtml += ` <small>(${cc(Math.round(pTotal * exR), '₴')})</small>`;
+    pCost.innerHTML = costHtml;
+  }
   const actDate = document.getElementById('er-actual-date');
   if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
   const actTime = document.getElementById('er-actual-time');
