@@ -2255,9 +2255,10 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div style="flex:1">
         <label class="vf-lbl">Номер запчастини</label>
-        <input id="sp-form-partnum" type="text" class="vf-inp" placeholder="GDB1330" style="width:100%">
+        <input id="sp-form-partnum" type="text" class="vf-inp" placeholder="GDB1330" style="width:100%" oninput="spFormCheckDup()">
       </div>
     </div>
+    <div id="sp-form-dup-hint" style="display:none;margin:-4px 0 10px;padding:7px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;line-height:1.5"></div>
     <div style="display:flex;gap:8px;margin-bottom:10px">
       <div style="flex:1">
         <label class="vf-lbl">Виробник</label>
@@ -11562,7 +11563,8 @@ function saveWork(){
   const workStatus = workDate && new Date(workDate) <= new Date() ? 'done' : 'planned';
 
   // Check stock for any material that matches the parts catalog exactly.
-  const matchedMats = mats.map(m => ({ m, part: SPARE_PARTS.find(p=>p.name.toLowerCase()===m.name.toLowerCase()) }))
+  const findMatPart = m => SPARE_PARTS.find(p=>p.name.toLowerCase()===m.name.toLowerCase()) || findSparePartByNumber(m.partNumber);
+  const matchedMats = mats.map(m => ({ m, part: findMatPart(m) }))
     .filter(x => x.part);
   const isPurchase = workType === 'parts_purchase';
   // A purchase adds to stock, so there's nothing to check availability for
@@ -11603,7 +11605,7 @@ function saveWork(){
   // purchase, that's genuinely how many arrived); for repair/maintenance
   // entries the part was used immediately, so it's created with 0 in
   // stock rather than falsely appearing available.
-  const unmatchedMats = mats.filter(m => !SPARE_PARTS.find(p=>p.name.toLowerCase()===m.name.toLowerCase()));
+  const unmatchedMats = mats.filter(m => !findMatPart(m));
   if(!wasEditing) unmatchedMats.forEach(m => {
     apiFetch('POST', '/spare-parts', {
       name: m.name, partNumber: m.partNumber, price: m.price,
@@ -15379,14 +15381,78 @@ function openSparePartForm(id){
   document.getElementById('sp-form-supplier').value = p?.supplier || '';
   document.getElementById('sp-form-manufacturer').value = p?.manufacturer || '';
   document.getElementById('spare-part-form-overlay').style.display='flex';
+  spFormCheckDup();
 }
 function closeSparePartForm(){
   document.getElementById('spare-part-form-overlay').style.display='none';
+}
+// part numbers are compared ignoring case, spaces and - _ . / (GDB-1330 == gdb1330)
+function normPartNum(s){ return String(s || '').toLowerCase().replace(/[\s\-_.\/]/g, ''); }
+function findSparePartByNumber(num, exceptId){
+  const n = normPartNum(num);
+  if(!n) return null;
+  return SPARE_PARTS.find(p => p.id !== exceptId && normPartNum(p.part_number) === n) || null;
+}
+// the hint under the «Номер запчастини» field of a NEW card
+function spFormCheckDup(){
+  const hint = document.getElementById('sp-form-dup-hint');
+  if(!hint) return;
+  const isNew = !document.getElementById('sp-form-id').value;
+  const ex = isNew ? findSparePartByNumber(document.getElementById('sp-form-partnum').value) : null;
+  if(!ex){ hint.style.display = 'none'; return; }
+  hint.style.display = 'block';
+  hint.innerHTML = `⚠️ Така запчастина вже є: <b>${escHtml(ex.name)}</b> — на складі ${ex.quantity} шт. Під час збереження запропонуємо збільшити кількість у тій картці.`;
+}
+// three-way choice; resolves 'add' | 'new' | 'cancel'
+function spDuplicateDialog(existing, qty, partNumber){
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:560;display:flex;align-items:center;justify-content:center;font-family:Verdana,sans-serif';
+    const canAdd = qty > 0;
+    ov.innerHTML = `<div style="background:#fff;border-radius:14px;width:400px;max-width:calc(100vw - 24px);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+      <div style="font-size:15px;font-weight:700;margin-bottom:8px">Така запчастина вже є</div>
+      <div style="font-size:12.5px;line-height:1.6;color:#374151;margin-bottom:14px">
+        Номер <b>${escHtml(partNumber)}</b> вже внесено: <b>${escHtml(existing.name)}</b> — на складі <b>${existing.quantity} шт</b>.<br>
+        ${canAdd ? `Збільшити кількість у цій картці на <b>${qty}</b> (стане <b>${existing.quantity + qty} шт</b>)?` : 'Вкажіть кількість, щоб збільшити її у наявній картці, або відкрийте цю картку.'}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button data-r="add" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer">${canAdd ? '➕ Збільшити кількість у наявній картці' : '✎ Відкрити наявну картку'}</button>
+        <button data-r="new" style="background:#fff;color:#374151;border:1px solid #d1d5db;border-radius:8px;padding:9px;font-family:inherit;font-size:12px;cursor:pointer">Створити окрему картку</button>
+        <button data-r="cancel" style="background:none;color:#6b7280;border:none;padding:6px;font-family:inherit;font-size:12px;cursor:pointer">Скасувати</button>
+      </div></div>`;
+    ov.addEventListener('click', e => {
+      const r = e.target.closest('button')?.dataset.r;
+      if(r){ ov.remove(); resolve(r); }
+    });
+    document.body.appendChild(ov);
+  });
 }
 async function saveSparePartForm(){
   const id = document.getElementById('sp-form-id').value;
   const name = document.getElementById('sp-form-name').value.trim();
   if(!name){ alert('Вкажіть назву запчастини'); return; }
+  if(!id){
+    // a NEW card with a part number that already exists → offer to increase the existing card instead
+    const partNumber = document.getElementById('sp-form-partnum').value.trim();
+    const ex = findSparePartByNumber(partNumber);
+    if(ex){
+      const qty = parseFloat(document.getElementById('sp-form-qty').value) || 0;
+      const choice = await spDuplicateDialog(ex, qty, partNumber);
+      if(choice === 'cancel') return;
+      if(choice === 'add'){
+        if(qty > 0){
+          await apiFetch('PUT', '/spare-parts/'+ex.id, { quantity: (Number(ex.quantity) || 0) + qty });
+          await loadSparePartsFromServer();
+          closeSparePartForm();
+          renderSparePartsList();
+        } else {
+          openSparePartForm(ex.id);
+        }
+        return;
+      }
+      // 'new' → fall through and create the separate card
+    }
+  }
   const data = {
     name,
     partNumber: document.getElementById('sp-form-partnum').value.trim(),
