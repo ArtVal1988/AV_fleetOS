@@ -8822,33 +8822,37 @@ function renderDashboard(){
   const available = Math.max(0, totalVehicles - busyTotal);
   const utilization = totalVehicles ? Math.round(inRental/totalVehicles*100) : 0;
 
+  // "В оренді", "Вільні" and the utilization bar are shown to administrators only.
+  const dashIsAdmin = !!(_currentUser && _currentUser.role === 'admin');
+  const fleetCols = 2 + (dashIsAdmin?2:0) + (yamskaKey?1:0) + 1; // Всього, Резерв, В ремонті (+В оренді, Вільні) (+Ямська)
   const fleetHtml = `
     <div class="msec-b3" style="margin-bottom:18px">
       <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:12px">🚗 Стан парку зараз</div>
-      <div class="dash-fleet-stats" style="display:grid;grid-template-columns:repeat(${yamskaKey?6:5},1fr);gap:10px">
+      <div class="dash-fleet-stats" style="display:grid;grid-template-columns:repeat(${fleetCols},1fr);gap:10px">
         ${dashStatCard(totalVehicles, 'Всього', '#374151')}
-        ${dashStatCard(inRental, 'В оренді', '#dc2626')}
+        ${dashIsAdmin ? dashStatCard(inRental, 'В оренді', '#dc2626') : ''}
         ${dashStatCard(reserved, 'Резерв', '#16a34a')}
         ${dashStatCard(inRepair, 'В ремонті', '#ea580c')}
         ${yamskaKey ? dashStatCard(onYamska, 'Ямська', '#7c3aed') : ''}
-        ${dashStatCard(available, 'Вільні', '#2563eb')}
+        ${dashIsAdmin ? dashStatCard(available, 'Вільні', '#2563eb') : ''}
       </div>
-      <div style="margin-top:12px;background:#f3f4f6;border-radius:8px;height:10px;overflow:hidden">
+      ${dashIsAdmin ? `<div style="margin-top:12px;background:#f3f4f6;border-radius:8px;height:10px;overflow:hidden">
         <div style="width:${utilization}%;height:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border-radius:8px"></div>
       </div>
-      <div style="font-size:11px;color:#6b7280;margin-top:6px">Завантаженість парку: <b style="color:#1a1d26">${utilization}%</b></div>
+      <div style="font-size:11px;color:#6b7280;margin-top:6px">Завантаженість парку: <b style="color:#1a1d26">${utilization}%</b></div>` : ''}
     </div>`;
 
   // ── 3. Needs attention ────────────────────────────────────────────
+  const DASH_INS_ALERT_DAYS = 10; // ОСЦПВ / КАСКО / пролонгація: показувати за стільки днів до спливання
   const soon = (dateStr, days) => { if(!dateStr) return false; const d = new Date(dateStr); const diff = Math.round((d-today)/86400000); return diff <= days; };
-  const osagoSoon = ALL_VEHICLES.filter(v => v.osago && soon(v.osago.end, 30) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.osago.end.localeCompare(b.osago.end));
+  const osagoSoon = ALL_VEHICLES.filter(v => v.osago && soon(v.osago.end, DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.osago.end.localeCompare(b.osago.end));
   const getKaskoNextPayment = v => {
     const unpaid = kaskoActiveUnpaid(v.kasko).sort((a,b)=>new Date(a.date)-new Date(b.date));
     return unpaid[0] || (v.kasko?.end ? {date: v.kasko.end, amount: null} : null);
   };
   const getKaskoNextDue = v => getKaskoNextPayment(v)?.date;
-  const kaskoSoon = ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && soon(getKaskoNextDue(v), 30) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>getKaskoNextDue(a).localeCompare(getKaskoNextDue(b)));
-  const kaskoRenewalSoon = ALL_VEHICLES.filter(v => v.kasko?.end && !isKaskoClosed(v) && soon(v.kasko.end, 30) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.kasko.end.localeCompare(b.kasko.end));
+  const kaskoSoon = ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && soon(getKaskoNextDue(v), DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>getKaskoNextDue(a).localeCompare(getKaskoNextDue(b)));
+  const kaskoRenewalSoon = ALL_VEHICLES.filter(v => v.kasko?.end && !isKaskoClosed(v) && soon(v.kasko.end, DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.kasko.end.localeCompare(b.kasko.end));
   const serviceSoon = ALL_VEHICLES.filter(v => v.service && ['warn','danger'].includes(computeServiceStatus(v)) && !otherCatVehicleIds.has(v.id))
     .sort((a,b) => {
       const leftA = a.service.nextKm-(a.currentKm??a.service.lastKm??0);
@@ -8868,10 +8872,10 @@ function renderDashboard(){
           ${dashAlertList('🔧 Потрібне ТО найближчим часом', serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг - '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`)}
           <div id="dash-stale-km-section" style="display:none;margin-top:14px">${dashAlertList('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`)}</div>
         </div>
-        <div class="dash-activity-col" style="padding:0 12px;border-left:1px solid rgba(0,0,0,.08)">${dashAlertList('🛡 ОСЦПВ спливає (≤30 днів)', osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}</div>
+        <div class="dash-activity-col" style="padding:0 12px;border-left:1px solid rgba(0,0,0,.08)">${dashAlertList('🛡 ОСЦПВ спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}</div>
         <div class="dash-activity-col" style="padding-left:12px;border-left:1px solid rgba(0,0,0,.08)">
-          ${dashAlertList('🛡 КАСКО спливає (≤30 днів)', kaskoSoon, v => { const p = getKaskoNextPayment(v); return (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); }, v => `openInsuranceModal(${v.id})`)}
-          <div style="margin-top:14px">${dashAlertList('🛡 КАСКО пролонгація (≤30 днів)', kaskoRenewalSoon, v => fmtD(v.kasko.end), v => `openInsuranceModal(${v.id})`)}</div>
+          ${dashAlertList('🛡 КАСКО спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', kaskoSoon, v => { const p = getKaskoNextPayment(v); return (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); }, v => `openInsuranceModal(${v.id})`)}
+          <div style="margin-top:14px">${dashAlertList('🛡 КАСКО пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', kaskoRenewalSoon, v => fmtD(v.kasko.end), v => `openInsuranceModal(${v.id})`)}</div>
         </div>
       </div>
     </div>`;
