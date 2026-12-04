@@ -187,3 +187,11 @@ Notes:
   `insuranceCases`) are compared item by item (`BY_ID` in activityLog.js: added / removed / per-field
   changes); derived or cosmetic fields (`SKIP_PATHS`: nextServiceKm, service.status, sortOrder, ...)
   are not logged. Documents attached to a ТО work have doc_type `work_<id>`.
+
+## Ideas backlog (IDEAS.md)
+
+When Artem announces an idea ("ідея: …"), add it to `IDEAS.md` as the next numbered item
+(Ідея 1, Ідея 2, …) with the date and status 🟡, commit it, and confirm the number. These are NOT
+current tasks — don't start them. Remind Artem about the open ideas from time to time (e.g. when
+the urgent tasks are done) and when he asks ("ідеї", "що в ідеях"); move an idea into the work
+only when he says so, then update its status.
