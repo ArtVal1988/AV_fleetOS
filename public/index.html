@@ -14139,7 +14139,7 @@ function updateEarlyReturnUI(){
   const pickT = document.getElementById('bm-pickup-time')?.value || '';
   const retT = document.getElementById('bm-return-time')?.value || '';
   const pPeriod = document.getElementById('er-plan-period');
-  if(pPeriod) pPeriod.innerHTML = `<span class="er-pl-row"><small>Отримання:</small> ${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}</span><span class="er-pl-row"><small>Повернення:</small> ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''} <small>· ${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)}</small></span>`;
+  if(pPeriod) pPeriod.innerHTML = `<span class="er-pl-row"><small>Отримання:</small> ${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}</span><span class="er-pl-row"><small>Повернення:</small> ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}</span>`;
   const pCost = document.getElementById('er-plan-cost');
   if(pCost){
     const pRate = earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0;
