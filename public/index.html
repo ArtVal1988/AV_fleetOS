@@ -1349,6 +1349,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-plan-box i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
 .er-plan-box b{display:block;font-size:13.5px;color:#312e81;line-height:1.4}
 .er-plan-box b small{font-size:11px;font-weight:700;color:#64748b}
+.er-plan-box b .er-pl-row{display:block}
 .er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
@@ -14138,7 +14139,7 @@ function updateEarlyReturnUI(){
   const pickT = document.getElementById('bm-pickup-time')?.value || '';
   const retT = document.getElementById('bm-return-time')?.value || '';
   const pPeriod = document.getElementById('er-plan-period');
-  if(pPeriod) pPeriod.innerHTML = `${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''} → ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''} <small>· ${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)}</small>`;
+  if(pPeriod) pPeriod.innerHTML = `<span class="er-pl-row"><small>Отримання:</small> ${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}</span><span class="er-pl-row"><small>Повернення:</small> ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''} <small>· ${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)}</small></span>`;
   const pCost = document.getElementById('er-plan-cost');
   if(pCost){
     const pRate = earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0;
