@@ -14149,8 +14149,9 @@ function updateEarlyReturnUI(){
     const cc = (v, c) => `<span style="color:${curColor(c)}">${fmtSmart(v)} ${c}</span>`;
     let costHtml = `${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${cc(pRate, pCur)}`;
     if(pCur === '$' && exR > 0) costHtml += ` <small>(${fmtSmart(exR)})</small>`;
-    costHtml += `<br>= ${cc(pTotal, pCur)}`;
+    costHtml += `<span style="display:block;text-align:right">= ${cc(pTotal, pCur)}`;
     if(pCur === '$' && exR > 0) costHtml += ` <small>(${cc(Math.round(pTotal * exR), '₴')})</small>`;
+    costHtml += '</span>';
     pCost.innerHTML = costHtml;
   }
   const actDate = document.getElementById('er-actual-date');
