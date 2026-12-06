@@ -14801,14 +14801,7 @@ function setExtraActive(key, active){
   if(radio) radio.textContent = active ? '●' : '○';
   if(wrap)  wrap.style.display = active ? 'flex' : 'none';
   if(item)  item.classList.toggle('active', active);
-  if(active){
-    const panel = document.getElementById('extras-panel');
-    const btn   = document.getElementById('extras-toggle-btn');
-    if(panel && panel.style.display === 'none'){
-      panel.style.display = 'block';
-      btn?.classList.add('open');
-    }
-  }
+  // The panel is NOT opened automatically: chosen services stay collapsed (the badge on the toggle shows the count).
   updateExtrasTotal();
   updateExtrasCount();
 }
@@ -14919,6 +14912,8 @@ function getExtrasTotalsSplit(ignoreEarlyRefund){
 function renderExtrasChips(){
   const row = document.getElementById('extras-chips-row');
   if(!row) return;
+  // Chosen services are no longer duplicated as chips under the panel — the row stays hidden.
+  row.style.display = 'none'; row.innerHTML = ''; return;
   const currency = document.getElementById('bm-currency')?.value || '$';
   const active = EXTRAS_CONFIG.filter(e => extrasActive[e.key]);
   const equipChips = customEquipment.filter(item => item.name?.trim() || item.price > 0);
