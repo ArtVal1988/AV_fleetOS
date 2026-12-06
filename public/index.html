@@ -1355,6 +1355,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-act-fields{flex-wrap:wrap}
 .er-actual input,.er-actual select{height:30px;box-sizing:border-box;border:1px solid transparent;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;color:#111827;background:#f4f5f8;width:100%}
 /* «За договором» (left, muted/struck) | «Фактично» (right, accented) */
+.cur-sm{font-size:.7em;font-weight:500;opacity:.75;margin-left:1px}
 .er2-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;margin-bottom:8px;align-items:start}
 @media(max-width:640px){.er2-grid{grid-template-columns:1fr}}
 .er2-cap{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#94a3b8;margin:0 0 5px 2px}
@@ -19145,6 +19146,77 @@ function startAutoRefresh(){
   tag.style.cssText = 'position:fixed;top:5px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#1f2937;font:700 11px/1 Verdana,sans-serif;letter-spacing:1px;padding:4px 14px;border-radius:0 0 8px 8px;z-index:100000;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)';
   const add = () => { bars.forEach(d => document.body.appendChild(d)); document.body.appendChild(tag); };
   if(document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();
+</script>
+<script>
+// ── SMALLER CURRENCY SIGN ─────────────────────────────────
+// Wraps a currency sign ($ ₴ €) that stands right after a number into
+// <span class="cur-sm"> (smaller and lighter, see CSS) everywhere in the UI,
+// including content that is rendered later. textContent is unchanged, so
+// nothing that reads or parses numbers is affected.
+(function(){
+  const SIGN = /([$\u20B4\u20AC])(?![\p{L}\p{N}])/gu;
+  const HAS = /[$\u20B4\u20AC]/;
+  const SKIP_TAGS = new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','NOSCRIPT']);
+  function skip(n){
+    const p = n.parentElement;
+    if(!p || SKIP_TAGS.has(p.tagName) || p instanceof SVGElement) return true;
+    return !!p.closest('.cur-sm,[contenteditable="true"]');
+  }
+  function process(node){
+    const t = node.nodeValue;
+    if(!t || !HAS.test(t) || skip(node)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0, changed = false, m;
+    SIGN.lastIndex = 0;
+    while((m = SIGN.exec(t))){
+      const i = m.index;
+      let before = t.slice(0, i).replace(/[\s\u00a0]$/, '');
+      let afterNumber = /\d$/.test(before);
+      if(!afterNumber && before === '' && node.previousSibling){
+        afterNumber = /\d[\s\u00a0]?$/.test(node.previousSibling.textContent || '');
+      }
+      if(!afterNumber) continue;
+      if(i > last) frag.appendChild(document.createTextNode(t.slice(last, i)));
+      const sp = document.createElement('span');
+      sp.className = 'cur-sm';
+      sp.textContent = m[1];
+      frag.appendChild(sp);
+      last = i + 1;
+      changed = true;
+    }
+    if(!changed) return;
+    if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function walk(root){
+    if(root.nodeType === 3){ process(root); return; }
+    if(root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const list = [];
+    while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(process);
+  }
+  let queue = new Set(), scheduled = false;
+  function flush(){
+    scheduled = false;
+    const q = queue; queue = new Set();
+    q.forEach(n => { if(n.isConnected) walk(n); });
+  }
+  function enqueue(n){
+    queue.add(n);
+    if(!scheduled){ scheduled = true; requestAnimationFrame(flush); }
+  }
+  function start(){
+    walk(document.body);
+    new MutationObserver(ms => {
+      for(const m of ms){
+        if(m.type === 'characterData') enqueue(m.target);
+        else m.addedNodes.forEach(n => { if(n.nodeType === 1 || n.nodeType === 3) enqueue(n); });
+      }
+    }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  }
+  if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
 </body>
