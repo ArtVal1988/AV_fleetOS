@@ -1337,7 +1337,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #bm-sec-btn-er{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
 #bm-sec-btn-er .bm-sec-badge{background:#4f46e5;}
 .msec-er{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.07);border-left:3px solid #4f46e5;background:#eef2ff;}
-.er-chips{display:flex;gap:6px;flex-wrap:wrap}
+.er-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .er-chip{flex:1;min-width:110px;text-align:center;font-family:inherit;font-size:12px;font-weight:700;border:1px solid #c7d2fe;background:#fff;color:#4338ca;border-radius:8px;padding:8px 6px;cursor:pointer;transition:background .15s,color .15s}
 .er-chip.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
 .er-part{display:none;gap:8px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px dashed #a5b4fc;border-radius:8px;padding:8px;margin-top:8px}
@@ -1351,7 +1351,24 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-date-warn{margin-top:8px;color:#dc2626;font-weight:600;font-size:11.5px;line-height:1.4}
 .er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
 .er-act-fields{display:flex;gap:6px;align-items:center}
-.er-act-date{flex:0 0 100px;min-width:0}.er-act-time{flex:0 0 80px;min-width:0}.er-act-loc{flex:1;min-width:0}
+.er-act-date{flex:0 0 100px;min-width:0}.er-act-time{flex:0 0 80px;min-width:0}.er-act-loc{flex:1 1 100%;min-width:0}
+.er-act-fields{flex-wrap:wrap}
+.er-actual input,.er-actual select{height:30px;box-sizing:border-box;border:1px solid transparent;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;color:#111827;background:#f4f5f8;width:100%}
+/* «За договором» (left, muted/struck) | «Фактично» (right, accented) */
+.er2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;align-items:start}
+@media(max-width:640px){.er2-grid{grid-template-columns:1fr}}
+.er2-cap{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#94a3b8;margin:0 0 5px 2px}
+.er2-cap-new{color:#6366f1}
+.er2-ret{position:relative;background:#eff6ff;border:1px solid rgba(0,0,0,.07);border-left:3px solid #60a5fa;border-radius:10px;padding:18px 10px 8px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
+.er2-lab{position:absolute;top:4px;left:10px;font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af}
+.er2-fld{height:30px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-radius:6px;border:1px solid #d8dbe2;background:#f4f5f8;font-size:13px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.er2-old.struck .er2-fld{border-color:#e5d5d5;background:#fdf6f6;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px}
+.er2-tot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#e8f4f6;border:1px solid #2563eb;border-radius:6px;padding:8px 12px;font-weight:700;font-size:12px;color:#1d4ed8}
+.er2-old.struck .er2-tot{color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px}
+.er2-newtot{background:#f5f3ff;border:1px solid #c7d2fe;border-radius:8px;padding:7px 12px;margin-top:8px}
+.er2-nt-l{font-size:11px;color:#6b7280}.er2-nt-v{font-size:16px;font-weight:800;color:#312e81}.er2-nt-v small{font-size:11px;font-weight:400;color:#94a3b8}
+/* the contract «Повернення» row and «Загалом» figures live in the early-return block while it is open */
+body.er-moved #bm-return-row,body.er-moved #dp-total-label,body.er-moved #dp-total,body.er-moved #dp-total-uah{display:none!important}
 /* main «Повернення» row while an early return is entered: the ORIGINAL (planned) data stays, shown red and struck through; the real inputs are hidden */
 .er-pv{display:none;gap:6px;flex:1;min-width:0;align-items:center}
 .er-pv span{height:30px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-radius:6px;border:1px solid #e5d5d5;background:#fdf6f6;font-size:13px;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1380,7 +1397,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1.5px}
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
-.er-dates .er-actual input,.er-dates .er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
+.er-actual input,.er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
 .er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
@@ -3643,9 +3660,19 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
       <input type="checkbox" id="bm-early-return" style="display:none">
-      <div class="er-dates">
-        <div class="er-ref"><div id="er-plan-period"></div><div id="er-plan-cost"></div></div>
-        <div class="er-actual">
+      <div class="er2-grid">
+        <div class="er2-old" id="er2-old">
+          <div class="er2-cap">За договором</div>
+          <div class="er2-ret">
+            <div class="er2-lab">↓ Повернення — за договором</div>
+            <div class="er2-fld" id="er2-ret-dt"></div>
+            <div class="er2-fld" id="er2-ret-loc"></div>
+          </div>
+          <div class="er2-tot"><span>Загалом — за договором</span><span id="er2-tot-v">—</span></div>
+        </div>
+        <div class="er2-new">
+          <div class="er2-cap er2-cap-new">Фактично</div>
+          <div class="er-actual">
           <div class="er-act-lab">↩ Дострокове повернення</div>
           <div class="er-act-fields">
             <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
@@ -3653,7 +3680,17 @@ input.dm-pf-val.tel{font-size:14px;}
             <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
           </div>
         </div>
-        <div class="er-date-warn" id="er-date-warn" style="display:none"></div>
+          <div class="er-date-warn" id="er-date-warn" style="display:none"></div>
+          <div class="er2-newtot" id="er2-newtot"></div>
+        </div>
+      </div>
+      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
+        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
+        <span class="extras-toggle-chevron">▾</span>
+      </button>
+      <div class="extras-panel" id="er-svc-panel" style="display:none">
+        <div id="er-svc-list"></div>
+        <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
       <div class="er-chips">
         <button type="button" class="er-chip" id="er-chip-full" onclick="setEarlyRefundType('full')">💸 Без утримання</button>
@@ -3665,14 +3702,6 @@ input.dm-pf-val.tel{font-size:14px;}
         <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="width:140px"><label>Повернуто клієнту</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur" class="er-cur-lbl">$</div></div>
         
         <div style="flex:1;min-width:140px"><label>Коментар</label><input type="text" id="er-refund-comment" placeholder="напр.: на карту" oninput="erRefundInput()"></div>
-      </div>
-      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
-        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
-        <span class="extras-toggle-chevron">▾</span>
-      </button>
-      <div class="extras-panel" id="er-svc-panel" style="display:none">
-        <div id="er-svc-list"></div>
-        <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
       <div class="er-info" id="bm-early-return-info"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
@@ -10045,6 +10074,7 @@ function updateBmSectionButtons(){
   if(secDed) secDed.style.display = ((dedOpen || dedLocked) && !bmCollapsed.ded) ? '' : 'none';
   const secEr = document.getElementById('bm-early-return-section');
   if(secEr) secEr.style.display = (erActive && !bmCollapsed.er) ? '' : 'none';
+  try{ erSyncLayout(); }catch(e){}
 
   // Badges — while a section is collapsed, its button shows how many entries it holds
   const extCount = currentExtHistory.length + ((extFormOpen && getExtDateField('bm-ext-from') && getExtDateField('bm-ext-to')) ? 1 : 0);
@@ -14182,6 +14212,7 @@ function erSyncInputs(){
 function resetEarlyReturnState(){
   earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = ''; earlyReturnPlannedRate = 0; earlyReturnPlannedLoc = '';
   earlySvc = {}; erSvcSig = '';
+  document.body.classList.remove('er-moved');
   earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
@@ -14205,6 +14236,11 @@ function loadEarlyReturnState(b){
 // it keeps showing the ORIGINAL (planned) data — red and struck through. The real inputs (which hold
 // the actual return and drive every calculation) are hidden meanwhile.
 let erStruck = false;
+// while the early-return block is open the original «Повернення» row and the «Загалом» figures are shown inside it
+function erSyncLayout(){
+  const sec = document.getElementById('bm-early-return-section');
+  document.body.classList.toggle('er-moved', !!(isEarlyReturnActive() && sec && sec.style.display !== 'none'));
+}
 function erUpdateReturnRowView(){
   const row = document.getElementById('bm-return-row');
   if(!row) return;
@@ -14216,6 +14252,12 @@ function erUpdateReturnRowView(){
     on = end !== earlyReturnPlannedEnd || t !== earlyReturnPlannedTime || (!!earlyReturnPlannedLoc && loc !== earlyReturnPlannedLoc);
   }
   erStruck = on;
+  document.getElementById('er2-old')?.classList.toggle('struck', on);
+  if(isEarlyReturnActive() && earlyReturnPlannedEnd){
+    const rd = document.getElementById('er2-ret-dt'), rl = document.getElementById('er2-ret-loc');
+    if(rd) rd.textContent = fmt(earlyReturnPlannedEnd) + ' · ' + (earlyReturnPlannedTime || '—');
+    if(rl) rl.textContent = earlyReturnPlannedLoc || (on ? '—' : (document.getElementById('bm-return-loc')?.value || '—'));
+  }
   row.classList.toggle('er-struck', on);
   document.getElementById('bm-block-3')?.classList.toggle('er-fin-struck', on);
   if(on){
@@ -14312,25 +14354,31 @@ let erNewTotalHtml = '';
 function erApplyTotalView(c){
   const els = ['dp-total','dp-total-uah','dp-total-label'].map(id => document.getElementById(id));
   els.forEach(el => el && el.classList.toggle('er-strike', erStruck));
-  document.getElementById('er-new-total')?.remove();
   erNewTotalHtml = '';
-  if(!erStruck) return;
+  if(!(isEarlyReturnActive() && earlyReturnPlannedEnd)) return;
+  const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
+  const realT = tEl ? tEl.textContent : '—', realU = tUah ? tUah.textContent : '—'; // the actual (new) total, as just written by updateVatPreview
   const pRate = earlyReturnPlannedRate || c.rate;
   const pGross = Math.round(pRate * earlyReturnPlannedDays * 100) / 100;
   const pGrand = Math.round((pGross + c.extrasTotal) * 100) / 100;
   const pUahCol = (!c.anchorNonUah ? (pGross + c.extrasOrigNative) : (c.needsConv ? (pGross + c.extrasOrigNative) * c.exRate : 0)) + c.extrasUahNative;
-  const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
-  if(tEl) tEl.textContent = c.anchorNonUah ? c.fmtF(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtSmart(pUahCol / c.exRate) + ' $' : '—');
-  if(tUah) tUah.textContent = pUahCol > 0 ? (c.isCompany ? fmtSmart(pUahCol) : Math.round(pUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
-  const info = document.getElementById('bm-early-return-info');
-  if(info && Math.abs(pGrand - c.grandTotal) > 0.004){
-    const cur = document.getElementById('bm-currency')?.value || '$';
-    erNewTotalHtml = `<div id="er-new-total" style="margin-top:4px">Нова сума замовлення: <b>${fmtSmart(c.grandTotal)} ${cur}</b> <span style="color:#94a3b8">(було ${fmtSmart(pGrand)} ${cur})</span></div>`;
-    info.insertAdjacentHTML('beforeend', erNewTotalHtml);
+  const pT = c.anchorNonUah ? c.fmtF(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtSmart(pUahCol / c.exRate) + ' $' : '—');
+  const pU = pUahCol > 0 ? (c.isCompany ? fmtSmart(pUahCol) : Math.round(pUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
+  const join = (a, b) => [a, b].filter(x => x && x !== '—').join(' · ') || '—';
+  const tv = document.getElementById('er2-tot-v');
+  if(tv) tv.textContent = join(pT, pU);
+  const nt = document.getElementById('er2-newtot');
+  if(nt){
+    const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
+    nt.innerHTML = `<div class="er2-nt-l">${changed ? 'Нова сума замовлення' : 'Сума замовлення'}</div><div class="er2-nt-v">${join(realT, realU)}${changed ? ` <small>(було ${join(pT, pU)})</small>` : ''}</div>`;
+  }
+  if(erStruck){ // the original «Загалом» stays visible in the main form only while the early-return block is collapsed
+    if(tEl) tEl.textContent = pT;
+    if(tUah) tUah.textContent = pU;
   }
 }
 function updateEarlyReturnUI(){
-  try{ erUpdateReturnRowView(); }catch(e){ console.error(e); }
+  try{ erUpdateReturnRowView(); erSyncLayout(); }catch(e){ console.error(e); }
   const btn = document.getElementById('bm-sec-btn-er');
   const grid = document.getElementById('bm-sec-nav-grid');
   if(!btn) return;
@@ -14357,20 +14405,6 @@ function updateEarlyReturnUI(){
   const startVal = document.getElementById('bm-start')?.value;
   const pickT = document.getElementById('bm-pickup-time')?.value || '';
   const retT = document.getElementById('bm-return-time')?.value || '';
-  const pPeriod = document.getElementById('er-plan-period');
-  if(pPeriod) pPeriod.innerHTML = `За договором: <b>${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''} → ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}</b>`;
-  const pCost = document.getElementById('er-plan-cost');
-  if(pCost){
-    const pRate = earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0;
-    const pCur = document.getElementById('bm-currency')?.value || '$';
-    const exR = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
-    const pTotal = Math.round(earlyReturnPlannedDays * pRate * 100) / 100;
-    let costHtml = `${fmtSmart(earlyReturnPlannedDays)} × ${fmtSmart(pRate)} ${pCur}`;
-    if(pCur === '$' && exR > 0) costHtml += ` (${fmtSmart(exR)})`;
-    costHtml += ` = ${fmtSmart(pTotal)} ${pCur}`;
-    if(pCur === '$' && exR > 0) costHtml += ` (${fmtSmart(Math.round(pTotal * exR))} ₴)`;
-    pCost.innerHTML = '<b>' + costHtml + '</b>';
-  }
   const actDate = document.getElementById('er-actual-date');
   if(actDate){ if(startVal){ actDate.dataset.ddMin = startVal; actDate.min = startVal; } else { delete actDate.dataset.ddMin; actDate.removeAttribute('min'); } } // the actual return can't precede the pickup
   if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
@@ -14409,7 +14443,7 @@ function updateEarlyReturnUI(){
       const typeRet = earlyRefund.type === 'full' ? unusedVal : (earlyRefund.type === 'partial' ? earlyRefund.amount : (earlyRefund.type === 'recalc' ? Math.max(0, earlyRecalc().refund) : 0));
       html += `<br>Послуги: залишається <b>${money(st.kept)}</b>, повертається <b>${money(st.refunded)}</b> · разом до повернення клієнту: <b style="color:#16a34a">${money(Math.round((typeRet + st.refunded) * 100) / 100)}</b>`;
     } }
-  info.innerHTML = html + (erStruck ? erNewTotalHtml : '');
+  info.innerHTML = html;
 }
 function updateVatPreview(){
   try{ updateEarlyReturnUI(); }catch(e){ console.error(e); }
