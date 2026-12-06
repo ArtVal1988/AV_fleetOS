@@ -109,6 +109,7 @@ Notes:
 
 - Striped bar + "🧪 ТЕСТОВИЙ САЙТ" tag + title prefix (script at the end of
   `index.html`).
+- **Booking money block (`#bm-block-3`)** — on desktop (>640px) two cards inside `#bm-pay2`: left `#bm-pay2-cost` (row 1 `#bm-fin-main-row`: Кількість · Вартість · Послуги chip `#bm-svc-chip` · Курс · payment icons; row 2 `#bm-dual-total` with «Загалом» + partial-payment switch), right `#bm-pay2-dep` (Депозит + its payment icons). Field names are border «legends» (absolute labels). On mobile the old layout is used: `arrangeFinRowForViewport()` moves Курс/Депозит into `#bm-deposit-mobile-row` and back into `#bm-pay2-dep` on desktop. The partial-payments block `#bm-main-payments-block` is outside `#bm-dual-total` (hidden by `:has()` rules). The `dp-extras-row` is hidden on desktop; `setSvcChip()` in `updateVatPreview()` fills the chip. Currency signs next to numbers are wrapped into `.cur-sm` by a MutationObserver script at the end of the page.
 - **Early return (ДП, "Дострокове повернення")** — individuals only, the sixth section button
   «Достроково» (#bm-sec-btn-er, panel #bm-early-return-section) of the booking modal; records
   whether the unused days were not refunded / partially refunded / fully refunded

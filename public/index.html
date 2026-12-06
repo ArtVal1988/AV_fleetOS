@@ -1068,6 +1068,50 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .fin-cur .dep-cur-pill{padding:6px 6px;}
 .fin-rate2{flex:0.8;min-width:78px;max-width:96px;}
 .fin-vat{flex:0.6;min-width:56px;max-width:68px;}
+
+/* PAY2: «Вартість» і «Депозит» двома картками (десктоп). На мобільному — стара розкладка. */
+.fin-lbl-full{display:none}
+#bm-svc-chip-field{display:none}
+.svc-chip{height:30px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #bfdbfe;font-size:12px;font-weight:700;color:#1d4ed8;white-space:nowrap}
+.svc-chip.empty{color:#9ca3af;font-weight:400}
+@media (min-width:641px) and (min-height:501px){
+  .fin-lbl-full{display:inline}.fin-lbl-short{display:none}
+  .pay2{display:flex;gap:10px;align-items:stretch}
+  .pay2-cost{flex:1;min-width:0;background:#fff;border:1px solid #c7d9f5;border-radius:8px;padding:14px 10px 10px}
+  .pay2-dep{flex:0 0 168px;width:168px;background:#fffdf3;border:1px solid #f0e2a0;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px}
+  .pay2 .fin-row{margin:0 0 8px;padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0;flex-wrap:wrap;overflow:visible!important}
+  .pay2 .fin-field{position:relative}
+  .pay2 .fin-field > label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:#fff;padding:0 3px;line-height:11px;width:auto!important;text-align:left!important;pointer-events:none}
+  .pay2-dep .fin-field > label{background:#fffdf3}
+  #bm-rate-comment-btn{pointer-events:auto}
+  #bm-paymethod-field > label,#bm-deposit-paymethod-field > label{display:none}
+  #bm-svc-chip-field{display:flex}
+  .fin-row .fin-days{flex:0 0 60px!important;min-width:60px!important}
+  #bm-days-override,.fin-days .er-fv{width:60px!important}
+  #bm-rate-wrap .er-fv{flex:1 1 auto!important;width:auto!important;min-width:0}
+  #bm-vartist-field{flex:1 1 130px!important;min-width:130px!important}
+  #bm-vartist-field .dep-inline-wrap{width:100%}
+  #bm-rate{flex:1 1 auto!important;width:auto!important;min-width:0}
+  #bm-vartist-field{order:3}
+  #bm-svc-chip-field{order:4}
+  #bm-rate-row{order:5}
+  #bm-paymethod-field{order:6}
+  #bm-company-percent-field{order:7}
+  .fin-row.company-fin-order #bm-rate-row{order:3}
+  .fin-row.company-fin-order #bm-vartist-field{order:4}
+  .fin-row.company-fin-order #bm-svc-chip-field{order:5}
+  #bm-paymethod-icons-wrap{gap:3px}
+  #bm-paymethod-icons-wrap .dep-cur-pill{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+  #dp-extras-row{display:none!important}
+  .pay2 #bm-dual-total{margin-top:0!important}
+  .pay2 #dp-total-row{margin-top:4px!important;grid-template-columns:1fr auto auto!important;gap:4px 18px!important}
+  .pay2-dep .fin-field{flex:0 0 auto!important;min-width:0!important;width:100%}
+  .pay2-dep #bm-deposit-wrap{width:100%;border-color:#a0b4dd!important;padding-right:3px}
+  #bm-deposit{width:auto!important;flex:1 1 auto!important;min-width:0;text-align:left!important;padding:6px 2px 6px 8px}
+  .pay2-dep .dep-cur-pill{padding:3px 4px}
+  #bm-deposit-paymethod-icons-wrap{width:100%;display:flex;gap:3px;justify-content:stretch!important}
+  #bm-deposit-paymethod-icons-wrap .dep-cur-pill{flex:1;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+}
 .fin-deposit{flex:1.5;min-width:130px;}
 #bm-rate-label{white-space:nowrap;letter-spacing:.5px;}
 
@@ -1328,7 +1372,9 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .pp-switch:has(input:disabled){cursor:not-allowed;}
 .pp-short{display:none;}
 @media (max-width:700px){.pp-long{display:none;}.pp-short{display:inline;}}
-#dp-total-row:has(#bm-partial-active:not(:checked)) + #bm-main-payments-block{display:none;}
+#bm-block-3:has(#bm-partial-active:not(:checked)) #bm-main-payments-block,
+#bm-block-3:has(#bm-dual-total[style*="display:none"]) #bm-main-payments-block,
+#bm-block-3:has(#bm-dual-total[style*="display: none"]) #bm-main-payments-block{display:none;}
 #bm-sec-btn-ext{background:#e8f3f1;border-color:#8dbfb5;color:#1f6357}
 #bm-sec-btn-sub{background:#f5f3ff;border-color:#c4b5fd;color:#6d28d9}
 #bm-sec-btn-fine{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
@@ -3209,9 +3255,11 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
     <div class="msec-inner-sep" id="bm-block-3">
       <!-- Row 1: ставка + валюта + курс + ПДВ% + депозит — all in one row -->
-      <div class="fin-row" style="justify-content:space-between">
+      <div class="pay2" id="bm-pay2">
+      <div class="pay2-cost" id="bm-pay2-cost">
+      <div class="fin-row" id="bm-fin-main-row" style="justify-content:space-between">
         <div class="fin-field fin-days fin-label-style" style="flex:0 0 38px;min-width:38px">
-          <label style="white-space:nowrap;text-align:center;width:100%">Кільк.</label>
+          <label style="white-space:nowrap;text-align:center;width:100%">Кільк<span class="fin-lbl-full">ість</span><span class="fin-lbl-short">.</span></label>
           <input type="number" id="bm-days-override" min="0.5" step="0.5" oninput="daysOverrideTouched=true;updateVatPreview()"
             style="text-align:center;font-family:var(--font-mono);width:38px;font-size:14px">
           <span class="er-fv" id="er-fv-days" style="width:38px"></span>
@@ -3239,6 +3287,10 @@ input.dm-pf-val.tel{font-size:14px;}
             <button type="button" id="fin-cur-btn-uah" class="dep-cur-pill" onclick="setFinCurrency('₴')">₴</button>
             <span id="bm-vat-status-label" style="display:none;font-size:10px;font-weight:700;color:#0891b2;padding:0 6px;white-space:nowrap">без ПДВ</span>
           </div>
+        </div>
+        <div class="fin-field fin-label-style" id="bm-svc-chip-field" style="flex:0 0 auto;min-width:0">
+          <label>Послуги</label>
+          <div class="svc-chip" id="bm-svc-chip" title="Додаткові послуги">—</div>
         </div>
         <div class="fin-field fin-label-style" id="bm-paymethod-field" style="flex:0 0 auto;min-width:0">
           <label style="opacity:0;white-space:nowrap">·</label>
@@ -3268,37 +3320,13 @@ input.dm-pf-val.tel{font-size:14px;}
             <span id="bm-company-percent-cur" style="font-size:12px;font-weight:600;color:#6b7280;padding:0;white-space:nowrap;flex:1;text-align:right">$</span>
           </div>
         </div>
-        <div class="fin-field fin-deposit fin-label-style" id="bm-deposit-field" style="flex:0 0 auto;min-width:0">
-          <label style="white-space:nowrap;text-align:center;width:100%">Депозит</label>
-          <div class="dep-inline-wrap" id="bm-deposit-wrap">
-            <input type="text" inputmode="numeric" id="bm-deposit" placeholder="0" class="dep-amount-input" style="width:70px;flex:0 0 70px;text-align:center;font-size:14px" oninput="formatThousandsInput(this)">
-            <button type="button" id="dep-cur-btn-usd" class="dep-cur-pill active" onclick="setDepositCur('$')">$</button>
-            <button type="button" id="dep-cur-btn-uah" class="dep-cur-pill" onclick="setDepositCur('₴')">₴</button>
-            <button type="button" id="dep-cur-btn-eur" class="dep-cur-pill" onclick="setDepositCur('€')">€</button>
-          </div>
-        </div>
-        <div class="fin-field fin-label-style" id="bm-deposit-paymethod-field" style="flex:0 0 auto;min-width:0">
-          <label style="opacity:0;white-space:nowrap">·</label>
-          <div class="dep-inline-wrap" style="background:none;border:none;padding:0;justify-content:flex-end;border-radius:4px;height:30px;box-sizing:border-box" id="bm-deposit-paymethod-icons-wrap">
-            <button type="button" id="dep-pm-btn-cash" class="dep-cur-pill" onclick="toggleDepositPayMethod('cash')" title="Готівка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
-            <button type="button" id="dep-pm-btn-card" class="dep-cur-pill" onclick="toggleDepositPayMethod('card')" title="Картка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
-            <button type="button" id="dep-pm-btn-mixed" class="dep-cur-pill" onclick="toggleDepositPayMethod('mixed')" title="Змішана оплата (готівка + картка + валюта)">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle">
-                <rect x="9" y="2.75" width="13" height="8" rx="1.25"/>
-                <circle cx="15.5" cy="6.75" r="1.75"/>
-                <rect x="2" y="12.75" width="13" height="8.5" rx="1.25"/>
-                <path d="M2 15.75h13M4.5 18.75h3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
+
+
       </div>
       <div id="bm-pay-mixed-note-wrap" style="display:none;margin-top:8px">
         <input type="text" id="bm-pay-mixed-note" placeholder="Вартість, змішана оплата. Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
       </div>
-      <div id="bm-deposit-mixed-note-wrap" style="display:none;margin-top:8px">
-        <input type="text" id="bm-deposit-mixed-note" placeholder="Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
-      </div>
+
       <div id="bm-rate-comment-wrap" style="display:none;margin-top:8px">
         <textarea id="bm-rate-comment" rows="2" placeholder="Коментар до ставки, напр.: знижка за довгострокову оренду" style="width:100%;padding:7px 10px;border:1px solid #bfdbfe;background:#fff9d8;border-radius:6px;font-family:inherit;font-size:12px;outline:none;box-sizing:border-box;resize:vertical"></textarea>
       </div>
@@ -3343,6 +3371,39 @@ input.dm-pf-val.tel{font-size:14px;}
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
           <span class="vat-uah" id="dp-total-uah" style="color:#166534;font-weight:700;font-size:15px">—</span>
         </div>
+
+      </div>
+      </div>
+      <div class="pay2-dep" id="bm-pay2-dep">
+        <div class="fin-field fin-deposit fin-label-style" id="bm-deposit-field" style="flex:0 0 auto;min-width:0">
+          <label style="white-space:nowrap;text-align:center;width:100%">Депозит</label>
+          <div class="dep-inline-wrap" id="bm-deposit-wrap">
+            <input type="text" inputmode="numeric" id="bm-deposit" placeholder="0" class="dep-amount-input" style="width:70px;flex:0 0 70px;text-align:center;font-size:14px" oninput="formatThousandsInput(this)">
+            <button type="button" id="dep-cur-btn-usd" class="dep-cur-pill active" onclick="setDepositCur('$')">$</button>
+            <button type="button" id="dep-cur-btn-uah" class="dep-cur-pill" onclick="setDepositCur('₴')">₴</button>
+            <button type="button" id="dep-cur-btn-eur" class="dep-cur-pill" onclick="setDepositCur('€')">€</button>
+          </div>
+        </div>
+        <div class="fin-field fin-label-style" id="bm-deposit-paymethod-field" style="flex:0 0 auto;min-width:0">
+          <label style="opacity:0;white-space:nowrap">·</label>
+          <div class="dep-inline-wrap" style="background:none;border:none;padding:0;justify-content:flex-end;border-radius:4px;height:30px;box-sizing:border-box" id="bm-deposit-paymethod-icons-wrap">
+            <button type="button" id="dep-pm-btn-cash" class="dep-cur-pill" onclick="toggleDepositPayMethod('cash')" title="Готівка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
+            <button type="button" id="dep-pm-btn-card" class="dep-cur-pill" onclick="toggleDepositPayMethod('card')" title="Картка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
+            <button type="button" id="dep-pm-btn-mixed" class="dep-cur-pill" onclick="toggleDepositPayMethod('mixed')" title="Змішана оплата (готівка + картка + валюта)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle">
+                <rect x="9" y="2.75" width="13" height="8" rx="1.25"/>
+                <circle cx="15.5" cy="6.75" r="1.75"/>
+                <rect x="2" y="12.75" width="13" height="8.5" rx="1.25"/>
+                <path d="M2 15.75h13M4.5 18.75h3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div id="bm-deposit-mixed-note-wrap" style="display:none;margin-top:8px">
+        <input type="text" id="bm-deposit-mixed-note" placeholder="Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
+      </div>
         <div id="bm-main-payments-block" style="margin-top:6px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:4px 10px 10px;box-sizing:border-box;position:relative">
           <div id="bm-main-payments-wrap" style="display:none;margin:10px">
             <div style="display:flex;align-items:flex-end;gap:10px">
@@ -3356,7 +3417,6 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
         </div>
-      </div>
       <input type="hidden" id="bm-discount" value="0">
 
 
@@ -4314,7 +4374,9 @@ function arrangeFinRowForViewport(){
   const depositField = document.getElementById('bm-deposit-field');
   const depositPayField = document.getElementById('bm-deposit-paymethod-field');
   const rateField = document.getElementById('bm-rate-row');
-  if(!depositField || !depositPayField) return;
+  const mainRow = document.getElementById('bm-fin-main-row');
+  const depBox = document.getElementById('bm-pay2-dep');
+  if(!depositField || !depositPayField || !mainRow) return;
   let mobileRow = document.getElementById('bm-deposit-mobile-row');
   const arranged = !!mobileRow && depositField.parentElement === mobileRow
     && (!rateField || rateField.parentElement === mobileRow);
@@ -4323,8 +4385,6 @@ function arrangeFinRowForViewport(){
     // resize (the on-screen keyboard fires one) moved the focused deposit
     // input in the DOM, which blurred it and instantly closed the keyboard.
     if(arranged) return;
-    const mainRow = depositField.closest('.fin-row');
-    if(!mainRow) return;
     if(!mobileRow){
       mobileRow = document.createElement('div');
       mobileRow.id = 'bm-deposit-mobile-row';
@@ -4337,12 +4397,9 @@ function arrangeFinRowForViewport(){
     mobileRow.appendChild(depositField);
     mobileRow.appendChild(depositPayField);
   } else if(mobileRow){
-    const mainRow = mobileRow.previousElementSibling;
-    if(mainRow){
-      if(rateField) mainRow.appendChild(rateField);
-      mainRow.appendChild(depositField);
-      mainRow.appendChild(depositPayField);
-    }
+    // Desktop: Курс back into the main row, deposit into its own card (#bm-pay2-dep)
+    if(rateField) mainRow.appendChild(rateField);
+    if(depBox){ depBox.appendChild(depositField); depBox.appendChild(depositPayField); }
     mobileRow.remove();
   }
 }
@@ -14447,8 +14504,16 @@ function updateEarlyReturnUI(){
     } }
   info.innerHTML = html;
 }
+function setSvcChip(text, title){
+  const el = document.getElementById('bm-svc-chip');
+  if(!el) return;
+  el.textContent = text || '—';
+  el.classList.toggle('empty', !text);
+  el.title = title || 'Додаткові послуги';
+}
 function updateVatPreview(){
   try{ updateEarlyReturnUI(); }catch(e){ console.error(e); }
+  setSvcChip('');
   const type = document.getElementById('bm-client-type').value;
   const isCompany = type !== 'individual';
   const isVat = type === 'fop' || type === 'tov';
@@ -14614,6 +14679,8 @@ function updateVatPreview(){
   if(extrasTotal > 0 || extrasUahNative > 0){
     document.getElementById('dp-extras').textContent = extrasForeignColumn !== null ? fmtF(extrasForeignColumn) : (exRate>0 && extrasUahColumn>0 ? '≈ '+fmtSmart(extrasUahColumn/exRate)+' $' : '—');
     document.getElementById('dp-extras-uah').textContent = extrasUahColumn > 0 ? (isCompany?fmtSmart(extrasUahColumn):Math.round(extrasUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
+    const exF = document.getElementById('dp-extras').textContent, exU = document.getElementById('dp-extras-uah').textContent;
+    setSvcChip('+' + (exF !== '—' ? exF : exU), 'Додаткові послуги: ' + [exF, exU].filter(x => x !== '—').join(' · '));
   }
 
   const grandTotalUahColumn = (!anchorNonUah ? (gross+extrasOrigNative) : (needsConv ? (gross+extrasOrigNative) * exRate : 0)) + extrasUahNative;
