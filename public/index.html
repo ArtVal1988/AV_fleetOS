@@ -1357,6 +1357,11 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-pv .er-pv-d{flex:0 0 118px}.er-pv .er-pv-t{flex:0 0 70px}.er-pv .er-pv-l{flex:1;min-width:0}
 #bm-return-row.er-struck .lr-inputs > :not(.er-pv){display:none!important}
 #bm-return-row.er-struck .er-pv{display:flex}
+/* qty / tariff / total of the ORIGINAL contract: red + struck while an early return with a different actual return is entered */
+.er-fv{display:none;height:30px;box-sizing:border-box;align-items:center;justify-content:center;border:1px solid #e5d5d5;border-radius:6px;background:#fdf6f6;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px;font-family:var(--font-mono);font-size:14px}
+.er-fin-struck .er-fv{display:flex}
+.er-fin-struck #bm-days-override,.er-fin-struck #bm-rate{display:none!important}
+.er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1.5px}
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
 .er-dates .er-actual input,.er-dates .er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
@@ -3174,6 +3179,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <label style="white-space:nowrap;text-align:center;width:100%">Кільк.</label>
           <input type="number" id="bm-days-override" min="0.5" step="0.5" oninput="daysOverrideTouched=true;updateVatPreview()"
             style="text-align:center;font-family:var(--font-mono);width:38px;font-size:14px">
+          <span class="er-fv" id="er-fv-days" style="width:38px"></span>
         </div>
         <div class="fin-field fin-label-style" id="bm-base-rate-field" style="display:none;flex:0 0 70px;min-width:70px">
           <label style="white-space:nowrap;text-align:center;width:100%" title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Якщо порожнє, у звіті використовується поле «Вартість». Завжди в $.">Баз. ставка</label>
@@ -3189,6 +3195,7 @@ input.dm-pf-val.tel{font-size:14px;}
           </label>
           <div class="dep-inline-wrap" id="bm-rate-wrap">
             <input type="text" inputmode="decimal" id="bm-rate" placeholder="0" class="dep-amount-input" style="width:65px;flex:0 0 65px;text-align:center;font-size:14px;padding-left:3px;padding-right:3px" oninput="formatRateInput(this);rateCurrencyAnchor=document.getElementById('bm-currency').value;rateManuallyTouched=true;updateVatPreview()">
+            <span class="er-fv" id="er-fv-rate" style="width:65px;flex:0 0 65px"></span>
             <select id="bm-currency" onchange="onCurrencyChange()" style="display:none">
               <option value="$">$</option>
               <option value="₴">₴</option>
@@ -14140,6 +14147,7 @@ function loadEarlyReturnState(b){
 // Main «Повернення» row: while an early return with a different actual date/time/place is entered,
 // it keeps showing the ORIGINAL (planned) data — red and struck through. The real inputs (which hold
 // the actual return and drive every calculation) are hidden meanwhile.
+let erStruck = false;
 function erUpdateReturnRowView(){
   const row = document.getElementById('bm-return-row');
   if(!row) return;
@@ -14150,12 +14158,42 @@ function erUpdateReturnRowView(){
     const loc = document.getElementById('bm-return-loc')?.value || '';
     on = end !== earlyReturnPlannedEnd || t !== earlyReturnPlannedTime || (!!earlyReturnPlannedLoc && loc !== earlyReturnPlannedLoc);
   }
+  erStruck = on;
   row.classList.toggle('er-struck', on);
+  document.getElementById('bm-block-3')?.classList.toggle('er-fin-struck', on);
+  if(on){
+    const fd = document.getElementById('er-fv-days'), fr = document.getElementById('er-fv-rate');
+    if(fd) fd.textContent = fmtSmart(earlyReturnPlannedDays);
+    if(fr) fr.textContent = fmtSmart(earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0);
+  }
   if(on){
     const d = document.getElementById('er-pv-date'), tm = document.getElementById('er-pv-time'), lc = document.getElementById('er-pv-loc');
     if(d) d.textContent = fmt(earlyReturnPlannedEnd);
     if(tm) tm.textContent = earlyReturnPlannedTime || '—';
     if(lc){ lc.textContent = earlyReturnPlannedLoc || '—'; lc.title = earlyReturnPlannedLoc || ''; }
+  }
+}
+// «Загалом» keeps the ORIGINAL contract total (red, struck through) while the actual return differs;
+// the new (billed) total is stated in the early-return info box.
+let erNewTotalHtml = '';
+function erApplyTotalView(c){
+  const els = ['dp-total','dp-total-uah','dp-total-label'].map(id => document.getElementById(id));
+  els.forEach(el => el && el.classList.toggle('er-strike', erStruck));
+  document.getElementById('er-new-total')?.remove();
+  erNewTotalHtml = '';
+  if(!erStruck) return;
+  const pRate = earlyReturnPlannedRate || c.rate;
+  const pGross = Math.round(pRate * earlyReturnPlannedDays * 100) / 100;
+  const pGrand = Math.round((pGross + c.extrasTotal) * 100) / 100;
+  const pUahCol = (!c.anchorNonUah ? (pGross + c.extrasOrigNative) : (c.needsConv ? (pGross + c.extrasOrigNative) * c.exRate : 0)) + c.extrasUahNative;
+  const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
+  if(tEl) tEl.textContent = c.anchorNonUah ? c.fmtF(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtSmart(pUahCol / c.exRate) + ' $' : '—');
+  if(tUah) tUah.textContent = pUahCol > 0 ? (c.isCompany ? fmtSmart(pUahCol) : Math.round(pUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
+  const info = document.getElementById('bm-early-return-info');
+  if(info && Math.abs(pGrand - c.grandTotal) > 0.004){
+    const cur = document.getElementById('bm-currency')?.value || '$';
+    erNewTotalHtml = `<div id="er-new-total" style="margin-top:4px">Нова сума замовлення: <b>${fmtSmart(c.grandTotal)} ${cur}</b> <span style="color:#94a3b8">(було ${fmtSmart(pGrand)} ${cur})</span></div>`;
+    info.insertAdjacentHTML('beforeend', erNewTotalHtml);
   }
 }
 function updateEarlyReturnUI(){
@@ -14225,7 +14263,7 @@ function updateEarlyReturnUI(){
   else if(earlyRefund.type === 'partial') html += ` → повернуто <b>${money(earlyRefund.amount)}</b>, залишається у нас <b>${money(Math.max(0, unusedVal - earlyRefund.amount))}</b>`;
   else html += ` → без утримання, оплата лише за <b>${document.getElementById('bm-days-override')?.value || 0}</b> ${erDaysWord(parseFloat(document.getElementById('bm-days-override')?.value) || 0)}`;
   if(!end || end >= earlyReturnPlannedEnd) html += `<br><span style="color:#dc2626;font-weight:600">Вкажіть фактичну дату у блоці «Дострокове повернення» — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).</span>`;
-  info.innerHTML = html;
+  info.innerHTML = html + (erStruck ? erNewTotalHtml : '');
 }
 function updateVatPreview(){
   try{ updateEarlyReturnUI(); }catch(e){ console.error(e); }
@@ -14399,6 +14437,7 @@ function updateVatPreview(){
   const grandTotalForeignColumn = anchorNonUah ? grandTotal : null;
   document.getElementById('dp-total').textContent = grandTotalForeignColumn !== null ? fmtF(grandTotalForeignColumn) : (exRate>0 && grandTotalUahColumn>0 ? '≈ '+fmtSmart(grandTotalUahColumn/exRate)+' $' : '—');
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
+  try{ erApplyTotalView({rate, extrasTotal, extrasOrigNative, extrasUahNative, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI();
 }
 
