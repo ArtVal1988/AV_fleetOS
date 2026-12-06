@@ -1356,6 +1356,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-actual input,.er-actual select{height:30px;box-sizing:border-box;border:1px solid transparent;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;color:#111827;background:#f4f5f8;width:100%}
 /* «За договором» (left, muted/struck) | «Фактично» (right, accented) */
 .cur-sm{font-size:.7em;font-weight:500;opacity:.75;margin-left:1px}
+.cur-sm.cur-sm-s{font-weight:600}
 .er2-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;margin-bottom:8px;align-items:start}
 @media(max-width:640px){.er2-grid{grid-template-columns:1fr}}
 .er2-cap{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#94a3b8;margin:0 0 5px 2px}
@@ -19151,7 +19152,7 @@ function startAutoRefresh(){
 <script>
 // ── SMALLER CURRENCY SIGN ─────────────────────────────────
 // Wraps a currency sign ($ ₴ €) that stands right after a number into
-// <span class="cur-sm"> (smaller and lighter, see CSS) everywhere in the UI,
+// <span class="cur-sm"> (smaller and lighter, see CSS; semi-bold where the number is small, <=14px) everywhere in the UI,
 // including content that is rendered later. textContent is unchanged, so
 // nothing that reads or parses numbers is affected.
 (function(){
@@ -19167,7 +19168,7 @@ function startAutoRefresh(){
     const t = node.nodeValue;
     if(!t || !HAS.test(t) || skip(node)) return;
     const frag = document.createDocumentFragment();
-    let last = 0, changed = false, m;
+    let last = 0, changed = false, small = null, m;
     SIGN.lastIndex = 0;
     while((m = SIGN.exec(t))){
       const i = m.index;
@@ -19179,7 +19180,8 @@ function startAutoRefresh(){
       if(!afterNumber) continue;
       if(i > last) frag.appendChild(document.createTextNode(t.slice(last, i)));
       const sp = document.createElement('span');
-      sp.className = 'cur-sm';
+      if(small === null) small = parseFloat(getComputedStyle(node.parentElement).fontSize) <= 14;
+      sp.className = small ? 'cur-sm cur-sm-s' : 'cur-sm';
       sp.textContent = m[1];
       frag.appendChild(sp);
       last = i + 1;
