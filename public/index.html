@@ -4011,6 +4011,7 @@ function renderDateDropdown(){
     return;
   }
   const selVal = _dateDropdownTarget.value; // YYYY-MM-DD
+  const minVal = _dateDropdownTarget.dataset.ddMin || ''; // optional: days before this are inactive
   const todayVal = dStr(today.getFullYear(), today.getMonth(), today.getDate());
   const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Monday-first
   const daysInMonth = new Date(y, m+1, 0).getDate();
@@ -4020,6 +4021,10 @@ function renderDateDropdown(){
     const val = dStr(y, m, d);
     const isSel = val === selVal;
     const isToday = val === todayVal;
+    if(minVal && val < minVal){
+      daysHtml += `<div data-val="${val}" title="Раніше дати отримання" style="padding:6px 0;text-align:center;cursor:not-allowed;border-radius:5px;font-size:12px;color:#cbd5e1;text-decoration:line-through;text-decoration-thickness:1px">${d}</div>`;
+      continue;
+    }
     daysHtml += `<div data-val="${val}" style="padding:6px 0;text-align:center;cursor:pointer;border-radius:5px;font-size:12px;${isSel?'background:#2563eb;color:#fff;font-weight:700;':isToday?'color:#2563eb;font-weight:700;':'color:#1a1d26;'}" onmouseover="if(this.dataset.val!=='${selVal}')this.style.background='#f0f4ff'" onmouseout="if(this.dataset.val!=='${selVal}')this.style.background='${isToday?'transparent':'transparent'}'" onclick="pickDateDropdownDay('${val}')">${d}</div>`;
   }
   _dateDropdownEl.innerHTML = `
@@ -4034,7 +4039,7 @@ function renderDateDropdown(){
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:0 8px 6px">${daysHtml}</div>
     <div style="display:flex;justify-content:space-between;padding:6px 10px;border-top:1px solid #f0f2f5">
       <span style="font-size:11px;color:#6b7280;cursor:pointer" onclick="clearDateDropdown()">Очистити</span>
-      <span style="font-size:11px;color:#2563eb;cursor:pointer;font-weight:600" onclick="pickDateDropdownDay('${todayVal}')">Сьогодні</span>
+      ${(minVal && todayVal < minVal) ? '<span style="font-size:11px;color:#cbd5e1;font-weight:600;cursor:not-allowed">Сьогодні</span>' : `<span style="font-size:11px;color:#2563eb;cursor:pointer;font-weight:600" onclick="pickDateDropdownDay('${todayVal}')">Сьогодні</span>`}
     </div>`;
 }
 function shiftDateDropdownMonth(delta){
@@ -4111,6 +4116,7 @@ function onPickupDateChanged(el){
 }
 function pickDateDropdownDay(val){
   const el = _dateDropdownTarget;
+  if(el && el.dataset.ddMin && val < el.dataset.ddMin) return; // inactive day
   el.value = val;
   syncDateDisplay(el.id);
   el.dispatchEvent(new Event('input', {bubbles:true}));
@@ -14094,9 +14100,21 @@ function cancelEarlyReturn(){
   updateBmSectionButtons();
 }
 // the operator edits the ACTUAL return date/time in the panel → it is written into the main «Повернення» row
+let erTmpWarn = '', erTmpWarnUntil = 0;
 function erActualChanged(){
   if(!isEarlyReturnActive()) return;
-  const d = document.getElementById('er-actual-date')?.value;
+  let d = document.getElementById('er-actual-date')?.value;
+  const startV = document.getElementById('bm-start')?.value;
+  if(d && startV && d < startV){ // typed by hand: the return can't be earlier than the pickup
+    erTmpWarn = 'Дата повернення не може бути раніше дати отримання (' + fmt(startV) + ').';
+    erTmpWarnUntil = Date.now() + 4000;
+    setTimeout(() => { try{ updateEarlyReturnUI(); }catch(e){} }, 4100);
+    const inp = document.getElementById('er-actual-date');
+    if(inp) inp.value = document.getElementById('bm-return-date')?.value || '';
+    d = inp ? inp.value : '';
+    updateEarlyReturnUI();
+    return;
+  }
   const t = document.getElementById('er-actual-time')?.value;
   if(t){
     const ts = document.getElementById('bm-return-time');
@@ -14354,6 +14372,7 @@ function updateEarlyReturnUI(){
     pCost.innerHTML = '<b>' + costHtml + '</b>';
   }
   const actDate = document.getElementById('er-actual-date');
+  if(actDate){ if(startVal){ actDate.dataset.ddMin = startVal; actDate.min = startVal; } else { delete actDate.dataset.ddMin; actDate.removeAttribute('min'); } } // the actual return can't precede the pickup
   if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
   const actLoc = document.getElementById('er-actual-loc');
   if(actLoc && document.activeElement !== actLoc){ const ml = document.getElementById('bm-return-loc')?.value || ''; if(actLoc.value !== ml) actLoc.value = ml; }
@@ -14381,8 +14400,9 @@ function updateEarlyReturnUI(){
   { const warn = document.getElementById('er-date-warn');
     if(warn){
       const bad = !end || end >= earlyReturnPlannedEnd;
-      warn.style.display = bad ? '' : 'none';
-      warn.textContent = bad ? `Вкажіть фактичну дату — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).` : '';
+      const tmp = Date.now() < erTmpWarnUntil ? erTmpWarn : '';
+      warn.style.display = (bad || tmp) ? '' : 'none';
+      warn.textContent = tmp || (bad ? `Вкажіть фактичну дату — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).` : '');
     } }
   { const st = erSvcTotals();
     if(st.refunded > 0.004){
