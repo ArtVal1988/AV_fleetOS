@@ -1345,8 +1345,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-part input{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-dates{background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 10px;margin-bottom:8px}
 /* reference info (contract period / cost) — deliberately quiet; the accent is the ACTUAL return bar below */
-.er-ref{font-size:11px;line-height:1.6;color:#9ca3af;padding:0 2px;margin-bottom:8px}
-.er-ref span.sep{margin:0 6px;color:#d1d5db}
+.er-ref{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:11px;line-height:1.5;color:#94a3b8;padding:0 2px 8px;margin-bottom:8px;border-bottom:1px dashed #e2e8f0}
+.er-ref b{font-weight:400;color:#6b7280}
 .er-actual{position:relative;background:#4f46e5;border-radius:8px;padding:22px 12px 10px}
 .er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
 .er-act-fields{display:flex;gap:6px;align-items:center}
@@ -14153,18 +14153,18 @@ function updateEarlyReturnUI(){
   const pickT = document.getElementById('bm-pickup-time')?.value || '';
   const retT = document.getElementById('bm-return-time')?.value || '';
   const pPeriod = document.getElementById('er-plan-period');
-  if(pPeriod) pPeriod.innerHTML = `Отримання ${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''}<span class="sep">·</span>Повернення за договором ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}`;
+  if(pPeriod) pPeriod.innerHTML = `За договором: <b>${startVal ? fmt(startVal) : '—'}${pickT ? ' ' + pickT : ''} → ${fmt(earlyReturnPlannedEnd)}${earlyReturnPlannedTime ? ' ' + earlyReturnPlannedTime : ''}</b>`;
   const pCost = document.getElementById('er-plan-cost');
   if(pCost){
     const pRate = earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0;
     const pCur = document.getElementById('bm-currency')?.value || '$';
     const exR = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
     const pTotal = Math.round(earlyReturnPlannedDays * pRate * 100) / 100;
-    let costHtml = `Вартість: ${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${fmtSmart(pRate)} ${pCur}`;
+    let costHtml = `${fmtSmart(earlyReturnPlannedDays)} × ${fmtSmart(pRate)} ${pCur}`;
     if(pCur === '$' && exR > 0) costHtml += ` (${fmtSmart(exR)})`;
     costHtml += ` = ${fmtSmart(pTotal)} ${pCur}`;
     if(pCur === '$' && exR > 0) costHtml += ` (${fmtSmart(Math.round(pTotal * exR))} ₴)`;
-    pCost.innerHTML = costHtml;
+    pCost.innerHTML = '<b>' + costHtml + '</b>';
   }
   const actDate = document.getElementById('er-actual-date');
   if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
