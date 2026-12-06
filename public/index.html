@@ -1348,6 +1348,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-ref{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:11px;line-height:1.5;color:#94a3b8;padding:0 2px 8px;margin-bottom:8px;border-bottom:1px dashed #e2e8f0}
 .er-ref b{font-weight:400;color:#6b7280}
 .er-actual{position:relative;background:#4f46e5;border-radius:8px;padding:22px 12px 10px}
+.er-date-warn{margin-top:8px;color:#dc2626;font-weight:600;font-size:11.5px;line-height:1.4}
 .er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
 .er-act-fields{display:flex;gap:6px;align-items:center}
 .er-act-date{flex:0 0 100px;min-width:0}.er-act-time{flex:0 0 80px;min-width:0}.er-act-loc{flex:1;min-width:0}
@@ -3652,6 +3653,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
           </div>
         </div>
+        <div class="er-date-warn" id="er-date-warn" style="display:none"></div>
       </div>
       <div class="er-chips">
         <button type="button" class="er-chip" id="er-chip-full" onclick="setEarlyRefundType('full')">💸 Без утримання</button>
@@ -14376,7 +14378,12 @@ function updateEarlyReturnUI(){
   else if(earlyRefund.type === 'partial' && earlyRefund.pct > 0) html += ` → утримання <b>${fmtSmart(earlyRefund.pct)}%</b> (${money(Math.max(0, unusedVal - earlyRefund.amount))}), повернути клієнту <b>${money(earlyRefund.amount)}</b>`;
   else if(earlyRefund.type === 'partial') html += ` → повернуто <b>${money(earlyRefund.amount)}</b>, залишається у нас <b>${money(Math.max(0, unusedVal - earlyRefund.amount))}</b>`;
   else html += ` → без утримання, оплата лише за <b>${document.getElementById('bm-days-override')?.value || 0}</b> ${erDaysWord(parseFloat(document.getElementById('bm-days-override')?.value) || 0)}`;
-  if(!end || end >= earlyReturnPlannedEnd) html += `<br><span style="color:#dc2626;font-weight:600">Вкажіть фактичну дату у блоці «Дострокове повернення» — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).</span>`;
+  { const warn = document.getElementById('er-date-warn');
+    if(warn){
+      const bad = !end || end >= earlyReturnPlannedEnd;
+      warn.style.display = bad ? '' : 'none';
+      warn.textContent = bad ? `Вкажіть фактичну дату — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).` : '';
+    } }
   { const st = erSvcTotals();
     if(st.refunded > 0.004){
       const typeRet = earlyRefund.type === 'full' ? unusedVal : (earlyRefund.type === 'partial' ? earlyRefund.amount : (earlyRefund.type === 'recalc' ? Math.max(0, earlyRecalc().refund) : 0));
