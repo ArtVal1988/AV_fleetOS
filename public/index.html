@@ -1350,7 +1350,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-actual{position:relative;background:#4f46e5;border-radius:8px;padding:22px 12px 10px}
 .er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
 .er-act-fields{display:flex;gap:6px;align-items:center}
-.er-act-date{flex:0 0 118px;min-width:0}.er-act-time{flex:0 0 70px;min-width:0}
+.er-act-date{flex:0 0 118px;min-width:0}.er-act-time{flex:0 0 70px;min-width:0}.er-act-loc{flex:1;min-width:0}
+@media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
 .er-dates .er-actual input,.er-dates .er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
 .er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
@@ -3076,7 +3077,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="date" id="bm-return-date" class="lr-date custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" oninput="document.getElementById('bm-end').value=this.value;onReturnDateInput();updateVatPreview();autoDetectExtras('return')">
           <input type="text" id="bm-return-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-return-date'), this)" onblur="commitTypedDateDisplay(this,'bm-return-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
           <select id="bm-return-time" class="lr-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="updateVatPreview();updateKmDiff();autoDetectExtras('return')"></select>
-          <input type="text" id="bm-return-loc" placeholder="Місце повернення" class="lr-loc" oninput="autoDetectExtras('return')">
+          <input type="text" id="bm-return-loc" placeholder="Місце повернення" class="lr-loc" oninput="autoDetectExtras('return');if(typeof updateEarlyReturnUI==='function')updateEarlyReturnUI()">
         </div>
       </div>
       <div id="bm-return-anchor-normal"></div>
@@ -3618,6 +3619,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="er-act-fields">
             <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
             <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
+            <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
           </div>
         </div>
       </div>
@@ -14050,6 +14052,13 @@ function erActualChanged(){
   if(d && d !== document.getElementById('bm-return-date')?.value) setBmReturnDate(d);
   else updateVatPreview();
 }
+// the «Місце повернення» field of the early-return bar mirrors the main return row (source of truth)
+function erLocChanged(){
+  if(!isEarlyReturnActive()) return;
+  const v = document.getElementById('er-actual-loc')?.value ?? '';
+  const main = document.getElementById('bm-return-loc');
+  if(main && main.value !== v){ main.value = v; main.dispatchEvent(new Event('input')); }
+}
 function setEarlyRefundType(t){
   if(!isEarlyReturnActive()) return;
   earlyRefund.type = t;
@@ -14159,6 +14168,8 @@ function updateEarlyReturnUI(){
   }
   const actDate = document.getElementById('er-actual-date');
   if(actDate && document.activeElement !== actDate && actDate.value !== end) actDate.value = end || '';
+  const actLoc = document.getElementById('er-actual-loc');
+  if(actLoc && document.activeElement !== actLoc){ const ml = document.getElementById('bm-return-loc')?.value || ''; if(actLoc.value !== ml) actLoc.value = ml; }
   const actTime = document.getElementById('er-actual-time');
   if(actTime){
     if(!actTime.options.length) actTime.innerHTML = timeOptionsHtml();
