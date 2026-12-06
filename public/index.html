@@ -1347,11 +1347,11 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 /* reference info (contract period / cost) — deliberately quiet; the accent is the ACTUAL return bar below */
 .er-ref{font-size:11px;line-height:1.6;color:#9ca3af;padding:0 2px;margin-bottom:8px}
 .er-ref span.sep{margin:0 6px;color:#d1d5db}
-.er-actual{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#4f46e5;border-radius:10px;padding:10px 14px}
-.er-act-lab{color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
-.er-act-fields{display:flex;gap:8px;margin-left:auto}
-.er-act-date{width:160px}.er-act-time{width:96px}
-.er-dates .er-actual input,.er-dates .er-actual select{height:38px;font-size:15px;font-weight:700;color:#312e81;background:#fff;border:1px solid #c7d2fe}
+.er-actual{position:relative;background:#4f46e5;border-radius:8px;padding:22px 12px 10px}
+.er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
+.er-act-fields{display:flex;gap:6px;align-items:center}
+.er-act-date{flex:0 0 118px;min-width:0}.er-act-time{flex:0 0 70px;min-width:0}
+.er-dates .er-actual input,.er-dates .er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
 .er-dates label{display:block;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .er-dates input,.er-dates select{height:32px;box-sizing:border-box;border:1px solid #d8dbe2;border-radius:7px;padding:0 8px;font-family:inherit;font-size:13px;background:#f8fafc;width:100%}
 .er-info{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;font-size:11.5px;line-height:1.55;color:#475569}
@@ -3614,7 +3614,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="er-dates">
         <div class="er-ref"><div id="er-plan-period"></div><div id="er-plan-cost"></div></div>
         <div class="er-actual">
-          <div class="er-act-lab">⏪ Фактично повернув</div>
+          <div class="er-act-lab">↩ Дострокове повернення</div>
           <div class="er-act-fields">
             <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
             <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
