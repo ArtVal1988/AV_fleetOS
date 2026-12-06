@@ -1109,8 +1109,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep #bm-deposit-wrap{width:100%;border-color:#a0b4dd!important;padding-right:3px}
   #bm-deposit{width:auto!important;flex:1 1 auto!important;min-width:0;text-align:left!important;padding:6px 2px 6px 8px}
   .pay2-dep .dep-cur-pill{padding:3px 4px}
-  #bm-deposit-paymethod-icons-wrap{width:100%;display:flex;gap:3px;justify-content:stretch!important}
-  #bm-deposit-paymethod-icons-wrap .dep-cur-pill{flex:1;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .pay2-dep #bm-deposit-paymethod-field{margin-top:auto;margin-bottom:3px}
+  #bm-deposit-paymethod-icons-wrap{width:100%;display:flex;gap:3px;justify-content:stretch!important;height:var(--tot-h,45px)!important}
+  #bm-deposit-paymethod-icons-wrap .dep-cur-pill{flex:1;height:auto;align-self:stretch;padding:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 }
 .fin-deposit{flex:1.5;min-width:130px;}
 #bm-rate-label{white-space:nowrap;letter-spacing:.5px;}
@@ -19286,6 +19287,17 @@ function startAutoRefresh(){
     }).observe(document.body, {childList:true, subtree:true, characterData:true});
   }
   if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+<script>
+// Deposit payment-icons bar always has the height of the «Загалом» bar (--tot-h on #bm-pay2).
+(function(){
+  function start(){
+    const row = document.getElementById('dp-total-row'), box = document.getElementById('bm-pay2');
+    if(!row || !box || !window.ResizeObserver) return;
+    new ResizeObserver(() => { const h = Math.round(row.getBoundingClientRect().height); if(h > 0) box.style.setProperty('--tot-h', h + 'px'); }).observe(row);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>
