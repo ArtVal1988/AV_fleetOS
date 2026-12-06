@@ -1361,6 +1361,21 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-fv{display:none;height:30px;box-sizing:border-box;align-items:center;justify-content:center;border:1px solid #e5d5d5;border-radius:6px;background:#fdf6f6;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px;font-family:var(--font-mono);font-size:14px}
 .er-fin-struck .er-fv{display:flex}
 .er-fin-struck #bm-days-override,.er-fin-struck #bm-rate{display:none!important}
+/* early return: what to do with each additional service */
+.msec-er #er-svc-toggle{margin-top:8px}
+.msec-er #er-svc-panel{background:#fff;border-color:#c7d2fe;padding:6px 10px}
+.er-svc-count{background:#4f46e5;color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:600}
+.er-svc-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eef2ff;font-size:12px;color:#1f2937;flex-wrap:wrap}
+.er-svc-row:first-child{border-top:none}
+.er-svc-name{flex:1;min-width:140px}.er-svc-name small{display:block;font-size:10px;color:#94a3b8}
+.er-svc-price{min-width:54px;text-align:right;font-weight:700}
+.er-seg{display:flex;border:1px solid #c7d2fe;border-radius:7px;overflow:hidden}
+.er-seg button{font-family:inherit;padding:5px 9px;font-size:11px;font-weight:700;color:#4338ca;background:#fff;border:none;border-left:1px solid #c7d2fe;cursor:pointer}
+.er-seg button:first-child{border-left:none}
+.er-seg button.on{background:#4f46e5;color:#fff}
+.er-seg button.on.ret{background:#16a34a}
+.er-svc-amt{width:68px;height:26px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;padding:0 6px;text-align:right;font-family:inherit;font-size:12px;font-weight:700}
+.er-svc-sum{border-top:1px dashed #c7d2fe;margin-top:4px;padding-top:6px;font-size:11.5px;color:#475569}
 .er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1.5px}
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
@@ -3648,6 +3663,14 @@ input.dm-pf-val.tel{font-size:14px;}
         <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="width:140px"><label>Повернуто клієнту</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur" class="er-cur-lbl">$</div></div>
         
         <div style="flex:1;min-width:140px"><label>Коментар</label><input type="text" id="er-refund-comment" placeholder="напр.: на карту" oninput="erRefundInput()"></div>
+      </div>
+      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
+        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
+        <span class="extras-toggle-chevron">▾</span>
+      </button>
+      <div class="extras-panel" id="er-svc-panel" style="display:none">
+        <div id="er-svc-list"></div>
+        <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
       <div class="er-info" id="bm-early-return-info"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
@@ -6744,7 +6767,7 @@ function saveBooking(){
     depositMixedNote: document.getElementById('bm-deposit-mixed-note')?.value.trim() || '',
     daysOverride:parseFloat(document.getElementById('bm-days-override')?.value)||0,
     earlyReturn: earlyReturnEnabled()
-      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, plannedTime: earlyReturnPlannedTime, plannedLoc: earlyReturnPlannedLoc, plannedRate: earlyReturnPlannedRate, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : (earlyRefund.type==='recalc' ? earlyRecalc().refund : 0), rate: earlyRefund.type==='recalc' ? earlyRefund.rate : 0, pct: earlyRefund.type==='partial' ? (earlyRefund.pct || 0) : 0, comment: (earlyRefund.type==='partial' || earlyRefund.type==='recalc') ? earlyRefund.comment : ''}} : null)
+      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, plannedTime: earlyReturnPlannedTime, plannedLoc: earlyReturnPlannedLoc, services: erSvcForSave(), plannedRate: earlyReturnPlannedRate, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : (earlyRefund.type==='recalc' ? earlyRecalc().refund : 0), rate: earlyRefund.type==='recalc' ? earlyRefund.rate : 0, pct: earlyRefund.type==='partial' ? (earlyRefund.pct || 0) : 0, comment: (earlyRefund.type==='partial' || earlyRefund.type==='recalc') ? earlyRefund.comment : ''}} : null)
       : ((editBid && bookings.find(x=>x.id===editBid)?.earlyReturn) || null), // flag off: keep whatever is already stored, never lose it
     discount:parseFloat(document.getElementById('bm-discount').value)||0,
 
@@ -13924,6 +13947,16 @@ function fmtSmart(n){
 // UI: the «Достроково» button of the sections row (#bm-sec-btn-er) + #bm-early-return-section.
 let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0, earlyReturnPlannedTime = '', earlyReturnPlannedRate = 0, earlyReturnPlannedLoc = '';
 let earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
+// what to do with each additional service when the car comes back early:
+// { <extras key | 'eq:<n>'>: {mode:'refund'|'custom', amount} } — missing = «Залишити»
+let earlySvc = {};
+// amount (in the service's own currency) returned to the client; entry = {mode, amount}
+function erSvcRefundOf(entry, sum){
+  if(!entry) return 0;
+  if(entry.mode === 'refund') return sum;
+  if(entry.mode === 'custom') return Math.min(Math.max(0, Number(entry.amount) || 0), sum);
+  return 0;
+}
 // ДП is switched on only on the test site (port 3003) for now. The code is the
 // same everywhere; on production it stays dormant, so it can be tested without
 // affecting daily work — remove this one condition to launch it for everyone.
@@ -14024,6 +14057,7 @@ function onEarlyReturnToggle(){
     earlyReturnPlannedDays = 0;
     earlyReturnPlannedTime = '';
     earlyReturnPlannedLoc = '';
+    earlySvc = {}; erSvcSig = '';
     earlyReturnPlannedRate = 0;
     daysOverrideTouched = false;
   }
@@ -14127,6 +14161,7 @@ function erSyncInputs(){
 }
 function resetEarlyReturnState(){
   earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = ''; earlyReturnPlannedRate = 0; earlyReturnPlannedLoc = '';
+  earlySvc = {}; erSvcSig = '';
   earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
@@ -14139,6 +14174,8 @@ function loadEarlyReturnState(b){
   earlyReturnPlannedDays = er ? (er.plannedDays || 0) : 0;
   earlyReturnPlannedTime = er ? (er.plannedTime || '') : '';
   earlyReturnPlannedLoc = er ? (er.plannedLoc || '') : '';
+  earlySvc = (er && er.services) ? JSON.parse(JSON.stringify(er.services)) : {};
+  erSvcSig = ''; // force the services list to rebuild
   earlyReturnPlannedRate = er ? (Number(er.plannedRate) || 0) : 0;
   const r = (er && er.refund) || {};
   earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || '', rate: Number(r.rate) || 0, pct: Number(r.pct) || 0};
@@ -14172,6 +14209,82 @@ function erUpdateReturnRowView(){
     if(tm) tm.textContent = earlyReturnPlannedTime || '—';
     if(lc){ lc.textContent = earlyReturnPlannedLoc || '—'; lc.title = earlyReturnPlannedLoc || ''; }
   }
+}
+// ── additional services of the order on an early return ──
+let erSvcSig = '';
+function erSvcForSave(){
+  const out = {};
+  Object.keys(earlySvc).forEach(k => { const e = earlySvc[k]; if(e && (e.mode === 'refund' || e.mode === 'custom')) out[k] = {mode: e.mode, amount: e.mode === 'custom' ? (Number(e.amount) || 0) : 0}; });
+  return out;
+}
+function erSvcItems(){
+  const items = [];
+  EXTRAS_CONFIG.forEach(e => {
+    if(!extrasActive[e.key]) return;
+    const price = parseThousands(document.getElementById('ex-price-' + e.key)?.value) || 0;
+    const qty = e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1;
+    items.push({key: e.key, icon: e.icon, name: e.label, sub: '', sum: price * qty, cur: (extrasCurMode[e.key] || 'orig') === 'uah' ? '₴' : '$'});
+  });
+  const valid = customEquipment.filter(x => x.name?.trim() || x.price > 0);
+  valid.forEach((item, i) => items.push({key: 'eq:' + i, icon: '🧰', name: item.name?.trim() || 'Обладнання / доплата', sub: 'обладнання', sum: item.price || 0, cur: item.cur === 'uah' ? '₴' : '$'}));
+  return items;
+}
+function erSvcTotals(){
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const exRate = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
+  const full = getExtrasTotalsSplit(true), net = getExtrasTotalsSplit(false);
+  const toOrd = (o, u) => o + (cur !== '₴' && exRate > 0 ? u / exRate : 0);
+  const refunded = Math.round(toOrd(full.origSum - net.origSum, full.uahSum - net.uahSum) * 100) / 100;
+  const kept = Math.round(toOrd(net.origSum, net.uahSum) * 100) / 100;
+  return {refunded, kept, cur};
+}
+function erToggleSvc(){
+  const panel = document.getElementById('er-svc-panel'), btn = document.getElementById('er-svc-toggle');
+  if(!panel || !btn) return;
+  const open = panel.style.display === 'none';
+  panel.style.display = open ? 'block' : 'none';
+  btn.classList.toggle('open', open);
+}
+function erSvcSet(key, mode){
+  if(!isEarlyReturnActive()) return;
+  if(mode === 'keep') delete earlySvc[key];
+  else earlySvc[key] = {mode, amount: earlySvc[key]?.amount || 0};
+  erSvcSig = '';
+  updateVatPreview();
+  if(mode === 'custom') setTimeout(() => document.querySelector('.er-svc-amt[data-key="' + key + '"]')?.focus(), 0);
+}
+function erSvcAmount(key, v){
+  if(!isEarlyReturnActive() || !earlySvc[key]) return;
+  earlySvc[key].amount = parseThousands(v) || 0;
+  updateVatPreview();
+}
+function erRenderServices(){
+  const toggle = document.getElementById('er-svc-toggle'), panel = document.getElementById('er-svc-panel');
+  const list = document.getElementById('er-svc-list'), sumEl = document.getElementById('er-svc-sum'), cnt = document.getElementById('er-svc-count');
+  if(!toggle || !panel || !list) return;
+  const items = erSvcItems();
+  if(!items.length){ toggle.style.display = 'none'; panel.style.display = 'none'; toggle.classList.remove('open'); list.innerHTML = ''; erSvcSig = ''; return; }
+  const wasHidden = toggle.style.display === 'none';
+  toggle.style.display = '';
+  cnt.textContent = items.length;
+  const sig = items.map(i => i.key + ':' + i.sum + i.cur).join('|') + '#' + JSON.stringify(earlySvc);
+  if(sig !== erSvcSig){
+    erSvcSig = sig;
+    const esc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+    list.innerHTML = items.map(it => {
+      const e = earlySvc[it.key], mode = e ? e.mode : 'keep';
+      const btn = (m, label, extra) => `<button type="button" class="${mode === m ? 'on ' : ''}${extra || ''}" onclick="erSvcSet('${it.key}','${m}')">${label}</button>`;
+      return `<div class="er-svc-row"><div class="er-svc-name">${it.icon} ${esc(it.name)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div>
+        <div class="er-svc-price">${fmtSmart(it.sum)} ${it.cur}</div>
+        <div class="er-seg">${btn('keep', 'Залишити')}${btn('refund', 'Повернути', 'ret')}${btn('custom', 'Своя сума')}</div>
+        ${mode === 'custom' ? `<input type="text" inputmode="decimal" class="er-svc-amt" data-key="${it.key}" placeholder="0" value="${e.amount ? fmtSmart(e.amount) : ''}" title="Скільки повернути клієнту" oninput="erSvcAmount('${it.key}',this.value)">` : ''}
+      </div>`;
+    }).join('');
+    // open the list automatically when something is already set to be returned (e.g. a reopened booking)
+    if(wasHidden && Object.keys(earlySvc).length && panel.style.display === 'none') erToggleSvc();
+  }
+  const t = erSvcTotals();
+  sumEl.innerHTML = `Залишається: <b>${fmtSmart(t.kept)} ${t.cur}</b> &nbsp;·&nbsp; повертається клієнту: <b style="color:#16a34a">${fmtSmart(t.refunded)} ${t.cur}</b>`;
 }
 // «Загалом» keeps the ORIGINAL contract total (red, struck through) while the actual return differs;
 // the new (billed) total is stated in the early-return info box.
@@ -14247,6 +14360,7 @@ function updateEarlyReturnUI(){
     if(!actTime.options.length) actTime.innerHTML = timeOptionsHtml();
     if(retT && actTime.value !== retT) setTimeSelectValue('er-actual-time', retT);
   }
+  try{ erRenderServices(); }catch(e){ console.error(e); }
   const unusedDays = earlyUnusedDays();
   const unusedVal = earlyUnusedValue();
   const money = v => fmtSmart(v) + ' ' + cur;
@@ -14263,6 +14377,11 @@ function updateEarlyReturnUI(){
   else if(earlyRefund.type === 'partial') html += ` → повернуто <b>${money(earlyRefund.amount)}</b>, залишається у нас <b>${money(Math.max(0, unusedVal - earlyRefund.amount))}</b>`;
   else html += ` → без утримання, оплата лише за <b>${document.getElementById('bm-days-override')?.value || 0}</b> ${erDaysWord(parseFloat(document.getElementById('bm-days-override')?.value) || 0)}`;
   if(!end || end >= earlyReturnPlannedEnd) html += `<br><span style="color:#dc2626;font-weight:600">Вкажіть фактичну дату у блоці «Дострокове повернення» — вона має бути раніше запланованої (${fmt(earlyReturnPlannedEnd)}).</span>`;
+  { const st = erSvcTotals();
+    if(st.refunded > 0.004){
+      const typeRet = earlyRefund.type === 'full' ? unusedVal : (earlyRefund.type === 'partial' ? earlyRefund.amount : (earlyRefund.type === 'recalc' ? Math.max(0, earlyRecalc().refund) : 0));
+      html += `<br>Послуги: залишається <b>${money(st.kept)}</b>, повертається <b>${money(st.refunded)}</b> · разом до повернення клієнту: <b style="color:#16a34a">${money(Math.round((typeRet + st.refunded) * 100) / 100)}</b>`;
+    } }
   info.innerHTML = html + (erStruck ? erNewTotalHtml : '');
 }
 function updateVatPreview(){
@@ -14361,6 +14480,7 @@ function updateVatPreview(){
   const vatTotal = isVat ? Math.round((gross - gross / (1 + vatPct/100)) * 100) / 100 : 0; // VAT portion within gross — informational only, NOT added again below
 
   const extrasSplit = getExtrasTotalsSplit();
+  const extrasSplitFull = getExtrasTotalsSplit(true); // before any early-return service refund
   const extrasOrigNative = extrasSplit.origSum;   // already in order currency
   const extrasUahNative  = extrasSplit.uahSum;    // raw ₴, only when cur !== '₴'
   const extrasUahAsOrig  = exRate > 0 ? Math.round(extrasUahNative/exRate*100)/100 : 0;
@@ -14437,7 +14557,8 @@ function updateVatPreview(){
   const grandTotalForeignColumn = anchorNonUah ? grandTotal : null;
   document.getElementById('dp-total').textContent = grandTotalForeignColumn !== null ? fmtF(grandTotalForeignColumn) : (exRate>0 && grandTotalUahColumn>0 ? '≈ '+fmtSmart(grandTotalUahColumn/exRate)+' $' : '—');
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
-  try{ erApplyTotalView({rate, extrasTotal, extrasOrigNative, extrasUahNative, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
+  const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
+  try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI();
 }
 
@@ -14573,7 +14694,9 @@ function isOffHoursTime(dateStr, timeStr){
 // user wants to keep one active/priced even after correcting a field.
 function autoDetectExtras(which){
   const checkPickup = !which || which==='pickup';
-  const checkReturn = !which || which==='return';
+  // While an early return is entered, the return services stay AS CONTRACTED — what happens to them is
+  // decided per service in the «Дострокове повернення» block (otherwise a return at the office would silently drop a paid service)
+  const checkReturn = (!which || which==='return') && !(typeof isEarlyReturnActive === 'function' && isEarlyReturnActive());
   if(checkPickup){
     const pickupLoc = document.getElementById('bm-pickup-loc')?.value.trim();
     setExtraActive('pickup_address', !!(pickupLoc && pickupLoc !== BM_DEFAULT_ADDRESS));
@@ -14624,7 +14747,7 @@ function getExtrasTotalAmount(){
   });
   return Math.round(total * 100) / 100;
 }
-function getExtrasTotalsSplit(){
+function getExtrasTotalsSplit(ignoreEarlyRefund){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const exRate = parseFloat((document.getElementById('bm-exchange-rate')?.value||'').replace(',','.')) || 0;
   let origSum = 0, uahSum = 0;
@@ -14632,7 +14755,8 @@ function getExtrasTotalsSplit(){
     if(!extrasActive[e.key]) return;
     const price = parseThousands(document.getElementById('ex-price-' + e.key)?.value);
     const qty   = e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1;
-    const sum   = price * qty;
+    let sum     = price * qty;
+    if(!ignoreEarlyRefund && isEarlyReturnActive()) sum -= erSvcRefundOf(earlySvc[e.key], sum); // returned to the client
     const mode  = extrasCurMode[e.key] || 'orig';
     if(mode === 'uah'){
       if(cur === '₴') origSum += sum; else uahSum += sum;
@@ -14644,8 +14768,10 @@ function getExtrasTotalsSplit(){
       else origSum += sum;
     }
   });
+  const validEq = customEquipment.filter(x => x.name?.trim() || x.price > 0);
   customEquipment.forEach(item => {
-    const sum = item.price || 0;
+    let sum = item.price || 0;
+    if(!ignoreEarlyRefund && isEarlyReturnActive()){ const ei = validEq.indexOf(item); if(ei >= 0) sum -= erSvcRefundOf(earlySvc['eq:' + ei], sum); }
     if(item.cur === 'uah'){
       if(cur === '₴') origSum += sum; else uahSum += sum;
     } else {
@@ -14760,9 +14886,11 @@ function setEquipCurSilent(id, mode){
 function calcExtrasTotal(b){
   const needsConv = b.currency !== '₴' && b.exchangeRate > 0;
   let total = 0;
+  const erSvc = (b.earlyReturn && b.earlyReturn.active && b.earlyReturn.services) || null; // services returned to the client on an early return
   if(b.extras){
-    total += Object.values(b.extras).filter(e=>e.active).reduce((s,e)=>{
-      const sum = (e.price||0)*(e.qty||1);
+    total += Object.entries(b.extras).filter(([k,e])=>e.active).reduce((s,[k,e])=>{
+      let sum = (e.price||0)*(e.qty||1);
+      if(erSvc) sum -= erSvcRefundOf(erSvc[k], sum);
       if(e.cur === 'uah' && b.currency !== '₴'){
         return s + (needsConv ? sum / b.exchangeRate : 0);
       }
@@ -14770,8 +14898,9 @@ function calcExtrasTotal(b){
     }, 0);
   }
   if(b.equipment){
-    total += b.equipment.reduce((s,item)=>{
-      const sum = item.price||0;
+    total += b.equipment.reduce((s,item,ei)=>{
+      let sum = item.price||0;
+      if(erSvc) sum -= erSvcRefundOf(erSvc['eq:' + ei], sum);
       if(item.cur === 'uah' && b.currency !== '₴'){
         return s + (needsConv ? sum / b.exchangeRate : 0);
       }
