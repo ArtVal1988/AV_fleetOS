@@ -123,9 +123,9 @@ Notes:
   (`buildEarlyReturnCellMap`). Reports need no change
   (`resolveBookingDaySegments` already bills days past the recorded end).
   UI layout (agreed with Artem, «Макет 1»): while the «Достроково» block is open (`erIsOpen()`), the main
-  form keeps the ORIGINAL contract data in place, shown as semi-transparent purple fields with a thin red
+  form keeps the ORIGINAL contract data in place, shown in the BASE look with only a thin red
   strikethrough (`.er-struck` on `#bm-return-row` → `.er-pv`; `.er-fin-struck` on `#bm-block-3` → `.er-fv`
-  overlays for Кількість/Вартість/Послуги, tinted+struck Курс, tinted payment frame and Загалом row;
+  overlays for Кількість/Вартість/Послуги, struck Курс and Загалом (no fill);
   Депозит is never touched). The real inputs hold the ACTUAL values and drive every calculation. The block
   itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → finance card styled exactly like the main one (no colour)
   `#er-fin` (read-only mirrors `#erf-days/-rate/-svc/-ex`, «Загалом (нова сума)» + struck «було …», cloned

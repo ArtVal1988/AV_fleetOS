@@ -1416,17 +1416,18 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .cur-sm.cur-sm-s{font-weight:600}
 /* «Достроково»: у основній формі дані за договором лишаються на місці — напівпрозора фіолетова заливка + тонке червоне перекреслення */
 .er-pv{display:none;gap:6px;flex:1;min-width:0;align-items:center}
-.er-pv span,.er-fv{box-sizing:border-box;border:1px solid rgba(79,70,229,.4);background:rgba(99,102,241,.2);color:#b91c1c;font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
-.er-pv span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.er-pv span,.er-fv{box-sizing:border-box;background:#f5f6f8;border:1px solid #a0b4dd;color:#1a1d26;text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
+.er-pv span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .er-pv .er-pv-d{flex:0 0 118px}.er-pv .er-pv-t{flex:0 0 70px}.er-pv .er-pv-l{flex:1;min-width:0}
 #bm-return-row.er-struck .lr-inputs > :not(.er-pv){display:none!important}
 #bm-return-row.er-struck .er-pv{display:flex}
 .er-fv{display:none;height:30px;align-items:center;justify-content:center;border-radius:6px;font-family:var(--font-mono);font-size:14px;white-space:nowrap}
+#bm-rate-wrap .er-fv{background:none;border:none;color:#1d4ed8}
+#er-fv-svc{background:#fff;color:#1d4ed8}
 .er-fin-struck .er-fv{display:flex}
 .er-fin-struck #bm-days-override,.er-fin-struck #bm-rate,.er-fin-struck #bm-svc-chip{display:none!important}
-.er-fin-struck #bm-exchange-rate{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1px;pointer-events:none}
-.er-fin-struck #bm-paymethod-icons-wrap{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important;pointer-events:none}
-.er-fin-struck #dp-total-row{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important}
+.er-fin-struck #bm-exchange-rate{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px;pointer-events:none}
+.er-fin-struck #bm-paymethod-icons-wrap{pointer-events:none}
 /* секція «Достроково»: смуга фактичного повернення + фінанси «Фактично» (насичений фіолетовий) + дубль депозиту */
 .er-fin{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
 .er-fin-cost{flex:1;min-width:0;background:#fff;border:1px solid #c7d9f5;border-radius:8px;padding:14px 10px 10px}
@@ -1474,7 +1475,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-seg button.on.ret{background:#16a34a}
 .er-svc-amt{width:68px;height:26px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;padding:0 6px;text-align:right;font-family:inherit;font-size:12px;font-weight:700}
 .er-svc-sum{border-top:1px dashed #c7d2fe;margin-top:4px;padding-top:6px;font-size:11.5px;color:#475569}
-.er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1px}
+.er-strike{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
 .er-actual input,.er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
