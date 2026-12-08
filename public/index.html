@@ -1445,8 +1445,14 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erf-tot>label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:600;color:#6b7280;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px}
 .erf-was{margin-right:auto;font-size:11px;font-weight:400;color:#94a3b8;text-decoration:line-through}
 .erf-tot .erf-uah{color:#166534}
+.erf-pay [data-pm$="btn-cash"]{background:#66dbe3!important;color:#0a4548!important;opacity:.25}
+.erf-pay [data-pm$="btn-card"]{background:#ffcfab!important;color:#7c3a12!important;opacity:.25}
+.erf-pay [data-pm$="btn-mixed"]{background:#749190!important;color:#1b3433!important;opacity:.25}
+.erf-pay [data-pm]{box-shadow:0 0 0 1px #d4a92c inset;border:none;border-radius:4px;cursor:pointer}
+.erf-pay [data-pm].active{opacity:1;box-shadow:0 0 0 1px rgba(0,0,0,.15) inset}
+.erf-pay.dep{padding:8px 4px 4px}.erf-pay.dep .dep-cur-pill{flex:1;width:auto}
 .erf-dep{display:flex;align-items:center;gap:2px;width:100%;height:31px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;padding-right:3px}
-.erf-dep input{flex:1 1 auto;min-width:0;width:auto;height:100%;border:none;background:transparent;outline:none;font-family:var(--font-mono);font-size:14px;padding:0 2px 0 8px;box-sizing:border-box}
+.erf-dep input{color:#1d4ed8;font-weight:700;flex:1 1 auto;min-width:0;width:auto;height:100%;border:none;background:transparent;outline:none;font-family:var(--font-mono);font-size:14px;padding:0 2px 0 8px;box-sizing:border-box}
 .erf-dep .dep-cur-pill{padding:3px 4px}
 .er-fin-dep .erf-f:last-child{margin-top:auto;height:var(--tot-h,36px)}
 @media(max-width:640px){.er-fin{flex-direction:column}.er-fin-dep{flex:none;width:auto}.erf-row{flex-wrap:wrap}.erf-f{flex:1 1 40%!important}.erf-tot{flex-wrap:wrap;gap:4px 12px}}
@@ -3770,7 +3776,7 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
         <div class="er-fin-dep">
           <div class="erf-f"><label>Депозит</label><div class="erf-dep"><input type="text" inputmode="numeric" id="er-dep" placeholder="0" oninput="erDepInput(this)"><span id="erf-dep-pills" style="display:flex;gap:1px"></span></div></div>
-          <div class="erf-f"><label>Форма оплати</label><div class="erf-pay" id="erf-dep-pay"></div></div>
+          <div class="erf-f"><label>Форма оплати</label><div class="erf-pay dep" id="erf-dep-pay"></div></div>
         </div>
       </div>
       <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
@@ -14361,6 +14367,7 @@ function erClonePills(srcId, dstId){
   src.querySelectorAll('button').forEach(b => {
     if(b.style.display === 'none' || getComputedStyle(b).display === 'none') return;
     const c = b.cloneNode(true);
+    c.dataset.pm = b.id || '';
     c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     dst.appendChild(c);
