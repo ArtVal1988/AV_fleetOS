@@ -1414,30 +1414,45 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 /* «За договором» (left, muted/struck) | «Фактично» (right, accented) */
 .cur-sm{font-size:.8em;font-weight:600;opacity:.75;margin-left:1px}
 .cur-sm.cur-sm-s{font-weight:600}
-.er2-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;margin-bottom:8px;align-items:start}
-@media(max-width:640px){.er2-grid{grid-template-columns:1fr}}
-.er2-cap{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#94a3b8;margin:0 0 5px 2px}
-.er2-cap-new{color:#6366f1}
-.er2-ret{position:relative;background:#eff6ff;border:1px solid rgba(0,0,0,.07);border-left:3px solid #60a5fa;border-radius:10px;padding:18px 10px 8px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
-.er2-lab{position:absolute;top:4px;left:10px;font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af}
-.er2-fld{height:30px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-radius:6px;border:1px solid #d8dbe2;background:#f4f5f8;font-size:13px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.er2-old.struck .er2-fld{border-color:#e5d5d5;background:#fdf6f6;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px}
-.er2-tot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#e8f4f6;border:1px solid #2563eb;border-radius:6px;padding:8px 12px;font-weight:700;font-size:12px;color:#1d4ed8}
-.er2-old.struck .er2-tot{color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px}
-.er2-newtot{background:#f5f3ff;border:1px solid #c7d2fe;border-radius:8px;padding:7px 12px;margin-top:8px}
-.er2-nt-l{font-size:11px;color:#6b7280}.er2-nt-v{font-size:16px;font-weight:800;color:#312e81}.er2-nt-v small{font-size:11px;font-weight:400;color:#94a3b8}
-/* the contract «Повернення» row and «Загалом» figures live in the early-return block while it is open */
-body.er-moved #bm-return-row,body.er-moved #dp-total-label,body.er-moved #dp-total,body.er-moved #dp-total-uah{display:none!important}
-/* main «Повернення» row while an early return is entered: the ORIGINAL (planned) data stays, shown red and struck through; the real inputs are hidden */
+/* «Достроково»: у основній формі дані за договором лишаються на місці — напівпрозора фіолетова заливка + тонке червоне перекреслення */
 .er-pv{display:none;gap:6px;flex:1;min-width:0;align-items:center}
-.er-pv span{height:30px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-radius:6px;border:1px solid #e5d5d5;background:#fdf6f6;font-size:13px;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.er-pv span,.er-fv{box-sizing:border-box;border:1px solid rgba(79,70,229,.35);background:rgba(99,102,241,.16);color:#dc2626;text-decoration:line-through;text-decoration-thickness:1px}
+.er-pv span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .er-pv .er-pv-d{flex:0 0 118px}.er-pv .er-pv-t{flex:0 0 70px}.er-pv .er-pv-l{flex:1;min-width:0}
 #bm-return-row.er-struck .lr-inputs > :not(.er-pv){display:none!important}
 #bm-return-row.er-struck .er-pv{display:flex}
-/* qty / tariff / total of the ORIGINAL contract: red + struck while an early return with a different actual return is entered */
-.er-fv{display:none;height:30px;box-sizing:border-box;align-items:center;justify-content:center;border:1px solid #e5d5d5;border-radius:6px;background:#fdf6f6;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1.5px;font-family:var(--font-mono);font-size:14px}
+.er-fv{display:none;height:30px;align-items:center;justify-content:center;border-radius:6px;font-family:var(--font-mono);font-size:14px;white-space:nowrap}
 .er-fin-struck .er-fv{display:flex}
-.er-fin-struck #bm-days-override,.er-fin-struck #bm-rate{display:none!important}
+.er-fin-struck #bm-days-override,.er-fin-struck #bm-rate,.er-fin-struck #bm-svc-chip{display:none!important}
+.er-fin-struck #bm-exchange-rate{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important;color:#dc2626;text-decoration:line-through;text-decoration-thickness:1px;pointer-events:none}
+.er-fin-struck #bm-paymethod-icons-wrap{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important;pointer-events:none}
+.er-fin-struck #dp-total-row{background:rgba(99,102,241,.16)!important;border-color:rgba(79,70,229,.35)!important}
+/* секція «Достроково»: смуга фактичного повернення + фінанси «Фактично» (насичений фіолетовий) + дубль депозиту */
+.er-fin{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
+.er-fin-cost{flex:1;min-width:0;background:#4f46e5;border-radius:8px;padding:14px 10px 10px}
+.er-fin-dep{flex:0 0 168px;width:168px;background:#fffdf3;border:1px solid #f0e2a0;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.erf-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.erf-f{position:relative;display:flex;height:31px;min-width:0}
+.erf-f>label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;color:#e0e7ff;background:linear-gradient(to bottom,#4f46e5 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none;white-space:nowrap}
+.er-fin-dep .erf-f>label{color:#6b7280;background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
+.erf-v{flex:1;display:flex;align-items:center;justify-content:center;height:31px;box-sizing:border-box;border-radius:6px;background:#f4f5f8;font-family:var(--font-mono);font-size:14px;color:#111827;padding:0 6px;white-space:nowrap}
+.erf-v.empty{color:#9ca3af}
+.erf-pay{flex:1;display:flex;gap:3px;height:100%;box-sizing:border-box;border-radius:6px;background:#f4f5f8;padding:6px 3px 3px}
+.erf-pay .dep-cur-pill{width:28px;height:auto;align-self:stretch;padding:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.er-fin-dep .erf-pay{background:#fff;border:1px solid #a0b4dd}
+.erf-tot{position:relative;display:flex;align-items:center;gap:18px;min-height:45px;box-sizing:border-box;padding:6px 10px;border-radius:6px;background:#f4f5f8;font-weight:700;font-size:15px;color:#1d4ed8}
+.erf-tot>label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:600;color:#e0e7ff;background:linear-gradient(to bottom,#4f46e5 7px,transparent 7px);padding:0 3px;line-height:11px}
+.erf-was{margin-right:auto;font-size:11px;font-weight:400;color:#94a3b8;text-decoration:line-through}
+.erf-tot .erf-uah{color:#166534}
+.erf-dep{display:flex;align-items:center;gap:2px;width:100%;height:31px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;padding-right:3px}
+.erf-dep input{flex:1 1 auto;min-width:0;width:auto;height:100%;border:none;background:transparent;outline:none;font-family:var(--font-mono);font-size:14px;padding:0 2px 0 8px;box-sizing:border-box}
+.erf-dep .dep-cur-pill{padding:3px 4px}
+.er-fin-dep .erf-f:last-child{margin-top:auto;height:var(--tot-h,45px)}
+@media(max-width:640px){.er-fin{flex-direction:column}.er-fin-dep{flex:none;width:auto}.erf-row{flex-wrap:wrap}.erf-f{flex:1 1 40%!important}.erf-tot{flex-wrap:wrap;gap:4px 12px}}
+.er-fin .erf-f.erf-narrow{flex:0 0 60px}
+.er-fin .erf-f>label,.er-fin .erf-tot>label{text-transform:none!important;letter-spacing:0!important;font-size:9px!important;display:block;margin:0}
+.er-fin .erf-tot>label{font-weight:600!important}
+@media(min-width:641px){.er-actual .er-act-fields{flex-wrap:nowrap}.er-actual .er-act-loc{flex:1 1 0}}
 /* early return: what to do with each additional service */
 .msec-er #er-svc-toggle{margin-top:8px}
 .msec-er #er-svc-panel{background:#fff;border-color:#c7d2fe;padding:6px 10px}
@@ -1453,7 +1468,7 @@ body.er-moved #bm-return-row,body.er-moved #dp-total-label,body.er-moved #dp-tot
 .er-seg button.on.ret{background:#16a34a}
 .er-svc-amt{width:68px;height:26px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;padding:0 6px;text-align:right;font-family:inherit;font-size:12px;font-weight:700}
 .er-svc-sum{border-top:1px dashed #c7d2fe;margin-top:4px;padding-top:6px;font-size:11.5px;color:#475569}
-.er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1.5px}
+.er-strike{color:#dc2626!important;text-decoration:line-through;text-decoration-thickness:1px}
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
 .er-actual input,.er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
@@ -3302,6 +3317,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="fin-field fin-label-style" id="bm-svc-chip-field" style="flex:0 0 auto;min-width:0">
           <label>Послуги</label>
           <div class="svc-chip" id="bm-svc-chip" title="Додаткові послуги">—</div>
+          <span class="er-fv" id="er-fv-svc" style="flex:1;font-size:12px;font-weight:700;padding:0 10px"></span>
         </div>
         <div class="fin-field fin-label-style" id="bm-paymethod-field" style="flex:0 0 auto;min-width:0">
           <label class="fin-legend-only">Форма оплати</label>
@@ -3733,28 +3749,29 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
       <input type="checkbox" id="bm-early-return" style="display:none">
-      <div class="er2-grid">
-        <div class="er2-old" id="er2-old">
-          <div class="er2-cap">За договором</div>
-          <div class="er2-ret">
-            <div class="er2-lab">↓ Повернення — за договором</div>
-            <div class="er2-fld" id="er2-ret-dt"></div>
-            <div class="er2-fld" id="er2-ret-loc"></div>
-          </div>
-          <div class="er2-tot"><span>Загалом — за договором</span><span id="er2-tot-v">—</span></div>
+      <div class="er-actual">
+        <div class="er-act-lab">↩ ФАКТИЧНЕ дострокове повернення</div>
+        <div class="er-act-fields">
+          <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
+          <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
+          <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
         </div>
-        <div class="er2-new">
-          <div class="er2-cap er2-cap-new">Фактично</div>
-          <div class="er-actual">
-          <div class="er-act-lab">↩ Дострокове повернення</div>
-          <div class="er-act-fields">
-            <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"></div>
-            <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
-            <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
+      </div>
+      <div class="er-date-warn" id="er-date-warn" style="display:none"></div>
+      <div class="er-fin" id="er-fin" style="margin-top:8px">
+        <div class="er-fin-cost">
+          <div class="erf-row">
+            <div class="erf-f erf-narrow"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
+            <div class="erf-f" style="flex:1 1 110px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
+            <div class="erf-f"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
+            <div class="erf-f" style="flex:0 0 56px"><label>Курс</label><div class="erf-v" id="erf-ex">—</div></div>
+            <div class="erf-f" style="flex:0 0 100px"><label>Форма оплати</label><div class="erf-pay" id="erf-pay"></div></div>
           </div>
+          <div class="erf-tot"><label>Загалом (нова сума)</label><span class="erf-was" id="erf-was"></span><span id="erf-t1">—</span><span class="erf-uah" id="erf-t2"></span></div>
         </div>
-          <div class="er-date-warn" id="er-date-warn" style="display:none"></div>
-          <div class="er2-newtot" id="er2-newtot"></div>
+        <div class="er-fin-dep">
+          <div class="erf-f"><label>Депозит</label><div class="erf-dep"><input type="text" inputmode="numeric" id="er-dep" placeholder="0" oninput="erDepInput(this)"><span id="erf-dep-pills" style="display:flex;gap:1px"></span></div></div>
+          <div class="erf-f"><label>Форма оплати</label><div class="erf-pay" id="erf-dep-pay"></div></div>
         </div>
       </div>
       <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
@@ -10144,7 +10161,7 @@ function updateBmSectionButtons(){
   if(secDed) secDed.style.display = ((dedOpen || dedLocked) && !bmCollapsed.ded) ? '' : 'none';
   const secEr = document.getElementById('bm-early-return-section');
   if(secEr) secEr.style.display = (erActive && !bmCollapsed.er) ? '' : 'none';
-  try{ erSyncLayout(); }catch(e){}
+  try{ if(erUpdateReturnRowView() && typeof updateVatPreview === 'function') updateVatPreview(); }catch(e){}
 
   // Badges — while a section is collapsed, its button shows how many entries it holds
   const extCount = currentExtHistory.length + ((extFormOpen && getExtDateField('bm-ext-from') && getExtDateField('bm-ext-to')) ? 1 : 0);
@@ -14283,6 +14300,7 @@ function resetEarlyReturnState(){
   earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = ''; earlyReturnPlannedRate = 0; earlyReturnPlannedLoc = '';
   earlySvc = {}; erSvcSig = '';
   document.body.classList.remove('er-moved');
+  erStruck = false; document.getElementById('bm-return-row')?.classList.remove('er-struck'); document.getElementById('bm-block-3')?.classList.remove('er-fin-struck');
   earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
@@ -14306,42 +14324,87 @@ function loadEarlyReturnState(b){
 // it keeps showing the ORIGINAL (planned) data — red and struck through. The real inputs (which hold
 // the actual return and drive every calculation) are hidden meanwhile.
 let erStruck = false;
-// while the early-return block is open the original «Повернення» row and the «Загалом» figures are shown inside it
-function erSyncLayout(){
+// while the early-return block is open the original (contract) data stays in the main form (purple, struck through)
+// and the ACTUAL return + new finance are shown in the block itself
+function erIsOpen(){
   const sec = document.getElementById('bm-early-return-section');
-  document.body.classList.toggle('er-moved', !!(isEarlyReturnActive() && sec && sec.style.display !== 'none'));
+  return !!(isEarlyReturnActive() && earlyReturnPlannedEnd && sec && sec.style.display !== 'none');
+}
+function erSyncLayout(){
+  document.body.classList.toggle('er-moved', erIsOpen());
 }
 function erUpdateReturnRowView(){
   const row = document.getElementById('bm-return-row');
   if(!row) return;
-  let on = false;
-  if(isEarlyReturnActive() && earlyReturnPlannedEnd){
-    const end = document.getElementById('bm-return-date')?.value || document.getElementById('bm-end')?.value || '';
-    const t = document.getElementById('bm-return-time')?.value || '';
-    const loc = document.getElementById('bm-return-loc')?.value || '';
-    on = end !== earlyReturnPlannedEnd || t !== earlyReturnPlannedTime || (!!earlyReturnPlannedLoc && loc !== earlyReturnPlannedLoc);
-  }
+  erSyncLayout();
+  const on = erIsOpen();
+  const was = erStruck;
   erStruck = on;
-  document.getElementById('er2-old')?.classList.toggle('struck', on);
-  if(isEarlyReturnActive() && earlyReturnPlannedEnd){
-    const rd = document.getElementById('er2-ret-dt'), rl = document.getElementById('er2-ret-loc');
-    if(rd) rd.textContent = fmt(earlyReturnPlannedEnd) + ' · ' + (earlyReturnPlannedTime || '—');
-    if(rl) rl.textContent = earlyReturnPlannedLoc || (on ? '—' : (document.getElementById('bm-return-loc')?.value || '—'));
-  }
   row.classList.toggle('er-struck', on);
   document.getElementById('bm-block-3')?.classList.toggle('er-fin-struck', on);
   if(on){
     const fd = document.getElementById('er-fv-days'), fr = document.getElementById('er-fv-rate');
     if(fd) fd.textContent = fmtSmart(earlyReturnPlannedDays);
     if(fr) fr.textContent = fmtSmart(earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0);
-  }
-  if(on){
     const d = document.getElementById('er-pv-date'), tm = document.getElementById('er-pv-time'), lc = document.getElementById('er-pv-loc');
     if(d) d.textContent = fmt(earlyReturnPlannedEnd);
     if(tm) tm.textContent = earlyReturnPlannedTime || '—';
     if(lc){ lc.textContent = earlyReturnPlannedLoc || '—'; lc.title = earlyReturnPlannedLoc || ''; }
   }
+  erMirrorFin();
+  return was !== on;
 }
+// duplicates of the payment-method frames / deposit inside the block (clickable, they drive the real fields)
+function erClonePills(srcId, dstId){
+  const src = document.getElementById(srcId), dst = document.getElementById(dstId);
+  if(!src || !dst) return;
+  dst.innerHTML = '';
+  src.querySelectorAll('button').forEach(b => {
+    if(b.style.display === 'none' || getComputedStyle(b).display === 'none') return;
+    const c = b.cloneNode(true);
+    c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    dst.appendChild(c);
+  });
+}
+function erMirrorFin(){
+  if(!document.getElementById('er-fin')) return;
+  try{
+    const dep = document.getElementById('bm-deposit'), ed = document.getElementById('er-dep');
+    if(dep && ed && document.activeElement !== ed && ed.value !== dep.value) ed.value = dep.value;
+    erClonePills('bm-paymethod-icons-wrap', 'erf-pay');
+    erClonePills('bm-deposit-paymethod-icons-wrap', 'erf-dep-pay');
+    const pills = document.getElementById('erf-dep-pills');
+    if(pills){
+      pills.innerHTML = '';
+      ['dep-cur-btn-usd','dep-cur-btn-uah','dep-cur-btn-eur'].forEach(id => {
+        const b = document.getElementById(id); if(!b) return;
+        const c = b.cloneNode(true); c.removeAttribute('id'); pills.appendChild(c);
+      });
+    }
+    const ex = document.getElementById('bm-exchange-rate')?.value || '';
+    const exEl = document.getElementById('erf-ex'); if(exEl){ exEl.textContent = ex || '—'; exEl.classList.toggle('empty', !ex); }
+  }catch(e){ console.error(e); }
+}
+function erDepInput(inp){
+  const dep = document.getElementById('bm-deposit');
+  if(!dep) return;
+  dep.value = inp.value;
+  dep.dispatchEvent(new Event('input', {bubbles:true}));
+  inp.value = dep.value;
+}
+// the deposit / payment frames are re-mirrored whenever the real ones change
+(function(){
+  const watch = () => {
+    ['bm-paymethod-icons-wrap','bm-deposit-paymethod-icons-wrap','bm-deposit-wrap'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el && !el._erObs){ el._erObs = new MutationObserver(() => { if(erStruck) erMirrorFin(); }); el._erObs.observe(el, {attributes:true, subtree:true, attributeFilter:['class','style']}); }
+    });
+    const dep = document.getElementById('bm-deposit');
+    if(dep && !dep._erIn){ dep._erIn = true; dep.addEventListener('input', () => { if(erStruck) erMirrorFin(); }); }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
 // ── additional services of the order on an early return ──
 let erSvcSig = '';
 function erSvcForSave(){
@@ -14422,8 +14485,9 @@ function erRenderServices(){
 // the new (billed) total is stated in the early-return info box.
 let erNewTotalHtml = '';
 function erApplyTotalView(c){
-  const els = ['dp-total','dp-total-uah','dp-total-label'].map(id => document.getElementById(id));
+  const els = ['dp-total','dp-total-uah'].map(id => document.getElementById(id));
   els.forEach(el => el && el.classList.toggle('er-strike', erStruck));
+  document.getElementById('dp-total-label')?.classList.remove('er-strike');
   erNewTotalHtml = '';
   if(!(isEarlyReturnActive() && earlyReturnPlannedEnd)) return;
   const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
@@ -14434,15 +14498,30 @@ function erApplyTotalView(c){
   const pUahCol = (!c.anchorNonUah ? (pGross + c.extrasOrigNative) : (c.needsConv ? (pGross + c.extrasOrigNative) * c.exRate : 0)) + c.extrasUahNative;
   const pT = c.anchorNonUah ? c.fmtF(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtSmart(pUahCol / c.exRate) + ' $' : '—');
   const pU = pUahCol > 0 ? (c.isCompany ? fmtSmart(pUahCol) : Math.round(pUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
-  const join = (a, b) => [a, b].filter(x => x && x !== '—').join(' · ') || '—';
-  const tv = document.getElementById('er2-tot-v');
-  if(tv) tv.textContent = join(pT, pU);
-  const nt = document.getElementById('er2-newtot');
-  if(nt){
+  const set = (id, v) => { const el = document.getElementById(id); if(el){ el.textContent = v; el.classList.toggle('empty', v === '—'); } };
+  // actual (new) figures in the block
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const rateV = parseThousands(document.getElementById('bm-rate')?.value) || 0;
+  const daysV = document.getElementById('bm-days-override')?.value;
+  set('erf-days', daysV ? fmtSmart(parseFloat(daysV) || 0) : '—');
+  set('erf-rate', rateV ? fmtSmart(rateV) + ' ' + cur : '—');
+  const chipEl = document.getElementById('bm-svc-chip');
+  set('erf-svc', chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—');
+  const nt1 = document.getElementById('erf-t1'), nt2 = document.getElementById('erf-t2'), was = document.getElementById('erf-was');
+  if(nt1) nt1.textContent = realT;
+  if(nt2) nt2.textContent = realU === '—' ? '' : realU;
+  if(was){
     const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
-    nt.innerHTML = `<div class="er2-nt-l">${changed ? 'Нова сума замовлення' : 'Сума замовлення'}</div><div class="er2-nt-v">${join(realT, realU)}${changed ? ` <small>(було ${join(pT, pU)})</small>` : ''}</div>`;
+    was.textContent = changed ? 'було ' + [pT, pU].filter(x => x && x !== '—').join(' · ') : '';
   }
-  if(erStruck){ // the original «Загалом» stays visible in the main form only while the early-return block is collapsed
+  // the original (contract) service chip in the main form
+  const exUahCol = (!c.anchorNonUah ? c.extrasOrigNative : (c.needsConv ? c.extrasOrigNative * c.exRate : 0)) + c.extrasUahNative;
+  const exF = c.anchorNonUah ? c.fmtF(c.extrasTotal) : (c.exRate > 0 && exUahCol > 0 ? '≈ ' + fmtSmart(exUahCol / c.exRate) + ' $' : '—');
+  const exU = exUahCol > 0 ? (c.isCompany ? fmtSmart(exUahCol) : Math.round(exUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
+  const fsv = document.getElementById('er-fv-svc');
+  if(fsv) fsv.textContent = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + (exF !== '—' ? exF : exU) : '—';
+  erMirrorFin();
+  if(erStruck){ // the original «Загалом» (struck) stays in the main form
     if(tEl) tEl.textContent = pT;
     if(tUah) tUah.textContent = pU;
   }
