@@ -129,7 +129,7 @@ Notes:
   Депозит is never touched). The real inputs hold the ACTUAL values and drive every calculation. The block
   itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → finance card styled exactly like the main one (no colour)
   `#er-fin` (read-only mirrors `#erf-days/-rate/-svc/-ex`, «Загалом (нова сума)» + struck «було …», cloned
-  clickable payment-method buttons) + a duplicate of Депозит (`#er-dep` input proxies `#bm-deposit`; mirrors
+  payment-method buttons with their OWN state `earlyRefund.pay`, saved in `refund.pay`, not synced with the main form) + a duplicate of Депозит (`#er-dep` input proxies `#bm-deposit`; mirrors
   refreshed by `erMirrorFin()`). If the block is collapsed the main form shows the real (new) values.
   Additional services get a per-service choice (keep / refund /
   custom amount) saved in `b.earlyReturn.services` and deducted in `calcExtrasTotal`; while ДП is active
