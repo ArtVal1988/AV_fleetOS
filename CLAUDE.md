@@ -122,12 +122,16 @@ Notes:
   plannedDays}`. Calendar shows paid-but-free days as hatched empty cells
   (`buildEarlyReturnCellMap`). Reports need no change
   (`resolveBookingDaySegments` already bills days past the recorded end).
-  UI layout (two columns, as agreed with Artem): left «За договором» = read-only copy of the ORIGINAL
-  return (date/time/place from `plannedEnd/plannedTime/plannedLoc`) and «Загалом»; right «Фактично» =
-  indigo bar with the actual date/time/place + «Нова сума замовлення». While the block is open
-  (`body.er-moved`) the real `#bm-return-row` and `#dp-total*` figures are hidden (they keep the ACTUAL
-  values and drive every calculation); if the block is collapsed they show the originals red + struck
-  (`.er-struck`, `erApplyTotalView`). Additional services get a per-service choice (keep / refund /
+  UI layout (agreed with Artem, «Макет 1»): while the «Достроково» block is open (`erIsOpen()`), the main
+  form keeps the ORIGINAL contract data in place, shown as semi-transparent purple fields with a thin red
+  strikethrough (`.er-struck` on `#bm-return-row` → `.er-pv`; `.er-fin-struck` on `#bm-block-3` → `.er-fv`
+  overlays for Кількість/Вартість/Послуги, tinted+struck Курс, tinted payment frame and Загалом row;
+  Депозит is never touched). The real inputs hold the ACTUAL values and drive every calculation. The block
+  itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → purple finance card
+  `#er-fin` (read-only mirrors `#erf-days/-rate/-svc/-ex`, «Загалом (нова сума)» + struck «було …», cloned
+  clickable payment-method buttons) + a duplicate of Депозит (`#er-dep` input proxies `#bm-deposit`; mirrors
+  refreshed by `erMirrorFin()`). If the block is collapsed the main form shows the real (new) values.
+  Additional services get a per-service choice (keep / refund /
   custom amount) saved in `b.earlyReturn.services` and deducted in `calcExtrasTotal`; while ДП is active
   `autoDetectExtras('return')` is frozen. The actual date can't precede the pickup (`data-dd-min`).
   Branches `early-return-test` / `early-return-full` are old snapshots (backup).
