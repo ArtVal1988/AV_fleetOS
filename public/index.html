@@ -1397,7 +1397,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-radius:10px}
 .er-settle{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:stretch;margin-top:8px}
 .er-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0}
-.er-card{display:flex;flex-direction:column;gap:7px;background:#f8fafc;border:1px solid #c7d2fe;border-radius:10px;padding:10px 11px;cursor:pointer;opacity:.78;transition:opacity .15s,border-color .15s}
+.er-card{display:flex;flex-direction:column;gap:7px;background:#f8fafc;border:1px solid #c7d2fe;border-radius:10px;padding:10px;cursor:pointer;opacity:.78;transition:opacity .15s,border-color .15s}
 .er-card:hover{opacity:1}
 .er-card.on{background:#fff;border:2px solid #4f46e5;padding:9px 10px;opacity:1;cursor:default}
 .erc-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#4338ca}
@@ -1406,12 +1406,12 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erc-n{font-size:20px;font-weight:800;color:#64748b}
 .er-card.on .erc-n{color:#312e81}
 .erc-t{font-size:11.5px;color:#475569;line-height:1.4;min-height:31px}
-.er-card.on .erc-t{display:none}.er-card.on#er-chip-full .erc-t{display:block}
+.er-card.on .erc-t{display:none}
 .erc-f{position:relative;height:31px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;align-items:center;padding:0 8px}
 .erc-f>label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;color:#6b7280;text-transform:none;letter-spacing:0;margin:0;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;white-space:nowrap}
 .erc-f input{flex:1;min-width:0;width:auto;height:100%;border:none;background:transparent;outline:none;font-family:var(--font-mono);font-size:14px;padding:0}
 .erc-u{margin-left:6px;font-size:12px;font-weight:700;color:#6b7280}
-.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;padding:10px 8px;min-height:104px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
+.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;padding:10px;min-height:104px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
 .er-ret-box>label{text-transform:none!important;letter-spacing:0!important;display:block;margin:0;position:absolute;top:10px;left:0;right:0;background:none;padding:0;font-size:12px;font-weight:700;line-height:18px;text-align:center;color:#166534}
 .er-ret-v{font-size:15px;font-weight:700;white-space:nowrap}
 .er-ret-usd{color:#1d4ed8}.er-ret-uah{color:#166534}
@@ -14598,7 +14598,7 @@ function updateEarlyReturnUI(){
     const un = earlyUnusedValue(); const cu = document.getElementById('bm-currency')?.value || '$';
     const mny = v => fmtSmart(v) + ' ' + cu;
     const nF = document.getElementById('erc-n-full'), nP = document.getElementById('erc-n-partial'), nR = document.getElementById('erc-n-recalc');
-    if(nF) nF.textContent = mny(un);
+    if(nF) nF.textContent = '—'; // «Без утримання» needs no input — dash like the neighbours; the amount is in «Повернути клієнту»
     if(nP) nP.textContent = earlyRefund.pct > 0 ? mny(Math.round(un * (100 - earlyRefund.pct)) / 100) : '—';
     if(nR) nR.textContent = earlyRefund.rate > 0 ? mny(earlyRecalc().refund) : '—';
   }
