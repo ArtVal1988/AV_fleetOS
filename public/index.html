@@ -3813,7 +3813,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div class="er-part" id="er-partial-wrap">
         <div id="er-rate-box" style="display:none;gap:8px;align-items:flex-end"><div style="width:150px"><label>Новий тариф за добу</label><input type="text" inputmode="decimal" id="er-recalc-rate" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRecalcRateInput()"></div><div style="padding-bottom:8px;font-weight:700;color:#4338ca" class="er-cur-lbl">$</div></div>
-        <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="width:140px"><label>Повернуто</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur" class="er-cur-lbl">$</div></div>
+        <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="display:none"><label>Повернуто</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="display:none" id="er-refund-cur" class="er-cur-lbl">$</div></div>
         
       </div>
       <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Сума до повернення</label><span class="er-ret-v" id="er-ret-v1">—</span><span class="er-ret-v er-ret-u" id="er-ret-v2"></span></div>
@@ -6746,12 +6746,8 @@ function saveBooking(){
     if(earlyRefund.type === 'recalc' && !(earlyRefund.rate > 0)){
       errors.push({fields:'er-recalc-rate', message:'Дострокове повернення: вкажіть новий тариф за добу для перерахунку.', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
     }
-    if(earlyRefund.type === 'partial'){
-      if(!(earlyRefund.amount > 0)){
-        errors.push({fields:'er-refund-amount', message:'Дострокове повернення: вкажіть суму, яку повернули клієнту (або оберіть «Не повертали»).', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
-      } else if(earlyRefund.amount > earlyUnusedValue() + 0.005){
-        errors.push({fields:'er-refund-amount', message:'Дострокове повернення: сума повернення більша за вартість невикористаних діб (' + fmtSmart(earlyUnusedValue()) + ' ' + (document.getElementById('bm-currency')?.value||'$') + ').', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
-      }
+    if(earlyRefund.type === 'partial' && !(earlyRefund.pct > 0 && earlyRefund.pct < 100)){
+      errors.push({fields:'er-refund-pct', message:'Дострокове повернення: вкажіть відсоток утримання (від 0 до 100) для «Частково».', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
     }
   }
 
@@ -14294,7 +14290,7 @@ function erPctInput(){
   if(v > 100) v = 100;
   earlyRefund.pct = v;
   if(el){ const clean = String(el.value).replace(/[^\d,.]/g,''); if(el.value !== clean) el.value = clean; }
-  if(v > 0) erApplyPct();
+  if(v > 0) erApplyPct(); else { earlyRefund.amount = 0; const amt = document.getElementById('er-refund-amount'); if(amt) amt.value = ''; }
   updateEarlyReturnUI();
 }
 function erRecalcRateInput(){
