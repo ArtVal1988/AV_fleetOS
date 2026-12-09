@@ -14115,6 +14115,7 @@ function fmtSmart(n){
 // UI: the «Достроково» button of the sections row (#bm-sec-btn-er) + #bm-early-return-section.
 let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0, earlyReturnPlannedTime = '', earlyReturnPlannedRate = 0, earlyReturnPlannedLoc = '';
 let earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
+let erTypeTouched = false; // the operator has made (or a saved booking has) a settlement choice → don't auto-pick «Без утримання»
 // what to do with each additional service when the car comes back early:
 // { <extras key | 'eq:<n>'>: {mode:'refund'|'custom', amount} } — missing = «Залишити»
 let earlySvc = {};
@@ -14240,7 +14241,7 @@ function activateEarlyReturn(){
   cb.checked = true;
   onEarlyReturnToggle();
   if(!cb.checked) return;
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0}; erTypeTouched = false;
   erSyncInputs();
   const start = document.getElementById('bm-start').value;
   const today = new Date().toISOString().slice(0,10);
@@ -14255,7 +14256,7 @@ function cancelEarlyReturn(){
   if(!confirm('Скасувати дострокове повернення? Дата повернення стане запланованою.')) return;
   cb.checked = false;
   onEarlyReturnToggle();
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0}; erTypeTouched = false;
   erSyncInputs();
   updateBmSectionButtons();
 }
@@ -14293,6 +14294,7 @@ function erLocChanged(){
 function erCardClick(ev, t){ if(ev && ev.target.closest && ev.target.closest('.erc-f')) return; setEarlyRefundType(t); }
 function setEarlyRefundType(t){
   if(!isEarlyReturnActive()) return;
+  erTypeTouched = true;
   if(t === earlyRefund.type) t = 'none'; // no «Не повертали» chip any more: pressing the active chip again clears the choice (money not returned)
   earlyRefund.type = t;
   erSyncBilled();
@@ -14345,7 +14347,7 @@ function resetEarlyReturnState(){
   earlySvc = {}; erSvcSig = '';
   document.body.classList.remove('er-moved');
   erStruck = false; document.getElementById('bm-return-row')?.classList.remove('er-struck'); document.getElementById('bm-block-3')?.classList.remove('er-fin-struck');
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0}; erTypeTouched = false;
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
 }
@@ -14361,7 +14363,7 @@ function loadEarlyReturnState(b){
   erSvcSig = ''; // force the services list to rebuild
   earlyReturnPlannedRate = er ? (Number(er.plannedRate) || 0) : 0;
   const r = (er && er.refund) || {};
-  earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || '', rate: Number(r.rate) || 0, pct: Number(r.pct) || 0};
+  earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || '', rate: Number(r.rate) || 0, pct: Number(r.pct) || 0}; erTypeTouched = !!er;
   erSyncInputs();
 }
 // Main «Повернення» row: while an early return with a different actual date/time/place is entered,
@@ -14598,6 +14600,9 @@ function updateEarlyReturnUI(){
   { // the settlement part (cards, «Повернути клієнту», summary) appears only once the actual date (earlier than planned) AND time are entered
     const e0 = document.getElementById('bm-end')?.value, t0 = document.getElementById('bm-return-time')?.value;
     const ready = !!(e0 && earlyReturnPlannedEnd && e0 < earlyReturnPlannedEnd && t0);
+    if(ready && earlyRefund.type === 'none' && !erTypeTouched){ // date entered → «Без утримання» is pre-selected: the number of days follows the new date
+      earlyRefund.type = 'full'; erSyncBilled(); erSyncInputs(); updateVatPreview(); updateBmSectionButtons(); return;
+    }
     const stl = document.querySelector('#bm-early-return-section .er-settle');
     if(stl) stl.style.display = ready ? '' : 'none';
     document.getElementById('er-actual-time')?.classList.toggle('er-bad', !t0);
