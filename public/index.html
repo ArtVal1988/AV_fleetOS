@@ -14134,7 +14134,8 @@ function isEarlyReturnActive(){ return earlyReturnEnabled() && !!document.getEle
 function earlyUsedDays(){
   const start = document.getElementById('bm-start')?.value;
   const end = document.getElementById('bm-end')?.value;
-  return (start && end) ? Math.max(0, Math.round((new Date(end) - new Date(start)) / 86400000)) : 0;
+  // the same rule as the main form's billing: 24h blocks from the pickup moment, a remainder over 3h counts as one more day
+  return (start && end) ? countBillableDays(start, document.getElementById('bm-pickup-time')?.value, end, document.getElementById('bm-return-time')?.value) : 0;
 }
 // days paid for but not used (relative to the planned count)
 function earlyUnusedDays(){ return Math.max(0, earlyReturnPlannedDays - earlyUsedDays()); }
