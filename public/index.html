@@ -1411,8 +1411,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erc-f>label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;color:#6b7280;text-transform:none;letter-spacing:0;margin:0;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;white-space:nowrap}
 .erc-f input{flex:1;min-width:0;width:auto;height:100%;border:none;background:transparent;outline:none;font-family:var(--font-mono);font-size:14px;padding:0}
 .erc-u{margin-left:6px;font-size:12px;font-weight:700;color:#6b7280}
-.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;padding:8px 8px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
-.er-ret-box>label{text-transform:none!important;letter-spacing:0!important;display:block;margin:0 0 4px;position:static;background:none;padding:0;font-size:12px;font-weight:700;line-height:1.3;text-align:center;color:#166534}
+.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;box-sizing:border-box;padding:10px 8px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
+.er-ret-box>label{text-transform:none!important;letter-spacing:0!important;display:block;margin:0 0 7px;position:static;background:none;padding:0;font-size:12px;font-weight:700;line-height:18px;text-align:center;color:#166534}
 .er-ret-v{font-size:15px;font-weight:700;white-space:nowrap}
 .er-ret-usd{color:#1d4ed8}.er-ret-uah{color:#166534}
 .er-ret-v.zero{color:#9ca3af;font-weight:400}.er-ret-box.pay{border-color:#dc2626;background:rgba(220,38,38,.06)}.er-ret-box.pay>label{color:#b91c1c}
@@ -3835,7 +3835,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div id="er-rate-box" class="erc-f" style="display:none"><label>Новий тариф за добу</label><input type="text" inputmode="decimal" id="er-recalc-rate" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRecalcRateInput()"><span class="erc-u er-cur-lbl">$</span></div>
         </div>
       </div>
-      <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Сума до повернення</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div>
+      <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Повернути клієнту</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div>
       </div>
       <div class="er-info" id="bm-early-return-info" style="margin-top:10px"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
@@ -14657,7 +14657,7 @@ function updateEarlyReturnUI(){
       const abs = Math.abs(net);
       const v1 = document.getElementById('er-ret-v1'), v2 = document.getElementById('er-ret-v2');
       box.classList.toggle('pay', net < -0.004);
-      document.getElementById('er-ret-lab').textContent = net < -0.004 ? 'Клієнт доплачує' : 'Сума до повернення';
+      document.getElementById('er-ret-lab').textContent = net < -0.004 ? 'Клієнт доплачує' : 'Повернути клієнту';
       v1.textContent = money(abs);
       v1.classList.toggle('zero', abs < 0.005);
       v2.textContent = (cur !== '₴' && exR > 0 && abs >= 0.005) ? Math.round(abs * exR).toLocaleString('uk-UA') + ' ₴' : '';
