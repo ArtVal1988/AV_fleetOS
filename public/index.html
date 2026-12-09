@@ -3773,10 +3773,9 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="er-fin-cost">
           <div class="erf-row">
             <div class="erf-f" style="flex:0 0 auto;min-width:62px"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
-            <div class="erf-f" style="flex:1 1 72px;min-width:72px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
-            <div class="erf-f" style="flex:2 1 112px;min-width:112px"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
+            <div class="erf-f" style="flex:1 1 90px;min-width:90px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
+            <div class="erf-f" style="flex:2 1 130px;min-width:130px"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
             <div class="erf-f" style="flex:0 0 56px"><label>Курс</label><div class="erf-v" id="erf-ex">—</div></div>
-            <div class="erf-f" style="flex:0 0 98px"><label>Форма оплати</label><div class="erf-pay" id="erf-pay"></div></div>
           </div>
           <div class="erf-tot"><label>Загалом (нова сума)</label><span class="erf-was" id="erf-was"></span><span id="erf-t1">—</span><span class="erf-uah" id="erf-t2"></span></div>
         </div>
@@ -6902,7 +6901,7 @@ function saveBooking(){
     depositMixedNote: document.getElementById('bm-deposit-mixed-note')?.value.trim() || '',
     daysOverride:parseFloat(document.getElementById('bm-days-override')?.value)||0,
     earlyReturn: earlyReturnEnabled()
-      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, plannedTime: earlyReturnPlannedTime, plannedLoc: earlyReturnPlannedLoc, services: erSvcForSave(), plannedRate: earlyReturnPlannedRate, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : (earlyRefund.type==='recalc' ? earlyRecalc().refund : 0), rate: earlyRefund.type==='recalc' ? earlyRefund.rate : 0, pct: earlyRefund.type==='partial' ? (earlyRefund.pct || 0) : 0, comment: (earlyRefund.type==='partial' || earlyRefund.type==='recalc') ? earlyRefund.comment : '', pay: earlyRefund.pay || ''}} : null)
+      ? ((isEarlyReturnActive() && earlyReturnPlannedEnd) ? {active:true, plannedEnd: earlyReturnPlannedEnd, plannedDays: earlyReturnPlannedDays, plannedTime: earlyReturnPlannedTime, plannedLoc: earlyReturnPlannedLoc, services: erSvcForSave(), plannedRate: earlyReturnPlannedRate, refund: {type: earlyRefund.type, amount: earlyRefund.type==='partial' ? earlyRefund.amount : (earlyRefund.type==='recalc' ? earlyRecalc().refund : 0), rate: earlyRefund.type==='recalc' ? earlyRefund.rate : 0, pct: earlyRefund.type==='partial' ? (earlyRefund.pct || 0) : 0, comment: (earlyRefund.type==='partial' || earlyRefund.type==='recalc') ? earlyRefund.comment : ''}} : null)
       : ((editBid && bookings.find(x=>x.id===editBid)?.earlyReturn) || null), // flag off: keep whatever is already stored, never lose it
     discount:parseFloat(document.getElementById('bm-discount').value)||0,
 
@@ -14082,7 +14081,7 @@ function fmtSmart(n){
 // at a new tariff, the difference is returned) | 'full'.
 // UI: the «Достроково» button of the sections row (#bm-sec-btn-er) + #bm-early-return-section.
 let earlyReturnPlannedEnd = null, earlyReturnPlannedDays = 0, earlyReturnPlannedTime = '', earlyReturnPlannedRate = 0, earlyReturnPlannedLoc = '';
-let earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0, pay:''};
+let earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
 // what to do with each additional service when the car comes back early:
 // { <extras key | 'eq:<n>'>: {mode:'refund'|'custom', amount} } — missing = «Залишити»
 let earlySvc = {};
@@ -14208,7 +14207,7 @@ function activateEarlyReturn(){
   cb.checked = true;
   onEarlyReturnToggle();
   if(!cb.checked) return;
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0, pay:''};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   erSyncInputs();
   const start = document.getElementById('bm-start').value;
   const today = new Date().toISOString().slice(0,10);
@@ -14223,7 +14222,7 @@ function cancelEarlyReturn(){
   if(!confirm('Скасувати дострокове повернення? Дата повернення стане запланованою.')) return;
   cb.checked = false;
   onEarlyReturnToggle();
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0, pay:''};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   erSyncInputs();
   updateBmSectionButtons();
 }
@@ -14312,7 +14311,7 @@ function resetEarlyReturnState(){
   earlySvc = {}; erSvcSig = '';
   document.body.classList.remove('er-moved');
   erStruck = false; document.getElementById('bm-return-row')?.classList.remove('er-struck'); document.getElementById('bm-block-3')?.classList.remove('er-fin-struck');
-  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0, pay:''};
+  earlyRefund = {type:'none', amount:0, date:'', comment:'', rate:0, pct:0};
   const cb = document.getElementById('bm-early-return'); if(cb) cb.checked = false;
   erSyncInputs();
 }
@@ -14328,7 +14327,7 @@ function loadEarlyReturnState(b){
   erSvcSig = ''; // force the services list to rebuild
   earlyReturnPlannedRate = er ? (Number(er.plannedRate) || 0) : 0;
   const r = (er && er.refund) || {};
-  earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || '', rate: Number(r.rate) || 0, pct: Number(r.pct) || 0, pay: r.pay || ''};
+  earlyRefund = {type: r.type || 'none', amount: Number(r.amount) || 0, date: r.date || '', comment: r.comment || '', rate: Number(r.rate) || 0, pct: Number(r.pct) || 0};
   erSyncInputs();
 }
 // Main «Повернення» row: while an early return with a different actual date/time/place is entered,
@@ -14366,7 +14365,7 @@ function erUpdateReturnRowView(){
   return was !== on;
 }
 // duplicates of the payment-method frames / deposit inside the block (clickable, they drive the real fields)
-function erClonePills(srcId, dstId, own){
+function erClonePills(srcId, dstId){
   const src = document.getElementById(srcId), dst = document.getElementById(dstId);
   if(!src || !dst) return;
   dst.innerHTML = '';
@@ -14374,7 +14373,6 @@ function erClonePills(srcId, dstId, own){
     if(b.style.display === 'none' || getComputedStyle(b).display === 'none') return;
     const c = b.cloneNode(true);
     c.dataset.pm = b.id || '';
-    if(own){ const m = /(cash|card|mixed)$/.exec(b.id || ''); if(m){ c.setAttribute('onclick', "erTogglePay('" + m[1] + "')"); c.classList.toggle('active', earlyRefund.pay === m[1]); } }
     c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     dst.appendChild(c);
@@ -14385,7 +14383,6 @@ function erMirrorFin(){
   try{
     const dep = document.getElementById('bm-deposit'), ed = document.getElementById('er-dep');
     if(dep && ed && document.activeElement !== ed && ed.value !== dep.value) ed.value = dep.value;
-    erClonePills('bm-paymethod-icons-wrap', 'erf-pay', true); // own state: not synced with the main form
     erClonePills('bm-deposit-paymethod-icons-wrap', 'erf-dep-pay');
     const pills = document.getElementById('erf-dep-pills');
     if(pills){
@@ -14400,8 +14397,6 @@ function erMirrorFin(){
     const exEl = document.getElementById('erf-ex'); if(exEl){ exEl.textContent = ex || '—'; exEl.classList.toggle('empty', !ex); }
   }catch(e){ console.error(e); }
 }
-// payment method of the early-return finance block — independent of the main form, saved in b.earlyReturn.refund.pay
-function erTogglePay(m){ earlyRefund.pay = earlyRefund.pay === m ? '' : m; erMirrorFin(); }
 function erDepInput(inp){
   const dep = document.getElementById('bm-deposit');
   if(!dep) return;
