@@ -1441,6 +1441,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-fin-dep .erf-f>label{background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
 .erf-v{flex:1;display:flex;align-items:center;justify-content:center;height:31px;box-sizing:border-box;border-radius:6px;background:#fff;border:1px solid #a0b4dd;font-family:var(--font-mono);font-size:14px;color:#111827;padding:0 6px;white-space:nowrap}
 .erf-v.empty{color:#9ca3af}
+.erf-v .erf-old{opacity:.35;margin-right:6px}
 #erf-svc{font-family:inherit;font-size:12px;font-weight:700;color:#1d4ed8;padding:0 10px}
 #erf-svc.empty{color:#9ca3af;font-weight:400}
 .erf-pay{flex:1;display:flex;gap:3px;height:100%;box-sizing:border-box;border-radius:6px;background:#fff;border:1px solid #a0b4dd;padding:6px 3px 3px}
@@ -3770,11 +3771,11 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="er-fin" id="er-fin" style="margin-top:8px">
         <div class="er-fin-cost">
           <div class="erf-row">
-            <div class="erf-f erf-narrow"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
-            <div class="erf-f" style="flex:1 1 110px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
-            <div class="erf-f"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
+            <div class="erf-f" style="flex:0 0 auto;min-width:62px"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
+            <div class="erf-f" style="flex:1 1 72px;min-width:72px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
+            <div class="erf-f" style="flex:2 1 112px;min-width:112px"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
             <div class="erf-f" style="flex:0 0 56px"><label>Курс</label><div class="erf-v" id="erf-ex">—</div></div>
-            <div class="erf-f" style="flex:0 0 100px"><label>Форма оплати</label><div class="erf-pay" id="erf-pay"></div></div>
+            <div class="erf-f" style="flex:0 0 98px"><label>Форма оплати</label><div class="erf-pay" id="erf-pay"></div></div>
           </div>
           <div class="erf-tot"><label>Загалом (нова сума)</label><span class="erf-was" id="erf-was"></span><span id="erf-t1">—</span><span class="erf-uah" id="erf-t2"></span></div>
         </div>
@@ -14517,10 +14518,16 @@ function erApplyTotalView(c){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const rateV = parseThousands(document.getElementById('bm-rate')?.value) || 0;
   const daysV = document.getElementById('bm-days-override')?.value;
-  set('erf-days', daysV ? fmtSmart(parseFloat(daysV) || 0) : '—');
-  set('erf-rate', rateV ? fmtSmart(rateV) + ' ' + cur : '—');
+  // «було» (faded) next to «стало» (full) when the value changed
+  const pair = (id, oldTxt, newTxt) => {
+    const el = document.getElementById(id); if(!el) return;
+    el.classList.toggle('empty', newTxt === '—');
+    if(oldTxt && oldTxt !== '—' && oldTxt !== newTxt) el.innerHTML = '<span class="erf-old">' + oldTxt + '</span><span>' + newTxt + '</span>';
+    else el.textContent = newTxt;
+  };
+  pair('erf-days', fmtSmart(earlyReturnPlannedDays), daysV ? fmtSmart(parseFloat(daysV) || 0) : '—');
+  pair('erf-rate', fmtSmart(pRate) + ' ' + cur, rateV ? fmtSmart(rateV) + ' ' + cur : '—');
   const chipEl = document.getElementById('bm-svc-chip');
-  set('erf-svc', chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—');
   const nt1 = document.getElementById('erf-t1'), nt2 = document.getElementById('erf-t2'), was = document.getElementById('erf-was');
   if(nt1) nt1.textContent = realT;
   if(nt2) nt2.textContent = realU === '—' ? '' : realU;
@@ -14533,7 +14540,9 @@ function erApplyTotalView(c){
   const exF = c.anchorNonUah ? c.fmtF(c.extrasTotal) : (c.exRate > 0 && exUahCol > 0 ? '≈ ' + fmtSmart(exUahCol / c.exRate) + ' $' : '—');
   const exU = exUahCol > 0 ? (c.isCompany ? fmtSmart(exUahCol) : Math.round(exUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
   const fsv = document.getElementById('er-fv-svc');
-  if(fsv) fsv.textContent = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + (exF !== '—' ? exF : exU) : '—';
+  const origSvcTxt = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + (exF !== '—' ? exF : exU) : '—';
+  if(fsv) fsv.textContent = origSvcTxt;
+  pair('erf-svc', origSvcTxt, chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—');
   erMirrorFin();
   if(erStruck){ // the original «Загалом» (struck) stays in the main form
     if(tEl) tEl.textContent = pT;
