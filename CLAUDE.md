@@ -130,7 +130,7 @@ Notes:
   itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → finance card styled exactly like the main one (no colour)
   `#er-fin` (read-only mirrors `#erf-days/-rate/-svc/-ex`, «Загалом (нова сума)» + struck «було …», cloned
   no payment-method field in the finance card) + a duplicate of Депозит (`#er-dep` input proxies `#bm-deposit`; mirrors
-  refreshed by `erMirrorFin()`). If the block is collapsed the main form shows the real (new) values.
+  refreshed by `erMirrorFin()`). If the block is collapsed the main form shows the real (new) values. The settlement part (cards, «Повернути клієнту», summary) is hidden until the actual date (< planned) AND time are entered.
   Additional services get a per-service choice (keep / refund /
   custom amount) saved in `b.earlyReturn.services` and deducted in `calcExtrasTotal`; while ДП is active
   `autoDetectExtras('return')` is frozen. The actual date can't precede the pickup (`data-dd-min`).

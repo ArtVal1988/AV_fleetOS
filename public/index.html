@@ -1430,7 +1430,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-ref{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:11px;line-height:1.5;color:#94a3b8;padding:0 2px 8px;margin-bottom:8px;border-bottom:1px dashed #e2e8f0}
 .er-ref b{font-weight:400;color:#6b7280}
 .er-actual{position:relative;background:#4f46e5;border-radius:8px;padding:22px 12px 10px}
-.er-actual input.er-bad{background:#fee2e2!important;border:1px solid #dc2626!important;color:#b91c1c;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.er-actual input.er-bad,.er-actual select.er-bad{background:#fee2e2!important;border:1px solid #dc2626!important;color:#b91c1c;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 .er-act-lab{position:absolute;top:5px;left:12px;color:#fff;font-size:11px;letter-spacing:.3px;font-weight:600;white-space:nowrap}
 .er-act-fields{display:flex;gap:6px;align-items:center}
 .er-act-date{flex:0 0 100px;min-width:0}.er-act-time{flex:0 0 80px;min-width:0}.er-act-loc{flex:1 1 100%;min-width:0}
@@ -6758,6 +6758,9 @@ function saveBooking(){
   if(currentStatusIsBooking && isEarlyReturnActive() && earlyReturnPlannedEnd){
     if(end && end >= earlyReturnPlannedEnd){
       errors.push({fields:'bm-return-date', message:'Дострокове повернення: фактична дата повернення має бути раніше запланованої (' + fmt(earlyReturnPlannedEnd) + ').'});
+    }
+    if(!document.getElementById('bm-return-time')?.value){
+      errors.push({fields:'er-actual-time', message:'Дострокове повернення: вкажіть фактичний час повернення.', before:()=>{ if(bmCollapsed.er){ bmCollapsed.er=false; updateBmSectionButtons(); } }});
     }
     if(!(parseFloat(document.getElementById('bm-days-override')?.value) > 0)){
       errors.push({fields:'bm-days-override', message:'Дострокове повернення: вкажіть кількість діб, за які залишається оплата.'});
@@ -14592,6 +14595,15 @@ function updateEarlyReturnUI(){
   if(grid) grid.style.gridTemplateColumns = 'repeat(' + (eligible ? 6 : 5) + ',1fr)';
   const info = document.getElementById('bm-early-return-info');
   if(!info || !eligible || !cb || !cb.checked) return;
+  { // the settlement part (cards, «Повернути клієнту», summary) appears only once the actual date (earlier than planned) AND time are entered
+    const e0 = document.getElementById('bm-end')?.value, t0 = document.getElementById('bm-return-time')?.value;
+    const ready = !!(e0 && earlyReturnPlannedEnd && e0 < earlyReturnPlannedEnd && t0);
+    const stl = document.querySelector('#bm-early-return-section .er-settle');
+    if(stl) stl.style.display = ready ? '' : 'none';
+    document.getElementById('er-actual-time')?.classList.toggle('er-bad', !t0);
+    info.style.display = ready ? '' : 'none';
+    if(!ready) document.querySelector('#bm-early-return-section .er-chips')?.classList.remove('need');
+  }
   ['none','partial','recalc','full'].forEach(t => document.getElementById('er-chip-'+t)?.classList.toggle('on', earlyRefund.type === t));
   document.querySelector('#bm-early-return-section .er-chips')?.classList.toggle('need', (() => { const e = document.getElementById('bm-end')?.value; return !!e && e < earlyReturnPlannedEnd && earlyRefund.type === 'none'; })()); // date entered → prompt to choose how to settle
   { // result of each variant, shown on its card
