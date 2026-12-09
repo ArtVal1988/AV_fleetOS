@@ -1395,13 +1395,19 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #bm-sec-btn-er .bm-sec-badge{background:#4f46e5;}
 .msec-er{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.07);border-left:3px solid #4f46e5;background:#eef2ff;}
 .er-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-radius:10px}
-.er-sum-row{display:flex;gap:10px;align-items:stretch;margin-top:12px}
-.er-sum-row .er-info{flex:1;min-width:0;margin-top:0}
-.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 150px;width:150px;box-sizing:border-box;padding:8px 8px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
+.er-settle{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;gap:10px;align-items:stretch;margin-top:8px}
+.er-settle .er-chips{grid-column:1;flex-direction:column;flex-wrap:nowrap;margin-top:0;gap:6px;align-self:start}
+.er-settle .er-chip{flex:none;min-width:0;width:100%}
+.er-settle .er-part{grid-column:2;margin-top:0;align-self:stretch;align-content:center}
+.er-settle .er-ret-box{grid-column:3}
+.er-settle .er-part{flex-wrap:nowrap;box-sizing:border-box;min-width:0}
+.er-settle #er-rate-box,.er-settle #er-amount-box{width:100%;min-width:0}
+.er-settle #er-rate-box>div:first-child,.er-settle #er-amount-box>div{width:auto!important;flex:1 1 0;min-width:0}
+.er-ret-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;padding:8px 8px;border-radius:6px;background:rgba(22,163,74,.07);border:1px solid #16a34a}
 .er-ret-box>label{text-transform:none!important;letter-spacing:0!important;margin:0;display:block;position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:600;color:#166534;background:linear-gradient(to bottom,#eef2ff 7px,transparent 7px);padding:0 3px;line-height:11px}
 .er-ret-v{font-size:15px;font-weight:700;color:#166534;white-space:nowrap}
 .er-ret-v.zero{color:#9ca3af;font-weight:400}.er-ret-box.pay{border-color:#dc2626;background:rgba(220,38,38,.06)}.er-ret-box.pay>label,.er-ret-box.pay .er-ret-v{color:#b91c1c}
-@media(max-width:640px){.er-sum-row{flex-direction:column-reverse}.er-ret-box{flex:none;width:auto}}
+@media(max-width:640px){.er-settle{grid-template-columns:minmax(0,1fr)}.er-settle .er-chips{grid-column:1;flex-direction:row;flex-wrap:wrap}.er-settle .er-chip{flex:1;width:auto;min-width:110px}.er-settle .er-part,.er-settle .er-ret-box{grid-column:1}}
 .er-chips.need{outline:2px solid #6366f1;outline-offset:3px;animation:erNeed 1.6s ease-in-out infinite}
 .er-chips.need .er-chip{border-color:#6366f1}
 @keyframes erNeed{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.35)}50%{box-shadow:0 0 0 6px rgba(99,102,241,0)}}
@@ -3799,6 +3805,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div id="er-svc-list"></div>
         <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
+      <div class="er-settle">
       <div class="er-chips">
         <button type="button" class="er-chip" id="er-chip-full" onclick="setEarlyRefundType('full')">💸 Без утримання</button>
         <button type="button" class="er-chip" id="er-chip-partial" onclick="setEarlyRefundType('partial')">↩ Частково</button>
@@ -3806,13 +3813,12 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div class="er-part" id="er-partial-wrap">
         <div id="er-rate-box" style="display:none;gap:8px;align-items:flex-end"><div style="width:150px"><label>Новий тариф за добу</label><input type="text" inputmode="decimal" id="er-recalc-rate" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRecalcRateInput()"></div><div style="padding-bottom:8px;font-weight:700;color:#4338ca" class="er-cur-lbl">$</div></div>
-        <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="width:140px"><label>Повернуто клієнту</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur" class="er-cur-lbl">$</div></div>
+        <div id="er-amount-box" style="display:flex;gap:8px;align-items:flex-end"><div style="width:120px"><label>Утримати, %</label><input type="text" inputmode="decimal" id="er-refund-pct" class="no-spinner" placeholder="0" oninput="erPctInput()"></div><div style="width:140px"><label>Повернуто</label><input type="text" inputmode="decimal" id="er-refund-amount" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRefundInput()"></div><div style="width:34px;padding-bottom:8px;font-weight:700;color:#4338ca" id="er-refund-cur" class="er-cur-lbl">$</div></div>
         
       </div>
-      <div class="er-sum-row">
-        <div class="er-info" id="bm-early-return-info"></div>
-        <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Сума до повернення клієнту</label><span class="er-ret-v" id="er-ret-v1">—</span><span class="er-ret-v er-ret-u" id="er-ret-v2"></span></div>
+      <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Сума до повернення</label><span class="er-ret-v" id="er-ret-v1">—</span><span class="er-ret-v er-ret-u" id="er-ret-v2"></span></div>
       </div>
+      <div class="er-info" id="bm-early-return-info" style="margin-top:10px"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
     </div>
     <div class="msec msec-b4" id="bm-block-4">
@@ -14627,7 +14633,7 @@ function updateEarlyReturnUI(){
       const abs = Math.abs(net);
       const v1 = document.getElementById('er-ret-v1'), v2 = document.getElementById('er-ret-v2');
       box.classList.toggle('pay', net < -0.004);
-      document.getElementById('er-ret-lab').textContent = net < -0.004 ? 'Клієнт доплачує' : 'Сума до повернення клієнту';
+      document.getElementById('er-ret-lab').textContent = net < -0.004 ? 'Клієнт доплачує' : 'Сума до повернення';
       v1.textContent = money(abs);
       v1.classList.toggle('zero', abs < 0.005);
       v2.textContent = (cur !== '₴' && exR > 0 && abs >= 0.005) ? Math.round(abs * exR).toLocaleString('uk-UA') + ' ₴' : '';
