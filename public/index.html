@@ -14557,7 +14557,9 @@ function erApplyTotalView(c){
     if(oldTxt && oldTxt !== '—' && oldTxt !== newTxt) el.innerHTML = '<span class="erf-old">' + oldTxt + '</span><span>' + newTxt + '</span>';
     else el.textContent = newTxt;
   };
-  pair('erf-days', fmtSmart(earlyReturnPlannedDays), daysV ? fmtSmart(parseFloat(daysV) || 0) : '—');
+  // «Кількість» shows the ACTUAL days as soon as the return date is set (the billed days behind it still follow the chosen settlement)
+  const factDays = (document.getElementById('bm-end')?.value && document.getElementById('bm-end').value < earlyReturnPlannedEnd) ? Math.max(1, earlyUsedDays()) : earlyReturnPlannedDays;
+  pair('erf-days', fmtSmart(earlyReturnPlannedDays), fmtSmart(factDays));
   pair('erf-rate', fmtSmart(pRate) + ' ' + cur, rateV ? fmtSmart(rateV) + ' ' + cur : '—');
   const chipEl = document.getElementById('bm-svc-chip');
   const nt1 = document.getElementById('erf-t1'), nt2 = document.getElementById('erf-t2'), was = document.getElementById('erf-was');
@@ -14600,9 +14602,6 @@ function updateEarlyReturnUI(){
   { // the settlement part (cards, «Повернути клієнту», summary) appears only once the actual date (earlier than planned) AND time are entered
     const e0 = document.getElementById('bm-end')?.value, t0 = document.getElementById('bm-return-time')?.value;
     const ready = !!(e0 && earlyReturnPlannedEnd && e0 < earlyReturnPlannedEnd && t0);
-    if(ready && earlyRefund.type === 'none' && !erTypeTouched){ // date entered → «Без утримання» is pre-selected: the number of days follows the new date
-      earlyRefund.type = 'full'; erSyncBilled(); erSyncInputs(); updateVatPreview(); updateBmSectionButtons(); return;
-    }
     const stl = document.querySelector('#bm-early-return-section .er-settle');
     if(stl) stl.style.display = ready ? '' : 'none';
     document.getElementById('er-actual-time')?.classList.toggle('er-bad', !t0);
