@@ -14644,18 +14644,20 @@ function updateEarlyReturnUI(){
   const unusedDays = earlyUnusedDays();
   const unusedVal = earlyUnusedValue();
   const money = v => fmtSmart(v) + ' ' + cur;
-  let html = `Заплановано до <b>${fmt(earlyReturnPlannedEnd)}</b> · повернув <b>${end ? fmt(end) : '—'}</b> · невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}${unusedVal ? ' (' + money(unusedVal) + ')' : ''}</b>`;
-  if(earlyRefund.type === 'none') html += ` → залишається у нас <b>${money(unusedVal)}</b>`;
+  // row 1: the contract; row 2: what the chosen settlement does
+  const planTotal = Math.round(earlyReturnPlannedDays * earlyReturnPlannedRate * 100) / 100;
+  let html = `Заплановано до <b>${fmt(earlyReturnPlannedEnd)}</b>. Повернув <b>${end ? fmt(end) : '—'}</b>. Було: <b>${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(planTotal)}</b>`;
+  if(earlyRefund.type === 'none') html += `<br>Повернення не оформлено: невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}${unusedVal ? ' (' + money(unusedVal) + ')' : ''}</b> залишається у нас`;
+  else if(earlyRefund.type === 'full') html += `<br>Без утримання: невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}</b> → повернути клієнту <b>${money(unusedVal)}</b>`;
   else if(earlyRefund.type === 'recalc'){
     const rc = earlyRecalc();
-    html = `Заплановано до <b>${fmt(earlyReturnPlannedEnd)}</b> · повернув <b>${end ? fmt(end) : '—'}</b><br>Було: <b>${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(rc.fromTotal)}</b>`
-      + (earlyRefund.rate > 0
-        ? ` → перераховано: <b>${fmtSmart(rc.used)} ${erDaysWord(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b> → ` + (rc.refund >= 0 ? `повернути клієнту <b>${money(rc.refund)}</b>` : `клієнт доплачує <b>${money(-rc.refund)}</b>`)
-        : ` → вкажіть новий тариф за добу`);
+    html += earlyRefund.rate > 0
+      ? `<br>Фактично перераховано: <b>${fmtSmart(rc.used)} ${erDaysWord(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b> → ` + (rc.refund >= 0 ? `повернути клієнту <b>${money(rc.refund)}</b> (${money(rc.fromTotal)} - ${money(rc.newTotal)})` : `клієнт доплачує <b>${money(-rc.refund)}</b> (${money(rc.newTotal)} - ${money(rc.fromTotal)})`)
+      : `<br>Вкажіть новий тариф за добу`;
   }
-  else if(earlyRefund.type === 'partial' && earlyRefund.pct > 0) html += ` → утримання <b>${fmtSmart(earlyRefund.pct)}%</b> (${money(Math.max(0, unusedVal - earlyRefund.amount))}), повернути клієнту <b>${money(earlyRefund.amount)}</b>`;
-  else if(earlyRefund.type === 'partial') html += ` → повернуто <b>${money(earlyRefund.amount)}</b>, залишається у нас <b>${money(Math.max(0, unusedVal - earlyRefund.amount))}</b>`;
-  else html += ` → без утримання, оплата лише за <b>${document.getElementById('bm-days-override')?.value || 0}</b> ${erDaysWord(parseFloat(document.getElementById('bm-days-override')?.value) || 0)}`;
+  else if(earlyRefund.type === 'partial') html += earlyRefund.pct > 0
+    ? `<br>Утримання <b>${fmtSmart(earlyRefund.pct)}%</b> (${money(Math.max(0, unusedVal - earlyRefund.amount))}) → повернути клієнту <b>${money(earlyRefund.amount)}</b> (${money(unusedVal)} - ${money(Math.max(0, unusedVal - earlyRefund.amount))})`
+    : `<br>Вкажіть відсоток утримання`;
   { const bad = !end || end >= earlyReturnPlannedEnd || Date.now() < erTmpWarnUntil; // wrong actual date → just highlight the field
     document.getElementById('er-actual-date')?.classList.toggle('er-bad', bad); }
   { const st = erSvcTotals();
