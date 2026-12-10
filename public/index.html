@@ -1069,6 +1069,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .fin-rate2{flex:0.8;min-width:78px;max-width:96px;}
 .fin-vat{flex:0.6;min-width:56px;max-width:68px;}
 
+/* customer block: two cards «Клієнт» | «Контакти» (desktop); on phones the cards dissolve into the old flat layout */
+.bm-cl-cols{display:block}
+.bm-cl-card{display:contents}
+.bm-cl-cap{display:none}
+#bm-client-tier-icon{position:absolute;left:9px;bottom:8px;font-size:16px;line-height:18px;pointer-events:none;z-index:1}
+#bm-client-tier-icon:not(:empty) ~ #bm-name{padding-left:32px}
 /* PAY2: «Вартість» і «Депозит» двома картками (десктоп). На мобільному — стара розкладка. */
 .fin-lbl-full{display:none}
 .fin-legend-only{display:none!important}
@@ -1086,9 +1092,26 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep .fin-field > label{background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
   #bm-rate-comment-btn{pointer-events:auto}
   #bm-svc-chip-field{display:flex}
+  .bm-cl-cols{display:flex;gap:12px;align-items:stretch}
+  .bm-cl-card{display:block;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 12px;min-width:0}
+  .bm-cl-client{flex:1 1 0}
+  .bm-cl-contacts{flex:0 0 268px;width:268px}
+  .bm-cl-cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7c3aed;margin-bottom:10px}
+  #bm-block-1 .client-type-switcher{margin-bottom:12px!important;border-radius:8px;border-color:#d9dde5}
+  #bm-block-1 .ct-btn{padding:6px 10px}
+  #bm-block-1 .bm-cl-card .fg-pair:last-child{margin-bottom:0}
+  #bm-block-1 .fg-pair:not(:has(> .fg:not([style*="none"]))){display:none}
+  #bm-block-1 .bm-cl-card .fg-pair{margin-bottom:12px}
+  #bm-block-1 .phone-messenger-row{flex-wrap:wrap;row-gap:6px}
+  #bm-block-1 .phone-input{flex:1 1 0;min-width:0}
+  #bm-block-1 .messenger-icons{flex:1 1 100%;justify-content:space-between;gap:4px;margin-top:2px}
+  #bm-block-1 .msg-btn{position:relative;width:46px;height:34px;border-radius:8px;overflow:visible;margin-bottom:12px}
+  #bm-block-1 .msg-btn::after{content:attr(title);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:8.5px;line-height:10px;color:#64748b;white-space:nowrap;pointer-events:none}
+  #bm-block-1 .msg-popup{top:calc(100% + 4px)}
+  #bm-block-1 .bm-name-wrap:has(#bm-client-tier-icon:not(:empty)) > label{left:32px}
   /* customer block: floating legends on the field border, same as in the finance block */
   #bm-block-1 .fg-pair .fg.fin-label-style{position:relative;margin-top:7px}
-  #bm-block-1 .fg-pair .fg.fin-label-style > label,#bm-block-1 .bm-name-wrap > label{position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#f5f3ff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
+  #bm-block-1 .fg-pair .fg.fin-label-style > label,#bm-block-1 .bm-name-wrap > label{position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
   #bm-block-1 .fg-pair .fg.fin-label-style:has(#bm-phone) > label{top:-4px}
   .fin-row .fin-days{flex:0 0 60px!important;min-width:60px!important}
   #bm-days-override,.fin-days .er-fv{width:60px!important}
@@ -3177,6 +3200,9 @@ input.dm-pf-val.tel{font-size:14px;}
     <div id="bm-order-details" class="bm-order-details-wrap">
     <!-- Customer + Status/Manager combined -->
     <div class="msec msec-b1" id="bm-block-1">
+      <div class="bm-cl-cols">
+      <div class="bm-cl-card bm-cl-client">
+        <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Клієнт</div>
       <!-- Client type switcher -->
       <div class="client-type-switcher" id="client-type-switcher" style="margin-bottom:12px">
         <button type="button" class="ct-btn active" data-type="individual" onclick="setClientType('individual')">ФІЗ особа</button>
@@ -3196,11 +3222,11 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" id="bm-edrpou" placeholder="12345678" maxlength="10">
         </div>
       </div>
-      <div class="fg-pair" style="grid-template-columns:1.05fr 0.95fr">
+      <div class="fg-pair" style="grid-template-columns:1fr">
         <div class="fg fin-label-style" style="position:relative">
           <div style="display:flex;align-items:center;gap:4px">
-            <span id="bm-client-tier-icon" style="font-size:16px;flex-shrink:0"></span>
             <div class="bm-name-wrap" style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <span id="bm-client-tier-icon"></span>
             <label id="bm-name-label">ПІБ замовника</label>
             <input type="text" id="bm-name" placeholder="Прізвище Ім'я По батькові" autocomplete="off" style="flex:1;min-width:0"
               oninput="filterNameInput(this);onClientNameInput(this);document.getElementById('bm-client-id').value='';updateClientLinkButton();updateBmExtraContactsInfo(null);" onfocus="onClientNameInput(this)" onblur="setTimeout(closeClientSuggest,150)">
@@ -3211,6 +3237,11 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="hidden" id="bm-client-id" value="">
           <div id="client-suggest-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:3px;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:40;max-height:220px;overflow-y:auto"></div>
         </div>
+      </div>
+      </div>
+      <div class="bm-cl-card bm-cl-contacts">
+        <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Контакти</div>
+      <div class="fg-pair" style="grid-template-columns:1fr">
         <div class="fg fin-label-style">
           <label>Телефон</label>
             <div class="phone-messenger-row" style="position:relative">
@@ -3229,6 +3260,8 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
         </div>
+      </div>
+      </div>
       <input type="hidden" id="bm-client-type" value="individual">
     </div>
     <div class="msec msec-b2">
