@@ -4366,7 +4366,7 @@ function openTimeDropdown(selectEl){
   if(selectedRow) dd.scrollTop = selectedRow.offsetTop;
 }
 document.addEventListener('mousedown', e => {
-  if(_timeDropdownEl && !e.target.closest('#time-dropdown') && e.target.id!=='bm-pickup-time' && e.target.id!=='bm-return-time'){
+  if(_timeDropdownEl && !e.target.closest('#time-dropdown') && e.target!==_timeDropdownTarget){
     closeTimeDropdown();
   }
 });
