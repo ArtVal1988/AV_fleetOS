@@ -127,7 +127,7 @@ Notes:
   strikethrough (`.er-struck` on `#bm-return-row` → `.er-pv`; `.er-fin-struck` on `#bm-block-3` → `.er-fv`
   overlays for Кількість/Вартість/Послуги, struck Курс and Загалом (no fill);
   Депозит is never touched). The real inputs hold the ACTUAL values and drive every calculation. The block
-  itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → finance card styled exactly like the main one (no colour)
+  itself = indigo bar «ФАКТИЧНЕ дострокове повернення» (date/time/place, `er-actual-*`) → settlement cards + «Повернути клієнту» → finance card (below the settlement, styled exactly like the main one, no colour)
   `#er-fin` (read-only mirrors `#erf-days/-rate/-svc/-ex`, «Загалом (нова сума)» + struck «було …», cloned
   no payment-method field in the finance card) + a duplicate of Депозит (`#er-dep` input proxies `#bm-deposit`; mirrors
   refreshed by `erMirrorFin()`). If the block is collapsed the main form shows the real (new) values. The settlement part (cards, «Повернути клієнту», summary) is hidden until the actual date (< planned) AND time are entered.

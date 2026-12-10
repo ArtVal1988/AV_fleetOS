@@ -3791,29 +3791,6 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
         </div>
       </div>
-      <div class="er-fin" id="er-fin" style="margin-top:8px">
-        <div class="er-fin-cost">
-          <div class="erf-row">
-            <div class="erf-f" style="flex:0 0 auto;min-width:62px"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
-            <div class="erf-f" style="flex:1 1 90px;min-width:90px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
-            <div class="erf-f" style="flex:0 0 124px;min-width:124px"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
-            <div class="erf-f" style="flex:0 0 56px"><label>Курс</label><div class="erf-v" id="erf-ex">—</div></div>
-          </div>
-          <div class="erf-tot"><label>Загалом (нова сума)</label><span class="erf-was" id="erf-was"></span><span id="erf-t1">—</span><span class="erf-uah" id="erf-t2"></span></div>
-        </div>
-        <div class="er-fin-dep">
-          <div class="erf-f"><label>Депозит</label><div class="erf-dep"><input type="text" inputmode="numeric" id="er-dep" placeholder="0" oninput="erDepInput(this)"><span id="erf-dep-pills" style="display:flex;gap:1px"></span></div></div>
-          <div class="erf-f"><label>Форма оплати</label><div class="erf-pay dep" id="erf-dep-pay"></div></div>
-        </div>
-      </div>
-      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
-        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
-        <span class="extras-toggle-chevron">▾</span>
-      </button>
-      <div class="extras-panel" id="er-svc-panel" style="display:none">
-        <div id="er-svc-list"></div>
-        <div class="er-svc-sum" id="er-svc-sum"></div>
-      </div>
       <div class="er-settle">
       <div class="er-chips er-cards">
         <div class="er-card" id="er-chip-full" onclick="erCardClick(event,'full')">
@@ -3836,6 +3813,29 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
       </div>
       <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Повернути клієнту</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div>
+      </div>
+      <div class="er-fin" id="er-fin" style="margin-top:8px">
+        <div class="er-fin-cost">
+          <div class="erf-row">
+            <div class="erf-f" style="flex:0 0 auto;min-width:62px"><label>Кількість</label><div class="erf-v" id="erf-days">—</div></div>
+            <div class="erf-f" style="flex:1 1 90px;min-width:90px"><label>Вартість</label><div class="erf-v" id="erf-rate">—</div></div>
+            <div class="erf-f" style="flex:0 0 124px;min-width:124px"><label>Послуги</label><div class="erf-v" id="erf-svc">—</div></div>
+            <div class="erf-f" style="flex:0 0 56px"><label>Курс</label><div class="erf-v" id="erf-ex">—</div></div>
+          </div>
+          <div class="erf-tot"><label>Загалом (нова сума)</label><span class="erf-was" id="erf-was"></span><span id="erf-t1">—</span><span class="erf-uah" id="erf-t2"></span></div>
+        </div>
+        <div class="er-fin-dep">
+          <div class="erf-f"><label>Депозит</label><div class="erf-dep"><input type="text" inputmode="numeric" id="er-dep" placeholder="0" oninput="erDepInput(this)"><span id="erf-dep-pills" style="display:flex;gap:1px"></span></div></div>
+          <div class="erf-f"><label>Форма оплати</label><div class="erf-pay dep" id="erf-dep-pay"></div></div>
+        </div>
+      </div>
+      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
+        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
+        <span class="extras-toggle-chevron">▾</span>
+      </button>
+      <div class="extras-panel" id="er-svc-panel" style="display:none">
+        <div id="er-svc-list"></div>
+        <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
       <div class="er-info" id="bm-early-return-info" style="margin-top:10px"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
