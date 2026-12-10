@@ -512,7 +512,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
      position:absolute;left:0 is relative to the trigger button, which
      isn't necessarily near the viewport's own left edge — pin to the
      viewport itself instead, so it can never run off either edge. */
-  #bm-edit-history-panel,#bm-doc-history-panel{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);max-height:70vh!important;}
+  #bm-edit-history-panel{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:auto!important;top:50%!important;transform:translateY(-50%);max-height:70vh!important;}
   .fin-row{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:4px;}
   .ext-fin-row{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:4px;}
   .al-row{flex-direction:column!important;align-items:flex-start!important;}
@@ -1551,6 +1551,30 @@ select option{background:var(--surface2);}
 #al-panel-header>div:first-child{white-space:nowrap;}
 textarea{resize:vertical;min-height:56px;}
 .modal-footer{padding:0 26px 22px;display:flex;align-items:center;gap:8px;justify-content:space-between;position:sticky;bottom:0;background:#ffffff;padding-top:12px;box-shadow:0 -4px 12px rgba(0,0,0,.06);z-index:20;}
+/* booking modal footer: outlined buttons with line icons (same icon style as the sidebar) */
+#bm-footer .bmf-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;color:#475569;border:1px solid #d9dde5;border-radius:8px}
+#bm-footer .bmf-btn:hover{background:#f8fafc}
+#bm-footer .bmf-del{color:#dc2626;border-color:#fca5a5}
+#bm-footer .bmf-del:hover{background:#fef2f2}
+#bm-footer .bmf-btn .bmd-icon,#bm-footer .bmf-btn .bmh-icon{display:inline-flex!important;font-size:0!important;line-height:0}
+#bm-footer .bmf-ic{display:block;flex-shrink:0}
+.bm-docseg{display:flex;align-items:stretch;border:1px solid #bfdbfe;border-radius:8px;overflow:hidden;background:#eff6ff}
+.bm-docseg:not(:has(> .btn:not([style*="none"]))){display:none}
+.bm-docseg-sep{width:1px;background:#bfdbfe;flex:0 0 1px}
+.bm-docseg:not(:has(> .btn[style*="none"])) .bm-docseg-sep{display:block}
+.bm-docseg:has(> .btn[style*="none"]) .bm-docseg-sep{display:none}
+.bm-docseg .bmf-doc{display:inline-flex;align-items:center;gap:7px;background:none;border:none;border-radius:0;color:#1d4ed8}
+.bm-docseg .bmf-doc:hover{background:#dbeafe}
+#bm-footer .bmf-save{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+@media (min-width:641px){
+  #bm-footer .bmd-text,#bm-footer .bmh-text{display:inline!important}
+  #bm-footer .btn{height:36px;padding:0 14px;box-sizing:border-box}
+  .bm-docseg{height:36px;box-sizing:border-box}#bm-footer .bm-docseg .bmf-doc{height:34px}
+}
+.bmh-tabs{display:flex;gap:4px;background:#f3f4f6;border-radius:8px;padding:3px;margin-bottom:8px}
+.bmh-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:none;border-radius:6px;padding:6px 0;font-size:11px;font-family:inherit;color:#64748b;cursor:pointer}
+.bmh-tab.on{background:#fff;color:#1e293b;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bmh-cnt{background:#e0e7ff;color:#4338ca;border-radius:9px;padding:0 6px;font-size:10px;font-weight:700}
 /* Messenger icons */
 .phone-row{display:flex;gap:6px;align-items:center;}
 .phone-row input{flex:1;}
@@ -1692,9 +1716,9 @@ textarea{resize:vertical;min-height:56px;}
   #bm-footer > div:nth-child(2) > #bm-edit-history-btn{width:100%;}
   #bm-footer .bmd-text,#bm-footer .bmh-text{display:inline!important;}
   #bm-footer .bmd-icon,#bm-footer .bmh-icon{font-size:13px!important;}
-  #bm-footer > div[style*="background:#f7f8fb"]{flex:1 1 100%!important;justify-content:space-between;gap:2px;}
-  #bm-footer > div[style*="background:#f7f8fb"] > *{flex:1 1 0;min-width:0;}
-  #bm-footer > div[style*="background:#f7f8fb"] .btn{width:100%;padding:8px 2px!important;font-size:11px!important;white-space:nowrap;}
+  #bm-footer > .bm-docseg{flex:1 1 100%!important;justify-content:space-between;}
+  #bm-footer > .bm-docseg > .btn{flex:1 1 0;min-width:0;}
+  #bm-footer > .bm-docseg .btn{width:100%;padding:8px 2px!important;font-size:11px!important;white-space:nowrap;justify-content:center;}
   #bm-footer > .btn-primary{flex:1 1 100%!important;margin-left:0!important;order:99;padding:11px!important;}
 }
 
@@ -3887,26 +3911,22 @@ input.dm-pf-val.tel{font-size:14px;}
   </div>
   <div id="bm-closed-banner" style="display:none;background:#fef2f2;border-top:1px solid #fca5a5;padding:8px 20px;font-size:11px;color:#991b1b;text-align:center"></div>
   <div class="modal-footer" id="bm-footer">
-    <button class="btn" id="bm-delete-btn" onclick="deleteBookingFromModal()" style="color:#f06060;border-color:rgba(240,96,96,.3);display:none"><span class="bmd-icon">🗑</span><span class="bmd-text"> Видалити</span></button>
+    <button class="btn bmf-btn bmf-del" id="bm-delete-btn" onclick="deleteBookingFromModal()" title="Видалити замовлення" style="display:none"><span class="bmd-icon"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="bmd-text">Видалити</span></button>
     <div style="position:relative">
-      <button class="btn" id="bm-edit-history-btn" onclick="toggleBmEditHistory()" style="display:none;color:#6b7280;border-color:#e5e7eb"><span class="bmh-icon">🕐</span><span class="bmh-text"> Історія</span></button>
-      <div id="bm-edit-history-panel" style="display:none;position:absolute;bottom:calc(100% + 6px);left:0;width:380px;max-height:400px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.15);padding:10px;z-index:60"></div>
+      <button class="btn bmf-btn" id="bm-edit-history-btn" onclick="toggleBmEditHistory()" title="Історія змін і документів" style="display:none"><span class="bmh-icon"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="bmh-text">Історія</span></button>
+      <div id="bm-edit-history-panel" style="display:none;position:absolute;bottom:calc(100% + 6px);left:0;width:400px;max-height:420px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.15);padding:10px;z-index:60"></div>
     </div>
     <label id="bm-closed-label" style="display:none;align-items:center;gap:6px;padding:0 12px;cursor:pointer;font-size:11px;color:#166534;font-weight:600;white-space:nowrap">
       <input type="checkbox" id="bm-closed" onchange="onOrderClosedToggle()" style="width:15px;height:15px;cursor:pointer">
       ✅ Авто повернено. Замовлення закрито.
     </label>
-    <div style="display:flex;gap:2px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:3px">
-      <div style="position:relative">
-        <button class="btn" id="bm-doc-history-btn" onclick="toggleBmDocHistory()" style="display:none;color:#6b7280;border:none;background:none">📋 Документи</button>
-        <div id="bm-doc-history-panel" style="display:none;position:absolute;bottom:calc(100% + 6px);left:0;width:340px;max-height:320px;overflow-y:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.15);padding:10px;z-index:60"></div>
-      </div>
-      <button class="btn" id="bm-gen-contract-btn" onclick="generateDocument('contract')" style="display:none;color:#2563eb;border:none;background:none">📄 Договір</button>
-      <button class="btn" id="bm-gen-act-btn" onclick="generateDocument('act')" style="display:none;color:#2563eb;border:none;background:none">📄 Акт</button>
+    <div class="bm-docseg">
+      <button class="btn bmf-doc" id="bm-gen-contract-btn" onclick="generateDocument('contract')" style="display:none"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Договір</span></button>
+      <span class="bm-docseg-sep"></span>
+      <button class="btn bmf-doc" id="bm-gen-act-btn" onclick="generateDocument('act')" style="display:none"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>Акт</span></button>
     </div>
-    <button class="btn btn-primary" onclick="saveBooking()" style="margin-left:auto">Зберегти замовлення</button>
+    <button class="btn btn-primary bmf-save" onclick="saveBooking()" style="margin-left:auto"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>Зберегти замовлення</span></button>
   </div>
-</div>
 </div>
 
 <script>
@@ -6329,7 +6349,6 @@ function openBookingModal(vid=null,start=null,end=null){
   document.getElementById('bm-delete-btn').style.display='none';
   document.getElementById('bm-gen-contract-btn').style.display='none';
   document.getElementById('bm-gen-act-btn').style.display='none';
-  document.getElementById('bm-doc-history-btn').style.display='none';
   document.getElementById('bm-edit-history-btn').style.display='none';
   document.getElementById('bm-vehicle').innerHTML=(vid?'':'<option value="" selected disabled>Авто</option>')+ALL_VEHICLES.map(v=>`<option value="${v.id}"${v.id===vid?'selected':''}>${v.plate} · ${stripYear(v.name)}</option>`).join('');
   updatePartnerPercentVisibility();
@@ -6439,8 +6458,6 @@ function editBooking(bid){
   document.getElementById('bm-delete-btn').style.display='';
   document.getElementById('bm-gen-contract-btn').style.display='';
   document.getElementById('bm-gen-act-btn').style.display='';
-  document.getElementById('bm-doc-history-btn').style.display='';
-  document.getElementById('bm-doc-history-panel').style.display='none'; // reset from any previous booking's open panel
   document.getElementById('bm-edit-history-btn').style.display='';
   document.getElementById('bm-edit-history-panel').style.display='none';
   document.getElementById('bm-vehicle').innerHTML=ALL_VEHICLES.map(v=>`<option value="${v.id}"${v.id===b.vehicleId?'selected':''}>${v.plate} · ${stripYear(v.name)}</option>`).join('');
@@ -6999,36 +7016,7 @@ function deleteBooking(bid){
   bookings=bookings.filter(b=>b.id!==bid);
   closePanel(); render();
 }
-async function toggleBmDocHistory(){
-  const panel = document.getElementById('bm-doc-history-panel');
-  if(!panel) return;
-  const isOpen = panel.style.display !== 'none';
-  if(isOpen){ panel.style.display = 'none'; return; }
-  panel.innerHTML = '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Завантаження…</div>';
-  panel.style.display = 'block';
-  if(!editBid) return;
-  const docs = await apiFetch('GET', '/generate-document/archive/list?bookingId='+editBid);
-  renderBmDocHistory(Array.isArray(docs) ? docs : []);
-}
-function renderBmDocHistory(docs){
-  const panel = document.getElementById('bm-doc-history-panel');
-  if(!panel) return;
-  if(!docs.length){
-    panel.innerHTML = '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Ще немає згенерованих документів для цього замовлення.</div>';
-    return;
-  }
-  panel.innerHTML = docs.map(d => {
-    const dt = parseUtcTimestamp(d.created_at);
-    const dateStr = dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
-    const typeLabel = d.doc_type === 'contract' ? 'Договір' : (d.period_label || 'Акт');
-    const color = d.doc_type === 'contract' ? '#1d4ed8' : '#7c3aed';
-    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #f0f2f5">
-      <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:${color}15;color:${color};flex-shrink:0;white-space:nowrap">${d.doc_type === 'contract' ? '📄' : '📄'} ${typeLabel}</span>
-      <div style="flex:1;min-width:0;font-size:10.5px;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${dateStr}${d.generated_by?' · '+d.generated_by:''}</div>
-      <button onclick="downloadArchivedDoc(${d.id})" style="font-size:10px;padding:4px 9px;border-radius:5px;cursor:pointer;border:1px solid ${color}40;background:#fff;color:${color};font-family:inherit;font-weight:600;flex-shrink:0">⬇</button>
-    </div>`;
-  }).join('');
-}
+let bmHist = {entries:[], docs:[], tab:'changes'};
 async function toggleBmEditHistory(){
   const panel = document.getElementById('bm-edit-history-panel');
   if(!panel) return;
@@ -7037,8 +7025,40 @@ async function toggleBmEditHistory(){
   panel.innerHTML = '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Завантаження…</div>';
   panel.style.display = 'block';
   if(!editBid) return;
-  const entries = await apiFetch('GET', '/bookings/'+editBid+'/history');
-  renderBmEditHistory(Array.isArray(entries) ? entries : []);
+  const [entries, docs] = await Promise.all([
+    apiFetch('GET', '/bookings/'+editBid+'/history').catch(() => []),
+    apiFetch('GET', '/generate-document/archive/list?bookingId='+editBid).catch(() => [])
+  ]);
+  bmHist = {entries: Array.isArray(entries) ? entries : [], docs: Array.isArray(docs) ? docs : [], tab: bmHist.tab || 'changes'};
+  renderBmHistoryPanel();
+}
+function bmHistSetTab(t){ bmHist.tab = t; renderBmHistoryPanel(); }
+function renderBmHistoryPanel(){
+  const panel = document.getElementById('bm-edit-history-panel');
+  if(!panel) return;
+  const tab = (id, label, n) => `<button type="button" class="bmh-tab${bmHist.tab === id ? ' on' : ''}" onclick="bmHistSetTab('${id}')">${label} <span class="bmh-cnt">${n}</span></button>`;
+  panel.innerHTML = `<div class="bmh-tabs">${tab('changes','Зміни',bmHist.entries.length)}${tab('docs','Документи',bmHist.docs.length)}</div><div id="bm-hist-body"></div>`;
+  const body = document.getElementById('bm-hist-body');
+  body.innerHTML = bmHist.tab === 'docs' ? bmDocHistoryHtml(bmHist.docs) : bmEditHistoryHtml(bmHist.entries);
+}
+function bmDocHistoryHtml(docs){
+  if(!docs.length) return '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Ще немає згенерованих документів для цього замовлення.</div>';
+  const ico = (paths, c, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">${paths}</svg>`;
+  const fileBase = '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
+  const dlIco = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>';
+  return docs.map(d => {
+    const dt = parseUtcTimestamp(d.created_at);
+    const dateStr = dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+    const isC = d.doc_type === 'contract';
+    const typeLabel = isC ? 'Договір' : (d.period_label || 'Акт');
+    const color = isC ? '#1d4ed8' : '#7c3aed';
+    const icon = ico(fileBase + (isC ? '<path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>' : '<path d="m9 15 2 2 4-4"/>'), color, 12);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #f0f2f5">
+      <span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:${color}15;color:${color};flex-shrink:0;white-space:nowrap">${icon} ${typeLabel}</span>
+      <div style="flex:1;min-width:0;font-size:10.5px;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${dateStr}${d.generated_by?' · '+d.generated_by:''}</div>
+      <button type="button" title="Завантажити" onclick="downloadArchivedDoc(${d.id})" style="width:28px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;border:1px solid ${color}40;background:#fff;flex-shrink:0;padding:0">${ico(dlIco, color, 14)}</button>
+    </div>`;
+  }).join('');
 }
 const EDIT_HISTORY_FIELD_LABELS = {
   status:'Статус', rate:'Ставка', currency:'Валюта', exchangeRate:'Курс', start:'Дата початку', end:'Дата завершення',
@@ -7108,15 +7128,12 @@ function diffHistoryField(key, bv, av, labelOverride){
   if(bFmt === aFmt) return []; // same displayed value (e.g. null vs undefined both showing '—') — not a real visible change
   return [{label, before:bFmt, after:aFmt}];
 }
-function renderBmEditHistory(entries){
-  const panel = document.getElementById('bm-edit-history-panel');
-  if(!panel) return;
+function bmEditHistoryHtml(entries){
   if(!entries.length){
-    panel.innerHTML = '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Історія змін ще порожня.</div>';
-    return;
+    return '<div style="font-size:11px;color:#9ca3af;padding:10px;text-align:center">Історія змін ще порожня.</div>';
   }
   const actionMeta = { create:{label:'Створено', color:'#166534'}, update:{label:'Змінено', color:'#1d4ed8'}, delete:{label:'Видалено', color:'#dc2626'} };
-  panel.innerHTML = entries.map(e => {
+  return entries.map(e => {
     const dt = parseUtcTimestamp(e.created_at);
     const dateStr = dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
     const meta = actionMeta[e.action] || {label:e.action, color:'#6b7280'};
@@ -7145,8 +7162,8 @@ function renderBmEditHistory(entries){
 async function generateDocument(type){
   if(!editBid){ alert('Спочатку збережіть замовлення'); return; }
   const btn = document.getElementById(type==='contract' ? 'bm-gen-contract-btn' : 'bm-gen-act-btn');
-  const origText = btn.textContent;
-  btn.textContent = '⏳ Формую...';
+  const origHtml = btn.innerHTML;
+  btn.innerHTML = '⏳ Формую...';
   btn.disabled = true;
   try{
     const res = await fetch(API_BASE + '/generate-document/' + editBid + '/' + type, { headers: apiHeaders() });
@@ -7170,7 +7187,7 @@ async function generateDocument(type){
   } catch(e){
     alert('Не вдалося сформувати документ. Спробуйте ще раз.');
   } finally {
-    btn.textContent = origText;
+    btn.innerHTML = origHtml;
     btn.disabled = false;
   }
 }
@@ -13312,17 +13329,13 @@ function updateBookingDetailsVisibility(){
   if(hide){
     const contractBtn = document.getElementById('bm-gen-contract-btn');
     const actBtn = document.getElementById('bm-gen-act-btn');
-    const docHistBtn = document.getElementById('bm-doc-history-btn');
     if(contractBtn) contractBtn.style.display = 'none';
     if(actBtn) actBtn.style.display = 'none';
-    if(docHistBtn) docHistBtn.style.display = 'none';
   } else if(editBid){
     const contractBtn = document.getElementById('bm-gen-contract-btn');
     const actBtn = document.getElementById('bm-gen-act-btn');
-    const docHistBtn = document.getElementById('bm-doc-history-btn');
     if(contractBtn) contractBtn.style.display = '';
     if(actBtn) actBtn.style.display = '';
-    if(docHistBtn) docHistBtn.style.display = '';
   }
 }
 // Client type can always be changed now - this used to lock a saved
