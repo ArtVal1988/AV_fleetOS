@@ -1491,6 +1491,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .msec-er #er-svc-toggle{margin-top:8px}
 .msec-er #er-svc-panel{background:#fff;border-color:#c7d2fe;padding:6px 10px}
 .er-svc-count{background:#4f46e5;color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:600}
+.er-svc-ret{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#15803d;background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:2px 8px;text-transform:none}
+.extras-toggle.open .er-svc-ret{display:none!important}
 .er-svc-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eef2ff;font-size:12px;color:#1f2937;flex-wrap:wrap}
 .er-svc-row:first-child{border-top:none}
 .er-svc-name{flex:1;min-width:140px}.er-svc-name small{display:block;font-size:10px;color:#94a3b8}
@@ -3831,6 +3833,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
         <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
+        <span id="er-svc-ret" class="er-svc-ret" style="display:none"></span>
         <span class="extras-toggle-chevron">▾</span>
       </button>
       <div class="extras-panel" id="er-svc-panel" style="display:none">
@@ -14527,6 +14530,18 @@ function erRenderServices(){
     if(wasHidden && Object.keys(earlySvc).length && panel.style.display === 'none') erToggleSvc();
   }
   const t = erSvcTotals();
+  { // collapsed panel: say what is going back to the client
+    const ret = document.getElementById('er-svc-ret');
+    if(ret){
+      const sel = items.filter(it => earlySvc[it.key] && (earlySvc[it.key].mode === 'refund' || (earlySvc[it.key].mode === 'custom' && earlySvc[it.key].amount > 0)));
+      if(sel.length){
+        const tt = erSvcTotals();
+        ret.style.display = '';
+        ret.textContent = '↩ До повернення ' + fmtSmart(tt.refunded) + ' ' + tt.cur + ': ' + sel.map(it => it.name).join(', ');
+        ret.title = ret.textContent;
+      } else { ret.style.display = 'none'; ret.textContent = ''; }
+    }
+  }
   sumEl.innerHTML = `Залишається: <b>${fmtSmart(t.kept)} ${t.cur}</b> &nbsp;·&nbsp; повертається клієнту: <b style="color:#16a34a">${fmtSmart(t.refunded)} ${t.cur}</b>`;
 }
 // «Загалом» keeps the ORIGINAL contract total (red, struck through) while the actual return differs;
