@@ -1079,7 +1079,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .fin-lbl-full{display:inline}.fin-lbl-short{display:none}
   .pay2{display:flex;gap:10px;align-items:stretch}
   .pay2-cost{flex:1;min-width:0;background:#fff;border:1px solid #c7d9f5;border-radius:8px;padding:14px 10px 10px}
-  .pay2-dep{flex:0 0 168px;width:168px;background:#fffdf3;border:1px solid #f0e2a0;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px}
+  .pay2-dep{flex:0 0 140px;width:140px;background:#fffdf3;border:1px solid #f0e2a0;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px}
   .pay2 .fin-row{margin:0 0 8px;padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0;flex-wrap:wrap;overflow:visible!important}
   .pay2 .fin-field{position:relative}
   .pay2 .fin-field > label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;width:auto!important;text-align:left!important;pointer-events:none}
@@ -1096,7 +1096,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-svc-chip-field .svc-chip{margin-top:auto}
   #bm-rate-wrap .er-fv{flex:1 1 auto!important;width:auto!important;min-width:0}
   #bm-vartist-field{flex:1 1 130px!important;min-width:130px!important}
-  #bm-vartist-field .dep-inline-wrap{width:100%}
+  #bm-vartist-field .dep-inline-wrap{width:85%}
   #bm-rate{flex:1 1 auto!important;width:auto!important;min-width:0}
   #bm-vartist-field{order:3}
   #bm-svc-chip-field{order:4}
@@ -14590,7 +14590,7 @@ function erApplyTotalView(c){
   const exF = c.anchorNonUah ? c.fmtF(c.extrasTotal) : (c.exRate > 0 && exUahCol > 0 ? '≈ ' + fmtSmart(exUahCol / c.exRate) + ' $' : '—');
   const exU = exUahCol > 0 ? (c.isCompany ? fmtSmart(exUahCol) : Math.round(exUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
   const fsv = document.getElementById('er-fv-svc');
-  const origSvcTxt = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + (exF !== '—' ? exF : exU) : '—';
+  const origSvcTxt = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + ((!c.anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU)) : '—';
   if(fsv) fsv.textContent = origSvcTxt;
   pair('erf-svc', origSvcTxt, chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—');
   erMirrorFin();
@@ -14873,7 +14873,7 @@ function updateVatPreview(){
     document.getElementById('dp-extras').textContent = extrasForeignColumn !== null ? fmtF(extrasForeignColumn) : (exRate>0 && extrasUahColumn>0 ? '≈ '+fmtSmart(extrasUahColumn/exRate)+' $' : '—');
     document.getElementById('dp-extras-uah').textContent = extrasUahColumn > 0 ? (isCompany?fmtSmart(extrasUahColumn):Math.round(extrasUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
     const exF = document.getElementById('dp-extras').textContent, exU = document.getElementById('dp-extras-uah').textContent;
-    setSvcChip('+' + (exF !== '—' ? exF : exU), 'Додаткові послуги: ' + [exF, exU].filter(x => x !== '—').join(' · '));
+    setSvcChip('+' + ((!anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU)), 'Додаткові послуги: ' + [exF, exU].filter(x => x !== '—').join(' · '));
   }
 
   const grandTotalUahColumn = (!anchorNonUah ? (gross+extrasOrigNative) : (needsConv ? (gross+extrasOrigNative) * exRate : 0)) + extrasUahNative;
