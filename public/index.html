@@ -1086,6 +1086,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep .fin-field > label{background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
   #bm-rate-comment-btn{pointer-events:auto}
   #bm-svc-chip-field{display:flex}
+  /* customer block: floating legends on the field border, same as in the finance block */
+  #bm-block-1 .fg-pair .fg.fin-label-style{position:relative;margin-top:7px}
+  #bm-block-1 .fg-pair .fg.fin-label-style > label{position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#f5f3ff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
+  #bm-block-1 .fg-pair .fg.fin-label-style:has(#bm-phone) > label{top:-4px}
   .fin-row .fin-days{flex:0 0 60px!important;min-width:60px!important}
   #bm-days-override,.fin-days .er-fv{width:60px!important}
   #bm-days-override,#bm-exchange-rate{border-radius:6px!important;border:1px solid #a0b4dd!important}
