@@ -1111,8 +1111,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-1 .bm-cl-client .fg-pair:has(#bm-company-row){order:3}
   #bm-block-1 .bm-name-wrap > label,#bm-block-1 .fg:has(#bm-phone) > label{display:none}
   #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:32px;box-sizing:border-box}
+  #bm-block-1 #bm-name{flex:none!important;width:100%;font-weight:600;color:#1d4ed8}
+  #bm-block-1 #bm-name::placeholder{font-weight:400;color:#9ca3af}
   #bm-block-1 #bm-goto-client-btn,#bm-block-1 #bm-add-client-btn,#bm-block-1 #bm-extra-contacts-btn{width:32px!important;height:32px!important;box-sizing:border-box}
-  #bm-block-1 #bm-client-tier-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fef3c7;border:1px solid #fcd34d;box-sizing:border-box;flex-shrink:0;font-size:16px}
+  #bm-block-1 #bm-client-tier-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fef3c7;border:1px solid #fcd34d;box-sizing:border-box;flex-shrink:0;font-size:15px;line-height:1;padding:0}
+  #bm-block-1 #bm-client-tier-icon > *{display:block;line-height:1;margin:0}
   #bm-block-1 #bm-client-tier-icon:empty{display:none}
   #bm-block-1 .phone-messenger-row{flex-wrap:wrap;row-gap:8px}
   #bm-block-1 .phone-input{flex:1 1 0;min-width:0}
