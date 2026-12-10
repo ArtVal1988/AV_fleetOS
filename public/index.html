@@ -1073,8 +1073,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .bm-cl-cols{display:block}
 .bm-cl-card{display:contents}
 .bm-cl-cap{display:none}
-#bm-client-tier-icon{position:absolute;left:9px;bottom:8px;font-size:16px;line-height:18px;pointer-events:none;z-index:1}
-#bm-client-tier-icon:not(:empty) ~ #bm-name{padding-left:32px}
+.ct-btn .ct-ic{display:none}
+@media (min-width:641px) and (min-height:501px){.ct-btn .ct-ic{display:inline-flex}}
 /* PAY2: «Вартість» і «Депозит» двома картками (десктоп). На мобільному — стара розкладка. */
 .fin-lbl-full{display:none}
 .fin-legend-only{display:none!important}
@@ -1092,26 +1092,37 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep .fin-field > label{background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
   #bm-rate-comment-btn{pointer-events:auto}
   #bm-svc-chip-field{display:flex}
+  #bm-block-1{padding-top:20px}
   .bm-cl-cols{display:flex;gap:12px;align-items:stretch}
-  .bm-cl-card{display:block;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 12px;min-width:0}
+  .bm-cl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:16px 12px 12px;min-width:0}
   .bm-cl-client{flex:1 1 0}
   .bm-cl-contacts{flex:0 0 218px;width:218px}
-  .bm-cl-cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7c3aed;margin-bottom:10px}
-  #bm-block-1 .client-type-switcher{margin-bottom:12px!important;border-radius:8px;border-color:#d9dde5}
-  #bm-block-1 .ct-btn{padding:6px 10px}
+  /* «Клієнт» / «Контакти»: legends sit on the card's top border, like «Загалом» in the finance block */
+  .bm-cl-cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7c3aed;position:absolute;top:-8px;left:12px;background:linear-gradient(to bottom,#f5f3ff 8px,#fff 8px);padding:0 5px;line-height:14px}
+  /* rows line up across both cards: type chips ↔ phone, name ↔ messengers (all 32px, 8px apart) */
+  #bm-block-1 .client-type-switcher{display:flex!important;gap:8px;border:none;border-radius:0;overflow:visible;margin:0 0 8px!important}
+  #bm-block-1 .ct-btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 10px;margin:0;border:1px solid #d9dde5;border-radius:8px;background:#fff;color:#64748b;font-family:inherit;font-size:12px;letter-spacing:0;white-space:nowrap}
+  #bm-block-1 .ct-btn:hover{background:#f8fafc;color:#1d4ed8}
+  #bm-block-1 .ct-btn.active{background:#eff6ff;border-color:#2563eb;color:#1d4ed8;font-weight:600}
+  #bm-block-1 .ct-btn .bmf-ic{display:block}
+  #bm-block-1 .bm-cl-card .fg-pair{margin-bottom:8px}
   #bm-block-1 .bm-cl-card .fg-pair:last-child{margin-bottom:0}
   #bm-block-1 .fg-pair:not(:has(> .fg:not([style*="none"]))){display:none}
-  #bm-block-1 .bm-cl-card .fg-pair{margin-bottom:12px}
-  #bm-block-1 .phone-messenger-row{flex-wrap:wrap;row-gap:6px}
+  #bm-block-1 .bm-cl-client .fg-pair:has(#bm-company-row){order:3}
+  #bm-block-1 .bm-name-wrap > label,#bm-block-1 .fg:has(#bm-phone) > label{display:none}
+  #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:32px;box-sizing:border-box}
+  #bm-block-1 #bm-goto-client-btn,#bm-block-1 #bm-add-client-btn,#bm-block-1 #bm-extra-contacts-btn{width:32px!important;height:32px!important;box-sizing:border-box}
+  #bm-block-1 #bm-client-tier-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fef3c7;border:1px solid #fcd34d;box-sizing:border-box;flex-shrink:0;font-size:16px}
+  #bm-block-1 #bm-client-tier-icon:empty{display:none}
+  #bm-block-1 .phone-messenger-row{flex-wrap:wrap;row-gap:8px}
   #bm-block-1 .phone-input{flex:1 1 0;min-width:0}
   #bm-block-1 .messenger-icons{flex:1 1 100%;justify-content:space-between;gap:4px}
   #bm-block-1 .msg-btn{width:32px;height:32px;border-radius:8px}
   #bm-block-1 .msg-popup{top:calc(100% + 4px)}
-  #bm-block-1 .bm-name-wrap:has(#bm-client-tier-icon:not(:empty)) > label{left:32px}
-  /* customer block: floating legends on the field border, same as in the finance block */
-  #bm-block-1 .fg-pair .fg.fin-label-style{position:relative;margin-top:7px}
-  #bm-block-1 .fg-pair .fg.fin-label-style > label,#bm-block-1 .bm-name-wrap > label{position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
-  #bm-block-1 .fg-pair .fg.fin-label-style:has(#bm-phone) > label{top:-4px}
+  /* company / ЄДРПОУ keep floating legends on the field border */
+  #bm-block-1 .bm-cl-client .fg-pair .fg.fin-label-style{position:relative;margin-top:7px}
+  #bm-block-1 .bm-cl-client .fg-pair .fg.fin-label-style:has(#bm-name){margin-top:0}
+  #bm-block-1 .bm-cl-client .fg-pair .fg.fin-label-style > label{position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
   .fin-row .fin-days{flex:0 0 60px!important;min-width:60px!important}
   #bm-days-override,.fin-days .er-fv{width:60px!important}
   #bm-days-override,#bm-exchange-rate{border-radius:6px!important;border:1px solid #a0b4dd!important}
@@ -3204,9 +3215,9 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Клієнт</div>
       <!-- Client type switcher -->
       <div class="client-type-switcher" id="client-type-switcher" style="margin-bottom:12px">
-        <button type="button" class="ct-btn active" data-type="individual" onclick="setClientType('individual')">ФІЗ особа</button>
-        <button type="button" class="ct-btn" data-type="fop_no_vat" onclick="setClientType('fop_no_vat')">ЮР без ПДВ</button>
-        <button type="button" class="ct-btn" data-type="fop" onclick="setClientType('fop')">ЮР з ПДВ</button>
+        <button type="button" class="ct-btn active" data-type="individual" onclick="setClientType('individual')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Фізична особа</span></button>
+        <button type="button" class="ct-btn" data-type="fop_no_vat" onclick="setClientType('fop_no_vat')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span>ЮР без ПДВ</span></button>
+        <button type="button" class="ct-btn" data-type="fop" onclick="setClientType('fop')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span>ЮР з ПДВ</span></button>
       </div>
 
       <div class="fg-pair" style="grid-template-columns:1.6fr 1fr">
@@ -3224,8 +3235,8 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="fg-pair" style="grid-template-columns:1fr">
         <div class="fg fin-label-style" style="position:relative">
           <div style="display:flex;align-items:center;gap:4px">
+            <span id="bm-client-tier-icon" style="font-size:16px;flex-shrink:0"></span>
             <div class="bm-name-wrap" style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-            <span id="bm-client-tier-icon"></span>
             <label id="bm-name-label">ПІБ замовника</label>
             <input type="text" id="bm-name" placeholder="Прізвище Ім'я По батькові" autocomplete="off" style="flex:1;min-width:0"
               oninput="filterNameInput(this);onClientNameInput(this);document.getElementById('bm-client-id').value='';updateClientLinkButton();updateBmExtraContactsInfo(null);" onfocus="onClientNameInput(this)" onblur="setTimeout(closeClientSuggest,150)">
