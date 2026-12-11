@@ -1104,12 +1104,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-normal-dates-wrap:has(#bm-return-row) .lr-label{position:static;display:block;margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:12px;background:none;padding:0}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label{color:#15803d}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#b91c1c}
-  #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:12px;width:12px;top:42px;bottom:22px;pointer-events:none}
+  #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:12px;width:12px;top:42px;height:70px;pointer-events:none}
   .bm-period-tl .tl-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #16a34a;box-sizing:border-box;flex-shrink:0}
   .bm-period-tl .tl-dot.tl-r{border-color:#dc2626}
   .bm-period-tl .tl-line{flex:1;width:2px;background:#93c5fd;margin:3px 0;position:relative}
   .bm-period-tl .tl-badge{position:absolute;top:50%;left:10px;transform:translateY(-50%);background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:700;font-size:11px;border-radius:12px;padding:2px 8px;white-space:nowrap;line-height:14px}
   .bm-period-tl .tl-badge:empty{display:none}
+  /* «Додаткові послуги» live inside the «Період оренди» card: the button hangs on the card's bottom border and opens the block under the period */
+  #bm-normal-dates-wrap:has(#bm-return-row){padding-bottom:20px;margin-bottom:20px}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-block-extras{margin:0;padding:0;border:none}
+  #bm-normal-dates-wrap:has(#bm-return-row) #extras-panel{margin:12px 0 0 -72px;padding:10px 0 0;background:none;border:none;border-top:1px dashed #bcd3f5;border-radius:0}
+  #bm-normal-dates-wrap:has(#bm-return-row) #extras-chips-row{margin:10px 0 0 -72px}
+  #bm-normal-dates-wrap:has(#bm-return-row) #extras-toggle-btn{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);width:auto;height:26px;padding:0 14px;gap:6px;border-radius:14px;background:#fff;border:1px solid #93c5fd;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;color:#1d4ed8;white-space:nowrap;z-index:2}
+  #bm-normal-dates-wrap:has(#bm-return-row) #extras-toggle-btn:hover,#bm-normal-dates-wrap:has(#bm-return-row) #extras-toggle-btn.open{background:#dbeafe}
+  #bm-normal-dates-wrap:has(#bm-return-row) #extras-toggle-btn .extras-toggle-chevron{margin-left:2px}
   #bm-block-1{padding-top:20px}
   .bm-cl-cols{display:flex;gap:12px;align-items:stretch}
   .bm-cl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:16px 12px 12px;min-width:0}
@@ -3336,8 +3344,6 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
       </div>
       <div id="bm-return-anchor-normal"></div>
-      <div class="bm-period-tl" id="bm-period-tl" aria-hidden="true"><span class="tl-dot tl-g"></span><span class="tl-line"><span class="tl-badge" id="bm-period-badge"></span></span><span class="tl-dot tl-r"></span></div>
-      </div><!-- /bm-normal-dates-wrap -->
     <div class="msec-inner-sep" id="bm-block-extras">
       <!-- EXTRAS TOGGLE -->
       <button type="button" class="extras-toggle" id="extras-toggle-btn" onclick="toggleExtrasPanel()">
@@ -3415,6 +3421,8 @@ input.dm-pf-val.tel{font-size:14px;}
       <!-- EXTRAS SUMMARY CHIPS — shown below the selection panel, always visible regardless of open/collapsed -->
       <div class="extras-chips-row" id="extras-chips-row" style="display:none"></div>
     </div>
+      <div class="bm-period-tl" id="bm-period-tl" aria-hidden="true"><span class="tl-dot tl-g"></span><span class="tl-line"><span class="tl-badge" id="bm-period-badge"></span></span><span class="tl-dot tl-r"></span></div>
+      </div><!-- /bm-normal-dates-wrap -->
     <div class="msec-inner-sep" id="bm-block-3">
       <!-- Row 1: ставка + валюта + курс + ПДВ% + депозит — all in one row -->
       <div class="pay2" id="bm-pay2">
