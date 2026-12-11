@@ -1342,6 +1342,7 @@ input[type=number]{-moz-appearance:textfield;}
 .modal{background:#ffffff;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,.2);border-radius:12px;width:720px;max-width:100%;max-height:92vh;overflow-y:auto;overflow-x:hidden;transform:translateY(20px);transition:transform .2s;-webkit-overflow-scrolling:touch;}
 .modal-overlay.open .modal{transform:translateY(0);}
 @media (min-width:641px) and (min-height:501px){#booking-modal .modal{width:760px}}
+@media (min-width:641px) and (min-height:501px){#booking-modal .modal-head{cursor:grab}#booking-modal .modal-head button,#booking-modal .modal-head select{cursor:pointer}}
 .modal-head{padding:20px 26px 14px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:sticky;top:0;background:#ffffff;z-index:5;min-width:0;}
 .modal-head>*{min-width:0;}
 .modal-head>:first-child{justify-self:start;}
@@ -6675,8 +6676,45 @@ function editBooking(bid){
   applyAccountantBookingFormRestrictions();
   document.getElementById('booking-modal').classList.add('open');
 }
+/* ── Booking window: drag it by the header (desktop). Double-click the header to put it back. ── */
+let bmDrag = null, bmDragX = 0, bmDragY = 0;
+function bmResetDrag(){
+  bmDragX = 0; bmDragY = 0;
+  const m = document.querySelector('#booking-modal .modal');
+  if(m) m.style.translate = '';
+}
+document.addEventListener('mousedown', e => {
+  if(e.button !== 0 || isMobileViewport()) return;
+  const head = e.target.closest('#booking-modal .modal-head');
+  if(!head || e.target.closest('button, select, input, textarea, a, label')) return;
+  const m = document.querySelector('#booking-modal .modal');
+  const r = m.getBoundingClientRect();
+  bmDrag = {sx: e.clientX, sy: e.clientY, ox: bmDragX, oy: bmDragY, l0: r.left - bmDragX, t0: r.top - bmDragY, w: r.width};
+  document.body.style.userSelect = 'none';
+  e.preventDefault();
+});
+document.addEventListener('mousemove', e => {
+  if(!bmDrag) return;
+  const m = document.querySelector('#booking-modal .modal');
+  if(!m) return;
+  let x = bmDrag.ox + e.clientX - bmDrag.sx, y = bmDrag.oy + e.clientY - bmDrag.sy;
+  // keep the header reachable: at least 120px of the window stays inside the screen horizontally, the header row stays below the top edge
+  x = Math.max(-(bmDrag.l0 + bmDrag.w - 120), Math.min(window.innerWidth - bmDrag.l0 - 120, x));
+  y = Math.max(-bmDrag.t0, Math.min(window.innerHeight - bmDrag.t0 - 60, y));
+  bmDragX = x; bmDragY = y;
+  m.style.translate = x + 'px ' + y + 'px';
+});
+document.addEventListener('mouseup', () => {
+  if(!bmDrag) return;
+  bmDrag = null;
+  document.body.style.userSelect = '';
+});
+document.addEventListener('dblclick', e => {
+  if(e.target.closest('#booking-modal .modal-head') && !e.target.closest('button, select, input, textarea, a, label')) bmResetDrag();
+});
 function closeBookingModal(){
   document.getElementById('booking-modal').classList.remove('open');
+  bmResetDrag();
   editBid=null;
   clearAllFieldHighlights();
   // applyOrderLockState() sets inline opacity/pointer-events overrides on
