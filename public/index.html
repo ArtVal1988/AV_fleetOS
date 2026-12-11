@@ -1237,6 +1237,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .lr-inputs{display:flex;flex:1;gap:6px;align-items:center;min-width:0;width:100%;}
 .lr-date{flex:0 0 118px;min-width:0;}
 .lr-date-display{display:none;}
+/* desktop: our own calendar is used — remove the browser's native date-picker button so two calendars never open at once */
+@media(min-width:641px){input[type="date"].custom-dp-trigger::-webkit-calendar-picker-indicator{display:none!important;-webkit-appearance:none;pointer-events:none}}
 .lr-time{flex:0 0 70px;min-width:0;}
 .lr-loc{flex:1;min-width:0;}
 .lr-date,.lr-date-display,.lr-time,.lr-loc{height:30px!important;box-sizing:border-box;}
@@ -4636,6 +4638,13 @@ document.addEventListener('mousedown', e => {
   if(isMobileViewport() || t.readOnly || t.disabled) return;
   e.preventDefault();
   if(document.activeElement !== t) t.focus();
+}, true);
+// …and block the click itself too (some Chrome versions open the native popup on click/mouseup, not on mousedown)
+document.addEventListener('click', e => {
+  const t = e.target;
+  if(!t || t.tagName !== 'INPUT' || t.type !== 'date' || !t.classList.contains('custom-dp-trigger')) return;
+  if(isMobileViewport() || t.readOnly || t.disabled) return;
+  e.preventDefault();
 }, true);
 function syncOtherDpTriggersReadonlyForViewport(root){
   const mobile = isMobileViewport();
