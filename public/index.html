@@ -4629,6 +4629,14 @@ function syncDateFieldsReadonlyForViewport(){
 }
 window.addEventListener('resize', syncDateFieldsReadonlyForViewport);
 syncDateFieldsReadonlyForViewport();
+// desktop: our own calendar opens on mousedown — stop the browser's native date popup from opening on top of it (two calendars at once)
+document.addEventListener('mousedown', e => {
+  const t = e.target;
+  if(!t || t.tagName !== 'INPUT' || t.type !== 'date' || !t.classList.contains('custom-dp-trigger')) return;
+  if(isMobileViewport() || t.readOnly || t.disabled) return;
+  e.preventDefault();
+  if(document.activeElement !== t) t.focus();
+}, true);
 function syncOtherDpTriggersReadonlyForViewport(root){
   const mobile = isMobileViewport();
   (root || document).querySelectorAll('input[type="date"].custom-dp-trigger').forEach(el => {
