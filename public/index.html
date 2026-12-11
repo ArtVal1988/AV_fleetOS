@@ -1075,6 +1075,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .bm-cl-cap{display:none}
 .ct-btn .ct-ic{display:none}
 @media (min-width:641px) and (min-height:501px){.ct-btn .ct-ic{display:inline-flex}}
+.bm-period-tl{display:none}
 /* PAY2: «Вартість» і «Депозит» двома картками (десктоп). На мобільному — стара розкладка. */
 .fin-lbl-full{display:none}
 .fin-legend-only{display:none!important}
@@ -1095,6 +1096,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   /* pickup / return: legend sits on the row's top border, like the finance block */
   #bm-pickup-row:not(.ext-styled),#bm-return-row:not(.ext-styled){padding:13px 14px 10px;margin-bottom:12px}
   #bm-pickup-row:not(.ext-styled) > .lr-label,#bm-return-row:not(.ext-styled) > .lr-label{top:-6px;left:12px;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#eff6ff;padding:0 4px;line-height:11px}
+  /* «Період оренди»: one card with a vertical timeline (only while the return row sits in the normal place, i.e. no extensions) */
+  #bm-normal-dates-wrap:has(#bm-return-row){position:relative;background:#eff6ff;border:1px solid #cfe0f7;border-radius:8px;padding:16px 12px 12px 84px;margin-top:6px}
+  #bm-normal-dates-wrap:has(#bm-return-row)::before{content:"Період оренди";position:absolute;top:-7px;left:12px;background:#eff6ff;padding:0 5px;font-size:9px;line-height:12px;color:#6b7280}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-row,#bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{display:block;background:none;border:none;border-radius:0;padding:0;margin:0}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{margin-top:10px!important}
+  #bm-normal-dates-wrap:has(#bm-return-row) .lr-label{position:static;display:block;margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:12px;background:none;padding:0}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label{color:#15803d}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#b91c1c}
+  #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:12px;width:12px;top:42px;bottom:22px;pointer-events:none}
+  .bm-period-tl .tl-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #16a34a;box-sizing:border-box;flex-shrink:0}
+  .bm-period-tl .tl-dot.tl-r{border-color:#dc2626}
+  .bm-period-tl .tl-line{flex:1;width:2px;background:#93c5fd;margin:3px 0;position:relative}
+  .bm-period-tl .tl-badge{position:absolute;top:50%;left:10px;transform:translateY(-50%);background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:700;font-size:11px;border-radius:12px;padding:2px 8px;white-space:nowrap;line-height:14px}
+  .bm-period-tl .tl-badge:empty{display:none}
   #bm-block-1{padding-top:20px}
   .bm-cl-cols{display:flex;gap:12px;align-items:stretch}
   .bm-cl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:16px 12px 12px;min-width:0}
@@ -3320,6 +3335,7 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
       </div>
       <div id="bm-return-anchor-normal"></div>
+      <div class="bm-period-tl" id="bm-period-tl" aria-hidden="true"><span class="tl-dot tl-g"></span><span class="tl-line"><span class="tl-badge" id="bm-period-badge"></span></span><span class="tl-dot tl-r"></span></div>
       </div><!-- /bm-normal-dates-wrap -->
     <div class="msec-inner-sep" id="bm-block-extras">
       <!-- EXTRAS TOGGLE -->
@@ -14868,6 +14884,7 @@ function updateVatPreview(){
   const autoDays = countBillableDays(startVal, document.getElementById('bm-pickup-time')?.value, endVal, document.getElementById('bm-return-time')?.value);
   if(daysInput && !daysOverrideTouched) daysInput.value = autoDays;
   const days = daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays;
+  { const bd = document.getElementById('bm-period-badge'); if(bd) bd.textContent = days > 0 ? fmtSmart(days) + ' ' + pluralDoba(days) : ''; }
 
   const gross = Math.round(rate * days * 100) / 100; // already VAT-inclusive for isVat types
   const vatTotal = isVat ? Math.round((gross - gross / (1 + vatPct/100)) * 100) / 100 : 0; // VAT portion within gross — informational only, NOT added again below
