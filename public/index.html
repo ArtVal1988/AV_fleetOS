@@ -974,6 +974,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .extras-toggle:hover{background:#e0f0ff;}
 .extras-toggle-chevron{margin-left:auto;font-size:10px;transition:transform .2s;}
 .extras-toggle.open .extras-toggle-chevron{transform:rotate(180deg);}
+#extras-active-sum{font-size:11px;font-weight:700;color:#1d4ed8;margin-left:2px;white-space:nowrap}
 #extras-active-count{background:#2563eb;color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:600;}
 #notes-active-count{background:#2563eb;color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:600;}
 .extras-panel{margin-top:8px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:6px;padding:10px 12px;}
@@ -3370,7 +3371,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <button type="button" class="extras-toggle" id="extras-toggle-btn" onclick="toggleExtrasPanel()">
         <span id="extras-toggle-icon">⊕</span>
         <span>Додаткові послуги / обладнання</span>
-        <span id="extras-active-count" style="display:none"></span>
+        <span id="extras-active-count" style="display:none"></span><span id="extras-active-sum" style="display:none"></span>
         <span class="extras-toggle-chevron" id="extras-chevron">▾</span>
       </button>
 
@@ -14860,6 +14861,7 @@ function setSvcChip(text, title){
   el.classList.toggle('empty', !text);
   el.title = title || 'Додаткові послуги';
   const tb=document.getElementById('extras-sum-badge'); if(tb) tb.textContent = text || '';
+  const ts=document.getElementById('extras-active-sum'); if(ts){ ts.textContent = text ? '(' + text.replace(/^\+/, '') + ')' : ''; ts.style.display = text ? 'inline' : 'none'; }
 }
 function updateVatPreview(){
   try{ updateEarlyReturnUI(); }catch(e){ console.error(e); }
