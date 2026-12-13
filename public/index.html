@@ -1136,8 +1136,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-early-return-section .er-actual .svc-tg.pop{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg .svc-u{font-size:10px}
   #bm-early-return-section .er-actual .svc-tg .svc-u{font-size:10px}
-  #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
-  #bm-early-return-section .er-actual .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:has(.svc-pop){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
+  #bm-early-return-section .er-actual .svc-strip:has(.svc-pop){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
   .svc-pop-h{font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px}
   .svc-pop-r{display:flex;align-items:center;gap:8px}
   .svc-pop-t{flex:1;min-width:0;margin:0;white-space:nowrap}
@@ -15626,6 +15626,7 @@ document.addEventListener('mousedown', e => {
   if(!svcPop) return;
   if(e.target.closest && e.target.closest('.svc-pop, .svc-tg, .svc-plus')) return;
   svcSetPop(null); renderSvcStrips(true);
+  document.querySelectorAll('.svc-strip').forEach(el => { el.innerHTML = ''; }); // safety: no popover frame may stay behind
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && svcPop){ e.stopImmediatePropagation(); e.preventDefault(); svcSetPop(null); renderSvcStrips(true); } }, true); // first Esc closes only the popover, not the whole booking
 // the vertical line of the period card follows the two rows (they grow when service pills appear)
