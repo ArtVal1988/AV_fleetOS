@@ -1099,13 +1099,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-pickup-row:not(.ext-styled),#bm-return-row:not(.ext-styled){padding:13px 14px 10px;margin-bottom:12px}
   #bm-pickup-row:not(.ext-styled) > .lr-label,#bm-return-row:not(.ext-styled) > .lr-label{top:-6px;left:12px;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#eff6ff;padding:0 4px;line-height:11px}
   /* «Період оренди»: one card with a vertical timeline (only while the return row sits in the normal place, i.e. no extensions) */
-  #bm-normal-dates-wrap:has(#bm-return-row){position:relative;background:#eff6ff;border:1px solid #cfe0f7;border-radius:8px;padding:16px 12px 12px 56px;margin-top:6px}
+  #bm-normal-dates-wrap:has(#bm-return-row){position:relative;background:#eff6ff;border:1px solid #cfe0f7;border-radius:8px;padding:16px 12px 12px 34px;margin-top:6px}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-row,#bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{display:block;background:none;border:none;border-radius:0;padding:0;margin:0}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{margin-top:10px!important}
   #bm-normal-dates-wrap:has(#bm-return-row) .lr-label{position:static;display:block;margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:12px;background:none;padding:0}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label{color:#15803d}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#b91c1c}
-  #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:14px;width:12px;top:42px;height:70px;pointer-events:none}
+  #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:5px;width:12px;top:42px;height:70px;pointer-events:none}
   .bm-period-tl .tl-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #16a34a;box-sizing:border-box;flex-shrink:0}
   .bm-period-tl .tl-dot.tl-r{border-color:#dc2626}
   .bm-period-tl .tl-line{flex:1;width:2px;background:#93c5fd;margin:3px 0;position:relative}
@@ -1308,6 +1308,8 @@ input[type=time]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
 @media (min-width:641px){
   #bm-pickup-date,#bm-return-date{display:none!important;}
   .lr-date-display{display:block!important;}
+  .lr-date{flex:0 0 85px!important;padding-left:6px!important;padding-right:4px!important;font-size:12px}
+  .lr-time{flex:0 0 52px!important;padding-left:6px!important;padding-right:4px!important;-webkit-appearance:none;appearance:none;background-image:none!important;text-align:center;text-align-last:center}
   .client-row-icon{background:none!important;border-radius:0!important;width:auto!important;height:auto!important;}
   .ext-history-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   #dash-stale-km-section{display:block!important;}
