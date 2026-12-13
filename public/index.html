@@ -1129,10 +1129,15 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .svc-pop-r{display:flex;align-items:center;gap:8px}
   .svc-pop input{height:28px;border:1px solid #bfdbfe;border-radius:6px;background:#fff;padding:0 8px;font-size:12px;box-sizing:border-box;outline:none;color:#111}
   .svc-pop input:focus{border-color:#2563eb}
-  .svc-pop .svc-price{width:84px;text-align:right;font-family:var(--font-mono)}
-  .svc-pop .svc-nm{margin-bottom:8px;width:100%}
+  .svc-pop .svc-price{width:64px;flex:0 0 64px;text-align:right;font-family:var(--font-mono)}
+  .svc-pop .svc-nm{flex:1;min-width:0}
+  .svc-free{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:#334155;cursor:pointer;user-select:none}
+  .svc-free input{width:15px;height:15px;margin:0;padding:0;accent-color:#2563eb}
+  .svc-pop-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .svc-ok{border:none;background:#2563eb;color:#fff;border-radius:6px;height:28px;padding:0 18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .svc-ok:hover{background:#1d4ed8}
   .svc-pop .extras-cur-toggle{margin:0}
-  .svc-rm{margin-left:auto;border:1px solid #fecaca;background:#fff;color:#dc2626;border-radius:6px;height:28px;padding:0 10px;font-family:inherit;font-size:11px;cursor:pointer}
+  .svc-rm{border:1px solid #fecaca;background:#fff;color:#dc2626;border-radius:6px;height:28px;padding:0 10px;font-family:inherit;font-size:11px;cursor:pointer}
   .svc-rm:hover{background:#fef2f2}
   .svc-opt{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 10px;border:none;background:none;border-radius:6px;font-family:inherit;font-size:12px;color:#334155;cursor:pointer;text-align:left}
   .svc-opt:hover{background:#eff6ff;color:#1d4ed8}
@@ -7185,7 +7190,7 @@ function saveBooking(){
     fines: currentFines,
     repairPause: currentRepairPause,
     extras:readExtrasFromForm(),
-    equipment:customEquipment.filter(item => item.name?.trim() || item.price > 0).map(({id, ...rest}) => rest),
+    equipment:customEquipment.filter(item => item.name?.trim() || item.price > 0).map(({id, ...rest}) => (rest.free ? {...rest, price:0} : rest)),
     messengers:readMessengersFromForm(),
     notes:(()=>{
       if(_noteEdit){ const ta=document.getElementById('note-edit-ta'); if(ta && ta.value.trim()) saveNoteEdit('bm-notes-log', _noteEdit.index); } // an unsaved inline edit is not lost
@@ -15135,6 +15140,7 @@ const EXTRAS_CONFIG = [
 ];
 let extrasActive = {};
 let extrasCurMode = {};
+let extrasFree = {}; // services given for free («Без оплати»): key -> true
 let customEquipment = [];
 let equipIdSeq = 1;
 
@@ -15212,6 +15218,30 @@ function svcRemove(){
   else if(p.kind === 'eq') removeEquipmentRow(p.ref);
   renderSvcStrips(true);
 }
+// «Додати»: the item is already in the order (changes apply live) — this just closes the window; an empty equipment row is dropped
+function svcDone(){
+  if(!svcPop) return;
+  const p = svcPop; svcPop = null;
+  if(p.kind === 'eq'){
+    const it = customEquipment.find(x => x.id === p.ref);
+    if(it && !it.name?.trim() && !(it.price > 0) && !it.free){ removeEquipmentRow(p.ref); return; }
+  }
+  renderSvcStrips(true);
+}
+function svcSetFree(checked){
+  if(!svcPop) return;
+  if(svcPop.kind === 'key'){
+    const k = svcPop.ref;
+    if(checked){ extrasFree[k] = true; const h = document.getElementById('ex-price-' + k); if(h) h.value = ''; } else delete extrasFree[k];
+    updateExtrasTotal();
+  } else if(svcPop.kind === 'eq'){
+    const it = customEquipment.find(x => x.id === svcPop.ref); if(!it) return;
+    if(checked){ it.free = true; it.price = 0; } else delete it.free;
+    renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
+  }
+  renderSvcStrips(true);
+  if(!checked) svcFocusPop();
+}
 function svcPillPrice(key, el){
   let n = parseInt(el.value.replace(/[^\d]/g,'')) || 0; if(n > 9999) n = 9999;
   el.value = n ? n.toLocaleString('uk-UA') : '';
@@ -15239,6 +15269,8 @@ function renderSvcStrips(force){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const curTog = (mode, fnOrig, fnUah, symOrig) => `<span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="${fnOrig}">${symOrig}</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="${fnUah}">₴</button></span>`;
+  const freeBox = on => `<label class="svc-free"><input type="checkbox"${on ? ' checked' : ''} onchange="svcSetFree(this.checked)"> Без оплати</label>`;
+  const popBtns = `<div class="svc-pop-f"><button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button><button type="button" class="svc-ok" onclick="svcDone()">Додати</button></div>`;
   ['pickup','return'].forEach(leg => {
     const toks = document.getElementById('svc-toks-' + leg), plus = document.getElementById('svc-plus-' + leg), host = document.getElementById('svc-strip-' + leg);
     if(!toks || !plus || !host) return;
@@ -15247,12 +15279,12 @@ function renderSvcStrips(force){
     SVC_TOK_ORDER[leg].forEach(k => {
       const on = !!extrasActive[k], [ic, nm] = SVC_OPT_LABEL[k];
       const price = document.getElementById('ex-price-' + k)?.value || '0';
-      const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur);
-      t += `<button type="button" class="svc-tg${on?' on':''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?': '+esc(price)+' '+u:''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?`<span>${esc(price)}</span><span class="svc-u">${u}</span>`:''}</button>`;
+      const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
+      t += `<button type="button" class="svc-tg${on?' on':''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
     });
     customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
       const u = item.cur === 'uah' ? '₴' : esc(cur);
-      t += `<button type="button" class="svc-tg on${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.price || 0} ${u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}<span>${item.price || 0}</span><span class="svc-u">${u}</span></button>`;
+      t += `<button type="button" class="svc-tg on${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
     });
     toks.innerHTML = t;
     const menuOpen = !!svcPop && svcPop.leg === leg && svcPop.kind === 'menu';
@@ -15265,11 +15297,11 @@ function renderSvcStrips(force){
         EQUIP_PRESETS.forEach((p, i) => { h += `<button type="button" class="svc-opt" onclick="svcAddPreset('${leg}',${i})">${esc(p.icon)} ${esc(p.label)}</button>`; });
         h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
       } else if(svcPop.kind === 'key'){
-        const k = svcPop.ref, [ic, nm] = SVC_OPT_LABEL[k], mode = extrasCurMode[k] || 'orig';
-        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div><div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}<button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button></div></div>`;
+        const k = svcPop.ref, [ic, nm] = SVC_OPT_LABEL[k], mode = extrasCurMode[k] || 'orig', fr = !!extrasFree[k];
+        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div>${fr ? '' : `<div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="Сума" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}</div>`}${freeBox(fr)}${popBtns}</div>`;
       } else if(svcPop.kind === 'eq'){
         const item = customEquipment.find(x => x.id === svcPop.ref);
-        if(item) h = `<div class="svc-pop"><input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}<button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button></div></div>`;
+        if(item) h = `<div class="svc-pop"><div class="svc-pop-r"><input class="svc-nm" type="text" placeholder="Назва" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)">${item.free ? '' : `<input class="svc-price" type="text" inputmode="numeric" placeholder="Сума" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}`}</div>${freeBox(!!item.free)}${popBtns}</div>`;
       }
     }
     host.innerHTML = h;
@@ -15386,6 +15418,7 @@ const BM_DEFAULT_ADDRESS = 'Офіс, вул. Антоновича, 112';
 function setExtraActive(key, active){
   if(extrasActive[key] === active) return;
   extrasActive[key] = active;
+  if(!active) delete extrasFree[key];
   const radio = document.getElementById('ex-radio-' + key);
   const wrap  = document.getElementById('ex-price-wrap-' + key);
   const item  = document.querySelector(`.extra-item[data-key="${key}"]`);
@@ -15550,9 +15583,10 @@ function readExtrasFromForm(){
       active: true,
       label: e.label,
       icon: e.icon,
-      price: parseThousands(document.getElementById('ex-price-' + e.key)?.value),
+      price: extrasFree[e.key] ? 0 : parseThousands(document.getElementById('ex-price-' + e.key)?.value),
       qty: e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1,
       cur: extrasCurMode[e.key] || 'orig',
+      ...(extrasFree[e.key] ? {free:true} : {}),
     };
   });
   return extras;
@@ -15561,11 +15595,13 @@ function readExtrasFromForm(){
 function loadExtrasToForm(extras){
   extrasActive = {};
   extrasCurMode = {};
+  extrasFree = {};
   EXTRAS_CONFIG.forEach(e => {
     const saved = extras?.[e.key];
     setExtraCurSilent(e.key, saved?.cur || 'orig');
     if(saved?.active){
       extrasActive[e.key] = true;
+      if(saved.free) extrasFree[e.key] = true;
       const radio = document.getElementById('ex-radio-' + e.key);
       const wrap  = document.getElementById('ex-price-wrap-' + e.key);
       const item  = document.querySelector(`.extra-item[data-key="${e.key}"]`);
