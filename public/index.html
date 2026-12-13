@@ -1122,6 +1122,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg{display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:30px;height:30px;padding:0;border-radius:7px;border:1px solid #cfe0f7;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.75;white-space:nowrap}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg:hover{opacity:1;border-color:#93c5fd}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{padding:0 8px;background:#dbeafe;border-color:#2563eb;font-size:12px;font-weight:600;opacity:1}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on.uah{background:#dcfce7;border-color:#16a34a;color:#166534}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.pop{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg .svc-u{font-size:10px}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
@@ -1131,9 +1132,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .svc-pop input:focus{border-color:#2563eb}
   .svc-pop .svc-price{width:64px;flex:0 0 64px;text-align:right;font-family:var(--font-mono)}
   .svc-pop .svc-nm{flex:1;min-width:0}
-  .svc-free{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:#334155;cursor:pointer;user-select:none}
+  .svc-free{display:flex;align-items:center;gap:7px;margin:0 auto 0 0;white-space:nowrap;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:#334155;cursor:pointer;user-select:none}
   .svc-free input{width:15px;height:15px;margin:0;padding:0;accent-color:#2563eb}
-  .svc-pop-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .svc-pop-f{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .svc-pop .svc-price{color:#1d4ed8;font-weight:700}
+  .svc-pop .svc-price::placeholder{font-weight:400;color:#9ca3af}
+  .svc-pop .svc-price.uah{color:#166534}
   .svc-ok{border:none;background:#2563eb;color:#fff;border-radius:6px;height:28px;padding:0 18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
   .svc-ok:hover{background:#1d4ed8}
   .svc-pop .extras-cur-toggle{margin:0}
@@ -15269,8 +15273,7 @@ function renderSvcStrips(force){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const curTog = (mode, fnOrig, fnUah, symOrig) => `<span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="${fnOrig}">${symOrig}</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="${fnUah}">₴</button></span>`;
-  const freeBox = on => `<label class="svc-free"><input type="checkbox"${on ? ' checked' : ''} onchange="svcSetFree(this.checked)"> Без оплати</label>`;
-  const popBtns = `<div class="svc-pop-f"><button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button><button type="button" class="svc-ok" onclick="svcDone()">Додати</button></div>`;
+  const popFoot = on => `<div class="svc-pop-f"><label class="svc-free"><input type="checkbox"${on ? ' checked' : ''} onchange="svcSetFree(this.checked)"> Без оплати</label><button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button><button type="button" class="svc-ok" onclick="svcDone()">Додати</button></div>`;
   ['pickup','return'].forEach(leg => {
     const toks = document.getElementById('svc-toks-' + leg), plus = document.getElementById('svc-plus-' + leg), host = document.getElementById('svc-strip-' + leg);
     if(!toks || !plus || !host) return;
@@ -15280,11 +15283,11 @@ function renderSvcStrips(force){
       const on = !!extrasActive[k], [ic, nm] = SVC_OPT_LABEL[k];
       const price = document.getElementById('ex-price-' + k)?.value || '0';
       const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
-      t += `<button type="button" class="svc-tg${on?' on':''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
+      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
     });
     customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
       const u = item.cur === 'uah' ? '₴' : esc(cur);
-      t += `<button type="button" class="svc-tg on${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
+      t += `<button type="button" class="svc-tg on${item.cur === 'uah' ? ' uah' : ''}${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
     });
     toks.innerHTML = t;
     const menuOpen = !!svcPop && svcPop.leg === leg && svcPop.kind === 'menu';
@@ -15298,10 +15301,10 @@ function renderSvcStrips(force){
         h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
       } else if(svcPop.kind === 'key'){
         const k = svcPop.ref, [ic, nm] = SVC_OPT_LABEL[k], mode = extrasCurMode[k] || 'orig', fr = !!extrasFree[k];
-        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div>${fr ? '' : `<div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="Сума" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}</div>`}${freeBox(fr)}${popBtns}</div>`;
+        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div>${fr ? '' : `<div class="svc-pop-r"><input class="svc-price${mode === 'uah' ? ' uah' : ''}" type="text" inputmode="numeric" placeholder="Сума" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}</div>`}${popFoot(fr)}</div>`;
       } else if(svcPop.kind === 'eq'){
         const item = customEquipment.find(x => x.id === svcPop.ref);
-        if(item) h = `<div class="svc-pop"><div class="svc-pop-r"><input class="svc-nm" type="text" placeholder="Назва" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)">${item.free ? '' : `<input class="svc-price" type="text" inputmode="numeric" placeholder="Сума" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}`}</div>${freeBox(!!item.free)}${popBtns}</div>`;
+        if(item) h = `<div class="svc-pop"><div class="svc-pop-r"><input class="svc-nm" type="text" placeholder="Назва" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)">${item.free ? '' : `<input class="svc-price${item.cur === 'uah' ? ' uah' : ''}" type="text" inputmode="numeric" placeholder="Сума" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}`}</div>${popFoot(!!item.free)}</div>`;
       }
     }
     host.innerHTML = h;
