@@ -15202,23 +15202,30 @@ function deleteEquipPreset(i){
 }
 const SVC_LEG_KEYS = {pickup:['pickup_offhours','pickup_address'], return:['return_offhours','return_address']};
 const SVC_OPT_LABEL = {pickup_offhours:['🌙','Неробоча година'], pickup_address:['📍','За адресою'], return_offhours:['🌙','Неробоча година'], return_address:['📍','За адресою']};
+const SVC_ADDR_KEYS = ['pickup_address','pickup_offhours','return_address','return_offhours'];
 let svcPop = null; // the open popover: {leg, kind:'menu'|'key'|'eq', ref}
+// «За адресою» / «Неробоча година» count as active only with a price or «Без оплати»
+function svcEff(k){ return !!extrasActive[k] && (!!extrasFree[k] || parseThousands(document.getElementById('ex-price-' + k)?.value) > 0); }
+function svcSetPop(np){
+  const old = svcPop; svcPop = np;
+  if(old && old.kind === 'key' && !(np && np.kind === 'key' && np.ref === old.ref) && extrasActive[old.ref] && !svcEff(old.ref)) setExtraActive(old.ref, false); // nothing entered → not active
+}
 const SVC_TOK_ORDER = {pickup:['pickup_address','pickup_offhours'], return:['return_address','return_offhours']};
 function svcFocusPop(sel){ setTimeout(() => document.querySelector('.svc-pop ' + (sel || '.svc-price'))?.focus(), 0); }
 function svcTogglePlus(leg){
-  svcPop = (svcPop && svcPop.kind === 'menu' && svcPop.leg === leg) ? null : {leg, kind:'menu'};
+  svcSetPop((svcPop && svcPop.kind === 'menu' && svcPop.leg === leg) ? null : {leg, kind:'menu'});
   renderSvcStrips(true);
 }
 function svcTokClick(leg, kind, ref){
   if(kind === 'key' && !extrasActive[ref]) setExtraActive(ref, true); // an empty icon turns the service on and asks for the price
   const same = svcPop && svcPop.kind === kind && svcPop.ref === ref && svcPop.leg === leg;
-  svcPop = same ? null : {leg, kind, ref};
+  svcSetPop(same ? null : {leg, kind, ref});
   renderSvcStrips(true);
   if(!same) svcFocusPop();
 }
 function svcRemove(){
   if(!svcPop) return;
-  const p = svcPop; svcPop = null;
+  const p = svcPop; svcSetPop(null);
   if(p.kind === 'key') setExtraActive(p.ref, false);
   else if(p.kind === 'eq') removeEquipmentRow(p.ref);
   renderSvcStrips(true);
@@ -15226,7 +15233,7 @@ function svcRemove(){
 // «Додати»: the item is already in the order (changes apply live) — this just closes the window; an empty equipment row is dropped
 function svcDone(){
   if(!svcPop) return;
-  const p = svcPop; svcPop = null;
+  const p = svcPop; svcSetPop(null);
   if(p.kind === 'eq'){
     const it = customEquipment.find(x => x.id === p.ref);
     if(it && !it.name?.trim() && !(it.price > 0) && !it.free){ removeEquipmentRow(p.ref); return; }
@@ -15261,7 +15268,7 @@ function svcAddEquipItem(leg, name, icon){
   const id = equipIdSeq++;
   const item = {id, name, price:0, cur:'orig', leg}; if(icon) item.icon = icon;
   customEquipment.push(item);
-  svcPop = {leg, kind:'eq', ref:id};
+  svcSetPop({leg, kind:'eq', ref:id});
   renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
   renderSvcStrips(true);
   svcFocusPop(name ? '.svc-price' : '.svc-nm');
@@ -15281,7 +15288,7 @@ function renderSvcStrips(force){
     const isPop = (kind, ref) => !!svcPop && svcPop.leg === leg && svcPop.kind === kind && svcPop.ref === ref;
     let t = '';
     SVC_TOK_ORDER[leg].forEach(k => {
-      const on = !!extrasActive[k], [ic, nm] = SVC_OPT_LABEL[k];
+      const on = svcEff(k), [ic, nm] = SVC_OPT_LABEL[k];
       const price = document.getElementById('ex-price-' + k)?.value || '0';
       const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
       t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
@@ -15315,9 +15322,9 @@ function renderSvcStrips(force){
 document.addEventListener('mousedown', e => {
   if(!svcPop) return;
   if(e.target.closest && e.target.closest('.svc-pop, .svc-tg, .svc-plus')) return;
-  svcPop = null; renderSvcStrips(true);
+  svcSetPop(null); renderSvcStrips(true);
 });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && svcPop){ e.stopImmediatePropagation(); e.preventDefault(); svcPop = null; renderSvcStrips(true); } }, true); // first Esc closes only the popover, not the whole booking
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && svcPop){ e.stopImmediatePropagation(); e.preventDefault(); svcSetPop(null); renderSvcStrips(true); } }, true); // first Esc closes only the popover, not the whole booking
 // the vertical line of the period card follows the two rows (they grow when service pills appear)
 function positionPeriodTl(){
   const wrap = document.getElementById('bm-normal-dates-wrap'), tl = document.getElementById('bm-period-tl');
@@ -15583,6 +15590,7 @@ function readExtrasFromForm(){
   const extras = {};
   EXTRAS_CONFIG.forEach(e => {
     if(!extrasActive[e.key]) return;
+    if(SVC_ADDR_KEYS.includes(e.key) && !svcEff(e.key)) return; // address / off-hours without a price or «Без оплати» are not saved as active
     extras[e.key] = {
       active: true,
       label: e.label,
@@ -15603,7 +15611,7 @@ function loadExtrasToForm(extras){
   EXTRAS_CONFIG.forEach(e => {
     const saved = extras?.[e.key];
     setExtraCurSilent(e.key, saved?.cur || 'orig');
-    if(saved?.active){
+    if(saved?.active && !(SVC_ADDR_KEYS.includes(e.key) && !saved.free && !(Number(saved.price) > 0))){
       extrasActive[e.key] = true;
       if(saved.free) extrasFree[e.key] = true;
       const radio = document.getElementById('ex-radio-' + e.key);
