@@ -1277,6 +1277,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2 #dp-total-row{display:flex!important;align-items:center;justify-content:flex-end;height:var(--tot-h-fix,38px)!important;min-height:38px;padding:0 12px!important;gap:10px!important;box-sizing:border-box}
   .pay2 #dp-total-row .dp-total-lcell{margin-right:auto}
   .pay2 #dp-total,.pay2 #dp-total-uah{font-size:16px!important}
+  .pay2 #dp-total-row[data-main="uah"] #dp-total,.pay2 #dp-total-row[data-main="foreign"] #dp-total-uah{font-size:12px!important}
   .debt-chip:not([hidden]){display:inline-block}
   .debt-chip{font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap}
   .debt-chip.due{color:#b91c1c;background:#fee2e2}
@@ -3671,7 +3672,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <label id="bm-partial-toggle-row" class="pp-switch" title="Часткова оплата">
               <input type="checkbox" id="bm-partial-active" onchange="togglePartialPayment()">
               <span class="pp-track"><span class="pp-knob"></span></span>
-              <span class="pp-text"><span class="pp-long">Часткова</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
+              <span class="pp-text"><span class="pp-long">Частково</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
             </label>
           </span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
@@ -10998,6 +10999,8 @@ window.addEventListener('resize', placePayColumn);
 // «Частково»: blue fill = paid share, paid amount on the right, red «Борг …» chip in «Загалом»; fully paid → green «Оплачено ✓»
 function updatePartialUI(){
   const sw = document.getElementById('bm-partial-toggle-row'), cb = document.getElementById('bm-partial-active');
+  const totRow = document.getElementById('dp-total-row');
+  if(totRow) totRow.dataset.main = document.getElementById('bm-currency')?.value === '₴' ? 'uah' : 'foreign';
   if(!sw || !cb) return;
   const chip = document.getElementById('bm-debt-chip'), amt = document.getElementById('bm-pp-amt');
   const cur = document.getElementById('bm-currency')?.value || '$';
