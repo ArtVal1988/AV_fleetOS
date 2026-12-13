@@ -1191,7 +1191,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-1 .bm-cl-card .fg-pair:last-child{margin-bottom:0}
   #bm-block-1 .fg-pair:not(:has(> .fg:not([style*="none"]))){display:none}
   #bm-block-1 .bm-cl-client .fg-pair:has(#bm-company-row){order:3}
-  #bm-block-1 .bm-name-wrap > label,#bm-block-1 .fg:has(#bm-phone) > label{display:none}
+  #bm-block-1 .fg:has(#bm-phone) > label{display:none}
+  /* ПІБ: legend on the border; for a known client it becomes «значок + тип» in the tier colour and the field border follows */
+  #bm-block-1 .bm-name-wrap > label{display:block;position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none;white-space:nowrap}
+  #bm-block-1 .bm-name-wrap.has-tier > label{display:none}
+  #bm-block-1 .bm-name-wrap.has-tier #bm-name-tier{display:block;position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:600;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none;white-space:nowrap}
+  #bm-block-1 .bm-name-wrap.has-tier #bm-name{border-color:var(--tier-col)!important}
+  #bm-block-1 #bm-client-tier-icon{display:none!important}
   #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:32px;box-sizing:border-box}
   #bm-block-1 #bm-name{flex:none!important;width:100%;font-size:14px;font-weight:600;color:#1d4ed8}
   #bm-block-1 #bm-name::placeholder{font-weight:400;color:#9ca3af}
@@ -2170,6 +2176,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .km-compact-field input{flex:1;min-width:20px;width:100%;border:none;background:transparent;padding:0;font-size:16px;font-weight:700;color:#1a1d26;outline:none;text-align:left;}
 .km-compact-unit{font-size:10px;color:#9ca3af;white-space:nowrap;flex-shrink:0;}
 .km-arrow,.km-limit,.km-res{display:none;}
+#bm-name-tier{display:none}
 .km-diff-badge{display:none;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:6px;padding:8px 12px;font-size:12px;color:#7c3aed;font-weight:700;white-space:nowrap;flex-shrink:0;}
 .km-diff-badge span:first-of-type{font-weight:500;font-size:11px;}
 
@@ -3417,7 +3424,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div style="display:flex;align-items:center;gap:4px">
             <span id="bm-client-tier-icon" style="font-size:16px;flex-shrink:0"></span>
             <div class="bm-name-wrap" style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-            <label id="bm-name-label">ПІБ замовника</label>
+            <label id="bm-name-label">ПІБ замовника</label><span id="bm-name-tier"></span>
             <input type="text" id="bm-name" placeholder="Прізвище Ім'я По батькові" autocomplete="off" style="flex:1;min-width:0"
               oninput="filterNameInput(this);onClientNameInput(this);document.getElementById('bm-client-id').value='';updateClientLinkButton();updateBmExtraContactsInfo(null);" onfocus="onClientNameInput(this)" onblur="setTimeout(closeClientSuggest,150)">
             </div>
@@ -14274,6 +14281,14 @@ function updateClientLinkButton(){
   if(addBtn) addBtn.style.display = clientId ? 'none' : 'flex';
   const tierIcon = document.getElementById('bm-client-tier-icon');
   if(tierIcon) tierIcon.innerHTML = clientTierIconHtml(clientId);
+  // desktop: the tier shows as a coloured legend on the name field's border (icon + tier name)
+  const wrap = document.querySelector('#bm-block-1 .bm-name-wrap'), tl = document.getElementById('bm-name-tier');
+  if(wrap && tl){
+    const cl = clientId ? (CLIENTS||[]).find(x => x.id === clientId) : null;
+    const t = cl ? CTM[cl.tier || 'new'] : null;
+    if(t){ tl.textContent = t.icon + ' ' + t.label; tl.style.color = t.color; wrap.classList.add('has-tier'); wrap.style.setProperty('--tier-col', t.color); }
+    else { tl.textContent = ''; wrap.classList.remove('has-tier'); wrap.style.removeProperty('--tier-col'); }
+  }
 }
 function quickToast(msg){
   const t = document.createElement('div');
