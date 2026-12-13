@@ -1083,7 +1083,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .fin-legend-only{display:none!important}
 #bm-svc-chip-field{display:none}
 .svc-chip{height:30px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #bfdbfe;font-size:12px;font-weight:700;color:#1d4ed8;white-space:nowrap}
-.svc-chip.empty{color:#9ca3af;font-weight:400}
+.svc-chip.empty{color:#9ca3af;font-weight:400;background:#f3f4f6;border-color:#e5e7eb}
+#bm-svc-chip-field:has(.svc-chip.empty) > label{color:#b4bac5!important}
 @media (min-width:641px) and (min-height:501px){
   .fin-lbl-full{display:inline}.fin-lbl-short{display:none}
   .pay2{display:flex;gap:10px;align-items:stretch}
@@ -15125,6 +15126,8 @@ function updateVatPreview(){
     document.getElementById('dp-extras-uah').textContent = extrasUahColumn > 0 ? (isCompany?fmtSmart(extrasUahColumn):Math.round(extrasUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
     const exF = document.getElementById('dp-extras').textContent, exU = document.getElementById('dp-extras-uah').textContent;
     setSvcChip('+' + ((!anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU)), 'Додаткові послуги: ' + [exF, exU].filter(x => x !== '—').join(' · '));
+  } else if(Object.keys(extrasActive).some(k => svcEff(k)) || customEquipment.some(eqOk)){
+    setSvcChip('Без оплати', 'Додаткові послуги надаються безкоштовно'); // a service is chosen, but it is free
   }
 
   const grandTotalUahColumn = (!anchorNonUah ? (gross+extrasOrigNative) : (needsConv ? (gross+extrasOrigNative) * exRate : 0)) + extrasUahNative;
