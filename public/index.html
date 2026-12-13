@@ -11205,6 +11205,7 @@ function getMainBookingTotal(){
   const cur = document.getElementById('bm-currency')?.value || '$';
   const sourceId = cur === '₴' ? 'dp-total-uah' : 'dp-total';
   const totalEl = document.getElementById(sourceId);
+  if(totalEl?.dataset?.exact) return parseFloat(totalEl.dataset.exact) || 0;
   return parseThousands((totalEl?.textContent||'').replace(/[^\d\s,.]/g,''));
 }
 function updateMainPaymentsUI(){
@@ -14599,6 +14600,7 @@ function fmt2(n){
 function fmt1(n){
   return (Math.round((n||0)*10)/10).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1});
 }
+function fmtInt(n){ return Math.round(n||0).toLocaleString('uk-UA'); } // «Загалом»: whole units, no cents
 function fmtSmart(n){
   return (n||0).toLocaleString('uk-UA',{minimumFractionDigits:0,maximumFractionDigits:2});
 }
@@ -15055,7 +15057,7 @@ function erApplyTotalView(c){
   const pGross = Math.round(pRate * earlyReturnPlannedDays * 100) / 100;
   const pGrand = Math.round((pGross + c.extrasTotal) * 100) / 100;
   const pUahCol = (!c.anchorNonUah ? (pGross + c.extrasOrigNative) : (c.needsConv ? (pGross + c.extrasOrigNative) * c.exRate : 0)) + c.extrasUahNative;
-  const pT = c.anchorNonUah ? c.fmtF(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtSmart(pUahCol / c.exRate) + ' $' : '—');
+  const pT = c.anchorNonUah ? c.fmtT(pGrand) : (c.exRate > 0 && pUahCol > 0 ? '≈ ' + fmtInt(pUahCol / c.exRate) + ' $' : '—');
   const pU = pUahCol > 0 ? (c.isCompany ? fmtSmart(pUahCol) : Math.round(pUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
   const set = (id, v) => { const el = document.getElementById(id); if(el){ el.textContent = v; el.classList.toggle('empty', v === '—'); } };
   // actual (new) figures in the block
@@ -15404,10 +15406,14 @@ function updateVatPreview(){
 
   const grandTotalUahColumn = (!anchorNonUah ? (gross+extrasOrigNative) : (needsConv ? (gross+extrasOrigNative) * exRate : 0)) + extrasUahNative;
   const grandTotalForeignColumn = anchorNonUah ? grandTotal : null;
-  document.getElementById('dp-total').textContent = grandTotalForeignColumn !== null ? fmtF(grandTotalForeignColumn) : (exRate>0 && grandTotalUahColumn>0 ? '≈ '+fmtSmart(grandTotalUahColumn/exRate)+' $' : '—');
+  { const dt = document.getElementById('dp-total');
+    // displayed without cents, but the exact sum stays in data-exact (payments / debt read it)
+    dt.textContent = grandTotalForeignColumn !== null ? fmtInt(grandTotalForeignColumn) + ' ' + foreignSym : (exRate>0 && grandTotalUahColumn>0 ? '≈ '+fmtInt(grandTotalUahColumn/exRate)+' $' : '—');
+    const ex = grandTotalForeignColumn !== null ? grandTotalForeignColumn : (exRate>0 && grandTotalUahColumn>0 ? grandTotalUahColumn/exRate : null);
+    if(ex !== null) dt.dataset.exact = String(Math.round(ex * 100) / 100); else delete dt.dataset.exact; }
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
   const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
-  try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
+  try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), fmtT: v => fmtInt(v) + ' ' + foreignSym, grandTotal}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI(); else updatePartialUI();
   try{ kmResRender(); }catch(err){ console.error(err); }
 }
