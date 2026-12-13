@@ -12498,6 +12498,7 @@ try{
   }
 }catch(e){}
 function saveClientTiersToStorage(){
+  try{ updateClientLinkButton(); }catch(e){} // tier label/icon/colour changed → refresh the sticker in an open booking form
   try{ localStorage.setItem('av_fleetos_client_tiers', JSON.stringify(CLIENT_TIERS)); }catch(e){}
   apiFetch('PUT','/settings/client-tiers',{value:CLIENT_TIERS});
 }
@@ -16757,6 +16758,7 @@ async function loadClientsFromServer(){
   if(!_token) return;
   const r = await apiFetch('GET', '/clients');
   if(Array.isArray(r)) CLIENTS = r;
+  try{ updateClientLinkButton(); }catch(e){} // refresh the tier sticker in an open booking form
 }
 function openClientsPanel(){
   document.getElementById('clients-panel-overlay').style.display='flex';
