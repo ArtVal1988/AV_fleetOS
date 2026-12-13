@@ -269,8 +269,49 @@ function diffCore(before, after, labels = {}, path = '', out = []) {
       out.push({ label, from: null, to: 'додано: ' + clip(av.slice(bv.length).trim(), 200) });
       continue;
     }
+    if (k === 'notes') { // a note was edited / removed (not just appended): compare note by note
+      const nd = notesDiff(bv, av, label);
+      if (nd.length) { out.push(...nd); continue; }
+    }
     out.push({ label, from: fmtScalar(bv), to: fmtScalar(av) });
   }
+  return out;
+}
+
+// ── Notes: stored as ONE string, each note starts with "[Автор · дата]"; continuation lines belong to the previous note.
+const NOTE_HEADER_RE = /^\[([^·\]]+)·([^\]]+)\]/;
+function splitNotes(str) {
+  const out = []; let lastIsLog = false;
+  String(str || '').split('\n').forEach(line => {
+    if (!line.trim()) { if (lastIsLog) out[out.length - 1] += '\n'; return; }
+    if (NOTE_HEADER_RE.test(line)) { out.push(line); lastIsLog = true; }
+    else if (lastIsLog) out[out.length - 1] += '\n' + line;
+    else out.push(line);
+  });
+  return out;
+}
+// key = author + original time (the "(ред. …)" edit marker is not part of it), body = everything after the header
+function noteParts(entry, seen) {
+  const m = entry.match(/^\[([^·\]]+)·([^\]]+)\]([\s\S]*)$/);
+  let key, body;
+  if (m) { key = m[1].trim() + '|' + m[2].replace(/\s*\(ред\.[^)]*\)\s*$/, '').trim(); body = m[3].trim(); }
+  else { key = entry.trim(); body = entry.trim(); }
+  seen[key] = (seen[key] || 0) + 1;
+  return { key: key + '#' + seen[key], body, head: m ? m[1].trim() : '' };
+}
+function notesDiff(bv, av, label) {
+  const bs = {}, as = {};
+  const be = splitNotes(bv).map(e => noteParts(e, bs));
+  const ae = splitNotes(av).map(e => noteParts(e, as));
+  const amap = new Map(ae.map(x => [x.key, x])), bmap = new Map(be.map(x => [x.key, x]));
+  const out = [];
+  be.forEach(x => {
+    const y = amap.get(x.key);
+    const who = x.head ? ' (' + x.head + ')' : '';
+    if (!y) out.push({ label, from: clip(x.body, 200), to: 'видалено' + who });
+    else if (y.body !== x.body) out.push({ label, from: clip(x.body, 200), to: clip(y.body, 200) });
+  });
+  ae.forEach(y => { if (!bmap.has(y.key)) out.push({ label, from: null, to: 'додано: ' + clip(y.body, 200) }); });
   return out;
 }
 
