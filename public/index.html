@@ -1292,6 +1292,26 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2 #dp-total-row[data-main="uah"] #dp-total,.pay2 #dp-total-row[data-main="foreign"] #dp-total-uah{font-size:10px!important}
   .pay2 #dp-total-row{align-items:baseline;padding-top:8px!important}
   .pay2 #dp-total-row .dp-total-lcell{align-self:stretch}
+  /* Пробіг: legends on the border like Фінанси, arrow, read-only «Ліміт», result with limit bar */
+  #bm-block-4 .km-row-compact{gap:8px;flex-wrap:nowrap!important}
+  #bm-block-4 .km-compact-field{flex:0 0 128px;height:38px;box-sizing:border-box;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:0 9px!important;align-items:center}
+  #bm-block-4 .km-compact-label,#bm-block-4 .km-lg{position:absolute;top:-6px;left:7px;font-size:9px;font-weight:400;text-transform:none;letter-spacing:0;color:#6b7280;background:linear-gradient(to bottom,#f9fafb 7px,transparent 7px);padding:0 3px;line-height:11px;white-space:nowrap}
+  #bm-block-4 .km-compact-field input{font-size:15px!important;height:100%}
+  #bm-block-4 .km-arrow{display:block;flex:0 0 auto;color:#94a3b8;font-size:16px}
+  #bm-block-4 .km-limit{display:flex;position:relative;align-items:center;gap:4px;flex:0 0 134px;height:38px;box-sizing:border-box;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:0 9px}
+  .km-lv{flex:1;font-size:15px;font-weight:700;color:#475569}
+  #bm-block-4 .km-res{display:block;flex:1 1 0;min-width:0;padding-left:4px}
+  #bm-block-4 .km-res.empty{display:none}
+  #bm-block-4 .km-res.err .km-res-h > span:first-child{display:none}
+  #bm-block-4 .km-res.err .km-res-bar{display:none}
+  .km-res-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px;color:#475569;margin-bottom:6px;white-space:nowrap}
+  .km-res-h b{color:#6d28d9;font-size:13px}
+  .km-res-st{font-weight:700}
+  .km-res-st.ok{color:#166534}.km-res-st.bad{color:#b91c1c}
+  .km-res-bar{position:relative;height:8px;border-radius:4px;background:#e5e7eb}
+  .km-res-bar i{display:block;height:100%;border-radius:4px;background:#8b5cf6;width:0}
+  .km-res-bar b{position:absolute;top:-3px;width:2px;height:14px;background:#334155;border-radius:1px;display:none}
+  #bm-km-diff,#bm-km-avg{display:none!important}
   .debt-chip:not([hidden]){display:inline-block}
   .debt-chip{font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap}
   .debt-chip.due{color:#b91c1c;background:#fee2e2}
@@ -2147,6 +2167,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .km-compact-label{position:absolute;top:4px;left:10px;font-size:8px;color:#9ca3af;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
 .km-compact-field input{flex:1;min-width:20px;width:100%;border:none;background:transparent;padding:0;font-size:16px;font-weight:700;color:#1a1d26;outline:none;text-align:left;}
 .km-compact-unit{font-size:10px;color:#9ca3af;white-space:nowrap;flex-shrink:0;}
+.km-arrow,.km-limit,.km-res{display:none;}
 .km-diff-badge{display:none;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:6px;padding:8px 12px;font-size:12px;color:#7c3aed;font-weight:700;white-space:nowrap;flex-shrink:0;}
 .km-diff-badge span:first-of-type{font-weight:500;font-size:11px;}
 
@@ -4110,10 +4131,16 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" inputmode="numeric" id="bm-start-km" placeholder="0" oninput="formatKmInput(this);updateKmDiff()">
           <span class="km-compact-unit">км</span>
         </div>
+        <span class="km-arrow">→</span>
         <div class="km-compact-field">
-          <span class="km-compact-label">Пробіг в кінці:</span>
+          <span class="km-compact-label">Пробіг в кінці</span>
           <input type="text" inputmode="numeric" id="bm-end-km" placeholder="0" oninput="formatKmInput(this);updateKmDiff()">
           <span class="km-compact-unit">км</span>
+        </div>
+        <div class="km-limit" id="bm-km-limit"><span class="km-lg" id="bm-km-limit-lg">Ліміт</span><span class="km-lv" id="bm-km-limit-val">—</span><span class="km-compact-unit">км</span></div>
+        <div class="km-res empty" id="bm-km-res">
+          <div class="km-res-h"><span>🚙 За оренду <b id="bm-km-res-val">—</b> км</span><span class="km-res-st" id="bm-km-res-st"></span></div>
+          <div class="km-res-bar"><i id="bm-km-res-fill"></i><b id="bm-km-res-mark"></b></div>
         </div>
         <div class="km-diff-badge" id="bm-km-diff" style="display:none">
           🚙 <span>За оренду:</span> <span id="bm-km-diff-val">0</span> <span>км</span>
@@ -6672,6 +6699,7 @@ function openBookingModal(vid=null,start=null,end=null){
   document.getElementById('bm-km-diff').style.display='none';
   const avgBadgeReset = document.getElementById('bm-km-avg');
   if(avgBadgeReset) avgBadgeReset.style.display='none';
+  try{ kmResRender(); }catch(err){ console.error(err); }
   document.getElementById('extras-toggle-btn').classList.remove('open');
   svcPop = null;
   loadExtrasToForm({});
@@ -9125,6 +9153,52 @@ function loadDeductions(ded){
 
 let mileageOverageAmtTouched = false; // true once the user manually edits the auto-calculated Перепробіг amount
 let mileageDeductionDismissed = false; // true once the user explicitly turns the Перепробіг deduction off (not charging the client) — stops it from being auto-reactivated
+// Mileage allowance for the rental = billable days (incl. extensions) × km/day of the vehicle's tariff class (350 by default)
+function kmAllowanceInfo(){
+  const vid = parseInt(document.getElementById('bm-vehicle')?.value);
+  const veh = vid ? getVehicle(vid) : null;
+  const cls = veh ? TARIFF_CLASSES.find(c => c.key === veh.tariffClass) : null;
+  const per = cls?.kmPerDay || 350;
+  const startVal = document.getElementById('bm-start').value, endVal = document.getElementById('bm-end').value;
+  const daysInput = document.getElementById('bm-days-override');
+  const autoDays = startVal && endVal ? countBillableDays(startVal, document.getElementById('bm-pickup-time')?.value, endVal, document.getElementById('bm-return-time')?.value) : 0;
+  const mainDays = daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays;
+  const extensionDays = (currentExtHistory||[]).reduce((s,h)=>s+(h.days||0), 0) + (parseFloat(document.getElementById('bm-ext-days')?.value) > 0 && document.getElementById('bm-ext-active')?.checked ? parseFloat(document.getElementById('bm-ext-days').value) : 0);
+  const days = mainDays + extensionDays;
+  return { days, per, allowance: days * per, noClass: !cls };
+}
+function kmResRender(){
+  const g = id => document.getElementById(id);
+  if(!g('bm-km-res')) return;
+  const s = parseThousands(g('bm-start-km').value), e = parseThousands(g('bm-end-km').value);
+  const info = kmAllowanceInfo(), n = v => v.toLocaleString('uk-UA');
+  const haveLim = info.days > 0;
+  g('bm-km-limit-val').textContent = haveLim ? n(info.allowance) : '—';
+  g('bm-km-limit-lg').textContent = haveLim ? 'Ліміт · ' + String(Math.round(info.days * 100) / 100).replace('.', ',') + ' дн × ' + info.per : 'Ліміт';
+  g('bm-km-limit').title = info.noClass ? 'Немає класу тарифікації — береться 350 км на добу' : '';
+  const res = g('bm-km-res'), st = g('bm-km-res-st'), fill = g('bm-km-res-fill'), mark = g('bm-km-res-mark'), val = g('bm-km-res-val');
+  res.classList.remove('err');
+  mark.style.display = 'none'; st.className = 'km-res-st'; st.textContent = ''; fill.style.background = ''; fill.style.width = '0';
+  if(s > 0 && e > 0 && e < s){
+    res.classList.remove('empty'); res.classList.add('err'); val.textContent = '—'; st.classList.add('bad'); st.textContent = '⚠️ кінець менший за початок';
+    return;
+  }
+  if(!(s > 0 && e > 0)){ res.classList.add('empty'); return; }
+  const diff = e - s;
+  res.classList.remove('empty'); val.textContent = n(diff);
+  if(!haveLim){ fill.style.width = '0'; return; }
+  const excess = diff - info.allowance;
+  if(excess > 0){
+    const lp = Math.round(info.allowance / diff * 1000) / 10;
+    st.classList.add('bad'); st.textContent = '⚠️ перепробіг +' + n(excess);
+    fill.style.width = '100%'; fill.style.background = 'linear-gradient(90deg,#8b5cf6 ' + lp + '%,#ef4444 ' + lp + '%)';
+    mark.style.left = 'calc(' + lp + '% - 1px)'; mark.style.display = 'block';
+  } else {
+    st.classList.add('ok'); st.textContent = '✅ в межах ліміту';
+    fill.style.width = Math.max(2, Math.round(diff / info.allowance * 1000) / 10) + '%';
+    mark.style.left = 'calc(100% - 1px)'; mark.style.display = 'block';
+  }
+}
 function updateKmDiff(){
   const s = parseThousands(document.getElementById('bm-start-km').value);
   const e = parseThousands(document.getElementById('bm-end-km').value);
@@ -9211,6 +9285,7 @@ function updateKmDiff(){
       }
     }
   }
+  try{ kmResRender(); }catch(err){ console.error(err); }
 }
 
 function shiftWindow(days){
@@ -15255,6 +15330,7 @@ function updateVatPreview(){
   const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
   try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI(); else updatePartialUI();
+  try{ kmResRender(); }catch(err){ console.error(err); }
 }
 
 /* ── EXTRAS ── */
