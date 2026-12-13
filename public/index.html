@@ -15399,7 +15399,7 @@ function updateVatPreview(){
     const single = (raw.usd > 0) !== (raw.uah > 0);
     setSvcChip(chipTxt, 'Додаткові послуги: ' + (single ? chipTxt.slice(1) + ((exF !== '—' && exU !== '—' && exRate > 0) ? ' (' + (chipUah ? exF : exU) + ')' : '') : [exF, exU].filter(x => x !== '—').join(' · ')), chipUah);
   } else if(Object.keys(extrasActive).some(k => svcEff(k)) || customEquipment.some(eqOk)){
-    setSvcChip('Без оплати', 'Додаткові послуги надаються безкоштовно'); // a service is chosen, but it is free
+    setSvcChip('0', 'Додаткові послуги надаються безкоштовно'); // a service is chosen, but it is free
   }
 
   const grandTotalUahColumn = (!anchorNonUah ? (gross+extrasOrigNative) : (needsConv ? (gross+extrasOrigNative) * exRate : 0)) + extrasUahNative;
