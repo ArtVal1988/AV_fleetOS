@@ -1210,6 +1210,9 @@ input[type=number]{-moz-appearance:textfield;}
 .note-edit-btn{border:1px solid #d1d5db;background:#fff;border-radius:5px;padding:4px 10px;font-size:11px;cursor:pointer;color:#374151}
 .note-edit-btn.ok{background:#2563eb;border-color:#2563eb;color:#fff}
 .sp-veh-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;max-height:132px;overflow-y:auto;padding:2px}
+.sp-veh-sel{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;min-height:4px}
+.sp-veh-sel-tag{display:inline-flex;align-items:center;gap:6px;background:#2563eb;color:#fff;border-radius:14px;padding:4px 6px 4px 10px;font-size:11px;font-weight:600}
+.sp-veh-sel-tag button{background:rgba(255,255,255,.25);border:none;color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;line-height:16px;padding:0;cursor:pointer}
 .sp-veh-chip{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:14px;padding:4px 10px;font-size:11px;font-family:inherit;cursor:pointer}
 .sp-veh-chip:hover{border-color:#93c5fd}
 .sp-veh-chip.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
@@ -2306,6 +2309,12 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
     <div style="margin:-6px 0 16px">
       <label class="vf-lbl">Авто (марка, модель) — до яких підходить</label>
+      <div id="sp-form-veh-sel" class="sp-veh-sel"></div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input id="sp-veh-search" type="text" class="vf-inp" placeholder="🔍 Пошук моделі зі списку" oninput="renderSpFormVeh()" style="flex:1;min-width:0" autocomplete="off">
+        <input id="sp-veh-manual" type="text" class="vf-inp" placeholder="Вручну: марка модель" onkeydown="if(event.key==='Enter'){event.preventDefault();spAddManualVeh();}" style="flex:1;min-width:0" autocomplete="off">
+        <button type="button" onclick="spAddManualVeh()" title="Додати авто" style="background:#2563eb;color:#fff;border:none;border-radius:7px;width:34px;font-size:18px;cursor:pointer;line-height:1">+</button>
+      </div>
       <div id="sp-form-veh" class="sp-veh-chips"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -15600,6 +15609,7 @@ function openSparePartForm(id){
   document.getElementById('sp-form-supplier').value = p?.supplier || '';
   document.getElementById('sp-form-manufacturer').value = p?.manufacturer || '';
   spFormVeh = new Set(spVehList(p));
+  { const a = document.getElementById('sp-veh-search'), b = document.getElementById('sp-veh-manual'); if(a) a.value = ''; if(b) b.value = ''; }
   renderSpFormVeh();
   document.getElementById('spare-part-form-overlay').style.display='flex';
   spFormCheckDup();
@@ -15607,8 +15617,22 @@ function openSparePartForm(id){
 let spFormVeh = new Set();
 function renderSpFormVeh(){
   const el = document.getElementById('sp-form-veh'); if(!el) return;
-  const models = spFleetModels([...spFormVeh]);
-  el.innerHTML = models.length ? models.map(m => `<button type="button" class="sp-veh-chip${spFormVeh.has(m)?' on':''}" data-m="${escAttr(m)}" onclick="spToggleVeh(this.dataset.m)">${escHtml(m)}</button>`).join('') : '<span style="font-size:11px;color:#9ca3af">У парку ще немає авто</span>';
+  const sel = document.getElementById('sp-form-veh-sel');
+  if(sel) sel.innerHTML = [...spFormVeh].map(m => `<span class="sp-veh-sel-tag">🚗 ${escHtml(m)}<button type="button" data-m="${escAttr(m)}" onclick="spToggleVeh(this.dataset.m)" title="Прибрати">✕</button></span>`).join('');
+  const q = (document.getElementById('sp-veh-search')?.value || '').trim().toLowerCase();
+  const models = spFleetModels([...spFormVeh]).filter(m => !spFormVeh.has(m) && (!q || m.toLowerCase().includes(q)));
+  el.innerHTML = models.length ? models.map(m => `<button type="button" class="sp-veh-chip" data-m="${escAttr(m)}" onclick="spToggleVeh(this.dataset.m)">${escHtml(m)}</button>`).join('')
+    : `<span style="font-size:11px;color:#9ca3af">${q ? 'Серед авто парку такої моделі немає — внесіть її вручну праворуч' : 'Усі моделі вже обрано'}</span>`;
+}
+// manual entry: a model that is not in the fleet list (or not yet); matches an existing model case-insensitively
+function spAddManualVeh(){
+  const inp = document.getElementById('sp-veh-manual'); if(!inp) return;
+  const v = inp.value.trim().replace(/\s+/g,' ');
+  if(!v) return;
+  const existing = spFleetModels([...spFormVeh]).find(m => m.toLowerCase() === v.toLowerCase());
+  spFormVeh.add(existing || v);
+  inp.value = '';
+  renderSpFormVeh();
 }
 function spToggleVeh(m){ if(spFormVeh.has(m)) spFormVeh.delete(m); else spFormVeh.add(m); renderSpFormVeh(); }
 function closeSparePartForm(){
