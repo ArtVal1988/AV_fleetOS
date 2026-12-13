@@ -3412,6 +3412,22 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="bm-cl-cols">
       <div class="bm-cl-card bm-cl-client">
         <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Клієнт</div>
+      <div class="fg-pair" style="grid-template-columns:1fr">
+        <div class="fg fin-label-style" style="position:relative">
+          <div style="display:flex;align-items:center;gap:4px">
+            <span id="bm-client-tier-icon" style="font-size:16px;flex-shrink:0"></span>
+            <div class="bm-name-wrap" style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <label id="bm-name-label">ПІБ замовника</label>
+            <input type="text" id="bm-name" placeholder="Прізвище Ім'я По батькові" autocomplete="off" style="flex:1;min-width:0"
+              oninput="filterNameInput(this);onClientNameInput(this);document.getElementById('bm-client-id').value='';updateClientLinkButton();updateBmExtraContactsInfo(null);" onfocus="onClientNameInput(this)" onblur="setTimeout(closeClientSuggest,150)">
+            </div>
+            <button type="button" id="bm-goto-client-btn" onclick="gotoClientCard()" title="Відкрити картку клієнта" style="display:none;flex-shrink:0;width:28px;height:28px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;cursor:pointer;align-items:center;justify-content:center;font-size:13px;padding:0">👤</button>
+            <button type="button" id="bm-add-client-btn" onclick="openClientFormFromBooking()" title="Додати нового клієнта" style="display:flex;flex-shrink:0;width:28px;height:28px;border-radius:6px;border:1px solid #86efac;background:#f0fdf4;color:#15803d;cursor:pointer;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;padding:0">+</button>
+          </div>
+          <input type="hidden" id="bm-client-id" value="">
+          <div id="client-suggest-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:3px;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:40;max-height:220px;overflow-y:auto"></div>
+        </div>
+      </div>
       <!-- Client type switcher -->
       <div class="client-type-switcher" id="client-type-switcher" style="margin-bottom:12px">
         <button type="button" class="ct-btn active" data-type="individual" onclick="setClientType('individual')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Фізична особа</span></button>
@@ -3429,22 +3445,6 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="fg fin-label-style" id="bm-edrpou-row" style="display:none">
           <label>ЄДРПОУ</label>
           <input type="text" id="bm-edrpou" placeholder="12345678" maxlength="10">
-        </div>
-      </div>
-      <div class="fg-pair" style="grid-template-columns:1fr">
-        <div class="fg fin-label-style" style="position:relative">
-          <div style="display:flex;align-items:center;gap:4px">
-            <span id="bm-client-tier-icon" style="font-size:16px;flex-shrink:0"></span>
-            <div class="bm-name-wrap" style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-            <label id="bm-name-label">ПІБ замовника</label>
-            <input type="text" id="bm-name" placeholder="Прізвище Ім'я По батькові" autocomplete="off" style="flex:1;min-width:0"
-              oninput="filterNameInput(this);onClientNameInput(this);document.getElementById('bm-client-id').value='';updateClientLinkButton();updateBmExtraContactsInfo(null);" onfocus="onClientNameInput(this)" onblur="setTimeout(closeClientSuggest,150)">
-            </div>
-            <button type="button" id="bm-goto-client-btn" onclick="gotoClientCard()" title="Відкрити картку клієнта" style="display:none;flex-shrink:0;width:28px;height:28px;border-radius:6px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;cursor:pointer;align-items:center;justify-content:center;font-size:13px;padding:0">👤</button>
-            <button type="button" id="bm-add-client-btn" onclick="openClientFormFromBooking()" title="Додати нового клієнта" style="display:flex;flex-shrink:0;width:28px;height:28px;border-radius:6px;border:1px solid #86efac;background:#f0fdf4;color:#15803d;cursor:pointer;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;padding:0">+</button>
-          </div>
-          <input type="hidden" id="bm-client-id" value="">
-          <div id="client-suggest-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:3px;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:40;max-height:220px;overflow-y:auto"></div>
         </div>
       </div>
       </div>
