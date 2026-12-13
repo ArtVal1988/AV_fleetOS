@@ -6781,7 +6781,7 @@ function editBooking(bid){
   svcPop = null;
   loadExtrasToForm(b.extras||{});
   updateExtrasOrigCurLabels();
-  customEquipment = (b.equipment||[]).map(item => ({...item, id: equipIdSeq++}));
+  customEquipment = (b.equipment||[]).filter(eqOk).map(item => ({...item, id: equipIdSeq++}));
   renderEquipmentList();
   updateExtrasTotal();
   updateExtrasCount();
@@ -7195,7 +7195,7 @@ function saveBooking(){
     fines: currentFines,
     repairPause: currentRepairPause,
     extras:readExtrasFromForm(),
-    equipment:customEquipment.filter(item => item.name?.trim() || item.price > 0).map(({id, ...rest}) => (rest.free ? {...rest, price:0} : rest)),
+    equipment:customEquipment.filter(eqOk).map(({id, ...rest}) => (rest.free ? {...rest, price:0} : rest)),
     messengers:readMessengersFromForm(),
     notes:(()=>{
       if(_noteEdit){ const ta=document.getElementById('note-edit-ta'); if(ta && ta.value.trim()) saveNoteEdit('bm-notes-log', _noteEdit.index); } // an unsaved inline edit is not lost
@@ -14718,7 +14718,7 @@ function erSvcItems(){
     const qty = e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1;
     items.push({key: e.key, icon: e.icon, name: e.label, sub: '', sum: price * qty, cur: (extrasCurMode[e.key] || 'orig') === 'uah' ? '₴' : '$'});
   });
-  const valid = customEquipment.filter(x => x.name?.trim() || x.price > 0);
+  const valid = customEquipment.filter(eqOk);
   valid.forEach((item, i) => items.push({key: 'eq:' + i, icon: '🧰', name: item.name?.trim() || 'Обладнання / доплата', sub: 'обладнання', sum: item.price || 0, cur: item.cur === 'uah' ? '₴' : '$'}));
   return items;
 }
@@ -15206,8 +15206,10 @@ const SVC_ADDR_KEYS = ['pickup_address','pickup_offhours','return_address','retu
 let svcPop = null; // the open popover: {leg, kind:'menu'|'key'|'eq', ref}
 // «За адресою» / «Неробоча година» count as active only with a price or «Без оплати»
 function svcEff(k){ return !!extrasActive[k] && (!!extrasFree[k] || parseThousands(document.getElementById('ex-price-' + k)?.value) > 0); }
+function eqOk(x){ return !!x && (!!x.free || x.price > 0); } // equipment counts only with a price or «Без оплати»
 function svcSetPop(np){
   const old = svcPop; svcPop = np;
+  if(old && old.kind === 'eq' && !(np && np.kind === 'eq' && np.ref === old.ref)){ const it = customEquipment.find(x => x.id === old.ref); if(it && !eqOk(it)) removeEquipmentRow(old.ref); } // nothing entered → not added
   if(old && old.kind === 'key' && !(np && np.kind === 'key' && np.ref === old.ref) && extrasActive[old.ref] && !svcEff(old.ref)) setExtraActive(old.ref, false); // nothing entered → not active
 }
 const SVC_TOK_ORDER = {pickup:['pickup_address','pickup_offhours'], return:['return_address','return_offhours']};
@@ -15236,7 +15238,7 @@ function svcDone(){
   const p = svcPop; svcSetPop(null);
   if(p.kind === 'eq'){
     const it = customEquipment.find(x => x.id === p.ref);
-    if(it && !it.name?.trim() && !(it.price > 0) && !it.free){ removeEquipmentRow(p.ref); return; }
+    if(it && !eqOk(it)){ removeEquipmentRow(p.ref); return; }
   }
   renderSvcStrips(true);
 }
@@ -15531,7 +15533,7 @@ function getExtrasTotalsSplit(ignoreEarlyRefund){
       else origSum += sum;
     }
   });
-  const validEq = customEquipment.filter(x => x.name?.trim() || x.price > 0);
+  const validEq = customEquipment.filter(eqOk);
   customEquipment.forEach(item => {
     let sum = item.price || 0;
     if(!ignoreEarlyRefund && isEarlyReturnActive()){ const ei = validEq.indexOf(item); if(ei >= 0) sum -= erSvcRefundOf(earlySvc['eq:' + ei], sum); }
@@ -15551,7 +15553,7 @@ function renderExtrasChips(){
   row.style.display = 'none'; row.innerHTML = ''; return;
   const currency = document.getElementById('bm-currency')?.value || '$';
   const active = EXTRAS_CONFIG.filter(e => extrasActive[e.key]);
-  const equipChips = customEquipment.filter(item => item.name?.trim() || item.price > 0);
+  const equipChips = customEquipment.filter(eqOk);
   if(!active.length && !equipChips.length){ row.style.display = 'none'; row.innerHTML = ''; return; }
   row.style.display = 'grid';
   const fixedHtml = active.map(e => {
@@ -15580,7 +15582,7 @@ function updateExtrasTotal(){
 }
 
 function updateExtrasCount(){
-  const equipCount = customEquipment.filter(item => item.name?.trim() || item.price > 0).length;
+  const equipCount = customEquipment.filter(eqOk).length;
   const count = Object.values(extrasActive).filter(Boolean).length + equipCount;
   const badge = document.getElementById('extras-active-count');
   if(badge){ badge.textContent = count > 0 ? count : ''; badge.style.display = count > 0 ? 'inline' : 'none'; }
