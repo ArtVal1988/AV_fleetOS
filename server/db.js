@@ -149,6 +149,7 @@ ensureColumn('documents', 'created_at', 'TEXT');
 ensureColumn('documents', 'thumb_filename', 'TEXT');
 ensureColumn('spare_parts', 'part_number', 'TEXT');
 ensureColumn('spare_parts', 'manufacturer', 'TEXT');
+ensureColumn('spare_parts', 'vehicles', 'TEXT'); // JSON array of fleet models («Toyota Camry») the part fits
 ensureColumn('generated_documents', 'contract_number', 'TEXT');
 ensureColumn('generated_documents', 'period_label', 'TEXT');
 ensureColumn('activity_log', 'undone_at', 'TEXT');

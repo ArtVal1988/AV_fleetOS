@@ -2,7 +2,9 @@ const router = require('express').Router();
 const db = require('../db');
 const { auth } = require('./auth');
 const { logReq, diffData, changedLabels } = require('../activityLog');
-const PART_LABELS = { name: 'Назва', part_number: 'Артикул', quantity: 'Кількість', price: 'Ціна', supplier: 'Постачальник', manufacturer: 'Виробник' };
+const PART_LABELS = { name: 'Назва', part_number: 'Артикул', quantity: 'Кількість', price: 'Ціна', supplier: 'Постачальник', manufacturer: 'Виробник', vehicles: 'Авто' };
+// «vehicles» travels as an array of model names, is stored as a JSON string
+const vehiclesToDb = v => Array.isArray(v) ? JSON.stringify([...new Set(v.map(x => String(x).trim()).filter(Boolean))]) : null;
 const partLabel = r => [r.name, r.part_number].filter(Boolean).join(' · ');
 
 // GET /api/spare-parts — list all parts, newest-name-first is unhelpful, sort by name
@@ -13,12 +15,12 @@ router.get('/', auth, (req, res) => {
 
 // POST /api/spare-parts — add a new part
 router.post('/', auth, (req, res) => {
-  const { name, partNumber, quantity, price, supplier, manufacturer } = req.body;
+  const { name, partNumber, quantity, price, supplier, manufacturer, vehicles } = req.body;
   if (!name || !String(name).trim()) return res.status(400).json({ error: 'Назва обов\'язкова' });
   const info = db.prepare(
-    `INSERT INTO spare_parts (name, part_number, quantity, price, supplier, manufacturer, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, datetime('now'))`
-  ).run(String(name).trim(), partNumber ? String(partNumber).trim() : null, Number(quantity) || 0, Number(price) || 0, supplier ? String(supplier).trim() : null, manufacturer ? String(manufacturer).trim() : null);
+    `INSERT INTO spare_parts (name, part_number, quantity, price, supplier, manufacturer, vehicles, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))`
+  ).run(String(name).trim(), partNumber ? String(partNumber).trim() : null, Number(quantity) || 0, Number(price) || 0, supplier ? String(supplier).trim() : null, manufacturer ? String(manufacturer).trim() : null, vehiclesToDb(vehicles));
   const row = db.prepare('SELECT * FROM spare_parts WHERE id = ?').get(info.lastInsertRowid);
   logReq(req, {
     action: 'create', entityType: 'spare_part', entityId: row.id,
@@ -33,9 +35,9 @@ router.put('/:id', auth, (req, res) => {
   const id = Number(req.params.id);
   const existing = db.prepare('SELECT * FROM spare_parts WHERE id = ?').get(id);
   if (!existing) return res.status(404).json({ error: 'Не знайдено' });
-  const { name, partNumber, quantity, price, supplier, manufacturer } = req.body;
+  const { name, partNumber, quantity, price, supplier, manufacturer, vehicles } = req.body;
   db.prepare(
-    `UPDATE spare_parts SET name=?, part_number=?, quantity=?, price=?, supplier=?, manufacturer=?, updated_at=datetime('now') WHERE id=?`
+    `UPDATE spare_parts SET name=?, part_number=?, quantity=?, price=?, supplier=?, manufacturer=?, vehicles=?, updated_at=datetime('now') WHERE id=?`
   ).run(
     name != null ? String(name).trim() : existing.name,
     partNumber != null ? String(partNumber).trim() : existing.part_number,
@@ -43,6 +45,7 @@ router.put('/:id', auth, (req, res) => {
     price != null ? Number(price) : existing.price,
     supplier != null ? String(supplier).trim() : existing.supplier,
     manufacturer != null ? String(manufacturer).trim() : existing.manufacturer,
+    Array.isArray(vehicles) ? vehiclesToDb(vehicles) : existing.vehicles,
     id
   );
   const updated = db.prepare('SELECT * FROM spare_parts WHERE id = ?').get(id);
