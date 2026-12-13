@@ -2470,6 +2470,11 @@ input.dm-pf-val.tel{font-size:14px;}
         <div style="font-size:13px;font-weight:700;color:var(--text)">Дані ФОП та шаблони договорів/актів</div>
         <div style="font-size:10.5px;color:#9ca3af">Для фізосіб, ФОП/ТОВ без та з ПДВ — окремо</div>
       </div>
+      <div onclick="openEquipPresetsPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;grid-column:span 2">
+        <div style="font-size:22px">🧰</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Обладнання та доплати</div>
+        <div style="font-size:10.5px;color:#9ca3af">Швидкі пункти для «+» в замовленні: дитяче крісло, тримач, зарядка… — назви та іконки</div>
+      </div>
       <div onclick="exportVehiclesListXLSX()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;grid-column:span 2">
         <div style="font-size:22px">📋</div>
         <div style="font-size:13px;font-weight:700;color:var(--text)">Перелік авто</div>
@@ -2491,6 +2496,20 @@ input.dm-pf-val.tel{font-size:14px;}
         <input type="number" id="settings-mileage-stale-days" min="1" class="vf-inp no-spinner" style="width:80px">
         <button type="button" onclick="saveMileageStaleDays()" class="btn btn-primary" style="padding:8px 14px">Зберегти</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="equip-presets-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
+  <div style="background:#fff;border-radius:16px;width:520px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26">🧰 Обладнання та доплати</div>
+      <button onclick="closeEquipPresetsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
+    </div>
+    <div style="padding:20px 28px">
+      <div style="font-size:11.5px;color:#6b7280;line-height:1.5;margin-bottom:12px">Ці пункти з’являються в замовленні по кнопці «+» біля рядка отримання чи повернення. Ціну менеджер вписує сам для кожного замовлення. Іконка — будь-який emoji.</div>
+      <div id="equip-presets-list"></div>
+      <button onclick="addEquipPreset()" style="width:100%;margin-top:8px;padding:10px;border:1px dashed #d1d5db;border-radius:8px;background:none;font-family:inherit;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer">+ Додати пункт</button>
     </div>
   </div>
 </div>
@@ -15111,6 +15130,62 @@ let equipIdSeq = 1;
 
 // ── «Додаткові послуги» under the pickup / return rows (desktop period card): «+» opens the options, chosen ones stay as pills ──
 // The state still lives in extrasActive / extrasCurMode / #ex-price-* / customEquipment (the old panel is used on mobile and with extensions).
+// ── presets for the «+» menu (Налаштування → «Обладнання та доплати»), stored in settings key «equipment-presets» ──
+let EQUIP_PRESETS = [
+  {key:'seat',   label:'Дитяче крісло',       icon:'👶'},
+  {key:'holder', label:'Тримач для телефону', icon:'📱'},
+  {key:'charger',label:'Зарядка для телефону',icon:'🔌'},
+];
+function saveEquipPresets(){ apiFetch('PUT','/settings/equipment-presets',{value:EQUIP_PRESETS}); renderSvcStrips(true); }
+function openEquipPresetsPanel(){
+  if(!_currentUser || _currentUser.role !== 'admin'){ alert('Доступ лише для адміністраторів.'); return; }
+  document.getElementById('equip-presets-panel-overlay').style.display = 'flex';
+  renderEquipPresetsList();
+}
+function closeEquipPresetsPanel(){ document.getElementById('equip-presets-panel-overlay').style.display = 'none'; }
+function renderEquipPresetsList(){
+  const list = document.getElementById('equip-presets-list'); if(!list) return;
+  const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  list.innerHTML = EQUIP_PRESETS.length ? EQUIP_PRESETS.map((t,i) => `
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff">
+      <input type="text" value="${esc(t.icon)}" maxlength="4" onchange="updateEquipPreset(${i},'icon',this.value)" style="width:44px;height:32px;border:1px solid #e5e7eb;border-radius:6px;text-align:center;font-size:17px;flex-shrink:0" title="Іконка (emoji)">
+      <input type="text" value="${esc(t.label)}" onchange="updateEquipPreset(${i},'label',this.value)" placeholder="Назва" style="flex:1;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;outline:none">
+      <button onclick="moveEquipPreset(${i},-1)" title="Вгору" ${i===0?'disabled':''} style="background:none;border:1px solid #e5e7eb;border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:11px;color:#6b7280;flex-shrink:0">↑</button>
+      <button onclick="moveEquipPreset(${i},1)" title="Вниз" ${i===EQUIP_PRESETS.length-1?'disabled':''} style="background:none;border:1px solid #e5e7eb;border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:11px;color:#6b7280;flex-shrink:0">↓</button>
+      <button onclick="deleteEquipPreset(${i})" title="Видалити" style="background:none;border:1px solid #fecaca;color:#dc2626;border-radius:5px;width:26px;height:26px;flex-shrink:0;cursor:pointer;font-size:12px">✕</button>
+    </div>`).join('') : '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:8px 2px">Пунктів немає — у «+» лишиться тільки «Інше…».</div>';
+}
+function addEquipPreset(){
+  let n = 1; while(EQUIP_PRESETS.some(x => x.key === 'custom'+n)) n++;
+  EQUIP_PRESETS.push({key:'custom'+n, label:'Новий пункт', icon:'🧰'});
+  saveEquipPresets(); renderEquipPresetsList();
+}
+function updateEquipPreset(i, field, value){
+  const t = EQUIP_PRESETS[i]; if(!t) return;
+  value = String(value||'').trim();
+  if(field === 'label' && !value){ renderEquipPresetsList(); return; }
+  t[field] = value || '🧰';
+  if(field === 'label') t.label = value;
+  saveEquipPresets();
+}
+function moveEquipPreset(i, d){
+  const j = i + d; if(j < 0 || j >= EQUIP_PRESETS.length) return;
+  [EQUIP_PRESETS[i], EQUIP_PRESETS[j]] = [EQUIP_PRESETS[j], EQUIP_PRESETS[i]];
+  saveEquipPresets(); renderEquipPresetsList();
+}
+function deleteEquipPreset(i){
+  const t = EQUIP_PRESETS[i]; if(!t) return;
+  if(!confirm(`Видалити пункт «${t.label}»? У вже збережених замовленнях він залишиться.`)) return;
+  EQUIP_PRESETS.splice(i, 1);
+  saveEquipPresets(); renderEquipPresetsList();
+}
+function svcAddPreset(leg, i){
+  const t = EQUIP_PRESETS[i]; if(!t) return;
+  const id = equipIdSeq++;
+  customEquipment.push({id, name:t.label, icon:t.icon, price:0, cur:'orig', leg});
+  renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
+  setTimeout(() => document.querySelector(`.svc-pill[data-eid="${id}"] .svc-price`)?.focus(), 0);
+}
 const SVC_LEG_KEYS = {pickup:['pickup_offhours','pickup_address'], return:['return_offhours','return_address']};
 const SVC_OPT_LABEL = {pickup_offhours:['🌙','Неробоча година'], pickup_address:['📍','За адресою'], return_offhours:['🌙','Неробоча година'], return_address:['📍','За адресою']};
 let svcOpen = {pickup:false, return:false};
@@ -15154,11 +15229,12 @@ function renderSvcStrips(force){
       html += `<span class="svc-pill" data-key="${k}">${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}<input class="svc-price" data-key="${k}" type="text" inputmode="numeric" placeholder="0" value="${price}" oninput="svcPillPrice('${k}',this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="setExtraCur('${k}','orig')">$</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="setExtraCur('${k}','uah')">₴</button></span><button type="button" class="svc-x" onclick="toggleExtra('${k}')" title="Прибрати">✕</button></span>`;
     });
     eq.forEach(item => {
-      html += `<span class="svc-pill" data-eid="${item.id}">🧰<input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${item.cur!=='uah'?' active':''}" onclick="setEquipCur(${item.id},'orig')">${esc(cur)}</button><button type="button" class="extras-cur-btn${item.cur==='uah'?' active':''}" onclick="setEquipCur(${item.id},'uah')">₴</button></span><button type="button" class="svc-x" onclick="removeEquipmentRow(${item.id})" title="Прибрати">✕</button></span>`;
+      html += `<span class="svc-pill" data-eid="${item.id}">${esc(item.icon || '🧰')}<input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${item.cur!=='uah'?' active':''}" onclick="setEquipCur(${item.id},'orig')">${esc(cur)}</button><button type="button" class="extras-cur-btn${item.cur==='uah'?' active':''}" onclick="setEquipCur(${item.id},'uah')">₴</button></span><button type="button" class="svc-x" onclick="removeEquipmentRow(${item.id})" title="Прибрати">✕</button></span>`;
     });
     if(open){
       keys.filter(k => !extrasActive[k]).forEach(k => { html += `<button type="button" class="svc-chip" onclick="svcPick('${k}')">+ ${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}</button>`; });
-      html += `<button type="button" class="svc-chip" onclick="svcAddEquip('${leg}')">+ Додати</button>`;
+      EQUIP_PRESETS.forEach((t, i) => { html += `<button type="button" class="svc-chip" onclick="svcAddPreset('${leg}',${i})">+ ${esc(t.icon)} ${esc(t.label)}</button>`; });
+      html += `<button type="button" class="svc-chip" onclick="svcAddEquip('${leg}')">+ Інше…</button>`;
     }
     strip.innerHTML = html;
     const n = activeKeys.length + eq.length;
@@ -18862,6 +18938,11 @@ async function syncFromServer(){
     // becomes the shared baseline for every other device going forward.
     apiFetch('PUT','/settings/statuses',{value:STATUSES});
   }
+  if(sSettings && Array.isArray(sSettings['equipment-presets'])){
+    EQUIP_PRESETS = sSettings['equipment-presets'].filter(t => t && t.label);
+    renderSvcStrips();
+    if(document.getElementById('equip-presets-panel-overlay')?.style.display==='flex') renderEquipPresetsList();
+  }
   if(sSettings && Array.isArray(sSettings['client-tiers']) && sSettings['client-tiers'].length){
     CLIENT_TIERS.length = 0;
     sSettings['client-tiers'].forEach(t=>CLIENT_TIERS.push(t));
@@ -19327,6 +19408,7 @@ document.addEventListener('keydown', e => {
   else if(document.getElementById('insurance-overview-panel-overlay')?.style.display==='flex') closeInsuranceOverviewPanel();
   // z-index 200 — outermost, checked last
   else if(document.getElementById('maintenance-panel-overlay')?.style.display==='flex') closeMaintenancePanel();
+  else if(document.getElementById('equip-presets-panel-overlay')?.style.display==='flex') closeEquipPresetsPanel();
   else if(document.getElementById('settings-hub-panel-overlay')?.style.display==='flex') closeSettingsHubPanel();
 });
 // (outside-click-to-close intentionally removed — modals close only via their ✕ button)
