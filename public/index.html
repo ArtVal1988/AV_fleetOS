@@ -9190,7 +9190,7 @@ function kmResRender(){
   const excess = diff - info.allowance;
   if(excess > 0){
     const lp = Math.round(info.allowance / diff * 1000) / 10;
-    st.classList.add('bad'); st.textContent = '⚠️ перепробіг +' + n(excess);
+    st.classList.add('bad'); st.textContent = '⚠️ +' + n(excess) + ' км';
     fill.style.width = '100%'; fill.style.background = 'linear-gradient(90deg,#8b5cf6 ' + lp + '%,#ef4444 ' + lp + '%)';
     mark.style.left = 'calc(' + lp + '% - 1px)'; mark.style.display = 'block';
   } else {
