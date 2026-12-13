@@ -1353,6 +1353,9 @@ input[type=number]{-moz-appearance:textfield;}
 .note-author{font-size:10px;font-weight:600;color:#2563eb;letter-spacing:.3px;}
 .note-time{font-size:10px;color:#9ca3af;}
 .note-text{font-size:12px;color:#374151;line-height:1.45;white-space:pre-wrap;}
+.note-edit-actions{display:flex;align-items:center;gap:6px;margin-top:6px}
+.note-edit-btn{border:1px solid #d1d5db;background:#fff;border-radius:5px;padding:4px 10px;font-size:11px;cursor:pointer;color:#374151}
+.note-edit-btn.ok{background:#2563eb;border-color:#2563eb;color:#fff}
 .notes-empty{font-size:11px;color:#9ca3af;padding:8px 0;text-align:center;font-style:italic;}
 /* in panel */
 .bp-notes-log{display:flex;flex-direction:column;gap:5px;}
@@ -6525,6 +6528,7 @@ function openBookingModal(vid=null,start=null,end=null){
   document.getElementById('bm-notes-hidden').value='';
   document.getElementById('bm-new-note').value='';
   if(document.getElementById('bm-note-important')) document.getElementById('bm-note-important').checked=false;
+  _noteEdit = null;
   renderNotesLog('','bm-notes-log','');
   document.getElementById('notes-panel').style.display='none';
   document.getElementById('notes-toggle-btn').classList.remove('open');
@@ -6696,6 +6700,7 @@ function editBooking(bid){
   document.getElementById('bm-notes-hidden').value=b.notes||'';
   document.getElementById('bm-new-note').value='';
   if(document.getElementById('bm-note-important')) document.getElementById('bm-note-important').checked=false;
+  _noteEdit = null;
   renderNotesLog(b.notes||'','bm-notes-log','Нотаток ще немає');
   const hasExistingNotes = parseNotesLog(b.notes||'').length > 0;
   document.getElementById('notes-panel').style.display = hasExistingNotes ? 'block' : 'none';
@@ -7130,6 +7135,7 @@ function saveBooking(){
     equipment:customEquipment.filter(item => item.name?.trim() || item.price > 0).map(({id, ...rest}) => rest),
     messengers:readMessengersFromForm(),
     notes:(()=>{
+      if(_noteEdit){ const ta=document.getElementById('note-edit-ta'); if(ta && ta.value.trim()) saveNoteEdit('bm-notes-log', _noteEdit.index); } // an unsaved inline edit is not lost
       const existing=document.getElementById('bm-notes-hidden').value;
       const newNote=document.getElementById('bm-new-note').value;
       const manager=document.getElementById('bm-note-author')?.value.trim()||'Менеджер';
@@ -15446,6 +15452,11 @@ function parseNotesLog(notesStr){
     return {author:'', time:'', important:false, text:line.trim(), isLog:false};
   });
 }
+let _noteEdit = null; // {containerId, index} — the note currently being edited inline
+function _noteEditorHtml(containerId, i, e){
+  const esc = t => String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<div class="note-edit-box"><textarea id="note-edit-ta" class="note-text-input" style="border:1px solid #93c5fd;border-radius:5px;min-height:56px">${esc(e.text)}</textarea><div class="note-edit-actions">${e.isLog?`<label style="display:flex;align-items:center;gap:4px;font-size:10px;color:#6b7280;cursor:pointer"><input type="checkbox" id="note-edit-imp" style="width:auto;margin:0" ${e.important?'checked':''}>★ Важливо</label>`:''}<span style="flex:1"></span><button type="button" class="note-edit-btn" onclick="cancelNoteEdit('${containerId}')">Скасувати</button><button type="button" class="note-edit-btn ok" onclick="saveNoteEdit('${containerId}',${i})">Зберегти</button></div></div>`;
+}
 function renderNotesLog(notesStr, containerId, emptyMsg){
   const el=document.getElementById(containerId);
   if(!el)return;
@@ -15456,10 +15467,51 @@ function renderNotesLog(notesStr, containerId, emptyMsg){
     return;
   }
   el.style.display='flex';
-  el.innerHTML=entries.map((e,i)=>e.isLog?
-    `<div class="note-entry" style="${e.important?'border-left-color:#f59e0b;background:#fffbeb':''};position:relative"><div class="note-meta"><span class="note-author">${e.author}</span><span class="note-time">${e.time}</span>${e.important?' <span style="color:#f59e0b;font-weight:700">★ Важливо</span>':''}<button type="button" onclick="removeNoteEntry('${containerId}',${i})" title="Видалити нотатку" style="position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;color:#9ca3af;font-size:12px;padding:2px 5px;line-height:1">✕</button></div><div class="note-text">${e.text}</div></div>`:
-    `<div class="note-entry" style="position:relative"><div class="note-text" style="color:#6b7280">${e.text}</div><button type="button" onclick="removeNoteEntry('${containerId}',${i})" title="Видалити нотатку" style="position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;color:#9ca3af;font-size:12px;padding:2px 5px;line-height:1">✕</button></div>`
-  ).join('');
+  const canEdit = containerId==='bm-notes-log';
+  const btnCss = 'position:absolute;top:6px;background:none;border:none;cursor:pointer;color:#9ca3af;font-size:12px;padding:2px 5px;line-height:1';
+  const editBtn = i => canEdit ? `<button type="button" onclick="editNoteEntry('${containerId}',${i})" title="Редагувати нотатку" style="${btnCss};right:26px">✎</button>` : '';
+  const delBtn = i => `<button type="button" onclick="removeNoteEntry('${containerId}',${i})" title="Видалити нотатку" style="${btnCss};right:6px">✕</button>`;
+  el.innerHTML=entries.map((e,i)=>{
+    const editing = canEdit && _noteEdit && _noteEdit.containerId===containerId && _noteEdit.index===i;
+    const body = editing ? _noteEditorHtml(containerId,i,e) : `<div class="note-text"${e.isLog?'':' style="color:#6b7280"'}>${e.text}</div>`;
+    const btns = editing ? '' : editBtn(i) + delBtn(i);
+    return e.isLog
+      ? `<div class="note-entry" style="${e.important?'border-left-color:#f59e0b;background:#fffbeb':''};position:relative"><div class="note-meta"><span class="note-author">${e.author}</span><span class="note-time">${e.time}</span>${e.important?' <span style="color:#f59e0b;font-weight:700">★ Важливо</span>':''}${btns}</div>${body}</div>`
+      : `<div class="note-entry" style="position:relative">${body}${btns}</div>`;
+  }).join('');
+  if(canEdit && _noteEdit && _noteEdit.containerId===containerId){ const ta=document.getElementById('note-edit-ta'); if(ta && !ta.dataset.focused){ ta.dataset.focused='1'; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
+}
+function editNoteEntry(containerId, index){
+  _noteEdit = {containerId, index};
+  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, 'Нотаток ще немає');
+}
+function cancelNoteEdit(containerId){
+  _noteEdit = null;
+  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, 'Нотаток ще немає');
+}
+// Rewrites the text of one stored note (author and original date stay; "(ред. дата)" is added to the header).
+// The change is saved with the booking and appears in its «Історія» as «Нотатки: було → стало».
+function saveNoteEdit(containerId, index){
+  const ta = document.getElementById('note-edit-ta');
+  const txt = (ta?.value || '').trim();
+  if(!txt){ alert('Текст нотатки не може бути порожнім. Щоб прибрати нотатку — натисніть ✕.'); return; }
+  const hidden = document.getElementById('bm-notes-hidden');
+  const lines = splitNotesEntries(hidden.value||'');
+  const line = lines[index];
+  if(line === undefined){ cancelNoteEdit(containerId); return; }
+  const m = line.match(/^\[([^·\]]+)·([^\]]+)\](★)?\s*([\s\S]*)/);
+  if(m){
+    const imp = document.getElementById('note-edit-imp')?.checked;
+    const time = m[2].replace(/\s*\(ред\.[^)]*\)\s*$/, '').trim();
+    if(txt === m[4].trim() && !!imp === !!m[3]){ cancelNoteEdit(containerId); return; } // nothing changed
+    lines[index] = `[${m[1].trim()} · ${time} (ред. ${nowStr()})]${imp?'★':''} ${txt}`;
+  } else {
+    if(txt === line.trim()){ cancelNoteEdit(containerId); return; }
+    lines[index] = txt;
+  }
+  hidden.value = lines.join('\n');
+  _noteEdit = null;
+  renderNotesLog(hidden.value, containerId, 'Нотаток ще немає');
 }
 function removeNoteEntry(containerId, index){
   if(!confirm('Видалити цю нотатку?')) return;
@@ -15468,6 +15520,7 @@ function removeNoteEntry(containerId, index){
   const hidden = document.getElementById(hiddenId);
   const lines = splitNotesEntries(hidden.value||'');
   lines.splice(index,1);
+  _noteEdit = null;
   hidden.value = lines.join('\n');
   renderNotesLog(hidden.value, containerId, 'Нотаток ще немає');
 }
