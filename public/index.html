@@ -15388,7 +15388,7 @@ function svcAddEquip(leg){ svcAddEquipItem(leg, '', ''); }
 function renderSvcStrips(force){
   const ae = document.activeElement;
   const typing = !!(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('.svc-pop'));
-  const cur = document.getElementById('bm-currency')?.value || '$';
+  const cur = (document.getElementById('bm-currency')?.value || '$') === '₴' ? '$' : (document.getElementById('bm-currency')?.value || '$'); // 'orig' extras are priced in $ (converted into ₴ for ₴ orders)
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const curTog = (mode, fnOrig, fnUah, symOrig) => `<span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="${fnOrig}">${symOrig}</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="${fnUah}">₴</button></span>`;
   const popFoot = on => `<div class="svc-pop-f"><label class="svc-free"><input type="checkbox"${on ? ' checked' : ''} onchange="svcSetFree(this.checked)"> Без оплати</label><button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button><button type="button" class="svc-ok" onclick="svcDone()">Додати</button></div>`;
@@ -15456,7 +15456,7 @@ function renderEquipmentList(){
   try{ renderSvcStrips(); }catch(e){ console.error(e); }
   const wrap = document.getElementById('equipment-list');
   if(!wrap) return;
-  const cur = document.getElementById('bm-currency')?.value || '$';
+  const cur = (document.getElementById('bm-currency')?.value || '$') === '₴' ? '$' : (document.getElementById('bm-currency')?.value || '$');
   if(!customEquipment.length){ wrap.innerHTML = ''; return; }
   wrap.innerHTML = customEquipment.map(item => `
     <div class="equip-row" data-id="${item.id}">
