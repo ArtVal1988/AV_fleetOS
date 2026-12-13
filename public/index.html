@@ -14044,6 +14044,8 @@ function updateClientLinkButton(){
   if(!btn) return;
   const clientId = parseInt(document.getElementById('bm-client-id')?.value) || null;
   btn.style.display = clientId ? 'flex' : 'none';
+  const addBtn = document.getElementById('bm-add-client-btn'); // «+» only for a client who is not in the list yet
+  if(addBtn) addBtn.style.display = clientId ? 'none' : 'flex';
   const tierIcon = document.getElementById('bm-client-tier-icon');
   if(tierIcon) tierIcon.innerHTML = clientTierIconHtml(clientId);
 }
