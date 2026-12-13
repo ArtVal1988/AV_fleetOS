@@ -1085,7 +1085,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .svc-chip{height:30px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #bfdbfe;font-size:12px;font-weight:700;color:#1d4ed8;white-space:nowrap}
 .svc-chip.uah{color:#166534}
 .svc-chip.empty{color:#9ca3af;font-weight:400;background:#f3f4f6;border-color:#e5e7eb}
-#bm-block-3:not(.er-fin-struck) #bm-svc-chip-field:has(.svc-chip.empty){display:none!important} /* no service chosen → the field is hidden, not just greyed */
 @media (min-width:641px) and (min-height:501px){
   .fin-lbl-full{display:inline}.fin-lbl-short{display:none}
   .pay2{display:flex;gap:10px;align-items:stretch}
@@ -1249,6 +1248,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-deposit{width:auto!important;flex:1 1 auto!important;min-width:0;text-align:left!important;padding:6px 2px 6px 8px}
   .pay2-dep .dep-cur-pill{padding:3px 2px}
   #bm-block-3 #bm-rate-wrap .dep-cur-pill{padding-left:3px!important;padding-right:3px!important}
+  #bm-block-3 #bm-svc-chip-field{min-width:62px!important}
   #bm-block-3 #bm-exchange-rate{font-size:13px!important}
   #bm-block-3 #bm-days-override,#bm-block-3 .fin-days .er-fv{font-weight:700!important}
   .pm-lbl-ext{display:inline}
