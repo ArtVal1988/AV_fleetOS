@@ -1241,6 +1241,43 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep #bm-deposit-wrap{width:100%;border-color:#a0b4dd!important;padding-right:3px}
   #bm-deposit{width:auto!important;flex:1 1 auto!important;min-width:0;text-align:left!important;padding:6px 2px 6px 8px}
   .pay2-dep .dep-cur-pill{padding:3px 2px}
+  .pm-lbl-ext{display:inline}
+  .pay2{gap:10px}
+  .pay2-dep{flex:0 0 148px!important;width:148px!important}
+  .pay2-pm{flex:0 0 192px;width:192px;background:#f1fbf8;border:1px solid #bfe6dc;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:10px}
+  .pay2-cost .fin-row{flex-wrap:wrap!important;row-gap:8px}
+  .pay2-pm .fin-field,.pay2-pm #bm-paymethod-field{order:0;flex:0 0 auto!important;width:100%;min-width:0!important;height:auto!important}
+  #bm-block-3 #bm-vartist-field{flex:1 1 106px!important;min-width:106px!important}
+  #bm-block-3 .pay2-cost .fin-row .fin-days{flex:0 0 44px!important;min-width:44px!important}
+  #bm-block-3 #bm-days-override,#bm-block-3 .fin-days .er-fv{width:44px!important}
+  #bm-block-3 #bm-rate-row{flex:0 0 50px!important;min-width:50px!important}
+  #bm-block-3 #bm-exchange-rate{width:50px!important}
+  #bm-block-3 #bm-rate-wrap #bm-rate{min-width:0}
+  .pay2-pm .fin-field > label{background:linear-gradient(to bottom,#f1fbf8 7px,transparent 7px)}
+  .pay2-pm #bm-paymethod-icons-wrap{width:100%;display:flex;gap:5px;height:var(--tot-h,38px)!important;padding:8px 4px 4px!important}
+  .pay2-pm #bm-paymethod-icons-wrap .dep-cur-pill{flex:1;width:auto;height:auto;align-self:stretch}
+  .pay2-pm .pp-switch{display:flex;position:relative;width:100%;height:var(--tot-h,38px);box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;gap:6px;font-size:11.5px;font-weight:600;color:#334155;background:linear-gradient(90deg,#dbeafe var(--pp-fill,0%),#fff var(--pp-fill,0%))}
+  .pay2-pm .pp-switch:has(input:checked){border-color:#2563eb;color:#334155}
+  .pay2-pm .pp-track{width:30px;height:16px;border-radius:8px}
+  .pay2-pm .pp-knob{width:12px;height:12px;left:2px;top:2px}
+  .pay2-pm .pp-switch:has(input:checked) .pp-knob{left:16px}
+  .pay2-pm .pp-text{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+  .pay2-pm .pp-long{display:inline}
+  .pay2-pm .pp-short,.pay2-pm .pp-done{display:none}
+  .pay2-pm .pp-switch:has(input:checked) .pp-long{display:none}
+  .pay2-pm .pp-switch:has(input:checked) .pp-short{display:inline}
+  .pay2-pm .pp-switch.pp-paid{border-color:#16a34a;background:#dcfce7;color:#166534}
+  .pay2-pm .pp-switch.pp-paid .pp-track{background:#16a34a}
+  .pay2-pm .pp-switch.pp-paid:has(input:checked) .pp-short{display:none}
+  .pay2-pm .pp-switch.pp-paid:has(input:checked) .pp-done{display:inline}
+  .pay2-pm .pp-amt{display:inline;flex:0 0 auto;margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+  .pay2 #dp-total-row{display:flex!important;align-items:center;justify-content:flex-end;height:var(--tot-h-fix,38px)!important;min-height:38px;padding:0 12px!important;gap:10px!important;box-sizing:border-box}
+  .pay2 #dp-total-row .dp-total-lcell{margin-right:auto}
+  .pay2 #dp-total,.pay2 #dp-total-uah{font-size:16px!important}
+  .debt-chip:not([hidden]){display:inline-block}
+  .debt-chip{font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap}
+  .debt-chip.due{color:#b91c1c;background:#fee2e2}
+  .debt-chip.paid{color:#166534;background:#dcfce7}
   .pay2-dep #bm-deposit{flex:1 1 auto!important;width:auto!important;min-width:0!important}
   .pay2-dep #bm-deposit-paymethod-field{margin-top:auto;margin-bottom:3px}
   .fin-legend-only{display:block!important}
@@ -1518,6 +1555,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .pp-switch:has(input:focus-visible){outline:2px solid #93c5fd;outline-offset:1px;}
 .pp-switch:has(input:disabled){cursor:not-allowed;}
 .pp-short{display:none;}
+.pp-done,.pp-amt{display:none;}
+.debt-chip{display:none}
 @media (max-width:700px){.pp-long{display:none;}.pp-short{display:inline;}}
 #bm-block-3:has(#bm-partial-active:not(:checked)) #bm-main-payments-block,
 #bm-block-3:has(#bm-dual-total[style*="display:none"]) #bm-main-payments-block,
@@ -3557,7 +3596,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <span class="er-fv" id="er-fv-svc" style="flex:1;font-size:12px;font-weight:700;padding:0 10px"></span>
         </div>
         <div class="fin-field fin-label-style" id="bm-paymethod-field" style="flex:0 0 auto;min-width:0">
-          <label class="fin-legend-only">Форма оплати</label>
+          <label class="fin-legend-only">Форма оплати<span class="pm-lbl-ext"> оренди</span></label>
           <div class="dep-inline-wrap" style="background:none;border:none;padding:0;border-radius:4px;height:30px;box-sizing:border-box" id="bm-paymethod-icons-wrap">
             <button type="button" id="pm-btn-cash" class="dep-cur-pill" onclick="togglePayMethod('cash')" title="Готівка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
             <button type="button" id="pm-btn-card" class="dep-cur-pill" onclick="togglePayMethod('card')" title="Картка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
@@ -3629,15 +3668,17 @@ input.dm-pf-val.tel{font-size:14px;}
             <label id="bm-partial-toggle-row" class="pp-switch" title="Часткова оплата">
               <input type="checkbox" id="bm-partial-active" onchange="togglePartialPayment()">
               <span class="pp-track"><span class="pp-knob"></span></span>
-              <span class="pp-text"><span class="pp-long">Часткова оплата</span><span class="pp-short">Частково</span></span>
+              <span class="pp-text"><span class="pp-long">Часткова оплата</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span>
             </label>
           </span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
           <span class="vat-uah" id="dp-total-uah" style="color:#166534;font-weight:700;font-size:15px">—</span>
+          <span class="debt-chip" id="bm-debt-chip" hidden></span>
         </div>
 
       </div>
       </div>
+      <div class="pay2-pm" id="bm-pay2-pm"></div>
       <div class="pay2-dep" id="bm-pay2-dep">
         <div class="fin-field fin-deposit fin-label-style" id="bm-deposit-field" style="flex:0 0 auto;min-width:0">
           <label style="white-space:nowrap;text-align:center;width:100%">Депозит</label>
@@ -10935,6 +10976,51 @@ function onExtTotalInput(el){
   extRateCurrencyAnchor = document.getElementById('bm-ext-currency').value;
   updateExtensionPaidUI();
 }
+// ── Finance block: payment form + partial payment live in their own column on desktop (back in the old places on mobile) ──
+function placePayColumn(){
+  const col = document.getElementById('bm-pay2-pm'), pm = document.getElementById('bm-paymethod-field'), sw = document.getElementById('bm-partial-toggle-row');
+  if(!col || !pm || !sw) return;
+  const desk = window.matchMedia('(min-width:641px) and (min-height:501px)').matches;
+  if(desk){
+    if(pm.parentNode !== col) col.appendChild(pm);
+    if(sw.parentNode !== col) col.appendChild(sw);
+  } else {
+    const mainRow = document.getElementById('bm-fin-main-row'), lcell = document.querySelector('#dp-total-row .dp-total-lcell');
+    if(pm.parentNode === col && mainRow) mainRow.appendChild(pm);
+    if(sw.parentNode === col && lcell) lcell.appendChild(sw);
+  }
+}
+placePayColumn();
+window.addEventListener('resize', placePayColumn);
+// «Частково»: blue fill = paid share, paid amount on the right, red «Борг …» chip in «Загалом»; fully paid → green «Оплачено ✓»
+function updatePartialUI(){
+  const sw = document.getElementById('bm-partial-toggle-row'), cb = document.getElementById('bm-partial-active');
+  if(!sw || !cb) return;
+  const chip = document.getElementById('bm-debt-chip'), amt = document.getElementById('bm-pp-amt');
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const active = cb.checked;
+  let paid = 0, total = 0, remaining = 0;
+  if(active){
+    paid = currentMainPayments.reduce((x, q) => x + (q.amount || 0), 0);
+    total = getMainBookingTotal() || 0;
+    remaining = Math.max(0, Math.round((total - paid) * 100) / 100);
+  }
+  const done = active && total > 0 && remaining <= 0.004;
+  const pct = active && total > 0 ? Math.min(100, Math.round(paid / total * 100)) : 0;
+  sw.style.setProperty('--pp-fill', pct + '%');
+  sw.classList.toggle('pp-paid', done);
+  if(amt){
+    amt.textContent = done ? '✓' : (active && paid > 0 ? fmtSmart(paid) + ' ' + cur : '');
+    amt.style.color = done ? '#16a34a' : (cur === '₴' ? '#166534' : '#1d4ed8');
+  }
+  if(chip){
+    if(active && total > 0){
+      chip.hidden = false;
+      chip.className = 'debt-chip ' + (done ? 'paid' : 'due');
+      chip.textContent = done ? 'Оплачено ✓' : 'Борг ' + fmtSmart(remaining) + ' ' + cur;
+    } else chip.hidden = true;
+  }
+}
 function updatePartialPaymentAvailability(){
   const hasExtension = (currentExtHistory && currentExtHistory.length > 0) || document.getElementById('bm-ext-active')?.checked;
   const cb = document.getElementById('bm-partial-active');
@@ -10953,6 +11039,7 @@ function togglePartialPayment(){
   const active = document.getElementById('bm-partial-active').checked;
   document.getElementById('bm-main-payments-wrap').style.display = active ? 'block' : 'none';
   if(active) updateMainPaymentsUI();
+  updatePartialUI();
 }
 // ── Main booking's own partial-payment list — same architecture as the
 // extension's currentExtPayments (see updateExtPaidSum/renderExtPaymentsColumn).
@@ -10982,6 +11069,7 @@ function updateMainPaymentsUI(){
     else { remEl.textContent = remaining.toLocaleString('uk-UA') + ' ' + cur; remEl.style.color = '#dc2626'; }
   }
   renderMainPaymentsList();
+  updatePartialUI();
 }
 function toggleMainPaymentForm(){
   mainPaymentFormOpen = !mainPaymentFormOpen;
@@ -15137,7 +15225,7 @@ function updateVatPreview(){
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
   const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
   try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), grandTotal}); }catch(e){ console.error(e); }
-  if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI();
+  if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI(); else updatePartialUI();
 }
 
 /* ── EXTRAS ── */
