@@ -1117,19 +1117,25 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   /* services live under their own row: «+» at the end of the row, pills below it */
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus{display:flex;flex:0 0 30px;width:30px;height:30px;padding:0;align-items:center;justify-content:center;position:relative;border-radius:7px;border:1px solid #93c5fd;background:#fff;color:#2563eb;font-family:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus:hover{background:#dbeafe}
-  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus.has{background:#dbeafe;border-color:#2563eb}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus.open{background:#2563eb;border-color:#2563eb;color:#fff}
-  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus .svc-cnt{position:absolute;top:-6px;right:-6px;background:#2563eb;color:#fff;border-radius:8px;font-size:9px;font-weight:700;padding:0 5px;line-height:14px}
-  #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .svc-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:1px dashed #93c5fd;background:rgba(255,255,255,.7);color:#2563eb;font-family:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
-  .svc-chip:hover{background:#fff;border-style:solid}
-  .svc-pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 5px 0 10px;border-radius:14px;border:1px solid #2563eb;background:#dbeafe;color:#1d4ed8;font-size:11.5px;font-weight:600;white-space:nowrap}
-  .svc-pill input{height:20px;border:1px solid #bfdbfe;border-radius:4px;background:#fff;font-size:11px;padding:0 5px;box-sizing:border-box;font-family:var(--font-mono);color:#111;outline:none}
-  .svc-pill .svc-price{width:52px;text-align:right}
-  .svc-pill .svc-nm{width:120px;font-family:inherit}
-  .svc-pill .extras-cur-toggle{margin:0}
-  .svc-x{border:none;background:rgba(37,99,235,.15);color:#1d4ed8;border-radius:50%;width:17px;height:17px;font-size:9px;line-height:17px;padding:0;cursor:pointer}
-  .svc-x:hover{background:#fecaca;color:#b91c1c}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-toks{display:contents}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg{display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:30px;height:30px;padding:0;border-radius:7px;border:1px solid #cfe0f7;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.75;white-space:nowrap}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg:hover{opacity:1;border-color:#93c5fd}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{padding:0 8px;background:#dbeafe;border-color:#2563eb;font-size:12px;font-weight:600;opacity:1}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.pop{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg .svc-u{font-size:10px}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
+  .svc-pop-h{font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px}
+  .svc-pop-r{display:flex;align-items:center;gap:8px}
+  .svc-pop input{height:28px;border:1px solid #bfdbfe;border-radius:6px;background:#fff;padding:0 8px;font-size:12px;box-sizing:border-box;outline:none;color:#111}
+  .svc-pop input:focus{border-color:#2563eb}
+  .svc-pop .svc-price{width:84px;text-align:right;font-family:var(--font-mono)}
+  .svc-pop .svc-nm{margin-bottom:8px;width:100%}
+  .svc-pop .extras-cur-toggle{margin:0}
+  .svc-rm{margin-left:auto;border:1px solid #fecaca;background:#fff;color:#dc2626;border-radius:6px;height:28px;padding:0 10px;font-family:inherit;font-size:11px;cursor:pointer}
+  .svc-rm:hover{background:#fef2f2}
+  .svc-opt{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 10px;border:none;background:none;border-radius:6px;font-family:inherit;font-size:12px;color:#334155;cursor:pointer;text-align:left}
+  .svc-opt:hover{background:#eff6ff;color:#1d4ed8}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-block-extras{margin:0;padding:0;border:none}
   #bm-normal-dates-wrap:has(#bm-return-row) #extras-panel{margin:12px 0 0 -44px;padding:14px 0 0 44px;background:none;border:none;border-top:1px dashed #bcd3f5;border-radius:0}
   /* Макет 1: two cards «Отримання | Повернення», sum badge on a line in the left column, dashed «+ обладнання» row below */
@@ -1253,7 +1259,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .lr-inputs{display:flex;flex:1;gap:6px;align-items:center;min-width:0;width:100%;}
 .lr-date{flex:0 0 118px;min-width:0;}
 .lr-date-display{display:none;}
-.svc-plus,.svc-strip{display:none}
+.svc-plus,.svc-strip,.svc-toks{display:none}
 
 /* desktop: our own calendar is used — remove the browser's native date-picker button so two calendars never open at once */
 @media(min-width:641px){input[type="date"].custom-dp-trigger::-webkit-calendar-picker-indicator{display:none!important;-webkit-appearance:none;pointer-events:none}}
@@ -3396,6 +3402,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" id="bm-pickup-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-pickup-date'), this)" onblur="commitTypedDateDisplay(this,'bm-pickup-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
           <select id="bm-pickup-time" class="lr-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="updateVatPreview();updateKmDiff();autoDetectExtras('pickup')"></select>
           <input type="text" id="bm-pickup-loc" placeholder="Місце отримання" class="lr-loc" oninput="autoDetectExtras('pickup')">
+          <span class="svc-toks" id="svc-toks-pickup"></span>
           <button type="button" class="svc-plus" id="svc-plus-pickup" onclick="svcTogglePlus('pickup')" title="Додаткові послуги: неробоча година, за адресою, доплата"></button>
         </div>
         <div class="svc-strip" id="svc-strip-pickup"></div>
@@ -3408,6 +3415,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" id="bm-return-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-return-date'), this)" onblur="commitTypedDateDisplay(this,'bm-return-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
           <select id="bm-return-time" class="lr-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="updateVatPreview();updateKmDiff();autoDetectExtras('return')"></select>
           <input type="text" id="bm-return-loc" placeholder="Місце повернення" class="lr-loc" oninput="autoDetectExtras('return');if(typeof updateEarlyReturnUI==='function')updateEarlyReturnUI()">
+          <span class="svc-toks" id="svc-toks-return"></span>
           <button type="button" class="svc-plus" id="svc-plus-return" onclick="svcTogglePlus('return')" title="Додаткові послуги: неробоча година, за адресою, доплата"></button>
           <div class="er-pv" id="er-pv" title="Заплановане повернення за договором (змінено дострокове)"><span class="er-pv-d" id="er-pv-date"></span><span class="er-pv-t" id="er-pv-time"></span><span class="er-pv-l" id="er-pv-loc"></span></div>
         </div>
@@ -6592,7 +6600,7 @@ function openBookingModal(vid=null,start=null,end=null){
   const avgBadgeReset = document.getElementById('bm-km-avg');
   if(avgBadgeReset) avgBadgeReset.style.display='none';
   document.getElementById('extras-toggle-btn').classList.remove('open');
-  svcOpen = {pickup:false, return:false};
+  svcPop = null;
   loadExtrasToForm({});
   updateExtrasOrigCurLabels();
   customEquipment = [];
@@ -6758,7 +6766,7 @@ function editBooking(bid){
   // the full selection panel only opens when the user clicks the toggle.
   document.getElementById('extras-panel').style.display='none';
   document.getElementById('extras-toggle-btn').classList.remove('open');
-  svcOpen = {pickup:false, return:false};
+  svcPop = null;
   loadExtrasToForm(b.extras||{});
   updateExtrasOrigCurLabels();
   customEquipment = (b.equipment||[]).map(item => ({...item, id: equipIdSeq++}));
@@ -15179,20 +15187,28 @@ function deleteEquipPreset(i){
   EQUIP_PRESETS.splice(i, 1);
   saveEquipPresets(); renderEquipPresetsList();
 }
-function svcAddPreset(leg, i){
-  const t = EQUIP_PRESETS[i]; if(!t) return;
-  const id = equipIdSeq++;
-  customEquipment.push({id, name:t.label, icon:t.icon, price:0, cur:'orig', leg});
-  renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
-  setTimeout(() => document.querySelector(`.svc-pill[data-eid="${id}"] .svc-price`)?.focus(), 0);
-}
 const SVC_LEG_KEYS = {pickup:['pickup_offhours','pickup_address'], return:['return_offhours','return_address']};
 const SVC_OPT_LABEL = {pickup_offhours:['🌙','Неробоча година'], pickup_address:['📍','За адресою'], return_offhours:['🌙','Неробоча година'], return_address:['📍','За адресою']};
-let svcOpen = {pickup:false, return:false};
-function svcTogglePlus(leg){ svcOpen[leg] = !svcOpen[leg]; renderSvcStrips(true); }
-function svcPick(key){
-  setExtraActive(key, true);
-  setTimeout(() => document.querySelector(`.svc-price[data-key="${key}"]`)?.focus(), 0);
+let svcPop = null; // the open popover: {leg, kind:'menu'|'key'|'eq', ref}
+const SVC_TOK_ORDER = {pickup:['pickup_address','pickup_offhours'], return:['return_address','return_offhours']};
+function svcFocusPop(sel){ setTimeout(() => document.querySelector('.svc-pop ' + (sel || '.svc-price'))?.focus(), 0); }
+function svcTogglePlus(leg){
+  svcPop = (svcPop && svcPop.kind === 'menu' && svcPop.leg === leg) ? null : {leg, kind:'menu'};
+  renderSvcStrips(true);
+}
+function svcTokClick(leg, kind, ref){
+  if(kind === 'key' && !extrasActive[ref]) setExtraActive(ref, true); // an empty icon turns the service on and asks for the price
+  const same = svcPop && svcPop.kind === kind && svcPop.ref === ref && svcPop.leg === leg;
+  svcPop = same ? null : {leg, kind, ref};
+  renderSvcStrips(true);
+  if(!same) svcFocusPop();
+}
+function svcRemove(){
+  if(!svcPop) return;
+  const p = svcPop; svcPop = null;
+  if(p.kind === 'key') setExtraActive(p.ref, false);
+  else if(p.kind === 'eq') removeEquipmentRow(p.ref);
+  renderSvcStrips(true);
 }
 function svcPillPrice(key, el){
   let n = parseInt(el.value.replace(/[^\d]/g,'')) || 0; if(n > 9999) n = 9999;
@@ -15204,46 +15220,66 @@ function svcEquipPrice(id, el){
   el.value = el.value.replace(/[^\d]/g,'');
   updateEquipField(id, 'price', el.value);
 }
-function svcAddEquip(leg){
+function svcAddEquipItem(leg, name, icon){
   const id = equipIdSeq++;
-  customEquipment.push({id, name:'', price:0, cur:'orig', leg});
+  const item = {id, name, price:0, cur:'orig', leg}; if(icon) item.icon = icon;
+  customEquipment.push(item);
+  svcPop = {leg, kind:'eq', ref:id};
   renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
-  setTimeout(() => document.querySelector(`.svc-pill[data-eid="${id}"] .svc-nm`)?.focus(), 0);
+  renderSvcStrips(true);
+  svcFocusPop(name ? '.svc-price' : '.svc-nm');
 }
+function svcAddPreset(leg, i){ const t = EQUIP_PRESETS[i]; if(t) svcAddEquipItem(leg, t.label, t.icon); }
+function svcAddEquip(leg){ svcAddEquipItem(leg, '', ''); }
 function renderSvcStrips(force){
   const ae = document.activeElement;
-  if(!force && ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('.svc-strip')) return; // don't rebuild while typing in a pill
+  const typing = !!(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('.svc-pop'));
   const cur = document.getElementById('bm-currency')?.value || '$';
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const curTog = (mode, fnOrig, fnUah, symOrig) => `<span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="${fnOrig}">${symOrig}</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="${fnUah}">₴</button></span>`;
   ['pickup','return'].forEach(leg => {
-    const strip = document.getElementById('svc-strip-' + leg), plus = document.getElementById('svc-plus-' + leg);
-    if(!strip || !plus) return;
-    const keys = SVC_LEG_KEYS[leg];
-    const eq = customEquipment.filter(x => (x.leg || 'pickup') === leg);
-    const activeKeys = keys.filter(k => extrasActive[k]);
-    const open = !!svcOpen[leg];
-    let html = '';
-    activeKeys.forEach(k => {
-      const mode = extrasCurMode[k] || 'orig';
-      const price = esc(document.getElementById('ex-price-' + k)?.value || '');
-      html += `<span class="svc-pill" data-key="${k}">${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}<input class="svc-price" data-key="${k}" type="text" inputmode="numeric" placeholder="0" value="${price}" oninput="svcPillPrice('${k}',this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="setExtraCur('${k}','orig')">$</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="setExtraCur('${k}','uah')">₴</button></span><button type="button" class="svc-x" onclick="toggleExtra('${k}')" title="Прибрати">✕</button></span>`;
+    const toks = document.getElementById('svc-toks-' + leg), plus = document.getElementById('svc-plus-' + leg), host = document.getElementById('svc-strip-' + leg);
+    if(!toks || !plus || !host) return;
+    const isPop = (kind, ref) => !!svcPop && svcPop.leg === leg && svcPop.kind === kind && svcPop.ref === ref;
+    let t = '';
+    SVC_TOK_ORDER[leg].forEach(k => {
+      const on = !!extrasActive[k], [ic, nm] = SVC_OPT_LABEL[k];
+      const price = document.getElementById('ex-price-' + k)?.value || '0';
+      const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur);
+      t += `<button type="button" class="svc-tg${on?' on':''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?': '+esc(price)+' '+u:''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?`<span>${esc(price)}</span><span class="svc-u">${u}</span>`:''}</button>`;
     });
-    eq.forEach(item => {
-      html += `<span class="svc-pill" data-eid="${item.id}">${esc(item.icon || '🧰')}<input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${item.cur!=='uah'?' active':''}" onclick="setEquipCur(${item.id},'orig')">${esc(cur)}</button><button type="button" class="extras-cur-btn${item.cur==='uah'?' active':''}" onclick="setEquipCur(${item.id},'uah')">₴</button></span><button type="button" class="svc-x" onclick="removeEquipmentRow(${item.id})" title="Прибрати">✕</button></span>`;
+    customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
+      const u = item.cur === 'uah' ? '₴' : esc(cur);
+      t += `<button type="button" class="svc-tg on${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.price || 0} ${u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}<span>${item.price || 0}</span><span class="svc-u">${u}</span></button>`;
     });
-    if(open){
-      keys.filter(k => !extrasActive[k]).forEach(k => { html += `<button type="button" class="svc-chip" onclick="svcPick('${k}')">+ ${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}</button>`; });
-      EQUIP_PRESETS.forEach((t, i) => { html += `<button type="button" class="svc-chip" onclick="svcAddPreset('${leg}',${i})">+ ${esc(t.icon)} ${esc(t.label)}</button>`; });
-      html += `<button type="button" class="svc-chip" onclick="svcAddEquip('${leg}')">+ Інше…</button>`;
+    toks.innerHTML = t;
+    const menuOpen = !!svcPop && svcPop.leg === leg && svcPop.kind === 'menu';
+    plus.classList.toggle('open', menuOpen);
+    plus.textContent = menuOpen ? '−' : '+';
+    if(typing && !force) return; // don't rebuild the popover while typing in it
+    let h = '';
+    if(svcPop && svcPop.leg === leg){
+      if(svcPop.kind === 'menu'){
+        EQUIP_PRESETS.forEach((p, i) => { h += `<button type="button" class="svc-opt" onclick="svcAddPreset('${leg}',${i})">${esc(p.icon)} ${esc(p.label)}</button>`; });
+        h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
+      } else if(svcPop.kind === 'key'){
+        const k = svcPop.ref, [ic, nm] = SVC_OPT_LABEL[k], mode = extrasCurMode[k] || 'orig';
+        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div><div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}<button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button></div></div>`;
+      } else if(svcPop.kind === 'eq'){
+        const item = customEquipment.find(x => x.id === svcPop.ref);
+        if(item) h = `<div class="svc-pop"><input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><div class="svc-pop-r"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}<button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button></div></div>`;
+      }
     }
-    strip.innerHTML = html;
-    const n = activeKeys.length + eq.length;
-    plus.classList.toggle('open', open);
-    plus.classList.toggle('has', n > 0 && !open);
-    plus.innerHTML = open ? '−' : '+' + (n ? `<span class="svc-cnt">${n}</span>` : '');
+    host.innerHTML = h;
   });
   positionPeriodTl();
 }
+document.addEventListener('mousedown', e => {
+  if(!svcPop) return;
+  if(e.target.closest && e.target.closest('.svc-pop, .svc-tg, .svc-plus')) return;
+  svcPop = null; renderSvcStrips(true);
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && svcPop){ e.stopImmediatePropagation(); e.preventDefault(); svcPop = null; renderSvcStrips(true); } }, true); // first Esc closes only the popover, not the whole booking
 // the vertical line of the period card follows the two rows (they grow when service pills appear)
 function positionPeriodTl(){
   const wrap = document.getElementById('bm-normal-dates-wrap'), tl = document.getElementById('bm-period-tl');
