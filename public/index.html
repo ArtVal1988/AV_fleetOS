@@ -1685,7 +1685,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-pv span,.er-fv{box-sizing:border-box;background:#f5f6f8;border:1px solid #a0b4dd;color:#1a1d26;text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
 .er-pv span{height:30px;display:flex;align-items:center;padding:0 8px;border-radius:4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .er-pv .er-pv-d{flex:0 0 118px}.er-pv .er-pv-t{flex:0 0 70px}.er-pv .er-pv-l{flex:1;min-width:0}
-#bm-return-row.er-struck .lr-inputs > :not(.er-pv){display:none!important}
+#bm-return-row.er-struck .lr-inputs > .lr-date,#bm-return-row.er-struck .lr-inputs > .lr-time,#bm-return-row.er-struck .lr-inputs > .lr-loc{display:none!important}
+.er-pv{order:-1}
 #bm-return-row.er-struck .er-pv{display:flex}
 .er-fv{display:none;height:30px;align-items:center;justify-content:center;border-radius:6px;font-family:var(--font-mono);font-size:14px;white-space:nowrap}
 #bm-rate-wrap .er-fv{background:none;border:none;color:#1d4ed8}
@@ -1736,8 +1737,6 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-fin .erf-f>label,.er-fin .erf-tot>label{text-transform:none!important;letter-spacing:0!important;display:block;margin:0}
 @media(min-width:641px){.er-actual .er-act-fields{flex-wrap:nowrap}.er-actual .er-act-loc{flex:1 1 0}}
 /* early return: what to do with each additional service */
-.msec-er #er-svc-toggle{margin-top:8px}
-.msec-er #er-svc-panel{background:#fff;border-color:#c7d2fe;padding:6px 10px}
 .er-svc-count{background:#4f46e5;color:#fff;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:600}
 .er-svc-ret{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#15803d;background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:2px 8px;text-transform:none}
 .extras-toggle.open .er-svc-ret{display:none!important}
@@ -1753,6 +1752,26 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-svc-amt{width:68px;height:26px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;padding:0 6px;text-align:right;font-family:inherit;font-size:12px;font-weight:700}
 .er-svc-sum{border-top:1px dashed #c7d2fe;margin-top:4px;padding-top:6px;font-size:11.5px;color:#475569}
 .er-strike{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
+/* Достроково (Макет B): the actual-return bar has a gutter (white circle with the ACTUAL days + red dot) and the services table inside */
+.er-act-gut{display:none}
+.er-svc-card{background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:6px 10px;margin-top:8px}
+#bm-early-return-section .er-actual .er-svc-card .er-svc-amt{width:68px;height:26px;flex:0 0 68px;padding:0 6px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;text-align:right;font-size:12px;font-weight:700}
+@media(min-width:641px){.er-svc-card .er-svc-row{flex-wrap:nowrap}}
+.er-svc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.5px;color:#6366f1;padding:2px 0 4px}
+.er-svc-card .er-svc-sum{border:none;margin:0;padding:0;font-size:11px;font-weight:400;letter-spacing:0;color:#475569}
+@media(min-width:641px){
+  #bm-early-return-section .er-actual .er-act-gut{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 26px;width:26px;margin-right:4px}
+  .er-act-badge{box-sizing:border-box;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #dc2626;color:#dc2626;font-size:12px;font-weight:700}
+  .er-act-badge:empty{display:none}
+  .er-act-line{width:2px;height:6px;background:#fca5a5;display:block}
+  .er-act-dot{width:12px;height:12px;border-radius:50%;border:3px solid #dc2626;background:#fff;box-sizing:border-box;display:block}
+  .er-act-badge:empty ~ .er-act-line{display:none}
+  #bm-early-return-section .er-actual .er-svc-card{margin-left:38px}
+}
+#bm-early-return-section .er-actual #er-svc-toggle{display:none!important}
+.bm-period-tl.er-red .tl-badge{background:#dc2626;border-color:#dc2626;color:#fff}
+.bm-period-tl.er-red .tl-line{background:#fca5a5}
+
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
 .er-actual input,.er-actual select{height:30px;font-size:13px;font-weight:400;color:#111827;background:#f4f5f8;border:1px solid transparent;padding:0 8px}
@@ -4105,9 +4124,17 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="er-actual">
         <div class="er-act-lab">↩ ФАКТИЧНЕ дострокове повернення</div>
         <div class="er-act-fields">
+          <div class="er-act-gut" aria-hidden="true"><span class="er-act-badge" id="er-act-badge"></span><i class="er-act-line"></i><i class="er-act-dot"></i></div>
           <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"><input type="text" id="er-actual-date-display" class="er-act-date-display" title="Фактична дата повернення" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('er-actual-date'), this)" onblur="commitTypedDateDisplay(this,'er-actual-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"></div>
           <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
           <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
+        </div>
+              <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
+          <span id="er-svc-count" class="er-svc-count"></span><span id="er-svc-ret" class="er-svc-ret" style="display:none"></span>
+        </button>
+        <div class="er-svc-card" id="er-svc-panel" style="display:none">
+          <div class="er-svc-head"><span class="er-svc-cap">ДОДАТКОВІ ПОСЛУГИ</span><span class="er-svc-sum" id="er-svc-sum"></span></div>
+          <div id="er-svc-list"></div>
         </div>
       </div>
       <div class="er-settle">
@@ -4147,15 +4174,6 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="erf-f"><label>Депозит</label><div class="erf-dep"><input type="text" inputmode="numeric" id="er-dep" placeholder="0" oninput="erDepInput(this)"><span id="erf-dep-pills" style="display:flex;gap:1px"></span></div></div>
           <div class="erf-f"><label>Форма оплати</label><div class="erf-pay dep" id="erf-dep-pay"></div></div>
         </div>
-      </div>
-      <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
-        <span>⊕</span><span>Додаткові послуги</span><span id="er-svc-count" class="er-svc-count"></span>
-        <span id="er-svc-ret" class="er-svc-ret" style="display:none"></span>
-        <span class="extras-toggle-chevron">▾</span>
-      </button>
-      <div class="extras-panel" id="er-svc-panel" style="display:none">
-        <div id="er-svc-list"></div>
-        <div class="er-svc-sum" id="er-svc-sum"></div>
       </div>
       <div class="er-info" id="bm-early-return-info" style="margin-top:10px"></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
@@ -14988,10 +15006,10 @@ function erRenderServices(){
   if(!toggle || !panel || !list) return;
   const items = erSvcItems();
   if(!items.length){ toggle.style.display = 'none'; panel.style.display = 'none'; toggle.classList.remove('open'); list.innerHTML = ''; erSvcSig = ''; return; }
-  const wasHidden = toggle.style.display === 'none';
   toggle.style.display = '';
+  panel.style.display = 'block';
   cnt.textContent = items.length;
-  const sig = items.map(i => i.key + ':' + i.sum + i.cur).join('|') + '#' + JSON.stringify(earlySvc);
+  const sig = items.map(i => i.key + ':' + i.sum + i.cur).join('|') + '#' + JSON.stringify(Object.fromEntries(Object.entries(earlySvc).map(([k, v]) => [k, v.mode]))); // amounts are typed live in the inputs — they must not re-render (focus)
   if(sig !== erSvcSig){
     erSvcSig = sig;
     const esc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -15004,8 +15022,6 @@ function erRenderServices(){
         ${mode === 'custom' ? `<input type="text" inputmode="decimal" class="er-svc-amt" data-key="${it.key}" placeholder="0" value="${e.amount ? fmtSmart(e.amount) : ''}" title="Скільки повернути клієнту" oninput="erSvcAmount('${it.key}',this.value)">` : ''}
       </div>`;
     }).join('');
-    // open the list automatically when something is already set to be returned (e.g. a reopened booking)
-    if(wasHidden && Object.keys(earlySvc).length && panel.style.display === 'none') erToggleSvc();
   }
   const t = erSvcTotals();
   { // collapsed panel: say what is going back to the client
@@ -15030,6 +15046,8 @@ function erApplyTotalView(c){
   document.getElementById('dp-total-label')?.classList.remove('er-strike');
   ['dp-total-was','dp-total-uah-was'].forEach(id => { const w = document.getElementById(id); if(w) w.textContent = ''; });
   erNewTotalHtml = '';
+  { const act = !!(isEarlyReturnActive() && earlyReturnPlannedEnd); document.getElementById('bm-period-tl')?.classList.toggle('er-red', act);
+    if(act){ const bd = document.getElementById('bm-period-badge'); if(bd) bd.textContent = earlyReturnPlannedDays > 0 ? fmtSmart(earlyReturnPlannedDays) : ''; } }
   if(!(isEarlyReturnActive() && earlyReturnPlannedEnd)) return;
   const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
   const realT = tEl ? tEl.textContent : '—', realU = tUah ? tUah.textContent : '—'; // the actual (new) total, as just written by updateVatPreview
@@ -15054,6 +15072,7 @@ function erApplyTotalView(c){
   // «Кількість» shows the ACTUAL days as soon as the return date is set (the billed days behind it still follow the chosen settlement)
   const factDays = (document.getElementById('bm-end')?.value && document.getElementById('bm-end').value < earlyReturnPlannedEnd) ? Math.max(1, earlyUsedDays()) : earlyReturnPlannedDays;
   pair('erf-days', fmtSmart(earlyReturnPlannedDays), fmtSmart(factDays));
+  { const ab = document.getElementById('er-act-badge'); if(ab) ab.textContent = (document.getElementById('bm-end')?.value && document.getElementById('bm-end').value < earlyReturnPlannedEnd) ? fmtSmart(factDays) : ''; }
   pair('erf-rate', fmtSmart(pRate) + ' ' + cur, rateV ? fmtSmart(rateV) + ' ' + cur : '—');
   const chipEl = document.getElementById('bm-svc-chip');
   const nt1 = document.getElementById('erf-t1'), nt2 = document.getElementById('erf-t2'), was = document.getElementById('erf-was');
