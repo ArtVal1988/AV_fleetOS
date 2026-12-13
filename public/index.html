@@ -1128,6 +1128,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
   .svc-pop-h{font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px}
   .svc-pop-r{display:flex;align-items:center;gap:8px}
+  .svc-pop-t{flex:1;min-width:0;margin:0;white-space:nowrap}
   .svc-pop input{height:28px;border:1px solid #bfdbfe;border-radius:6px;background:#fff;padding:0 8px;font-size:12px;box-sizing:border-box;outline:none;color:#111}
   .svc-pop input:focus{border-color:#2563eb}
   .svc-pop .svc-price{width:64px;flex:0 0 64px;text-align:right;font-family:var(--font-mono)}
@@ -15301,7 +15302,7 @@ function renderSvcStrips(force){
         h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
       } else if(svcPop.kind === 'key'){
         const k = svcPop.ref, [ic, nm] = SVC_OPT_LABEL[k], mode = extrasCurMode[k] || 'orig', fr = !!extrasFree[k];
-        h = `<div class="svc-pop"><div class="svc-pop-h">${ic} ${nm}</div>${fr ? '' : `<div class="svc-pop-r"><input class="svc-price${mode === 'uah' ? ' uah' : ''}" type="text" inputmode="numeric" placeholder="Сума" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}</div>`}${popFoot(fr)}</div>`;
+        h = `<div class="svc-pop"><div class="svc-pop-r"><div class="svc-pop-h svc-pop-t">${ic} ${nm}</div>${fr ? '' : `<input class="svc-price${mode === 'uah' ? ' uah' : ''}" type="text" inputmode="numeric" placeholder="Сума" value="${esc(document.getElementById('ex-price-' + k)?.value || '')}" oninput="svcPillPrice('${k}',this)">${curTog(mode, `setExtraCur('${k}','orig')`, `setExtraCur('${k}','uah')`, esc(cur))}`}</div>${popFoot(fr)}</div>`;
       } else if(svcPop.kind === 'eq'){
         const item = customEquipment.find(x => x.id === svcPop.ref);
         if(item) h = `<div class="svc-pop"><div class="svc-pop-r"><input class="svc-nm" type="text" placeholder="Назва" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)">${item.free ? '' : `<input class="svc-price${item.cur === 'uah' ? ' uah' : ''}" type="text" inputmode="numeric" placeholder="Сума" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)">${curTog(item.cur, `setEquipCur(${item.id},'orig')`, `setEquipCur(${item.id},'uah')`, esc(cur))}`}</div>${popFoot(!!item.free)}</div>`;
