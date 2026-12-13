@@ -1250,6 +1250,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-3 #bm-rate-wrap .dep-cur-pill{padding-left:3px!important;padding-right:3px!important}
   #bm-block-3 #bm-svc-chip-field{min-width:62px!important}
   #bm-block-3 #bm-vartist-field #bm-rate-wrap{width:100%!important}
+  #bm-block-3.er-fin-struck .pay2-cost .fin-row .fin-days{flex:0 0 76px!important;min-width:76px!important}
+  #bm-block-3.er-fin-struck .fin-days .er-fv{width:76px!important}
+  #bm-block-3.er-fin-struck #bm-svc-chip-field{min-width:80px!important}
+  #bm-block-3.er-fin-struck #bm-vartist-field{min-width:100px!important;flex-basis:100px!important}
+  #bm-block-3.er-fin-struck #bm-svc-chip-field .er-fv{border-radius:6px}
+  #bm-block-3.er-fin-struck .tot-was:not(:empty){display:inline;font-size:9px!important;font-weight:300;color:#94a3b8;text-decoration:line-through;white-space:nowrap}
+  #bm-block-3.er-fin-struck .tot-was:not(:empty)::after{content:" →";text-decoration:none;display:inline-block;margin:0 0 0 3px}
   #bm-block-3 #bm-exchange-rate{font-size:13px!important}
   #bm-block-3 #bm-days-override,#bm-block-3 .fin-days .er-fv{font-weight:700!important}
   .pm-lbl-ext{display:inline}
@@ -1675,7 +1682,14 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #er-fv-svc{background:#fff;color:#1d4ed8}
 .er-fin-struck .er-fv{display:flex}
 .er-fin-struck #bm-days-override,.er-fin-struck #bm-rate,.er-fin-struck #bm-svc-chip{display:none!important}
-.er-fin-struck #bm-exchange-rate{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px;pointer-events:none}
+.er-fin-struck #bm-exchange-rate{pointer-events:none}
+/* «було → стало» inside the main finance fields while an early return is entered (the block no longer has its own finance) */
+.er-fin-struck .er-fv{text-decoration:none;gap:0;color:#1a1d26}
+.er-fv .erv-old{font-size:10px;font-weight:300;color:#94a3b8;text-decoration:line-through;text-decoration-color:#94a3b8}
+.er-fv .erv-ar{color:#94a3b8;font-style:normal;font-weight:400;margin:0 3px;font-size:11px}
+.er-fv .erv-new{font-weight:700}
+.tot-was{display:none}
+.er-fin{display:none!important}
 .er-fin-struck #bm-paymethod-icons-wrap{pointer-events:none}
 /* секція «Достроково»: смуга фактичного повернення + фінанси «Фактично» (насичений фіолетовий) + дубль депозиту */
 .er-fin{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
@@ -3720,7 +3734,9 @@ input.dm-pf-val.tel{font-size:14px;}
               <span class="pp-text"><span class="pp-long">Частково</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
             </label>
           </span>
+          <span class="tot-was" id="dp-total-was"></span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
+          <span class="tot-was" id="dp-total-uah-was"></span>
           <span class="vat-uah" id="dp-total-uah" style="color:#166534;font-weight:700;font-size:15px">—</span>
           <span class="debt-chip" id="bm-debt-chip" hidden></span>
         </div>
@@ -14845,8 +14861,9 @@ function erUpdateReturnRowView(){
   document.getElementById('bm-block-3')?.classList.toggle('er-fin-struck', on);
   if(on){
     const fd = document.getElementById('er-fv-days'), fr = document.getElementById('er-fv-rate');
-    if(fd) fd.textContent = fmtSmart(earlyReturnPlannedDays);
-    if(fr) fr.textContent = fmtSmart(earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0);
+    // «було → стало» is written by erApplyTotalView; this is only the first fill
+    if(fd && !fd.innerHTML) fd.textContent = fmtSmart(earlyReturnPlannedDays);
+    if(fr && !fr.innerHTML) fr.textContent = fmtSmart(earlyReturnPlannedRate || parseThousands(document.getElementById('bm-rate')?.value) || 0);
     const d = document.getElementById('er-pv-date'), tm = document.getElementById('er-pv-time'), lc = document.getElementById('er-pv-loc');
     if(d) d.textContent = fmt(earlyReturnPlannedEnd);
     if(tm) tm.textContent = earlyReturnPlannedTime || '—';
@@ -14999,9 +15016,9 @@ function erRenderServices(){
 // the new (billed) total is stated in the early-return info box.
 let erNewTotalHtml = '';
 function erApplyTotalView(c){
-  const els = ['dp-total','dp-total-uah'].map(id => document.getElementById(id));
-  els.forEach(el => el && el.classList.toggle('er-strike', erStruck));
+  ['dp-total','dp-total-uah'].forEach(id => document.getElementById(id)?.classList.remove('er-strike'));
   document.getElementById('dp-total-label')?.classList.remove('er-strike');
+  ['dp-total-was','dp-total-uah-was'].forEach(id => { const w = document.getElementById(id); if(w) w.textContent = ''; });
   erNewTotalHtml = '';
   if(!(isEarlyReturnActive() && earlyReturnPlannedEnd)) return;
   const tEl = document.getElementById('dp-total'), tUah = document.getElementById('dp-total-uah');
@@ -15042,12 +15059,26 @@ function erApplyTotalView(c){
   const exU = exUahCol > 0 ? (c.isCompany ? fmtSmart(exUahCol) : Math.round(exUahCol).toLocaleString('uk-UA')) + ' ₴' : '—';
   const fsv = document.getElementById('er-fv-svc');
   const origSvcTxt = (c.extrasTotal > 0 || c.extrasUahNative > 0) ? '+' + ((!c.anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU)) : '—';
-  if(fsv) fsv.textContent = origSvcTxt;
-  pair('erf-svc', origSvcTxt, chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—');
+  const newSvcTxt = chipEl && !chipEl.classList.contains('empty') ? chipEl.textContent : '—';
+  pair('erf-svc', origSvcTxt, newSvcTxt);
   erMirrorFin();
-  if(erStruck){ // the original «Загалом» (struck) stays in the main form
-    if(tEl) tEl.textContent = pT;
-    if(tUah) tUah.textContent = pU;
+  if(erStruck){
+    // «було → стало» straight in the main finance fields (old value small/thin/struck, new one bold)
+    const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const ovn = (id, oldTxt, newTxt) => {
+      const el = document.getElementById(id); if(!el) return;
+      el.innerHTML = (oldTxt && oldTxt !== '—' && oldTxt !== newTxt)
+        ? '<span class="erv-old">' + esc(oldTxt) + '</span><i class="erv-ar">→</i><span class="erv-new">' + esc(newTxt) + '</span>'
+        : '<span class="erv-new">' + esc(newTxt) + '</span>';
+    };
+    ovn('er-fv-days', fmtSmart(earlyReturnPlannedDays), fmtSmart(factDays));
+    ovn('er-fv-rate', fmtSmart(pRate), rateV ? fmtSmart(rateV) : '—');
+    ovn('er-fv-svc', origSvcTxt, newSvcTxt);
+    // «Загалом» shows the NEW total; the contract total stands before it, small and struck through
+    const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
+    const w1 = document.getElementById('dp-total-was'), w2 = document.getElementById('dp-total-uah-was');
+    if(changed){ if(w1 && pT !== '—' && pT !== realT) w1.textContent = pT; if(w2 && pU !== '—' && pU !== realU) w2.textContent = pU; }
+    document.getElementById('dp-total-label')?.insertAdjacentHTML('beforeend', ' · нова сума');
   }
 }
 function updateEarlyReturnUI(){
