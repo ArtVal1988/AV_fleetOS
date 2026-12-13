@@ -1244,7 +1244,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pm-lbl-ext{display:inline}
   .pay2{gap:10px}
   .pay2-dep{flex:0 0 148px!important;width:148px!important}
-  .pay2-pm{flex:0 0 192px;width:192px;background:#f1fbf8;border:1px solid #bfe6dc;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:10px}
+  .pay2-pm{flex:0 0 148px;width:148px;background:#f1fbf8;border:1px solid #bfe6dc;border-radius:8px;padding:14px 8px 10px;display:flex;flex-direction:column;gap:10px}
   .pay2-cost .fin-row{flex-wrap:wrap!important;row-gap:8px}
   .pay2-pm .fin-field,.pay2-pm #bm-paymethod-field{order:0;flex:0 0 auto!important;width:100%;min-width:0!important;height:auto!important}
   #bm-block-3 #bm-vartist-field{flex:1 1 106px!important;min-width:106px!important}
@@ -1256,20 +1256,23 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-pm .fin-field > label{background:linear-gradient(to bottom,#f1fbf8 7px,transparent 7px)}
   .pay2-pm #bm-paymethod-icons-wrap{width:100%;display:flex;gap:5px;height:var(--tot-h,38px)!important;padding:8px 4px 4px!important}
   .pay2-pm #bm-paymethod-icons-wrap .dep-cur-pill{flex:1;width:auto;height:auto;align-self:stretch}
-  .pay2-pm .pp-switch{display:flex;position:relative;width:100%;height:var(--tot-h,38px);box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;gap:6px;font-size:11.5px;font-weight:600;color:#334155;background:linear-gradient(90deg,#dbeafe var(--pp-fill,0%),#fff var(--pp-fill,0%))}
+  .pay2-pm .pp-switch{display:flex;position:relative;width:100%;height:var(--tot-h,38px);box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 5px;gap:4px;font-size:10.5px;font-weight:600;color:#334155;background:linear-gradient(90deg,#dbeafe var(--pp-fill,0%),#fff var(--pp-fill,0%))}
   .pay2-pm .pp-switch:has(input:checked){border-color:#2563eb;color:#334155}
-  .pay2-pm .pp-track{width:30px;height:16px;border-radius:8px}
+  .pay2-pm .pp-track{flex:0 0 auto;width:28px;height:16px;border-radius:8px}
   .pay2-pm .pp-knob{width:12px;height:12px;left:2px;top:2px}
-  .pay2-pm .pp-switch:has(input:checked) .pp-knob{left:16px}
+  .pay2-pm .pp-switch:has(input:checked) .pp-knob{left:14px}
   .pay2-pm .pp-text{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
   .pay2-pm .pp-long{display:inline}
   .pay2-pm .pp-short,.pay2-pm .pp-done{display:none}
-  .pay2-pm .pp-switch:has(input:checked) .pp-long{display:none}
-  .pay2-pm .pp-switch:has(input:checked) .pp-short{display:inline}
+  .pay2-pm .pp-switch:has(input:checked) .pp-text{display:none}
+  .pay2-pm .pp-legend{display:none;position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;color:#6b7280;background:linear-gradient(to bottom,#f1fbf8 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none}
+  .pay2-pm .pp-switch:has(input:checked) .pp-legend{display:block}
+  .pay2-pm .pp-lg-done{display:none}
+  .pay2-pm .pp-switch.pp-paid:has(input:checked){border-color:#16a34a}
+  .pay2-pm .pp-switch.pp-paid .pp-lg-part{display:none}
+  .pay2-pm .pp-switch.pp-paid .pp-lg-done{display:inline;color:#166534}
   .pay2-pm .pp-switch.pp-paid{border-color:#16a34a;background:#dcfce7;color:#166534}
   .pay2-pm .pp-switch.pp-paid .pp-track{background:#16a34a}
-  .pay2-pm .pp-switch.pp-paid:has(input:checked) .pp-short{display:none}
-  .pay2-pm .pp-switch.pp-paid:has(input:checked) .pp-done{display:inline}
   .pay2-pm .pp-amt{display:inline;flex:0 0 auto;margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
   .pay2 #dp-total-row{display:flex!important;align-items:center;justify-content:flex-end;height:var(--tot-h-fix,38px)!important;min-height:38px;padding:0 12px!important;gap:10px!important;box-sizing:border-box}
   .pay2 #dp-total-row .dp-total-lcell{margin-right:auto}
@@ -1555,7 +1558,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .pp-switch:has(input:focus-visible){outline:2px solid #93c5fd;outline-offset:1px;}
 .pp-switch:has(input:disabled){cursor:not-allowed;}
 .pp-short{display:none;}
-.pp-done,.pp-amt{display:none;}
+.pp-done,.pp-amt,.pp-legend{display:none;}
 .debt-chip{display:none}
 @media (max-width:700px){.pp-long{display:none;}.pp-short{display:inline;}}
 #bm-block-3:has(#bm-partial-active:not(:checked)) #bm-main-payments-block,
@@ -3668,7 +3671,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <label id="bm-partial-toggle-row" class="pp-switch" title="Часткова оплата">
               <input type="checkbox" id="bm-partial-active" onchange="togglePartialPayment()">
               <span class="pp-track"><span class="pp-knob"></span></span>
-              <span class="pp-text"><span class="pp-long">Часткова оплата</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span>
+              <span class="pp-text"><span class="pp-long">Часткова оплата</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
             </label>
           </span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
