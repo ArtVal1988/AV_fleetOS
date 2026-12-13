@@ -1117,16 +1117,27 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-block-extras{display:none}
   /* services live under their own row: «+» at the end of the row, pills below it */
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus{display:flex;flex:0 0 30px;width:30px;height:30px;padding:0;align-items:center;justify-content:center;position:relative;border-radius:7px;border:1px solid #93c5fd;background:#fff;color:#2563eb;font-family:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer}
+  #bm-early-return-section .er-actual .svc-plus{display:flex;flex:0 0 30px;width:30px;height:30px;padding:0;align-items:center;justify-content:center;position:relative;border-radius:7px;border:1px solid #93c5fd;background:#fff;color:#2563eb;font-family:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus:hover{background:#dbeafe}
+  #bm-early-return-section .er-actual .svc-plus:hover{background:#dbeafe}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus.open{background:#2563eb;border-color:#2563eb;color:#fff}
+  #bm-early-return-section .er-actual .svc-plus.open{background:#2563eb;border-color:#2563eb;color:#fff}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-toks{display:contents}
+  #bm-early-return-section .er-actual .svc-toks{display:contents}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg{display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:30px;height:30px;padding:0;border-radius:7px;border:1px solid #cfe0f7;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.75;white-space:nowrap}
+  #bm-early-return-section .er-actual .svc-tg{display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:30px;height:30px;padding:0;border-radius:7px;border:1px solid #cfe0f7;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.75;white-space:nowrap}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg:hover{opacity:1;border-color:#93c5fd}
+  #bm-early-return-section .er-actual .svc-tg:hover{opacity:1;border-color:#93c5fd}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{padding:0 8px;background:#dbeafe;border-color:#2563eb;font-size:12px;font-weight:600;opacity:1}
+  #bm-early-return-section .er-actual .svc-tg.on{padding:0 8px;background:#dbeafe;border-color:#2563eb;font-size:12px;font-weight:600;opacity:1}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on.uah{background:#dcfce7;border-color:#16a34a;color:#166534}
+  #bm-early-return-section .er-actual .svc-tg.on.uah{background:#dcfce7;border-color:#16a34a;color:#166534}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.pop{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
+  #bm-early-return-section .er-actual .svc-tg.pop{box-shadow:0 0 0 2px rgba(37,99,235,.28)}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg .svc-u{font-size:10px}
+  #bm-early-return-section .er-actual .svc-tg .svc-u{font-size:10px}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
+  #bm-early-return-section .er-actual .svc-strip:not(:empty){display:block;position:absolute;right:10px;top:calc(100% + 2px);z-index:40;width:330px;background:#fff;border:1px solid #cfe0f7;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);padding:10px}
   .svc-pop-h{font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px}
   .svc-pop-r{display:flex;align-items:center;gap:8px}
   .svc-pop-t{flex:1;min-width:0;margin:0;white-space:nowrap}
@@ -1769,6 +1780,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   #bm-early-return-section .er-actual .er-svc-card{margin-left:38px}
 }
 #bm-early-return-section .er-actual #er-svc-toggle{display:none!important}
+#bm-early-return-section .er-actual .svc-tg:not(.on){opacity:1;background:#fff;border-color:#cfe0f7}
 .bm-period-tl.er-red .tl-badge{background:#dc2626;border-color:#dc2626;color:#fff}
 .bm-period-tl.er-red .tl-line{background:#fca5a5}
 
@@ -4128,10 +4140,13 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="er-act-date"><input type="date" id="er-actual-date" title="Фактична дата повернення" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);erActualChanged()" oninput="erActualChanged()"><input type="text" id="er-actual-date-display" class="er-act-date-display" title="Фактична дата повернення" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('er-actual-date'), this)" onblur="commitTypedDateDisplay(this,'er-actual-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"></div>
           <div class="er-act-time"><select id="er-actual-time" title="Фактичний час повернення" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="erActualChanged()"></select></div>
           <div class="er-act-loc"><input type="text" id="er-actual-loc" placeholder="Місце повернення" title="Місце повернення" autocomplete="off" oninput="erLocChanged()"></div>
+          <span class="svc-toks" id="svc-toks-er"></span>
+          <button type="button" class="svc-plus" id="svc-plus-er" onclick="svcTogglePlus('er')" title="Додаткові послуги: неробоча година, за адресою, доплата"></button>
         </div>
               <button type="button" class="extras-toggle" id="er-svc-toggle" onclick="erToggleSvc()" style="display:none">
           <span id="er-svc-count" class="er-svc-count"></span><span id="er-svc-ret" class="er-svc-ret" style="display:none"></span>
         </button>
+        <div class="svc-strip" id="svc-strip-er"></div>
         <div class="er-svc-card" id="er-svc-panel" style="display:none">
           <div class="er-svc-head"><span class="er-svc-cap">ДОДАТКОВІ ПОСЛУГИ</span><span class="er-svc-sum" id="er-svc-sum"></span></div>
           <div id="er-svc-list"></div>
@@ -15491,19 +15506,22 @@ function svcEff(k){ return !!extrasActive[k] && (!!extrasFree[k] || parseThousan
 function eqOk(x){ return !!x && (!!x.free || x.price > 0); } // equipment counts only with a price or «Без оплати»
 function svcSetPop(np){
   const old = svcPop; svcPop = np;
+  if(np && !np.host) np.host = (old && old.leg === np.leg && old.host) ? old.host : np.leg; // which copy of the strip (main row / «Достроково» bar) shows the popover
   if(old && old.kind === 'eq' && !(np && np.kind === 'eq' && np.ref === old.ref)){ const it = customEquipment.find(x => x.id === old.ref); if(it && !eqOk(it)) removeEquipmentRow(old.ref); } // nothing entered → not added
   if(old && old.kind === 'key' && !(np && np.kind === 'key' && np.ref === old.ref) && extrasActive[old.ref] && !svcEff(old.ref)) setExtraActive(old.ref, false); // nothing entered → not active
 }
 const SVC_TOK_ORDER = {pickup:['pickup_address','pickup_offhours'], return:['return_address','return_offhours']};
 function svcFocusPop(sel){ setTimeout(() => document.querySelector('.svc-pop ' + (sel || '.svc-price'))?.focus(), 0); }
-function svcTogglePlus(leg){
-  svcSetPop((svcPop && svcPop.kind === 'menu' && svcPop.leg === leg) ? null : {leg, kind:'menu'});
+function svcTogglePlus(host){
+  const leg = host === 'er' ? 'return' : host;
+  svcSetPop((svcPop && svcPop.kind === 'menu' && svcPop.host === host) ? null : {leg, host, kind:'menu'});
   renderSvcStrips(true);
 }
-function svcTokClick(leg, kind, ref){
+function svcTokClick(host, kind, ref){
+  const leg = host === 'er' ? 'return' : host;
   if(kind === 'key' && !extrasActive[ref]) setExtraActive(ref, true); // an empty icon turns the service on and asks for the price
-  const same = svcPop && svcPop.kind === kind && svcPop.ref === ref && svcPop.leg === leg;
-  svcSetPop(same ? null : {leg, kind, ref});
+  const same = svcPop && svcPop.kind === kind && svcPop.ref === ref && svcPop.host === host;
+  svcSetPop(same ? null : {leg, host, kind, ref});
   renderSvcStrips(true);
   if(!same) svcFocusPop();
 }
@@ -15566,28 +15584,29 @@ function renderSvcStrips(force){
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const curTog = (mode, fnOrig, fnUah, symOrig) => `<span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="${fnOrig}">${symOrig}</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="${fnUah}">₴</button></span>`;
   const popFoot = on => `<div class="svc-pop-f"><label class="svc-free"><input type="checkbox"${on ? ' checked' : ''} onchange="svcSetFree(this.checked)"> Без оплати</label><button type="button" class="svc-rm" onclick="svcRemove()">Прибрати</button><button type="button" class="svc-ok" onclick="svcDone()">Додати</button></div>`;
-  ['pickup','return'].forEach(leg => {
-    const toks = document.getElementById('svc-toks-' + leg), plus = document.getElementById('svc-plus-' + leg), host = document.getElementById('svc-strip-' + leg);
+  ['pickup','return','er'].forEach(hid => {
+    const leg = hid === 'er' ? 'return' : hid; // «er» = copy of the return strip inside the «Достроково» bar
+    const toks = document.getElementById('svc-toks-' + hid), plus = document.getElementById('svc-plus-' + hid), host = document.getElementById('svc-strip-' + hid);
     if(!toks || !plus || !host) return;
-    const isPop = (kind, ref) => !!svcPop && svcPop.leg === leg && svcPop.kind === kind && svcPop.ref === ref;
+    const isPop = (kind, ref) => !!svcPop && svcPop.host === hid && svcPop.kind === kind && svcPop.ref === ref;
     let t = '';
     SVC_TOK_ORDER[leg].forEach(k => {
       const on = svcEff(k), [ic, nm] = SVC_OPT_LABEL[k];
       const price = document.getElementById('ex-price-' + k)?.value || '0';
       const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
-      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${leg}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
+      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${hid}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
     });
     customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
       const u = item.cur === 'uah' ? '₴' : esc(cur);
-      t += `<button type="button" class="svc-tg on${item.cur === 'uah' ? ' uah' : ''}${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${leg}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
+      t += `<button type="button" class="svc-tg on${item.cur === 'uah' ? ' uah' : ''}${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${hid}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
     });
     toks.innerHTML = t;
-    const menuOpen = !!svcPop && svcPop.leg === leg && svcPop.kind === 'menu';
+    const menuOpen = !!svcPop && svcPop.host === hid && svcPop.kind === 'menu';
     plus.classList.toggle('open', menuOpen);
     plus.textContent = menuOpen ? '−' : '+';
     if(typing && !force) return; // don't rebuild the popover while typing in it
     let h = '';
-    if(svcPop && svcPop.leg === leg){
+    if(svcPop && svcPop.host === hid){
       if(svcPop.kind === 'menu'){
         EQUIP_PRESETS.forEach((p, i) => { h += `<button type="button" class="svc-opt" onclick="svcAddPreset('${leg}',${i})">${esc(p.icon)} ${esc(p.label)}</button>`; });
         h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
