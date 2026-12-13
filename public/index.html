@@ -1113,7 +1113,24 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .bm-period-tl .tl-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;min-width:24px;height:24px;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:700;font-size:11.5px;border-radius:12px;padding:0 6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
   .bm-period-tl .tl-badge:empty{display:none}
   /* «Додаткові послуги» live inside the «Період оренди» card: the button hangs on the card's bottom border and opens the block under the period */
-  #bm-normal-dates-wrap:has(#bm-return-row){padding-bottom:20px;margin-bottom:20px}
+  #bm-normal-dates-wrap:has(#bm-return-row){padding-bottom:12px}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-block-extras{display:none}
+  /* services live under their own row: «+» at the end of the row, pills below it */
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus{display:flex;flex:0 0 30px;width:30px;height:30px;padding:0;align-items:center;justify-content:center;position:relative;border-radius:7px;border:1px solid #93c5fd;background:#fff;color:#2563eb;font-family:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus:hover{background:#dbeafe}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus.has{background:#dbeafe;border-color:#2563eb}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus.open{background:#2563eb;border-color:#2563eb;color:#fff}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-plus .svc-cnt{position:absolute;top:-6px;right:-6px;background:#2563eb;color:#fff;border-radius:8px;font-size:9px;font-weight:700;padding:0 5px;line-height:14px}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-strip:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .svc-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:1px dashed #93c5fd;background:rgba(255,255,255,.7);color:#2563eb;font-family:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+  .svc-chip:hover{background:#fff;border-style:solid}
+  .svc-pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 5px 0 10px;border-radius:14px;border:1px solid #2563eb;background:#dbeafe;color:#1d4ed8;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .svc-pill input{height:20px;border:1px solid #bfdbfe;border-radius:4px;background:#fff;font-size:11px;padding:0 5px;box-sizing:border-box;font-family:var(--font-mono);color:#111;outline:none}
+  .svc-pill .svc-price{width:52px;text-align:right}
+  .svc-pill .svc-nm{width:120px;font-family:inherit}
+  .svc-pill .extras-cur-toggle{margin:0}
+  .svc-x{border:none;background:rgba(37,99,235,.15);color:#1d4ed8;border-radius:50%;width:17px;height:17px;font-size:9px;line-height:17px;padding:0;cursor:pointer}
+  .svc-x:hover{background:#fecaca;color:#b91c1c}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-block-extras{margin:0;padding:0;border:none}
   #bm-normal-dates-wrap:has(#bm-return-row) #extras-panel{margin:12px 0 0 -44px;padding:14px 0 0 44px;background:none;border:none;border-top:1px dashed #bcd3f5;border-radius:0}
   /* Макет 1: two cards «Отримання | Повернення», sum badge on a line in the left column, dashed «+ обладнання» row below */
@@ -1237,6 +1254,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .lr-inputs{display:flex;flex:1;gap:6px;align-items:center;min-width:0;width:100%;}
 .lr-date{flex:0 0 118px;min-width:0;}
 .lr-date-display{display:none;}
+.svc-plus,.svc-strip{display:none}
+
 /* desktop: our own calendar is used — remove the browser's native date-picker button so two calendars never open at once */
 @media(min-width:641px){input[type="date"].custom-dp-trigger::-webkit-calendar-picker-indicator{display:none!important;-webkit-appearance:none;pointer-events:none}}
 .lr-time{flex:0 0 70px;min-width:0;}
@@ -3359,7 +3378,9 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" id="bm-pickup-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-pickup-date'), this)" onblur="commitTypedDateDisplay(this,'bm-pickup-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
           <select id="bm-pickup-time" class="lr-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="updateVatPreview();updateKmDiff();autoDetectExtras('pickup')"></select>
           <input type="text" id="bm-pickup-loc" placeholder="Місце отримання" class="lr-loc" oninput="autoDetectExtras('pickup')">
+          <button type="button" class="svc-plus" id="svc-plus-pickup" onclick="svcTogglePlus('pickup')" title="Додаткові послуги: неробоча година, за адресою, доплата"></button>
         </div>
+        <div class="svc-strip" id="svc-strip-pickup"></div>
       </div>
 
       <div class="logistics-row" id="bm-return-row" style="margin-top:8px">
@@ -3369,8 +3390,10 @@ input.dm-pf-val.tel{font-size:14px;}
           <input type="text" id="bm-return-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-return-date'), this)" onblur="commitTypedDateDisplay(this,'bm-return-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
           <select id="bm-return-time" class="lr-time" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}" oninput="updateVatPreview();updateKmDiff();autoDetectExtras('return')"></select>
           <input type="text" id="bm-return-loc" placeholder="Місце повернення" class="lr-loc" oninput="autoDetectExtras('return');if(typeof updateEarlyReturnUI==='function')updateEarlyReturnUI()">
+          <button type="button" class="svc-plus" id="svc-plus-return" onclick="svcTogglePlus('return')" title="Додаткові послуги: неробоча година, за адресою, доплата"></button>
           <div class="er-pv" id="er-pv" title="Заплановане повернення за договором (змінено дострокове)"><span class="er-pv-d" id="er-pv-date"></span><span class="er-pv-t" id="er-pv-time"></span><span class="er-pv-l" id="er-pv-loc"></span></div>
         </div>
+        <div class="svc-strip" id="svc-strip-return"></div>
       </div>
       <div id="bm-return-anchor-normal"></div>
     <div class="msec-inner-sep" id="bm-block-extras">
@@ -6551,6 +6574,7 @@ function openBookingModal(vid=null,start=null,end=null){
   const avgBadgeReset = document.getElementById('bm-km-avg');
   if(avgBadgeReset) avgBadgeReset.style.display='none';
   document.getElementById('extras-toggle-btn').classList.remove('open');
+  svcOpen = {pickup:false, return:false};
   loadExtrasToForm({});
   updateExtrasOrigCurLabels();
   customEquipment = [];
@@ -6716,6 +6740,7 @@ function editBooking(bid){
   // the full selection panel only opens when the user clicks the toggle.
   document.getElementById('extras-panel').style.display='none';
   document.getElementById('extras-toggle-btn').classList.remove('open');
+  svcOpen = {pickup:false, return:false};
   loadExtrasToForm(b.extras||{});
   updateExtrasOrigCurLabels();
   customEquipment = (b.equipment||[]).map(item => ({...item, id: equipIdSeq++}));
@@ -15083,7 +15108,84 @@ let extrasCurMode = {};
 let customEquipment = [];
 let equipIdSeq = 1;
 
+// ── «Додаткові послуги» under the pickup / return rows (desktop period card): «+» opens the options, chosen ones stay as pills ──
+// The state still lives in extrasActive / extrasCurMode / #ex-price-* / customEquipment (the old panel is used on mobile and with extensions).
+const SVC_LEG_KEYS = {pickup:['pickup_offhours','pickup_address'], return:['return_offhours','return_address']};
+const SVC_OPT_LABEL = {pickup_offhours:['🌙','Неробоча година'], pickup_address:['📍','За адресою'], return_offhours:['🌙','Неробоча година'], return_address:['📍','За адресою']};
+let svcOpen = {pickup:false, return:false};
+function svcTogglePlus(leg){ svcOpen[leg] = !svcOpen[leg]; renderSvcStrips(true); }
+function svcPick(key){
+  setExtraActive(key, true);
+  setTimeout(() => document.querySelector(`.svc-price[data-key="${key}"]`)?.focus(), 0);
+}
+function svcPillPrice(key, el){
+  let n = parseInt(el.value.replace(/[^\d]/g,'')) || 0; if(n > 9999) n = 9999;
+  el.value = n ? n.toLocaleString('uk-UA') : '';
+  const h = document.getElementById('ex-price-' + key); if(h) h.value = el.value;
+  updateExtrasTotal();
+}
+function svcEquipPrice(id, el){
+  el.value = el.value.replace(/[^\d]/g,'');
+  updateEquipField(id, 'price', el.value);
+}
+function svcAddEquip(leg){
+  const id = equipIdSeq++;
+  customEquipment.push({id, name:'', price:0, cur:'orig', leg});
+  renderEquipmentList(); updateExtrasTotal(); updateExtrasCount();
+  setTimeout(() => document.querySelector(`.svc-pill[data-eid="${id}"] .svc-nm`)?.focus(), 0);
+}
+function renderSvcStrips(force){
+  const ae = document.activeElement;
+  if(!force && ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('.svc-strip')) return; // don't rebuild while typing in a pill
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  ['pickup','return'].forEach(leg => {
+    const strip = document.getElementById('svc-strip-' + leg), plus = document.getElementById('svc-plus-' + leg);
+    if(!strip || !plus) return;
+    const keys = SVC_LEG_KEYS[leg];
+    const eq = customEquipment.filter(x => (x.leg || 'pickup') === leg);
+    const activeKeys = keys.filter(k => extrasActive[k]);
+    const open = !!svcOpen[leg];
+    let html = '';
+    activeKeys.forEach(k => {
+      const mode = extrasCurMode[k] || 'orig';
+      const price = esc(document.getElementById('ex-price-' + k)?.value || '');
+      html += `<span class="svc-pill" data-key="${k}">${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}<input class="svc-price" data-key="${k}" type="text" inputmode="numeric" placeholder="0" value="${price}" oninput="svcPillPrice('${k}',this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${mode!=='uah'?' active':''}" onclick="setExtraCur('${k}','orig')">$</button><button type="button" class="extras-cur-btn${mode==='uah'?' active':''}" onclick="setExtraCur('${k}','uah')">₴</button></span><button type="button" class="svc-x" onclick="toggleExtra('${k}')" title="Прибрати">✕</button></span>`;
+    });
+    eq.forEach(item => {
+      html += `<span class="svc-pill" data-eid="${item.id}">🧰<input class="svc-nm" type="text" placeholder="Назва обладнання / доплати" value="${esc(item.name)}" oninput="updateEquipField(${item.id},'name',this.value)"><input class="svc-price" type="text" inputmode="numeric" placeholder="0" value="${item.price || ''}" oninput="svcEquipPrice(${item.id},this)"><span class="extras-cur-toggle"><button type="button" class="extras-cur-btn${item.cur!=='uah'?' active':''}" onclick="setEquipCur(${item.id},'orig')">${esc(cur)}</button><button type="button" class="extras-cur-btn${item.cur==='uah'?' active':''}" onclick="setEquipCur(${item.id},'uah')">₴</button></span><button type="button" class="svc-x" onclick="removeEquipmentRow(${item.id})" title="Прибрати">✕</button></span>`;
+    });
+    if(open){
+      keys.filter(k => !extrasActive[k]).forEach(k => { html += `<button type="button" class="svc-chip" onclick="svcPick('${k}')">+ ${SVC_OPT_LABEL[k][0]} ${SVC_OPT_LABEL[k][1]}</button>`; });
+      html += `<button type="button" class="svc-chip" onclick="svcAddEquip('${leg}')">+ Додати</button>`;
+    }
+    strip.innerHTML = html;
+    const n = activeKeys.length + eq.length;
+    plus.classList.toggle('open', open);
+    plus.classList.toggle('has', n > 0 && !open);
+    plus.innerHTML = open ? '−' : '+' + (n ? `<span class="svc-cnt">${n}</span>` : '');
+  });
+  positionPeriodTl();
+}
+// the vertical line of the period card follows the two rows (they grow when service pills appear)
+function positionPeriodTl(){
+  const wrap = document.getElementById('bm-normal-dates-wrap'), tl = document.getElementById('bm-period-tl');
+  if(!wrap || !tl || !wrap.querySelector('#bm-return-row') || wrap.offsetParent === null) return;
+  const p = document.querySelector('#bm-pickup-row .lr-inputs'), r = document.querySelector('#bm-return-row .lr-inputs');
+  if(!p || !r) return;
+  const wr = wrap.getBoundingClientRect(), pr = p.getBoundingClientRect(), rr = r.getBoundingClientRect();
+  if(!pr.height || !rr.height) return;
+  const top = pr.top - wr.top - wrap.clientTop + pr.height/2 - 6;
+  const bottom = rr.top - wr.top - wrap.clientTop + rr.height/2 + 6;
+  tl.style.top = top + 'px'; tl.style.height = Math.max(20, bottom - top) + 'px';
+}
+(function(){
+  const w = document.getElementById('bm-normal-dates-wrap');
+  if(w && window.ResizeObserver) new ResizeObserver(() => positionPeriodTl()).observe(w);
+  window.addEventListener('resize', () => positionPeriodTl());
+})();
 function renderEquipmentList(){
+  try{ renderSvcStrips(); }catch(e){ console.error(e); }
   const wrap = document.getElementById('equipment-list');
   if(!wrap) return;
   const cur = document.getElementById('bm-currency')?.value || '$';
@@ -15313,6 +15415,7 @@ function renderExtrasChips(){
   row.innerHTML = fixedHtml + equipHtml;
 }
 function updateExtrasTotal(){
+  try{ renderSvcStrips(); }catch(e){ console.error(e); }
   renderExtrasChips();
   updateVatPreview();
 }
