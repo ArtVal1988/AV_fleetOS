@@ -1083,6 +1083,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .fin-legend-only{display:none!important}
 #bm-svc-chip-field{display:none}
 .svc-chip{height:30px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #bfdbfe;font-size:12px;font-weight:700;color:#1d4ed8;white-space:nowrap}
+.svc-chip.uah{color:#166534}
 .svc-chip.empty{color:#9ca3af;font-weight:400;background:#f3f4f6;border-color:#e5e7eb}
 #bm-block-3:not(.er-fin-struck) #bm-svc-chip-field:has(.svc-chip.empty){display:none!important} /* no service chosen → the field is hidden, not just greyed */
 @media (min-width:641px) and (min-height:501px){
@@ -15051,10 +15052,11 @@ function updateEarlyReturnUI(){
       v2.textContent = (cur !== '₴' && exR > 0 && abs >= 0.005) ? Math.round(abs * exR).toLocaleString('uk-UA') + ' ₴' : '';
     } }
 }
-function setSvcChip(text, title){
+function setSvcChip(text, title, uah){
   const el = document.getElementById('bm-svc-chip');
   if(!el) return;
   el.textContent = text || '—';
+  el.classList.toggle('uah', !!uah);
   el.classList.toggle('empty', !text);
   el.title = title || 'Додаткові послуги';
   const tb=document.getElementById('extras-sum-badge'); if(tb) tb.textContent = text || '';
@@ -15230,7 +15232,15 @@ function updateVatPreview(){
     document.getElementById('dp-extras').textContent = extrasForeignColumn !== null ? fmtF(extrasForeignColumn) : (exRate>0 && extrasUahColumn>0 ? '≈ '+fmtSmart(extrasUahColumn/exRate)+' $' : '—');
     document.getElementById('dp-extras-uah').textContent = extrasUahColumn > 0 ? (isCompany?fmtSmart(extrasUahColumn):Math.round(extrasUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
     const exF = document.getElementById('dp-extras').textContent, exU = document.getElementById('dp-extras-uah').textContent;
-    setSvcChip('+' + ((!anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU)), 'Додаткові послуги: ' + [exF, exU].filter(x => x !== '—').join(' · '));
+    // the chip names the services' OWN currency: only $ → «+X $», only ₴ → «+X ₴»; a mix falls back to the order-currency total
+    const raw = getExtrasRawSums();
+    const fmtU = v => (isCompany ? fmtSmart(v) : Math.round(v).toLocaleString('uk-UA')) + ' ₴';
+    let chipTxt, chipUah = false;
+    if(raw.usd > 0 && raw.uah <= 0) chipTxt = '+' + fmtSmart(raw.usd) + ' $';
+    else if(raw.uah > 0 && raw.usd <= 0){ chipTxt = '+' + fmtU(raw.uah); chipUah = true; }
+    else chipTxt = '+' + ((!anchorNonUah && exU !== '—') ? exU : (exF !== '—' ? exF : exU));
+    const single = (raw.usd > 0) !== (raw.uah > 0);
+    setSvcChip(chipTxt, 'Додаткові послуги: ' + (single ? chipTxt.slice(1) + ((exF !== '—' && exU !== '—' && exRate > 0) ? ' (' + (chipUah ? exF : exU) + ')' : '') : [exF, exU].filter(x => x !== '—').join(' · ')), chipUah);
   } else if(Object.keys(extrasActive).some(k => svcEff(k)) || customEquipment.some(eqOk)){
     setSvcChip('Без оплати', 'Додаткові послуги надаються безкоштовно'); // a service is chosen, but it is free
   }
@@ -15619,6 +15629,25 @@ function getExtrasTotalAmount(){
     }
   });
   return Math.round(total * 100) / 100;
+}
+// raw sums of the extras in the currency each one is priced in: usd = 'orig' ($), uah = ₴
+function getExtrasRawSums(){
+  let usd = 0, uah = 0;
+  EXTRAS_CONFIG.forEach(e => {
+    if(!extrasActive[e.key]) return;
+    const price = parseThousands(document.getElementById('ex-price-' + e.key)?.value);
+    const qty   = e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1;
+    let sum = price * qty;
+    if(isEarlyReturnActive()) sum -= erSvcRefundOf(earlySvc[e.key], sum);
+    if((extrasCurMode[e.key] || 'orig') === 'uah') uah += sum; else usd += sum;
+  });
+  const validEq = customEquipment.filter(eqOk);
+  customEquipment.forEach(item => {
+    let sum = item.price || 0;
+    if(isEarlyReturnActive()){ const ei = validEq.indexOf(item); if(ei >= 0) sum -= erSvcRefundOf(earlySvc['eq:' + ei], sum); }
+    if(item.cur === 'uah') uah += sum; else usd += sum;
+  });
+  return { usd: Math.round(usd*100)/100, uah: Math.round(uah*100)/100 };
 }
 function getExtrasTotalsSplit(ignoreEarlyRefund){
   const cur = document.getElementById('bm-currency')?.value || '$';
