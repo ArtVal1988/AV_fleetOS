@@ -36,7 +36,7 @@ router.put('/:id', auth, (req, res) => {
   } else {
     // One save can touch several areas — each gets its own log entry so the
     // log can be filtered by «Ремонти і ТО» / «Страхування» / «Авто (дані)».
-    const MAINT = ['works', 'service', 'serviceInterval', 'currentKm', 'nextServiceKm', 'currentKmDate'];
+    const MAINT = ['works', 'service', 'serviceInterval', 'currentKm', 'nextServiceKm', 'currentKmDate', 'tech'];
     const INSUR = ['insuranceCases', 'osago', 'kasko', 'insurance'];
     const pick = (o, keys, invert) => {
       const r = {};
