@@ -15069,7 +15069,13 @@ function erSvcSet(key, mode){
 }
 function erSvcAmount(key, v){
   if(!isEarlyReturnActive() || !earlySvc[key]) return;
-  earlySvc[key].amount = parseThousands(v) || 0;
+  const inp = document.querySelector('.er-svc-amt[data-key="' + key + '"]');
+  const clean = String(v == null ? '' : v).replace(/[^\d.,\s\u00a0]/g, '');
+  let amt = parseThousands(clean) || 0;
+  const it = erSvcItems().find(x => x.key === key);
+  if(it && amt > it.sum){ amt = it.sum; if(inp) inp.value = fmtSmart(it.sum); } // can't return more than the service cost — snap to the original sum
+  else if(inp && inp.value !== clean) inp.value = clean;
+  earlySvc[key].amount = amt;
   updateVatPreview();
 }
 function erRenderServices(){
@@ -15302,7 +15308,7 @@ function updateEarlyReturnUI(){
   { const bad = !end || end >= earlyReturnPlannedEnd || Date.now() < erTmpWarnUntil; // wrong actual date → just highlight the field
     document.getElementById('er-actual-date')?.classList.toggle('er-bad', bad); document.getElementById('er-actual-date-display')?.classList.toggle('er-bad', bad); }
   { const st = erSvcTotals();
-    if(st.refunded > 0.004) steps[steps.length - 1][1] += `<div class="erx-svc">Послуги: залишається <b>${money(st.kept)}</b>, повертається <b>${money(st.refunded)}</b></div>`;
+    if(st.refunded > 0.004) steps.splice(steps.length - 1, 0, ['Додаткові послуги', `залишається <b>${money(st.kept)}</b> · повертається клієнту <b>${money(st.refunded)}</b>`]);
   }
   const stepsEl = document.getElementById('er-steps');
   if(stepsEl) stepsEl.innerHTML = '<span class="erx-line"></span>' + steps.map(([l, t, last]) => `<div class="erx-step${last ? ' fin' : ''}"><i class="erx-dot"></i><span class="erx-lab">${l}</span><div>${t}</div></div>`).join('');
