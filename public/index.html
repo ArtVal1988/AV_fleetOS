@@ -1707,6 +1707,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-fv .erv-ar{color:#94a3b8;font-style:normal;font-weight:400;margin:0 3px;font-size:11px}
 .er-fv .erv-new{font-weight:700}
 .tot-was{display:none}
+.dp-total-desc{display:none}
 .er-fin{display:none!important}
 .er-fin-struck #bm-paymethod-icons-wrap{pointer-events:none}
 /* секція «Достроково»: смуга фактичного повернення + фінанси «Фактично» (насичений фіолетовий) + дубль депозиту */
@@ -1823,6 +1824,17 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   #bm-block-3 .pay2-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:14px 10px 13px}
   #bm-block-3 .pay2-pm{flex:0 0 160px;width:160px;background:transparent;border:none;border-left:1.5px dashed #c7d9f5;border-radius:0;padding:14px 10px 13px}
   #bm-block-3 .pay2-pm .fin-field > label,#bm-block-3 .pay2-pm .pp-legend{background:linear-gradient(to bottom,#fff 7px,transparent 7px)}
+  /* «Загалом»: small formula on the left («30 дн × 10 000 ₴ + 15 000 ₴»), big sum on the right */
+  #bm-block-3 #dp-total-row{align-items:center!important;padding-top:0!important;position:relative}
+  #bm-block-3 #dp-total-row .dp-total-lcell{align-self:center!important;flex-wrap:nowrap;overflow:hidden}
+  #bm-block-3 #dp-total-row .dp-total-desc{display:block;font-size:11px;line-height:1.15;font-weight:500;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #bm-block-3 #dp-total-row .dp-total-desc:empty{display:none}
+  #bm-block-3 #dp-total-row .dp-total-desc .erv-old{display:block;font-size:9px;font-weight:300;color:#94a3b8;text-decoration:line-through;text-decoration-color:#94a3b8}
+  #bm-block-3 #dp-total-row .dp-total-desc .erv-new{display:block;font-size:11px;font-weight:600;color:#3730a3}
+  /* ER: the old total sits small & struck above the new one (same pattern as the fields) */
+  #bm-block-3.er-fin-struck #dp-total-row .tot-was:not(:empty){position:absolute;right:12px;top:4px;display:block;line-height:1}
+  #bm-block-3.er-fin-struck #dp-total-row .tot-was:not(:empty)::after{content:none}
+  #bm-block-3.er-fin-struck #dp-total-row.er-chg:has(.tot-was:not(:empty)) #dp-total,#bm-block-3.er-fin-struck #dp-total-row.er-chg:has(.tot-was:not(:empty)) #dp-total-uah{margin-top:12px}
 }
 .erx-uni{border:1.5px solid #c7d2fe;border-radius:10px;overflow:hidden;margin-top:8px;background:#fff}
 .erx-tr{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px}
@@ -3853,6 +3865,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="vat-table-row" id="dp-total-row" style="background:#1faf560f;border:1px solid #2563eb;border-radius:6px;padding:8px;margin-top:0">
           <span class="dp-total-lcell" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0">
             <span class="vat-row-label" style="font-weight:700;color:#1d4ed8;font-size:15px" id="dp-total-label">Загалом</span>
+            <span class="dp-total-desc" id="dp-total-desc"></span>
             <label id="bm-partial-toggle-row" class="pp-switch" title="Часткова оплата">
               <input type="checkbox" id="bm-partial-active" onchange="togglePartialPayment()">
               <span class="pp-track"><span class="pp-knob"></span></span>
@@ -15170,6 +15183,13 @@ function erApplyTotalView(c){
   { const kc = document.getElementById('dp-total-keep'); if(kc){ kc.hidden = true; kc.textContent = ''; } }
   { const tu = document.getElementById('dp-total-uah'); if(tu && tu.dataset.erx){ delete tu.dataset.exact; delete tu.dataset.erx; } }
   erNewTotalHtml = '';
+  const descEl = document.getElementById('dp-total-desc');
+  const descCur = document.getElementById('bm-currency')?.value || '$';
+  const descTxt = (d, r, svc) => fmtSmart(d) + ' дн × ' + fmtSmart(r) + ' ' + descCur + ((svc && svc !== '—' && svc !== '0') ? ' + ' + String(svc).replace(/^\+\s*/, '') : '');
+  if(descEl){
+    const ch = document.getElementById('bm-svc-chip');
+    descEl.textContent = (c.days > 0 && c.rate > 0) ? descTxt(c.days, c.rate, ch && !ch.classList.contains('empty') ? ch.textContent : '') : '';
+  }
   { const act = !!(isEarlyReturnActive() && earlyReturnPlannedEnd); document.getElementById('bm-period-tl')?.classList.toggle('er-red', act);
     if(act){ const bd = document.getElementById('bm-period-badge'); if(bd) bd.textContent = earlyReturnPlannedDays > 0 ? fmtSmart(earlyReturnPlannedDays) : ''; } }
   if(!(isEarlyReturnActive() && earlyReturnPlannedEnd)) return;
@@ -15227,6 +15247,12 @@ function erApplyTotalView(c){
     ovn('er-fv-days', fmtSmart(earlyReturnPlannedDays), fmtSmart(factDays));
     ovn('er-fv-rate', fmtSmart(pRate), rateV ? fmtSmart(rateV) : '—');
     ovn('er-fv-svc', origSvcTxt, newSvcTxt);
+    if(descEl){
+      const oD = descTxt(earlyReturnPlannedDays, pRate, origSvcTxt); let nD = descTxt(factDays, rateV || pRate, newSvcTxt);
+      if(earlyRefund.type === 'partial' && earlyRefund.pct > 0 && earlyRefund.amount > 0){ const ret = Math.round((earlyUnusedValue() - earlyRefund.amount) * 100) / 100; if(ret > 0.004) nD += ' + ' + fmtSmart(ret) + ' ' + descCur; } // retained part of the unused days
+      const eesc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      descEl.innerHTML = oD !== nD ? '<span class="erv-old">' + eesc(oD) + '</span><span class="erv-new">' + eesc(nD) + '</span>' : eesc(nD);
+    }
     document.getElementById('bm-svc-chip-field')?.classList.toggle('er-svc-none', origSvcTxt === '—' && newSvcTxt === '—');
     // «Загалом» shows the NEW total; the contract total stands before it, small and struck through
     const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
@@ -15604,7 +15630,7 @@ function updateVatPreview(){
     if(ex !== null) dt.dataset.exact = String(Math.round(ex * 100) / 100); else delete dt.dataset.exact; }
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
   const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
-  try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), fmtT: v => fmtInt(v) + ' ' + foreignSym, grandTotal}); }catch(e){ console.error(e); }
+  try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), fmtT: v => fmtInt(v) + ' ' + foreignSym, grandTotal, days}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI(); else updatePartialUI();
   try{ kmResRender(); }catch(err){ console.error(err); }
 }
