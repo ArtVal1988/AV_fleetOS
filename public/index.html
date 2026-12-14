@@ -1204,8 +1204,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-1 .fg:has(#bm-phone) > label{display:none}
   /* ПІБ: legend on the border; for a known client it becomes «значок + тип» in the tier colour and the field border follows */
   #bm-block-1 .bm-name-wrap > label{display:block;position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none;white-space:nowrap}
-  #bm-block-1 .bm-name-wrap.has-tier > label{display:none}
-  #bm-block-1 .bm-name-wrap.has-tier #bm-name-tier{display:block;position:absolute;top:-6px;left:9px;z-index:2;font-size:9px;font-weight:600;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;pointer-events:none;white-space:nowrap}
+  #bm-block-1 .bm-cl-tier{display:none}
+  #bm-block-1 .bm-cl-tier.on{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-size:11px;font-weight:600}
+  #bm-block-1 .bm-cl-tier .sep{color:#cbd5e1;font-weight:400}
+  #bm-block-1 .bm-cl-client.has-tier{border-left:4px solid var(--tier-col)}
+  #bm-block-1 .bm-name-wrap.has-tier #bm-name-tier{display:none!important}
   #bm-block-1 .bm-name-wrap.has-tier #bm-name{border-color:var(--tier-col)!important}
   #bm-block-1 #bm-client-tier-icon{display:none!important}
   #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:32px;box-sizing:border-box}
@@ -3577,7 +3580,7 @@ input.dm-pf-val.tel{font-size:14px;}
     <div class="msec msec-b1" id="bm-block-1">
       <div class="bm-cl-cols">
       <div class="bm-cl-card bm-cl-client">
-        <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Клієнт</div>
+        <div class="bm-cl-cap"><svg class="bmf-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Клієнт<span class="bm-cl-tier" id="bm-cl-tier"></span></div>
       <div class="fg-pair" style="grid-template-columns:1fr">
         <div class="fg fin-label-style" style="position:relative">
           <div style="display:flex;align-items:center;gap:4px">
@@ -14454,8 +14457,16 @@ function updateClientLinkButton(){
   if(wrap && tl){
     const cl = clientId ? (CLIENTS||[]).find(x => x.id === clientId) : null;
     const t = cl ? CTM[cl.tier || 'new'] : null;
-    if(t){ tl.textContent = t.icon + ' ' + t.label; tl.style.color = t.color; wrap.classList.add('has-tier'); wrap.style.setProperty('--tier-col', t.color); }
-    else { tl.textContent = ''; wrap.classList.remove('has-tier'); wrap.style.removeProperty('--tier-col'); }
+    const card = document.querySelector('#bm-block-1 .bm-cl-client'), cap = document.getElementById('bm-cl-tier');
+    if(t){
+      tl.textContent = t.icon + ' ' + t.label; tl.style.color = t.color; wrap.classList.add('has-tier'); wrap.style.setProperty('--tier-col', t.color);
+      if(card){ card.classList.add('has-tier'); card.style.setProperty('--tier-col', t.color); }
+      if(cap){ cap.innerHTML = '<span class="sep">·</span><span style="color:' + t.color + '">' + t.icon + ' ' + t.label + '</span>'; cap.classList.add('on'); }
+    } else {
+      tl.textContent = ''; wrap.classList.remove('has-tier'); wrap.style.removeProperty('--tier-col');
+      if(card){ card.classList.remove('has-tier'); card.style.removeProperty('--tier-col'); }
+      if(cap){ cap.innerHTML = ''; cap.classList.remove('on'); }
+    }
   }
 }
 function quickToast(msg){
