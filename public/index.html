@@ -15358,13 +15358,15 @@ function updateEarlyReturnUI(){
     rows.push({name, sub, a, c}); }
   { const exR3 = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',', '.')) || 0;
     const toOrd = (it, v) => it.cur === '₴' ? (cur === '₴' ? v : (exR3 > 0 ? v / exR3 : v)) : (cur === '₴' ? (exR3 > 0 ? v * exR3 : v) : v);
+    let keptSum = 0, keptN = 0;
     erSvcItems().forEach(it => {
       const e = earlySvc[it.key], mode = e ? e.mode : 'keep';
       const ret = mode === 'refund' ? it.sum : (mode === 'custom' ? Math.min(Math.max(0, Number(e.amount) || 0), it.sum) : 0);
       const word = mode === 'refund' ? 'повернуто повністю' : (mode === 'custom' ? 'повернуто частково' : 'залишено');
-      if(!(ret > 0.004)) return; // services that stay as they were are not part of the distribution
+      if(!(ret > 0.004)){ keptSum += r2(toOrd(it, it.sum)); keptN++; return; } // services that stay as they were: one summary row below (so «Разом» still adds up)
       rows.push({name: it.name, sub: fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word, a: stT === 'none' ? 0 : r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
-    }); }
+    });
+    if(keptN && stT !== 'none') rows.push({name: keptN > 1 ? 'Інші послуги' : 'Інша послуга', sub: 'залишено без змін', a: keptSum, c: 0}); }
   const cell = v => v > 0.004 ? `<div><span>${money(v)}</span></div>` : (v < -0.004 ? `<div class="pay"><span>доплата ${money(-v)}</span></div>` : '<div></div>');
   const totA = r2(rows.reduce((t, r) => t + r.a, 0)), totC = r2(rows.reduce((t, r) => t + r.c, 0));
   const tbl = `<div class="erx-step fin"><i class="erx-dot"></i><span class="erx-lab">${stT === 'recalc' ? 'Перерахунок усього періоду оренди' : 'Розподіл фінансів'}</span><div class="erx-uni">`
