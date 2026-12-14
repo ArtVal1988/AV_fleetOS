@@ -1817,6 +1817,13 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   #bm-block-3.er-fin-struck #bm-fin-main-row:has(#bm-svc-chip-field.er-svc-none) #bm-vartist-field{flex:1 1 0!important}
   #bm-block-3.er-fin-struck #bm-fin-main-row .er-fv{padding-left:3px!important;padding-right:3px!important}
 }
+/* «Форма оплати оренди» + «Частково» are a part of the finance card: separated by a dashed vertical line, no card of their own */
+@media (min-width:641px) and (min-height:501px){
+  #bm-block-3 .pay2-cost{flex-direction:row!important;padding:0!important}
+  #bm-block-3 .pay2-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:14px 10px 13px}
+  #bm-block-3 .pay2-pm{flex:0 0 160px;width:160px;background:transparent;border:none;border-left:1.5px dashed #c7d9f5;border-radius:0;padding:14px 10px 13px}
+  #bm-block-3 .pay2-pm .fin-field > label,#bm-block-3 .pay2-pm .pp-legend{background:linear-gradient(to bottom,#fff 7px,transparent 7px)}
+}
 .erx-uni{border:1.5px solid #c7d2fe;border-radius:10px;overflow:hidden;margin-top:8px;background:#fff}
 .erx-tr{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px}
 .erx-tr>div{padding:8px 10px;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -3738,6 +3745,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <!-- Row 1: ставка + валюта + курс + ПДВ% + депозит — all in one row -->
       <div class="pay2" id="bm-pay2">
       <div class="pay2-cost" id="bm-pay2-cost">
+      <div class="pay2-main" id="bm-pay2-main">
       <div class="fin-row" id="bm-fin-main-row" style="justify-content:space-between">
         <div class="fin-field fin-days fin-label-style" style="flex:0 0 38px;min-width:38px">
           <label style="white-space:nowrap;text-align:center;width:100%">Кільк<span class="fin-lbl-full">ість</span><span class="fin-lbl-short">.</span></label>
@@ -3861,6 +3869,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       </div>
       <div class="pay2-pm" id="bm-pay2-pm"></div>
+      </div>
       <div class="pay2-dep" id="bm-pay2-dep">
         <div class="fin-field fin-deposit fin-label-style" id="bm-deposit-field" style="flex:0 0 auto;min-width:0">
           <label style="white-space:nowrap;text-align:center;width:100%">Депозит</label>
