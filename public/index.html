@@ -1092,7 +1092,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2-dep{flex:0 0 140px;width:140px;background:#fffdf3;border:1px solid #f0e2a0;border-radius:8px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:8px}
   .pay2 .fin-row{margin:0 0 8px;padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0;flex-wrap:wrap;overflow:visible!important}
   .pay2 .fin-field{position:relative}
-  .pay2 .fin-field > label{position:absolute;top:-6px;left:7px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;width:auto!important;text-align:left!important;pointer-events:none}
+  .pay2 .fin-field > label{position:absolute;top:-6px;left:6px;z-index:2;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280!important;background:linear-gradient(to bottom,#fff 7px,transparent 7px);padding:0 3px;line-height:11px;width:auto!important;text-align:left!important;pointer-events:none}
   .pay2-dep .fin-field > label{background:linear-gradient(to bottom,#fffdf3 7px,transparent 7px)}
   #bm-rate-comment-btn{pointer-events:auto}
   #bm-svc-chip-field{display:flex}
@@ -1107,10 +1107,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label{color:#15803d}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#b91c1c}
   #bm-normal-dates-wrap:has(#bm-return-row) .bm-period-tl{display:flex;flex-direction:column;align-items:center;position:absolute;left:6px;width:12px;top:42px;height:70px;pointer-events:none}
-  .bm-period-tl .tl-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #16a34a;box-sizing:border-box;flex-shrink:0}
+  .bm-period-tl .tl-dot{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #16a34a;box-sizing:border-box;flex-shrink:0}
   .bm-period-tl .tl-dot.tl-r{border-color:#dc2626}
   .bm-period-tl .tl-line{flex:1;width:2px;background:#93c5fd;margin:3px 0;position:relative}
-  .bm-period-tl .tl-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;min-width:24px;height:24px;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:700;font-size:11.5px;border-radius:12px;padding:0 6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .bm-period-tl .tl-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;min-width:19px;height:19px;background:#fff;border:1px solid #93c5fd;color:#1d4ed8;font-weight:700;font-size:9.5px;border-radius:12px;padding:0 6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
   .bm-period-tl .tl-badge:empty{display:none}
   /* «Додаткові послуги» live inside the «Період оренди» card: the button hangs on the card's bottom border and opens the block under the period */
   #bm-normal-dates-wrap:has(#bm-return-row){padding-bottom:4px}
@@ -3903,7 +3903,7 @@ input.dm-pf-val.tel{font-size:14px;}
           </div>
         </div>
         <div class="fin-field fin-label-style" id="bm-deposit-paymethod-field" style="flex:0 0 auto;min-width:0">
-          <label class="fin-legend-only">Форма оплати</label>
+          <label class="fin-legend-only">Форма оплати депозиту</label>
           <div class="dep-inline-wrap" style="background:none;border:none;padding:0;justify-content:flex-end;border-radius:4px;height:30px;box-sizing:border-box" id="bm-deposit-paymethod-icons-wrap">
             <button type="button" id="dep-pm-btn-cash" class="dep-cur-pill" onclick="toggleDepositPayMethod('cash')" title="Готівка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
             <button type="button" id="dep-pm-btn-card" class="dep-cur-pill" onclick="toggleDepositPayMethod('card')" title="Картка"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
@@ -15848,8 +15848,8 @@ function positionPeriodTl(){
   if(!p || !r) return;
   const wr = wrap.getBoundingClientRect(), pr = p.getBoundingClientRect(), rr = r.getBoundingClientRect();
   if(!pr.height || !rr.height) return;
-  const top = pr.top - wr.top - wrap.clientTop + pr.height/2 - 6;
-  const bottom = rr.top - wr.top - wrap.clientTop + rr.height/2 + 6;
+  const top = pr.top - wr.top - wrap.clientTop + pr.height/2 - 5;
+  const bottom = rr.top - wr.top - wrap.clientTop + rr.height/2 + 5;
   tl.style.top = top + 'px'; tl.style.height = Math.max(20, bottom - top) + 'px';
 }
 (function(){
