@@ -1790,21 +1790,31 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #dp-total-row[data-main="foreign"] #dp-total-uah,#dp-total-row[data-main="foreign"] #dp-total-uah-was,#dp-total-row[data-main="uah"] #dp-total,#dp-total-row[data-main="uah"] #dp-total-was{display:none!important}
 
 /* Достроково (Макет 1): changed finance blocks turn violet; «залишок компанії» chip in the total row */
-.er-keep-line{margin:7px 0 0 14px;font-size:11.5px;color:#475569}
+.er-keep-line{margin:6px 0 0 6px;font-size:11.5px;color:#475569;white-space:nowrap}
 .er-keep-line b{color:#b45309;font-weight:700}
 .er-keep-line[hidden]{display:none!important}
-#bm-block-3.er-fin-struck .fin-days:has(.erv-old) .er-fv,#bm-block-3.er-fin-struck #bm-rate-wrap:has(.erv-old){background:#eef0ff!important;border:1.5px solid #4f46e5!important;color:#3730a3}
+#bm-block-3.er-fin-struck .fin-days:has(.erv-old) .er-fv,#bm-block-3.er-fin-struck #bm-rate-wrap:has(.erv-old),#bm-block-3.er-fin-struck #bm-svc-chip-field:has(.erv-old) .er-fv{background:#eef0ff!important;border:1.5px solid #4f46e5!important;color:#3730a3}
 #bm-block-3.er-fin-struck .fin-field:has(.erv-old) > label{color:#4f46e5!important;font-weight:600}
 #bm-block-3.er-fin-struck #bm-rate-wrap .er-fv{font-size:13px}
 #bm-block-3.er-fin-struck #bm-rate-wrap .dep-cur-pill:not(.active){display:none}
 #bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-old{font-size:9px}
 #bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-ar{margin:0 2px}
-#bm-block-3.er-fin-struck .fin-days .er-fv .erv-new,#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-new{color:#3730a3}
+#bm-block-3.er-fin-struck .fin-days .er-fv .erv-new,#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-new,#bm-block-3.er-fin-struck #bm-svc-chip-field .er-fv .erv-new{color:#3730a3}
 #bm-block-3 #dp-total-row.er-chg{background:#eef0ff!important;border:1.5px solid #4f46e5!important}
 #bm-block-3 #dp-total-row.er-chg #dp-total-label{color:#4f46e5!important}
 #bm-block-3 #dp-total-row.er-chg #dp-total,#bm-block-3 #dp-total-row.er-chg #dp-total-uah{color:#3730a3!important}
 #bm-block-3 #bm-days-override,#bm-block-3 #bm-exchange-rate,#bm-block-3 #bm-svc-chip,#bm-block-3 #bm-rate-wrap,#bm-block-3 .pay2-cost .fin-row .er-fv{padding-left:3px!important;padding-right:3px!important}
 #bm-block-3 #bm-rate-wrap #bm-rate{padding-left:0!important;padding-right:0!important}
+@media(min-width:641px){
+  /* «було → стало»: a fixed two-row layout (Кількість · Вартість · Курс / Послуги across the whole width), so big numbers never wrap awkwardly */
+  #bm-block-3.er-fin-struck .pay2-cost #bm-fin-main-row{row-gap:13px!important}
+  #bm-block-3.er-fin-struck #bm-svc-chip-field.er-svc-none{display:none!important}
+  #bm-block-3.er-fin-struck #bm-fin-main-row .fin-days{order:1!important}
+  #bm-block-3.er-fin-struck #bm-vartist-field{order:2!important;flex:1 1 0!important;min-width:0!important}
+  #bm-block-3.er-fin-struck #bm-rate-row{order:3!important;flex:0 0 56px!important}
+  #bm-block-3.er-fin-struck #bm-svc-chip-field{order:4!important;flex:1 1 100%!important;min-width:0!important}
+  #bm-block-3.er-fin-struck #bm-fin-main-row .er-fv{padding-left:3px!important;padding-right:3px!important}
+}
 .erx-uni{border:1.5px solid #c7d2fe;border-radius:10px;overflow:hidden;margin-top:8px;background:#fff}
 .erx-tr{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px}
 .erx-tr>div{padding:8px 10px;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -1840,7 +1850,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   .er-act-line{width:2px;height:6px;background:#fca5a5;display:block}
   .er-act-dot{width:12px;height:12px;border-radius:50%;border:3px solid #dc2626;background:#fff;box-sizing:border-box;display:block}
   .er-act-badge:empty ~ .er-act-line{display:none}
-  #bm-early-return-section .er-actual .er-svc-card{margin-left:38px}
+  #bm-early-return-section .er-actual .er-svc-card{margin-left:0}
 }
 #bm-early-return-section .er-actual #er-svc-toggle{display:none!important}
 #bm-early-return-section .er-actual .svc-tg:not(.on){opacity:1;background:#fff;border-color:#cfe0f7}
@@ -3844,6 +3854,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <span class="vat-uah" id="dp-total-uah" style="color:#166534;font-weight:700;font-size:15px">—</span>
           <span class="debt-chip" id="bm-debt-chip" hidden></span>
         </div>
+        <div class="er-keep-line" id="dp-total-keep" hidden></div>
 
       </div>
       </div>
@@ -3875,7 +3886,6 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
       </div>
       </div>
-      <div class="er-keep-line" id="dp-total-keep" hidden></div>
       <div id="bm-deposit-mixed-note-wrap" style="display:none;margin-top:8px">
         <input type="text" id="bm-deposit-mixed-note" placeholder="Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
       </div>
@@ -15206,6 +15216,7 @@ function erApplyTotalView(c){
     ovn('er-fv-days', fmtSmart(earlyReturnPlannedDays), fmtSmart(factDays));
     ovn('er-fv-rate', fmtSmart(pRate), rateV ? fmtSmart(rateV) : '—');
     ovn('er-fv-svc', origSvcTxt, newSvcTxt);
+    document.getElementById('bm-svc-chip-field')?.classList.toggle('er-svc-none', origSvcTxt === '—' && newSvcTxt === '—');
     // «Загалом» shows the NEW total; the contract total stands before it, small and struck through
     const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
     const w1 = document.getElementById('dp-total-was'), w2 = document.getElementById('dp-total-uah-was');
@@ -15231,7 +15242,7 @@ function erApplyTotalView(c){
       const isPart = earlyRefund.type === 'partial' && earlyRefund.pct > 0 && earlyRefund.amount > 0;
       const sk = erSvcPartialKept();
       const kv = Math.max(0, Math.round(((isPart ? earlyUnusedValue() - earlyRefund.amount : 0) + sk) * 100) / 100);
-      if(kc && kv > 0.004 && (isPart || sk > 0.004)){ kc.innerHTML = '<b>+ ' + fmtSmart(kv) + ' ' + cur + '</b> залишок компанії від невикористаних днів оренди'; kc.hidden = false; }
+      if(kc && earlyRefund.type !== 'recalc' && kv > 0.004 && (isPart || sk > 0.004)){ kc.innerHTML = '<b>+ ' + fmtSmart(kv) + ' ' + cur + '</b> залишок від невикористаних днів оренди'; kc.hidden = false; }
     }
     document.getElementById('dp-total-row')?.classList.toggle('er-chg', totChanged);
     document.getElementById('dp-total-label')?.insertAdjacentHTML('beforeend', ' · нова сума');
@@ -15328,6 +15339,7 @@ function updateEarlyReturnUI(){
       if(earlyRefund.rate > 0){ sub = `${dW(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)} · було ${money(rc.fromTotal)}`; a = rc.newTotal; c = rc.refund; }
       else sub = 'вкажіть новий тариф за добу';
     }
+    if(stT === 'recalc') a = 0; // the company's part is already inside «Загалом · нова сума»
     rows.push({name, sub, a, c}); }
   { const exR3 = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',', '.')) || 0;
     const toOrd = (it, v) => it.cur === '₴' ? (cur === '₴' ? v : (exR3 > 0 ? v / exR3 : v)) : (cur === '₴' ? (exR3 > 0 ? v * exR3 : v) : v);
@@ -15335,7 +15347,8 @@ function updateEarlyReturnUI(){
       const e = earlySvc[it.key], mode = e ? e.mode : 'keep';
       const ret = mode === 'refund' ? it.sum : (mode === 'custom' ? Math.min(Math.max(0, Number(e.amount) || 0), it.sum) : 0);
       const word = mode === 'refund' ? 'повернуто повністю' : (mode === 'custom' ? 'повернуто частково' : 'залишено');
-      rows.push({name: it.icon + ' ' + it.name, sub: fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word, a: r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
+      if(!(ret > 0.004)) return; // services that stay as they were are not part of the distribution
+      rows.push({name: it.icon + ' ' + it.name, sub: fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word, a: stT === 'recalc' ? 0 : r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
     }); }
   const cell = v => v > 0.004 ? `<div><span>${money(v)}</span></div>` : (v < -0.004 ? `<div class="pay"><span>доплата ${money(-v)}</span></div>` : '<div></div>');
   const totA = r2(rows.reduce((t, r) => t + r.a, 0)), totC = r2(rows.reduce((t, r) => t + r.c, 0));
