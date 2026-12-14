@@ -9333,7 +9333,7 @@ function kmResRender(){
   const info = kmAllowanceInfo(), n = v => v.toLocaleString('uk-UA');
   const haveLim = info.days > 0;
   g('bm-km-limit-val').textContent = haveLim ? n(info.allowance) : '—';
-  g('bm-km-limit-lg').textContent = haveLim ? 'Ліміт · ' + String(Math.round(info.days * 100) / 100).replace('.', ',') + ' дн × ' + info.per : 'Ліміт';
+  g('bm-km-limit-lg').textContent = haveLim ? String(Math.round(info.days * 100) / 100).replace('.', ',') + ' дн × ' + info.per : 'Ліміт';
   g('bm-km-limit').title = info.noClass ? 'Немає класу тарифікації — береться 350 км на добу' : '';
   const res = g('bm-km-res'), st = g('bm-km-res-st'), fill = g('bm-km-res-fill'), mark = g('bm-km-res-mark'), val = g('bm-km-res-val');
   res.classList.remove('err');
