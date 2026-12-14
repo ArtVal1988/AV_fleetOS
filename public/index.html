@@ -1788,6 +1788,20 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erx-bar .k{background:#f59e0b}.erx-bar .m{background:#16a34a}
 /* «Загалом»: only the sum in the chosen currency, no converted amount */
 #dp-total-row[data-main="foreign"] #dp-total-uah,#dp-total-row[data-main="foreign"] #dp-total-uah-was,#dp-total-row[data-main="uah"] #dp-total,#dp-total-row[data-main="uah"] #dp-total-was{display:none!important}
+
+/* Достроково (Макет 1): changed finance blocks turn violet; «залишок компанії» chip in the total row */
+.er-keep-chip{display:inline-flex;flex:none;align-items:center;white-space:nowrap;background:#fff7e6;border:1px solid #f5b94a;color:#92400e;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700;margin-right:6px}
+.er-keep-chip[hidden]{display:none!important}
+#bm-block-3.er-fin-struck .fin-days:has(.erv-old) .er-fv,#bm-block-3.er-fin-struck #bm-rate-wrap:has(.erv-old){background:#eef0ff!important;border:1.5px solid #4f46e5!important;color:#3730a3}
+#bm-block-3.er-fin-struck .fin-field:has(.erv-old) > label{color:#4f46e5!important;font-weight:600}
+#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv{font-size:13px}
+#bm-block-3.er-fin-struck #bm-rate-wrap .dep-cur-pill:not(.active){display:none}
+#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-old{font-size:9px}
+#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-ar{margin:0 2px}
+#bm-block-3.er-fin-struck .fin-days .er-fv .erv-new,#bm-block-3.er-fin-struck #bm-rate-wrap .er-fv .erv-new{color:#3730a3}
+#bm-block-3 #dp-total-row.er-chg{background:#eef0ff!important;border:1.5px solid #4f46e5!important}
+#bm-block-3 #dp-total-row.er-chg #dp-total-label{color:#4f46e5!important}
+#bm-block-3 #dp-total-row.er-chg #dp-total,#bm-block-3 #dp-total-row.er-chg #dp-total-uah{color:#3730a3!important}
 .er-strike{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
 /* Достроково (Макет B): the actual-return bar has a gutter (white circle with the ACTUAL days + red dot) and the services table inside */
 .er-act-gut{display:none}
@@ -3801,6 +3815,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <span class="pp-text"><span class="pp-long">Частково</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
             </label>
           </span>
+          <span class="er-keep-chip" id="dp-total-keep" hidden></span>
           <span class="tot-was" id="dp-total-was"></span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
           <span class="tot-was" id="dp-total-uah-was"></span>
@@ -14857,7 +14872,7 @@ function erPctInput(){
   earlyRefund.pct = v;
   if(el){ const clean = String(el.value).replace(/[^\d,.]/g,''); if(el.value !== clean) el.value = clean; }
   if(v > 0) erApplyPct(); else { earlyRefund.amount = 0; const amt = document.getElementById('er-refund-amount'); if(amt) amt.value = ''; }
-  updateEarlyReturnUI();
+  updateVatPreview(); // refreshes the early-return UI too, and the «Загалом» block
 }
 function erRecalcRateInput(){
   earlyRefund.rate = parseThousands(document.getElementById('er-recalc-rate')?.value) || 0;
@@ -15087,6 +15102,9 @@ function erApplyTotalView(c){
   ['dp-total','dp-total-uah'].forEach(id => document.getElementById(id)?.classList.remove('er-strike'));
   document.getElementById('dp-total-label')?.classList.remove('er-strike');
   ['dp-total-was','dp-total-uah-was'].forEach(id => { const w = document.getElementById(id); if(w) w.textContent = ''; });
+  document.getElementById('dp-total-row')?.classList.remove('er-chg');
+  { const kc = document.getElementById('dp-total-keep'); if(kc){ kc.hidden = true; kc.textContent = ''; } }
+  { const tu = document.getElementById('dp-total-uah'); if(tu && tu.dataset.erx){ delete tu.dataset.exact; delete tu.dataset.erx; } }
   erNewTotalHtml = '';
   { const act = !!(isEarlyReturnActive() && earlyReturnPlannedEnd); document.getElementById('bm-period-tl')?.classList.toggle('er-red', act);
     if(act){ const bd = document.getElementById('bm-period-badge'); if(bd) bd.textContent = earlyReturnPlannedDays > 0 ? fmtSmart(earlyReturnPlannedDays) : ''; } }
@@ -15149,9 +15167,29 @@ function erApplyTotalView(c){
     const changed = Math.abs(pGrand - c.grandTotal) > 0.004;
     const w1 = document.getElementById('dp-total-was'), w2 = document.getElementById('dp-total-uah-was');
     if(changed){ if(w1 && pT !== '—' && pT !== realT) w1.textContent = pT; if(w2 && pU !== '—' && pU !== realU) w2.textContent = pU; }
+    let totChanged = changed;
+    if(earlyRefund.type === 'partial' && earlyRefund.pct > 0 && earlyRefund.amount > 0){
+      // «Частково»: the contract total stays in the booking, the part going back to the client comes off it → the new sum is shown here;
+      // the payments / debt keep reading the exact contract total (data-exact)
+      const nG = Math.max(0, c.grandTotal - earlyRefund.amount);
+      if(cur === '₴'){
+        const tu = document.getElementById('dp-total-uah');
+        if(tu){ tu.dataset.exact = String(parseThousands(realU.replace(/[^\d\s,.]/g, '')) || 0); tu.dataset.erx = '1'; tu.textContent = Math.round(nG).toLocaleString('uk-UA') + ' ₴'; }
+        if(w2) w2.textContent = realU;
+      } else {
+        const t1 = document.getElementById('dp-total');
+        if(t1){ t1.textContent = fmtInt(nG) + ' ' + foreignSymEr(); }
+        if(w1) w1.textContent = realT;
+      }
+      totChanged = true;
+      const kc = document.getElementById('dp-total-keep');
+      if(kc){ const kv = Math.max(0, Math.round((earlyUnusedValue() - earlyRefund.amount) * 100) / 100); kc.textContent = 'залишок компанії +' + fmtSmart(kv) + ' ' + cur; kc.hidden = false; }
+    }
+    document.getElementById('dp-total-row')?.classList.toggle('er-chg', totChanged);
     document.getElementById('dp-total-label')?.insertAdjacentHTML('beforeend', ' · нова сума');
   }
 }
+function foreignSymEr(){ const c = document.getElementById('bm-currency')?.value || '$'; return c === '₴' ? '$' : c; }
 function updateEarlyReturnUI(){
   try{ erUpdateReturnRowView(); erSyncLayout(); }catch(e){ console.error(e); }
   const btn = document.getElementById('bm-sec-btn-er');
