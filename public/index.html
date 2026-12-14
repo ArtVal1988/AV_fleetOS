@@ -1806,13 +1806,15 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #bm-block-3 #bm-days-override,#bm-block-3 #bm-exchange-rate,#bm-block-3 #bm-svc-chip,#bm-block-3 #bm-rate-wrap,#bm-block-3 .pay2-cost .fin-row .er-fv{padding-left:3px!important;padding-right:3px!important}
 #bm-block-3 #bm-rate-wrap #bm-rate{padding-left:0!important;padding-right:0!important}
 @media(min-width:641px){
-  /* «було → стало»: a fixed two-row layout (Кількість · Вартість · Курс / Послуги across the whole width), so big numbers never wrap awkwardly */
+  /* «було → стало»: fixed two-row layout — Кількість · Вартість / Курс (same width as Кількість) · Послуги; without services everything stays in one row */
   #bm-block-3.er-fin-struck .pay2-cost #bm-fin-main-row{row-gap:13px!important}
   #bm-block-3.er-fin-struck #bm-svc-chip-field.er-svc-none{display:none!important}
   #bm-block-3.er-fin-struck #bm-fin-main-row .fin-days{order:1!important}
-  #bm-block-3.er-fin-struck #bm-vartist-field{order:2!important;flex:1 1 0!important;min-width:0!important}
-  #bm-block-3.er-fin-struck #bm-rate-row{order:3!important;flex:0 0 56px!important}
-  #bm-block-3.er-fin-struck #bm-svc-chip-field{order:4!important;flex:1 1 100%!important;min-width:0!important}
+  #bm-block-3.er-fin-struck #bm-vartist-field{order:2!important;flex:1 0 calc(100% - 82px)!important;min-width:0!important}
+  #bm-block-3.er-fin-struck #bm-rate-row{order:3!important;flex:0 0 76px!important;min-width:76px!important;width:76px!important}
+  #bm-block-3.er-fin-struck #bm-rate-row #bm-exchange-rate{width:100%!important}
+  #bm-block-3.er-fin-struck #bm-svc-chip-field{order:4!important;flex:1 1 0!important;min-width:0!important}
+  #bm-block-3.er-fin-struck #bm-fin-main-row:has(#bm-svc-chip-field.er-svc-none) #bm-vartist-field{flex:1 1 0!important}
   #bm-block-3.er-fin-struck #bm-fin-main-row .er-fv{padding-left:3px!important;padding-right:3px!important}
 }
 .erx-uni{border:1.5px solid #c7d2fe;border-radius:10px;overflow:hidden;margin-top:8px;background:#fff}
