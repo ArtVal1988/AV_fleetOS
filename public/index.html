@@ -15258,7 +15258,7 @@ function erApplyTotalView(c){
       const isPart = earlyRefund.type === 'partial' && earlyRefund.pct > 0 && earlyRefund.amount > 0;
       const sk = erSvcPartialKept();
       const kv = Math.max(0, Math.round(((isPart ? earlyUnusedValue() - earlyRefund.amount : 0) + sk) * 100) / 100);
-      if(kc && earlyRefund.type !== 'recalc' && kv > 0.004 && (isPart || sk > 0.004)){ kc.innerHTML = '<b>+ ' + fmtSmart(kv) + ' ' + cur + '</b> залишок від невикористаних днів оренди'; kc.hidden = false; }
+      if(kc && earlyRefund.type !== 'recalc' && kv > 0.004 && (isPart || sk > 0.004)){ kc.innerHTML = '<b>+ ' + fmtSmart(kv) + ' ' + cur + '</b> - плюс компанії'; kc.hidden = false; }
     }
     document.getElementById('dp-total-row')?.classList.toggle('er-chg', totChanged);
     document.getElementById('dp-total-label')?.insertAdjacentHTML('beforeend', ' · нова сума');
