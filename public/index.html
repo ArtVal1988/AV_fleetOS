@@ -15328,7 +15328,7 @@ function updateEarlyReturnUI(){
       const e = earlySvc[it.key], mode = e ? e.mode : 'keep';
       const ret = mode === 'refund' ? it.sum : (mode === 'custom' ? Math.min(Math.max(0, Number(e.amount) || 0), it.sum) : 0);
       const word = mode === 'refund' ? 'повернуто повністю' : (mode === 'custom' ? 'повернуто частково' : 'залишено');
-      rows.push({name: it.icon + ' ' + it.name, sub: (it.free && !(it.sum > 0) ? 'безкоштовно' : fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word), a: r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
+      rows.push({name: it.icon + ' ' + it.name, sub: (it.free && !(it.sum > 0) ? '' : fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word), a: r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
     }); }
   const cell = (v, k) => v > 0.004 ? `<div class="erx-cell ${k}">${money(v)}</div>` : (v < -0.004 ? `<div class="erx-cell pay">доплата ${money(-v)}</div>` : '<div></div>');
   const totA = r2(rows.reduce((t, r) => t + r.a, 0)), totC = r2(rows.reduce((t, r) => t + r.c, 0));
