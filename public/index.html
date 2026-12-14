@@ -1762,6 +1762,29 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-seg button.on.ret{background:#16a34a}
 .er-svc-amt{width:68px;height:26px;border:1px solid #a5b4fc;border-radius:6px;background:#fff;padding:0 6px;text-align:right;font-family:inherit;font-size:12px;font-weight:700}
 .er-svc-sum{border-top:1px dashed #c7d2fe;margin-top:4px;padding-top:6px;font-size:11.5px;color:#475569}
+
+/* Достроково: «перехід» (Заплановано → Було → Невикористано → Стало), два блоки сум, неактивні картки напівпрозорі без сум */
+.erc-n{display:none!important}
+.er-card{opacity:.5}
+.er-card:hover{opacity:.85}
+.er-card.on{opacity:1}
+.er-res2{display:flex;flex-direction:column;gap:8px}
+.er-res2>div{flex:1;min-height:0!important;padding:26px 8px 6px!important}
+.er-keep-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;border-radius:6px;background:rgba(245,158,11,.1);border:1px solid #f5b94a}
+.er-keep-box>label{text-transform:none!important;letter-spacing:0!important;display:block;margin:0;position:absolute;top:7px;left:0;right:0;font-size:12px;font-weight:700;line-height:16px;text-align:center;color:#92400e}
+.er-keep-box .er-ret-v{color:#b45309}.er-keep-box .er-ret-v.er-ret-uah{color:#92400e}.er-keep-box .er-ret-v.zero{color:#9ca3af;font-weight:400}
+#bm-early-return-info.er-info{position:relative;margin-top:14px;padding:12px 14px 12px 40px;font-size:12.5px;line-height:1.5;color:#1f2937}
+.erx-notch{position:absolute;top:-8px;width:14px;height:14px;background:#fff;border-left:1px solid #c7d2fe;border-top:1px solid #c7d2fe;transform:rotate(45deg)}
+.erx-line{position:absolute;left:19px;top:20px;bottom:22px;width:2px;background:#c7d2fe}
+.erx-step{position:relative;padding:4px 0}
+.erx-dot{position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #94a3b8;box-sizing:border-box}
+.erx-step.fin .erx-dot{background:#4f46e5;border-color:#4f46e5}
+.erx-lab{display:block;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#6366f1;text-transform:uppercase;margin-bottom:1px}
+.erx-g{color:#64748b}
+.erx-svc{margin-top:4px;font-size:11.5px;color:#475569}
+.erx-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:6px;font-size:11px;font-weight:700;color:#fff}
+.erx-bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;padding:0 6px}
+.erx-bar .k{background:#f59e0b}.erx-bar .m{background:#16a34a}
 .er-strike{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
 /* Достроково (Макет B): the actual-return bar has a gutter (white circle with the ACTUAL days + red dot) and the services table inside */
 .er-act-gut{display:none}
@@ -4173,7 +4196,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div id="er-rate-box" class="erc-f" style="display:none"><label>Новий тариф за добу</label><input type="text" inputmode="decimal" id="er-recalc-rate" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRecalcRateInput()"><span class="erc-u er-cur-lbl">$</span></div>
         </div>
       </div>
-      <div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Повернути клієнту</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div>
+      <div class="er-res2"><div class="er-keep-box"><label>Залишок компанії</label><span class="er-ret-v" id="er-keep-v1">—</span><span class="er-ret-v er-ret-uah" id="er-keep-v2"></span></div><div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Повернути клієнту</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div></div>
       </div>
       <div class="er-fin" id="er-fin" style="margin-top:8px">
         <div class="er-fin-cost">
@@ -15188,28 +15211,51 @@ function updateEarlyReturnUI(){
   const unusedDays = earlyUnusedDays();
   const unusedVal = earlyUnusedValue();
   const money = v => fmtSmart(v) + ' ' + cur;
-  // row 1: the contract; row 2: what the chosen settlement does
+  // «перехід»: Заплановано → Було → Невикористано → Стало (+ how the unused value is split between the company and the client)
   const planTotal = Math.round(earlyReturnPlannedDays * earlyReturnPlannedRate * 100) / 100;
-  let html = `Заплановано до <b>${fmt(earlyReturnPlannedEnd)}</b>. Повернув <b>${end ? fmt(end) : '—'}</b>. Було: <b>${fmtSmart(earlyReturnPlannedDays)} ${erDaysWord(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(planTotal)}</b>`;
-  if(earlyRefund.type === 'none') html += `<br>Повернення не оформлено: невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}${unusedVal ? ' (' + money(unusedVal) + ')' : ''}</b> залишається у нас`;
-  else if(earlyRefund.type === 'full') html += `<br>Без утримання: невикористано <b>${fmtSmart(unusedDays)} ${erDaysWord(unusedDays)}</b> → повернути клієнту <b>${money(unusedVal)}</b>`;
-  else if(earlyRefund.type === 'recalc'){
-    const rc = earlyRecalc();
-    html += earlyRefund.rate > 0
-      ? `<br>Фактично перераховано: <b>${fmtSmart(rc.used)} ${erDaysWord(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b> → ` + (rc.refund >= 0 ? `повернути клієнту <b>${money(rc.refund)}</b> (${money(rc.fromTotal)} - ${money(rc.newTotal)})` : `клієнт доплачує <b>${money(-rc.refund)}</b> (${money(rc.newTotal)} - ${money(rc.fromTotal)})`)
-      : `<br>Вкажіть новий тариф за добу`;
-  }
-  else if(earlyRefund.type === 'partial') html += earlyRefund.pct > 0
-    ? `<br>Утримання <b>${fmtSmart(earlyRefund.pct)}%</b> (${money(Math.max(0, unusedVal - earlyRefund.amount))}) → повернути клієнту <b>${money(earlyRefund.amount)}</b> (${money(unusedVal)} - ${money(Math.max(0, unusedVal - earlyRefund.amount))})`
-    : `<br>Вкажіть відсоток утримання`;
+  const dW = n => fmtSmart(n) + ' ' + erDaysWord(n);
+  const stT = earlyRefund.type;
+  const rc = stT === 'recalc' ? earlyRecalc() : null;
+  const typeRet0 = stT === 'full' ? unusedVal : (stT === 'partial' ? earlyRefund.amount : (stT === 'recalc' && earlyRefund.rate > 0 ? rc.refund : 0));
+  const keepVal = Math.round((unusedVal - typeRet0) * 100) / 100; // what stays with the company out of the unused days
+  const steps = [
+    ['Заплановано', `до <b>${fmt(earlyReturnPlannedEnd)}</b> · повернув <b>${end ? fmt(end) : '—'}</b>${unusedDays > 0 ? ` <span class="erx-g">· на ${dW(unusedDays)} раніше</span>` : ''}`],
+    ['Було', `<b>${dW(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(planTotal)}</b>`],
+    ['Невикористано', `<b>${dW(unusedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(unusedVal)}</b>`],
+  ];
+  const bar = (k, c) => {
+    const tot = k + c; if(tot <= 0.004) return '';
+    const kp = Math.max(0, Math.min(100, k / tot * 100));
+    return `<div class="erx-bar">${k > 0.004 ? `<span class="k" style="flex:${kp}">${money(k)} компанії</span>` : ''}${c > 0.004 ? `<span class="m" style="flex:${100 - kp}">${money(c)} клієнту</span>` : ''}</div>`;
+  };
+  let fin = '';
+  if(stT === 'none') fin = `повернення не оформлено — невикористані <b>${money(unusedVal)}</b> залишаються у нас${bar(unusedVal, 0)}`;
+  else if(stT === 'full') fin = `без утримання — невикористані <b>${money(unusedVal)}</b> повністю повертаються клієнту${bar(0, unusedVal)}`;
+  else if(stT === 'partial') fin = earlyRefund.pct > 0
+    ? `утримання <b>${fmtSmart(earlyRefund.pct)}%</b> від невикористаних <b>${money(unusedVal)}</b> <span class="erx-g">(${dW(unusedDays)} по ${fmtSmart(earlyReturnPlannedRate)})</span>${bar(keepVal, typeRet0)}`
+    : `вкажіть відсоток утримання`;
+  else if(stT === 'recalc') fin = earlyRefund.rate > 0
+    ? `перераховано: <b>${dW(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b> → ` + (rc.refund >= 0 ? `повернути клієнту <b>${money(rc.refund)}</b> <span class="erx-g">(${money(rc.fromTotal)} − ${money(rc.newTotal)})</span>` : `клієнт доплачує <b>${money(-rc.refund)}</b> <span class="erx-g">(${money(rc.newTotal)} − ${money(rc.fromTotal)})</span>`)
+    : `вкажіть новий тариф за добу`;
+  steps.push(['Стало', fin, true]);
   { const bad = !end || end >= earlyReturnPlannedEnd || Date.now() < erTmpWarnUntil; // wrong actual date → just highlight the field
     document.getElementById('er-actual-date')?.classList.toggle('er-bad', bad); document.getElementById('er-actual-date-display')?.classList.toggle('er-bad', bad); }
   { const st = erSvcTotals();
-    if(st.refunded > 0.004){
-      const typeRet = earlyRefund.type === 'full' ? unusedVal : (earlyRefund.type === 'partial' ? earlyRefund.amount : (earlyRefund.type === 'recalc' ? Math.max(0, earlyRecalc().refund) : 0));
-      html += `<br>Послуги: залишається <b>${money(st.kept)}</b>, повертається <b>${money(st.refunded)}</b>`;
+    if(st.refunded > 0.004) steps[steps.length - 1][1] += `<div class="erx-svc">Послуги: залишається <b>${money(st.kept)}</b>, повертається <b>${money(st.refunded)}</b></div>`;
+  }
+  info.innerHTML = '<span class="erx-notch" id="erx-notch"></span><span class="erx-line"></span>' + steps.map(([l, t, last]) => `<div class="erx-step${last ? ' fin' : ''}"><i class="erx-dot"></i><span class="erx-lab">${l}</span><div>${t}</div></div>`).join('');
+  { // the notch points at the active card
+    const nt = document.getElementById('erx-notch'), ac = document.querySelector('#bm-early-return-section .er-card.on');
+    if(nt){ if(ac && info.offsetParent){ const ir = info.getBoundingClientRect(), cr = ac.getBoundingClientRect(); nt.style.left = Math.round(cr.left + cr.width / 2 - ir.left - 7) + 'px'; nt.style.display = ''; } else nt.style.display = 'none'; }
+  }
+  // company's remainder of the unused days (the client's part is the box below it)
+  { const kb = document.getElementById('er-keep-v1'), kb2 = document.getElementById('er-keep-v2');
+    if(kb){
+      const exR2 = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',', '.')) || 0;
+      const k = (stT === 'recalc' && !(earlyRefund.rate > 0)) ? 0 : Math.max(0, keepVal);
+      kb.textContent = money(k); kb.classList.toggle('zero', k < 0.005);
+      kb2.textContent = (cur !== '₴' && exR2 > 0 && k >= 0.005) ? Math.round(k * exR2).toLocaleString('uk-UA') + ' ₴' : '';
     } }
-  info.innerHTML = html;
   // separate block: how much goes back to the client (negative = the client owes us after a recalculation)
   { const st = erSvcTotals();
     const typeRet = earlyRefund.type === 'full' ? unusedVal : (earlyRefund.type === 'partial' ? earlyRefund.amount : (earlyRefund.type === 'recalc' ? earlyRecalc().refund : 0));
