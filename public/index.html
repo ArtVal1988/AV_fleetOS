@@ -1266,7 +1266,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-3.er-fin-struck .tot-was:not(:empty)::after{content:" →";text-decoration:none;display:inline-block;margin:0 0 0 3px}
   /* «Повернення» row + the «ФАКТИЧНЕ» bar follow the new period form: date 92 / time 54, 12px regular */
   #bm-normal-dates-wrap #bm-return-row.er-struck .er-pv{gap:8px}
-  #bm-normal-dates-wrap #bm-return-row.er-struck .er-pv span{height:30px;font-size:12px;font-weight:400;background:#f5f6f8;border-color:#a0b4dd;text-decoration-color:#94a3b8;color:#64748b;border-radius:6px}
+  #bm-normal-dates-wrap #bm-return-row.er-struck .er-pv span{height:30px;font-size:12px;font-weight:400;background:#f5f6f8;border-color:#a0b4dd;text-decoration-color:#4f46e5;text-decoration-thickness:1px;color:#64748b;border-radius:6px}
   #bm-normal-dates-wrap #bm-return-row.er-struck .er-pv .er-pv-d{flex:0 0 92px;padding:0 6px}
   #bm-normal-dates-wrap #bm-return-row.er-struck .er-pv .er-pv-t{flex:0 0 54px;justify-content:center;padding:0 4px}
   #bm-early-return-section .er-actual .er-act-fields{gap:8px}
@@ -1835,6 +1835,16 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   #bm-block-3.er-fin-struck #dp-total-row .tot-was:not(:empty){position:absolute;right:12px;top:4px;display:block;line-height:1}
   #bm-block-3.er-fin-struck #dp-total-row .tot-was:not(:empty)::after{content:none}
   #bm-block-3.er-fin-struck #dp-total-row.er-chg:has(.tot-was:not(:empty)) #dp-total,#bm-block-3.er-fin-struck #dp-total-row.er-chg:has(.tot-was:not(:empty)) #dp-total-uah{margin-top:12px}
+  /* «Отримання / Повернення»: legends sit on the field border (like Фінанси); only switched-on services stay visible next to «+» */
+  #bm-normal-dates-wrap:has(#bm-return-row){padding-top:8px}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-row,#bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{position:relative}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-return-row{margin-top:12px!important}
+  #bm-normal-dates-wrap:has(#bm-return-row) .lr-label{position:absolute;top:-6px;left:8px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#eff6ff;padding:0 4px;line-height:11px;z-index:3}
+  #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label,#bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#6b7280}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg:not(.on){display:none}
+  /* early return: the planned-days badge turns grey with red digits (no strike-through) */
+  .bm-period-tl.er-red .tl-badge{background:#e5e7eb;border-color:#d1d5db;color:#dc2626;text-decoration:none}
+  .bm-period-tl.er-red .tl-line{background:#cbd5e1}
 }
 .erx-uni{border:1.5px solid #c7d2fe;border-radius:10px;overflow:hidden;margin-top:8px;background:#fff}
 .erx-tr{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px}
@@ -1876,8 +1886,6 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 }
 #bm-early-return-section .er-actual #er-svc-toggle{display:none!important}
 #bm-early-return-section .er-actual .svc-tg:not(.on){opacity:1;background:#fff;border-color:#cfe0f7}
-.bm-period-tl.er-red .tl-badge{background:#dc2626;border-color:#dc2626;color:#fff;text-decoration:line-through;text-decoration-thickness:1.5px}
-.bm-period-tl.er-red .tl-line{background:#fca5a5}
 
 @media(max-width:640px){.er-pv{flex-wrap:wrap}.er-pv .er-pv-d,.er-pv .er-pv-t{flex:1 1 0}.er-pv .er-pv-l{flex:1 1 100%}}
 @media(max-width:640px){.er-act-fields{flex-wrap:wrap}.er-act-date,.er-act-time{flex:1 1 0}.er-act-loc{flex:1 1 100%}}
@@ -3648,7 +3656,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div id="bm-normal-dates-wrap">
       <div class="logistics-row" id="bm-pickup-row">
-        <div class="lr-label" id="bm-pickup-label">↑ Отримання</div>
+        <div class="lr-label" id="bm-pickup-label">Отримання</div>
         <div class="lr-inputs">
           <input type="date" id="bm-pickup-date" class="lr-date custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" oninput="onPickupDateChanged(this)">
           <input type="text" id="bm-pickup-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-pickup-date'), this)" onblur="commitTypedDateDisplay(this,'bm-pickup-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
@@ -3661,7 +3669,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
 
       <div class="logistics-row" id="bm-return-row" style="margin-top:8px">
-        <div class="lr-label" id="bm-return-label">↓ Повернення</div>
+        <div class="lr-label" id="bm-return-label">Повернення</div>
         <div class="lr-inputs">
           <input type="date" id="bm-return-date" class="lr-date custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" oninput="document.getElementById('bm-end').value=this.value;onReturnDateInput();updateVatPreview();autoDetectExtras('return')">
           <input type="text" id="bm-return-date-display" class="lr-date lr-date-display" oninput="filterTypedDateChars(this)" maxlength="10" inputmode="numeric" autocomplete="off" onmousedown="openDateDropdown(document.getElementById('bm-return-date'), this)" onblur="commitTypedDateDisplay(this,'bm-return-date')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
@@ -10288,8 +10296,8 @@ function moveReturnRow(toExtSection){
   if(pRow) pRow.classList.toggle('ext-styled', hasExt);
   if(row) row.classList.toggle('ext-styled', hasExt);
   const pl = document.getElementById('bm-pickup-label'), rl = document.getElementById('bm-return-label');
-  if(pl) pl.textContent = hasExt ? '↪ Отримання' : '↑ Отримання';
-  if(rl) rl.textContent = hasExt ? '↩ Повернення' : '↓ Повернення';
+  if(pl) pl.textContent = hasExt ? '↪ Отримання' : 'Отримання';
+  if(rl) rl.textContent = hasExt ? '↩ Повернення' : 'Повернення';
 }
 function clearActiveExtension(){
   if(!confirm('Прибрати це продовження? Незбережені дані буде очищено (історія попередніх продовжень залишиться).')) return;
