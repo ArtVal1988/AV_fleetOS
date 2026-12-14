@@ -15034,13 +15034,13 @@ function erSvcForSave(){
 function erSvcItems(){
   const items = [];
   EXTRAS_CONFIG.forEach(e => {
-    if(!extrasActive[e.key]) return;
+    if(!extrasActive[e.key] || extrasFree[e.key]) return; // free («Без оплати») services take no part in an early return
     const price = parseThousands(document.getElementById('ex-price-' + e.key)?.value) || 0;
     const qty = e.hasQty ? (parseInt(document.getElementById('ex-qty-' + e.key)?.value) || 1) : 1;
     items.push({key: e.key, icon: e.icon, name: e.label, sub: '', sum: price * qty, cur: (extrasCurMode[e.key] || 'orig') === 'uah' ? '₴' : '$'});
   });
   const valid = customEquipment.filter(eqOk);
-  valid.forEach((item, i) => items.push({key: 'eq:' + i, icon: '🧰', name: item.name?.trim() || 'Обладнання / доплата', sub: 'обладнання', sum: item.price || 0, cur: item.cur === 'uah' ? '₴' : '$'}));
+  valid.forEach((item, i) => item.free ? null : items.push({key: 'eq:' + i, icon: '🧰', name: item.name?.trim() || 'Обладнання / доплата', sub: 'обладнання', sum: item.price || 0, cur: item.cur === 'uah' ? '₴' : '$'}));
   return items;
 }
 function erSvcTotals(){
@@ -15737,11 +15737,11 @@ function renderSvcStrips(force){
       const on = svcEff(k), [ic, nm] = SVC_OPT_LABEL[k];
       const price = document.getElementById('ex-price-' + k)?.value || '0';
       const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
-      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${hid}','key','${k}')">${ic}${on?(fr?'<span class="svc-u">безкошт.</span>':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
+      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${hid}','key','${k}')">${ic}${on?(fr?'':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
     });
     customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
       const u = item.cur === 'uah' ? '₴' : esc(cur);
-      t += `<button type="button" class="svc-tg on${item.cur === 'uah' ? ' uah' : ''}${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${hid}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '<span class="svc-u">безкошт.</span>' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
+      t += `<button type="button" class="svc-tg on${item.cur === 'uah' ? ' uah' : ''}${isPop('eq',item.id)?' pop':''}" title="${esc(item.name || 'Обладнання')}: ${item.free ? 'без оплати' : (item.price || 0) + ' ' + u}" onclick="svcTokClick('${hid}','eq',${item.id})">${esc(item.icon || '🧰')}${item.free ? '' : `<span>${item.price || 0}</span><span class="svc-u">${u}</span>`}</button>`;
     });
     toks.innerHTML = t;
     const menuOpen = !!svcPop && svcPop.host === hid && svcPop.kind === 'menu';
