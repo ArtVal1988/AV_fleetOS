@@ -1820,6 +1820,10 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 /* «Форма оплати оренди» + «Частково» are a part of the finance card: separated by a dashed vertical line, no card of their own */
 @media (min-width:641px) and (min-height:501px){
   #bm-block-3 .pay2-cost{flex-direction:row!important;padding:0!important}
+  /* «Вартість за добу» 10% narrower → «Послуги» gets the space */
+  #bm-block-3:not(.er-fin-struck) #bm-vartist-field{flex:0 0 138px!important;min-width:0!important;width:138px!important}
+  #bm-block-3:not(.er-fin-struck) #bm-svc-chip-field{flex:1 1 auto!important}
+  #bm-block-3:not(.er-fin-struck) #bm-svc-chip{width:100%}
   #bm-block-3 .pay2-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:14px 10px 13px}
   #bm-block-3 .pay2-pm{flex:0 0 160px;width:160px;background:transparent;border:none;border-left:1.5px dashed #c7d9f5;border-radius:0;padding:14px 10px 13px}
   #bm-block-3 .pay2-pm .fin-field > label,#bm-block-3 .pay2-pm .pp-legend{background:linear-gradient(to bottom,#fff 7px,transparent 7px)}
