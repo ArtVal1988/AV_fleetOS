@@ -1830,14 +1830,14 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erx-tr+.erx-tr>div{border-top:1px solid #eceefb}
 .erx-tr>div:nth-child(2){background:#fff3d6;align-items:center;font-weight:700;color:#b45309;font-size:14px;white-space:nowrap}
 .erx-tr>div:nth-child(3){background:#e3f5e9;align-items:center;font-weight:700;color:#1d4ed8;font-size:14px;white-space:nowrap}
-.erx-tr.hd>div{font-size:13.5px;font-weight:700;text-align:center;padding:9px 6px;white-space:normal;border-bottom:2px solid #334155;align-items:center}
+.erx-tr.hd>div{font-size:12.5px;font-weight:600;text-align:center;padding:9px 6px;white-space:normal;border-bottom:1px solid #334155;align-items:center}
 .erx-tr.hd>div:first-child{background:#fff;color:#334155;text-align:left;align-items:flex-start;border-top:5px solid #6366f1}
 .erx-tr.hd>div:nth-child(2){color:#92400e;border-top:5px solid #f59e0b}
 .erx-tr.hd>div:nth-child(3){color:#166534;border-top:5px solid #16a34a}
 .erx-tr.tt>div{padding:5px 12px;border-top:2px solid #334155}
-.erx-tr.tt>div:first-child{background:#f1f5f9;font-weight:800;font-size:16px;color:#3730a3}
-.erx-tr.tt>div:nth-child(2){background:#fde68a;font-size:18px;color:#92400e}
-.erx-tr.tt>div:nth-child(3){background:#bbf7d0;font-size:18px}
+.erx-tr.tt>div:first-child{background:#f1f5f9;font-weight:600;font-size:16px;color:#3730a3}
+.erx-tr.tt>div:nth-child(2){background:#fde68a;font-size:16px;font-weight:600;color:#92400e}
+.erx-tr.tt>div:nth-child(3){background:#bbf7d0;font-size:16px;font-weight:600}
 .erx-tr.hd+.erx-tr>div{border-top:none}
 .erx-tr .pay{color:#b91c1c}
 .erx-nm{font-size:14px;color:#1f2937;line-height:1.35;font-weight:600}
@@ -15340,7 +15340,7 @@ function updateEarlyReturnUI(){
   const rows = [];
   { let name = 'Невикористані дні', sub = '', a = 0, c = 0;
     const un = `${dW(unusedDays)} × ${fmtSmart(dRate)} = ${money(unusedVal)}`;
-    if(stT === 'none'){ sub = un + ' · повернення не оформлено'; a = unusedVal; }
+    if(stT === 'none'){ sub = un + ' · повернення не оформлено'; }
     else if(stT === 'full'){ sub = un + ' · без утримання'; c = unusedVal; }
     else if(stT === 'partial'){
       if(earlyRefund.pct > 0){ sub = un + ' · утримання ' + fmtSmart(earlyRefund.pct) + '%'; c = earlyRefund.amount; a = r2(unusedVal - c); }
@@ -15359,7 +15359,7 @@ function updateEarlyReturnUI(){
       const ret = mode === 'refund' ? it.sum : (mode === 'custom' ? Math.min(Math.max(0, Number(e.amount) || 0), it.sum) : 0);
       const word = mode === 'refund' ? 'повернуто повністю' : (mode === 'custom' ? 'повернуто частково' : 'залишено');
       if(!(ret > 0.004)) return; // services that stay as they were are not part of the distribution
-      rows.push({name: it.icon + ' ' + it.name, sub: fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word, a: stT === 'recalc' ? 0 : r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
+      rows.push({name: it.name, sub: fmtSmart(it.sum) + ' ' + it.cur + ' · ' + word, a: (stT === 'recalc' || stT === 'none') ? 0 : r2(toOrd(it, it.sum - ret)), c: r2(toOrd(it, ret))});
     }); }
   const cell = v => v > 0.004 ? `<div><span>${money(v)}</span></div>` : (v < -0.004 ? `<div class="pay"><span>доплата ${money(-v)}</span></div>` : '<div></div>');
   const totA = r2(rows.reduce((t, r) => t + r.a, 0)), totC = r2(rows.reduce((t, r) => t + r.c, 0));
