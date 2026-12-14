@@ -1143,7 +1143,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .svc-pop-t{flex:1;min-width:0;margin:0;white-space:nowrap}
   .svc-pop input{height:28px;border:1px solid #bfdbfe;border-radius:6px;background:#fff;padding:0 8px;font-size:12px;box-sizing:border-box;outline:none;color:#111}
   .svc-pop input:focus{border-color:#2563eb}
-  .svc-pop .svc-price{width:64px;flex:0 0 64px;text-align:right;font-family:var(--font-mono)}
+  .svc-pop .svc-price{width:72px;flex:0 0 72px;text-align:right;font-family:var(--font-mono)}
   .svc-pop .svc-nm{flex:1;min-width:0}
   .svc-free{display:flex;align-items:center;gap:7px;margin:0 auto 0 0;white-space:nowrap;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:#334155;cursor:pointer;user-select:none}
   .svc-free input{width:15px;height:15px;margin:0;padding:0;accent-color:#2563eb}
@@ -1790,8 +1790,9 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #dp-total-row[data-main="foreign"] #dp-total-uah,#dp-total-row[data-main="foreign"] #dp-total-uah-was,#dp-total-row[data-main="uah"] #dp-total,#dp-total-row[data-main="uah"] #dp-total-was{display:none!important}
 
 /* Достроково (Макет 1): changed finance blocks turn violet; «залишок компанії» chip in the total row */
-.er-keep-chip{display:inline-flex;flex:none;align-items:center;white-space:nowrap;background:#fff7e6;border:1px solid #f5b94a;color:#92400e;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700;margin-right:6px}
-.er-keep-chip[hidden]{display:none!important}
+.er-keep-line{margin:7px 0 0 14px;font-size:11.5px;color:#475569}
+.er-keep-line b{color:#b45309;font-weight:700}
+.er-keep-line[hidden]{display:none!important}
 #bm-block-3.er-fin-struck .fin-days:has(.erv-old) .er-fv,#bm-block-3.er-fin-struck #bm-rate-wrap:has(.erv-old){background:#eef0ff!important;border:1.5px solid #4f46e5!important;color:#3730a3}
 #bm-block-3.er-fin-struck .fin-field:has(.erv-old) > label{color:#4f46e5!important;font-weight:600}
 #bm-block-3.er-fin-struck #bm-rate-wrap .er-fv{font-size:13px}
@@ -3815,7 +3816,6 @@ input.dm-pf-val.tel{font-size:14px;}
               <span class="pp-text"><span class="pp-long">Частково</span><span class="pp-short">Частково</span><span class="pp-done">Оплачено</span></span><span class="pp-amt" id="bm-pp-amt"></span><span class="pp-legend"><span class="pp-lg-part">Частково</span><span class="pp-lg-done">Оплачено</span></span>
             </label>
           </span>
-          <span class="er-keep-chip" id="dp-total-keep" hidden></span>
           <span class="tot-was" id="dp-total-was"></span>
           <span class="vat-orig" id="dp-total" style="color:#1d4ed8;font-weight:700;font-size:15px">—</span>
           <span class="tot-was" id="dp-total-uah-was"></span>
@@ -3853,6 +3853,7 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
       </div>
       </div>
+      <div class="er-keep-line" id="dp-total-keep" hidden></div>
       <div id="bm-deposit-mixed-note-wrap" style="display:none;margin-top:8px">
         <input type="text" id="bm-deposit-mixed-note" placeholder="Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
       </div>
@@ -14566,7 +14567,7 @@ function setFinCurrency(cur){
 function formatExtraPriceInput(el){
   let digits = el.value.replace(/[^\d]/g, '');
   let num = parseInt(digits) || 0;
-  if(num > 9999){ num = 9999; }
+  if(num > 99999){ num = 99999; }
   el.value = num ? num.toLocaleString('uk-UA') : '';
   updateExtrasTotal();
 }
@@ -15037,6 +15038,20 @@ function erSvcTotals(){
   const kept = Math.round(toOrd(net.origSum, net.uahSum) * 100) / 100;
   return {refunded, kept, cur};
 }
+// services returned PARTIALLY («Частково»): the retained part (price − returned amount) goes to the company; in the order currency
+function erSvcPartialKept(){
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const exRate = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
+  let tot = 0;
+  erSvcItems().forEach(it => {
+    const e = earlySvc[it.key];
+    if(!e || e.mode !== 'custom') return;
+    const v = Math.max(0, it.sum - Math.min(Math.max(0, Number(e.amount) || 0), it.sum));
+    if(it.cur === '₴') tot += cur === '₴' ? v : (exRate > 0 ? v / exRate : v);
+    else tot += cur === '₴' ? (exRate > 0 ? v * exRate : v) : v;
+  });
+  return Math.round(tot * 100) / 100;
+}
 function erToggleSvc(){
   const panel = document.getElementById('er-svc-panel'), btn = document.getElementById('er-svc-toggle');
   if(!panel || !btn) return;
@@ -15075,7 +15090,7 @@ function erRenderServices(){
       const btn = (m, label, extra) => `<button type="button" class="${mode === m ? 'on ' : ''}${extra || ''}" onclick="erSvcSet('${it.key}','${m}')">${label}</button>`;
       return `<div class="er-svc-row"><div class="er-svc-name">${it.icon} ${esc(it.name)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div>
         <div class="er-svc-price">${fmtSmart(it.sum)} ${it.cur}</div>
-        <div class="er-seg">${btn('keep', 'Залишити')}${btn('refund', 'Повернути', 'ret')}${btn('custom', 'Своя сума')}</div>
+        <div class="er-seg">${btn('keep', 'Залишити')}${btn('refund', 'Повернути', 'ret')}${btn('custom', 'Частково')}</div>
         ${mode === 'custom' ? `<input type="text" inputmode="decimal" class="er-svc-amt" data-key="${it.key}" placeholder="0" value="${e.amount ? fmtSmart(e.amount) : ''}" title="Скільки повернути клієнту" oninput="erSvcAmount('${it.key}',this.value)">` : ''}
       </div>`;
     }).join('');
@@ -15182,8 +15197,13 @@ function erApplyTotalView(c){
         if(w1) w1.textContent = realT;
       }
       totChanged = true;
+    }
+    { // company remainder under the total: the retained part of the unused days («Частково») + the retained part of partially returned services
       const kc = document.getElementById('dp-total-keep');
-      if(kc){ const kv = Math.max(0, Math.round((earlyUnusedValue() - earlyRefund.amount) * 100) / 100); kc.textContent = 'залишок компанії +' + fmtSmart(kv) + ' ' + cur; kc.hidden = false; }
+      const isPart = earlyRefund.type === 'partial' && earlyRefund.pct > 0 && earlyRefund.amount > 0;
+      const sk = erSvcPartialKept();
+      const kv = Math.max(0, Math.round(((isPart ? earlyUnusedValue() - earlyRefund.amount : 0) + sk) * 100) / 100);
+      if(kc && kv > 0.004 && (isPart || sk > 0.004)){ kc.innerHTML = '<b>+ ' + fmtSmart(kv) + ' ' + cur + '</b> залишок компанії від невикористаних днів оренди'; kc.hidden = false; }
     }
     document.getElementById('dp-total-row')?.classList.toggle('er-chg', totChanged);
     document.getElementById('dp-total-label')?.insertAdjacentHTML('beforeend', ' · нова сума');
@@ -15258,7 +15278,8 @@ function updateEarlyReturnUI(){
   const rc = stT === 'recalc' ? earlyRecalc() : null;
   const typeRet0 = stT === 'full' ? unusedVal : (stT === 'partial' ? earlyRefund.amount : (stT === 'recalc' && earlyRefund.rate > 0 ? rc.refund : 0));
   // what stays with the company: out of the unused days; for «Перерахунок» — the whole period re-priced at the new tariff
-  const keepVal = (stT === 'recalc' && earlyRefund.rate > 0) ? rc.newTotal : Math.round((unusedVal - typeRet0) * 100) / 100;
+  const svcPartKept = erSvcPartialKept();
+  const keepVal = Math.round(((stT === 'recalc' && earlyRefund.rate > 0) ? rc.newTotal : (unusedVal - typeRet0)) * 100 + svcPartKept * 100) / 100;
   const steps = [
     ['Запланована оренда', `до <b>${fmt(earlyReturnPlannedEnd)}</b> <span class="erx-g">(${dW(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(planTotal)})</span>`],
     ['Фактично', `повернув <b>${end ? fmt(end) : '—'}</b>${unusedDays > 0 ? ` <span class="erx-g">(на ${dW(unusedDays)} раніше)</span> — ` + (stT === 'recalc' ? `використано <b>${dW(Math.max(1, earlyUsedDays()))}</b>` : `<b>${dW(unusedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(unusedVal)}</b>`) : ''}`],
@@ -15646,13 +15667,14 @@ function svcSetFree(checked){
   if(!checked) svcFocusPop();
 }
 function svcPillPrice(key, el){
-  let n = parseInt(el.value.replace(/[^\d]/g,'')) || 0; if(n > 9999) n = 9999;
+  let n = parseInt(el.value.replace(/[^\d]/g,'')) || 0; if(n > 99999) n = 99999;
   el.value = n ? n.toLocaleString('uk-UA') : '';
   const h = document.getElementById('ex-price-' + key); if(h) h.value = el.value;
   updateExtrasTotal();
 }
 function svcEquipPrice(id, el){
   el.value = el.value.replace(/[^\d]/g,'');
+  if(parseInt(el.value) > 99999) el.value = '99999';
   updateEquipField(id, 'price', el.value);
 }
 function svcAddEquipItem(leg, name, icon){
