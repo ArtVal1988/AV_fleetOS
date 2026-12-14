@@ -1325,7 +1325,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .pay2 #dp-total-row .dp-total-lcell{margin-right:auto}
   .pay2 #dp-total,.pay2 #dp-total-uah{font-size:16px!important}
   .pay2 #dp-total-row[data-main="foreign"] #dp-total-uah{font-size:10px!important}
-  .pay2 #dp-total-row #dp-total{font-size:12px!important}
+  .pay2 #dp-total-row #dp-total{font-size:16px!important}
   .pay2 #dp-total-row{align-items:baseline;padding-top:8px!important}
   .pay2 #dp-total-row .dp-total-lcell{align-self:stretch}
   /* Пробіг: legends on the border like Фінанси, arrow, read-only «Ліміт», result with limit bar */
@@ -1786,6 +1786,8 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erx-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:6px;font-size:11px;font-weight:700;color:#fff}
 .erx-bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;padding:0 6px}
 .erx-bar .k{background:#f59e0b}.erx-bar .m{background:#16a34a}
+/* «Загалом»: only the sum in the chosen currency, no converted amount */
+#dp-total-row[data-main="foreign"] #dp-total-uah,#dp-total-row[data-main="foreign"] #dp-total-uah-was,#dp-total-row[data-main="uah"] #dp-total,#dp-total-row[data-main="uah"] #dp-total-was{display:none!important}
 .er-strike{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1px}
 /* Достроково (Макет B): the actual-return bar has a gutter (white circle with the ACTUAL days + red dot) and the services table inside */
 .er-act-gut{display:none}
