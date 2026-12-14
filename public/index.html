@@ -15859,8 +15859,9 @@ function positionPeriodTl(){
   if(!p || !r) return;
   const wr = wrap.getBoundingClientRect(), pr = p.getBoundingClientRect(), rr = r.getBoundingClientRect();
   if(!pr.height || !rr.height) return;
-  const top = pr.top - wr.top - wrap.clientTop + pr.height/2 - 5;
-  const bottom = rr.top - wr.top - wrap.clientTop + rr.height/2 + 5;
+  // the green dot hangs on the top edge of the pickup row, the red one on the bottom edge of the return row
+  const top = pr.top - wr.top - wrap.clientTop;
+  const bottom = rr.bottom - wr.top - wrap.clientTop;
   tl.style.top = top + 'px'; tl.style.height = Math.max(20, bottom - top) + 'px';
 }
 (function(){
