@@ -4193,7 +4193,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="er-card" id="er-chip-recalc" onclick="erCardClick(event,'recalc')">
           <div class="erc-h"><span class="erc-r"></span>Перерахунок</div>
           <div class="erc-n" id="erc-n-recalc">—</div>
-          <div class="erc-t">перерахунок за новим тарифом</div>
+          <div class="erc-t">перерахунок усього періоду оренди за новим тарифом</div>
           <div id="er-rate-box" class="erc-f" style="display:none"><label>Новий тариф за добу</label><input type="text" inputmode="decimal" id="er-recalc-rate" class="no-spinner" placeholder="0" oninput="formatRateInput(this);erRecalcRateInput()"><span class="erc-u er-cur-lbl">$</span></div>
         </div>
       </div>
@@ -15217,10 +15217,11 @@ function updateEarlyReturnUI(){
   const stT = earlyRefund.type;
   const rc = stT === 'recalc' ? earlyRecalc() : null;
   const typeRet0 = stT === 'full' ? unusedVal : (stT === 'partial' ? earlyRefund.amount : (stT === 'recalc' && earlyRefund.rate > 0 ? rc.refund : 0));
-  const keepVal = Math.round((unusedVal - typeRet0) * 100) / 100; // what stays with the company out of the unused days
+  // what stays with the company: out of the unused days; for «Перерахунок» — the whole period re-priced at the new tariff
+  const keepVal = (stT === 'recalc' && earlyRefund.rate > 0) ? rc.newTotal : Math.round((unusedVal - typeRet0) * 100) / 100;
   const steps = [
     ['Запланована оренда', `до <b>${fmt(earlyReturnPlannedEnd)}</b> <span class="erx-g">(${dW(earlyReturnPlannedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(planTotal)})</span>`],
-    ['Фактично', `повернув <b>${end ? fmt(end) : '—'}</b>${unusedDays > 0 ? ` <span class="erx-g">(на ${dW(unusedDays)} раніше)</span> — <b>${dW(unusedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(unusedVal)}</b>` : ''}`],
+    ['Фактично', `повернув <b>${end ? fmt(end) : '—'}</b>${unusedDays > 0 ? ` <span class="erx-g">(на ${dW(unusedDays)} раніше)</span> — ` + (stT === 'recalc' ? `використано <b>${dW(Math.max(1, earlyUsedDays()))}</b>` : `<b>${dW(unusedDays)} × ${fmtSmart(earlyReturnPlannedRate)} = ${money(unusedVal)}</b>`) : ''}`],
   ];
   const bar = (k, c) => {
     const tot = k + c; if(tot <= 0.004) return '';
@@ -15234,9 +15235,9 @@ function updateEarlyReturnUI(){
     ? `утримання <b>${fmtSmart(earlyRefund.pct)}%</b> від невикористаних <b>${money(unusedVal)}</b> <span class="erx-g">(${dW(unusedDays)} по ${fmtSmart(earlyReturnPlannedRate)})</span>`
     : `вкажіть відсоток утримання`;
   else if(stT === 'recalc') fin = earlyRefund.rate > 0
-    ? `перераховано: <b>${dW(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b> → ` + (rc.refund >= 0 ? `повернути клієнту <b>${money(rc.refund)}</b> <span class="erx-g">(${money(rc.fromTotal)} − ${money(rc.newTotal)})</span>` : `клієнт доплачує <b>${money(-rc.refund)}</b> <span class="erx-g">(${money(rc.newTotal)} − ${money(rc.fromTotal)})</span>`)
+    ? `перерахунок усього періоду за тарифом <b>${fmtSmart(earlyRefund.rate)}</b>: <b>${dW(rc.used)} × ${fmtSmart(earlyRefund.rate)} = ${money(rc.newTotal)}</b><br>до повернення: ${money(rc.fromTotal)} − ${money(rc.newTotal)} = ` + (rc.refund >= 0 ? `<b>${money(rc.refund)}</b> клієнту` : `<b>${money(-rc.refund)}</b> — клієнт доплачує (${money(rc.newTotal)} − ${money(rc.fromTotal)})`)
     : `вкажіть новий тариф за добу`;
-  steps.push(['Розподіл фінансів невикористаних днів оренди', fin, true]);
+  steps.push([stT === 'recalc' ? 'Перерахунок усього періоду оренди' : 'Розподіл фінансів невикористаних днів оренди', fin, true]);
   { const bad = !end || end >= earlyReturnPlannedEnd || Date.now() < erTmpWarnUntil; // wrong actual date → just highlight the field
     document.getElementById('er-actual-date')?.classList.toggle('er-bad', bad); document.getElementById('er-actual-date-display')?.classList.toggle('er-bad', bad); }
   { const st = erSvcTotals();
