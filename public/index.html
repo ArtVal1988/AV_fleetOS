@@ -15102,11 +15102,10 @@ function erSvcSet(key, mode){
 function erSvcAmount(key, v){
   if(!isEarlyReturnActive() || !earlySvc[key]) return;
   const inp = document.querySelector('.er-svc-amt[data-key="' + key + '"]');
-  const clean = String(v == null ? '' : v).replace(/[^\d.,\s\u00a0]/g, '');
-  let amt = parseThousands(clean) || 0;
+  let amt = parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0;
   const it = erSvcItems().find(x => x.key === key);
-  if(it && amt > it.sum){ amt = it.sum; if(inp) inp.value = fmtSmart(it.sum); } // can't return more than the service cost — snap to the original sum
-  else if(inp && inp.value !== clean) inp.value = clean;
+  if(it && amt > it.sum) amt = Math.floor(it.sum); // can't return more than the service cost — snap to the original sum
+  if(inp){ const t = amt ? amt.toLocaleString('uk-UA') : ''; if(inp.value !== t) inp.value = t; } // thousands separated: 9 999
   earlySvc[key].amount = amt;
   updateVatPreview();
 }
@@ -15129,7 +15128,7 @@ function erRenderServices(){
       return `<div class="er-svc-row"><div class="er-svc-name">${it.icon} ${esc(it.name)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</div>
         <div class="er-svc-price">${fmtSmart(it.sum)} ${it.cur}</div>
         <div class="er-seg">${btn('keep', 'Залишити')}${btn('refund', 'Повернути', 'ret')}${btn('custom', 'Частково')}</div>
-        ${mode === 'custom' ? `<input type="text" inputmode="decimal" class="er-svc-amt" data-key="${it.key}" placeholder="0" value="${e.amount ? fmtSmart(e.amount) : ''}" title="Скільки повернути клієнту" oninput="erSvcAmount('${it.key}',this.value)">` : ''}
+        ${mode === 'custom' ? `<input type="text" inputmode="decimal" class="er-svc-amt" data-key="${it.key}" placeholder="0" value="${e.amount ? Math.round(e.amount).toLocaleString('uk-UA') : ''}" title="Скільки повернути клієнту" oninput="erSvcAmount('${it.key}',this.value)">` : ''}
       </div>`;
     }).join('');
   }
