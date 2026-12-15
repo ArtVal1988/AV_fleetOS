@@ -10652,7 +10652,7 @@ function extChainHtml(){
 function extVatLabels(){
   const vat = !!window.__baseFin?.isVat;
   const set = (sel, t) => { const e = document.querySelector(sel); if(e) e.textContent = t; };
-  set('#bm-ext-fields .ext-compact-box:has(#bm-ext-rate) > .ext-compact-label', vat ? 'Вартість на добу з ПДВ' : 'Вартість за добу');
+  set('#bm-ext-fields .ext-compact-box:has(#bm-ext-rate) > .ext-compact-label', vat ? 'Вартість з ПДВ' : 'Вартість за добу');
   set('#bm-ext-fields .ext-compact-box:has(#bm-ext-total) > .ext-compact-label', vat ? 'Загалом з ПДВ' : 'Загалом');
   set('#ext-rem-col .ext-compact-label', vat ? 'Залишок боргу з ПДВ' : 'Залишок боргу');
 }
