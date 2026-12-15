@@ -7509,6 +7509,24 @@ function clearAllFieldHighlights(){
   });
   highlightedFieldIds.clear();
 }
+// A client who already has an earlier rental (rented / returned / extension — not just a reservation)
+// and is now taking a car again is no longer «Новий»: switch to «Постійний» automatically.
+// Only the default «Новий» tier is upgraded — «Негативний досвід» and any manual choice stay as they are.
+function autoRegularClientTier(b){
+  if(!b || b.isExtension) return;
+  if(SM[b.status] && SM[b.status].isBooking === false) return;
+  const cid = b.customer?.clientId;
+  if(!cid || !CTM.regular) return;
+  const client = (CLIENTS||[]).find(c=>c.id===cid);
+  if(!client || (client.tier && client.tier !== 'new')) return;
+  const hadRental = bookings.some(x => x.id !== b.id && !x.isExtension && x.customer?.clientId === cid
+    && !(SM[x.status] && SM[x.status].isBooking === false) && !['reserved','res-docs'].includes(x.status));
+  if(!hadRental) return;
+  client.tier = 'regular';
+  const {id, ...data} = client;
+  apiFetch('PUT', '/clients/'+cid, data);
+  try{ updateClientLinkButton(); }catch(e){}
+}
 function saveBooking(){
   const isAdmin = _currentUser && _currentUser.role === 'admin';
   if(bookingWasClosedOnOpen && !isAdmin){
@@ -7760,6 +7778,7 @@ function saveBooking(){
   };
   if(editBid){const idx=bookings.findIndex(b=>b.id===editBid);if(idx!==-1)bookings[idx]={...bookings[idx],...data};}
   else bookings.push({id:nextBid++,...data});
+  try{ autoRegularClientTier(editBid ? bookings.find(x=>x.id===editBid) : bookings[bookings.length-1]); }catch(e){ console.warn('auto client tier failed', e); }
   // Sync mileage to vehicle — a rental pickup/return is NOT a service
   // event, so this only updates the vehicle's current odometer reading
   // (shown as "Пробіг" in the Ремонти tab), never v.service.lastKm/lastDate
