@@ -6423,6 +6423,12 @@ function showTooltip(e,bid,subContext){
     </div>
   ` : '';
 
+  // With extensions the deposit / total line sits under the «Повернення» bar and «Загалом» also names the whole period's day count.
+  const ttWholeDays = countDays(b.start, getEffectiveEnd(b));
+  const ttDepTotalHtml = (b.rate||b.deposit)?`<div style="display:flex;gap:6px;margin-top:6px">
+      ${b.deposit?`<div class="tt-total-row" style="flex:1;margin-top:0;background:#fdf3e7"><span class="tt-total-label" style="color:#8a4b0f">Депозит</span><span class="tt-total-val" style="color:#8a4b0f"><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></span></div>`:''}
+      ${b.rate?`<div class="tt-total-row" style="flex:${(isCompanyClient && b.clientType!=='fop_no_vat')?'1.25':'1'};margin-top:0;white-space:nowrap"><span class="tt-total-label">${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом (з ПДВ)':'Загалом'}${hasExtPeriods?` · ${ttWholeDays} ${pluralDoba(ttWholeDays)}`:''}</span><span class="tt-total-val"><span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span></span></div>`:''}
+    </div>`:'';
   tt.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <span style="display:flex;align-items:center;gap:5px">
@@ -6465,17 +6471,15 @@ function showTooltip(e,bid,subContext){
     ${(earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">⏪ Дострокове</span><span class="tt-val" style="color:#3730a3">план до ${fmt(b.earlyReturn.plannedEnd)} · повернув ${fmt(b.ret?.date || b.end)}${b.ret?.time ? ' ' + b.ret.time : ''} · ${earlyRefundLabel(b)}</span></div>`:''}
     ${hasExtPeriods?'':servicesBlock}
     ${!isSpecialStatus?`
-    <div class="tt-divider"></div>
+    ${hasExtPeriods?'':'<div class="tt-divider"></div>'}
     ${hasExtPeriods ? '' : `<div class="tt-row" style="padding:0 8px"><span class="tt-label">${isVat?'Оренда з ПДВ':'Оренда'}</span><span class="tt-val" style="font-weight:700">${b.rate?`${days} * <span style="color:${curColor(cur)}">${fmtSmart(b.rate)} ${cur}</span>${cur==='₴'&&b.exchangeRate>0?` <span style="color:#1d4ed8;font-weight:700">(${fmtSmart(b.rate/b.exchangeRate)} $)</span>`:''} = <span style="color:${curColor(cur)}">${fmtSmart(days*b.rate)} ${cur}</span>`:days}</span></div>`}
     ${(extrasTotal>0&&!hasExtPeriods)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">Послуги</span><span class="tt-val" style="font-weight:700;color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?'+'+fmtSmart(extrasUah)+'₴':'+'+fmtSmart(extrasTotal)+cur}</span></div>`:''}
     ${hasExtPeriods?'':'<div class="tt-divider" style="margin:6px 0"></div>'}
-    ${(b.rate||b.deposit)?`<div style="display:flex;gap:6px;margin-top:6px">
-      ${b.deposit?`<div class="tt-total-row" style="flex:1;margin-top:0;background:#fdf3e7"><span class="tt-total-label" style="color:#8a4b0f">Депозит</span><span class="tt-total-val" style="color:#8a4b0f"><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></span></div>`:''}
-      ${b.rate?`<div class="tt-total-row" style="flex:${(isCompanyClient && b.clientType!=='fop_no_vat')?'1.25':'1'};margin-top:0;white-space:nowrap"><span class="tt-total-label">${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом (з ПДВ)':'Загалом'}</span><span class="tt-total-val"><span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span></span></div>`:''}
-    </div>`:''}
+    ${hasExtPeriods?'':ttDepTotalHtml}
     ${hasExtPeriods?`<div class="tt-divider" style="margin:8px 0 6px"></div>${periodsBlock}`:''}
     `:''}
     ${retBarHtml}
+    ${hasExtPeriods?ttDepTotalHtml:''}
     ${hasExtPeriods?servicesBlock:''}
     ${extBlock}
     ${substituteBlock}
