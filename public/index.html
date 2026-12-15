@@ -3209,6 +3209,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div id="cf-company-fields" style="display:none">
         <div id="cf-company-rep-fields"></div>
+        <div id="cf-company-extra"></div>
       </div>
       <div class="cf-individual-only" id="cf-inn-row" style="margin-bottom:10px;max-width:100px;flex:0 0 100px">
         <label class="vf-lbl">ІПН</label>
@@ -3359,7 +3360,33 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="cf-block cf-b3" id="cf-block-docs">
       <div id="cf-docs-wrap" style="display:none;font-size:11px;color:#9ca3af;font-style:italic;margin-bottom:8px">Спершу збережіть клієнта, щоб додати фото документів</div>
       <div id="cf-docs-active" style="display:none">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+        <div id="cf-docs-company" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Витяг з ЄДР
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('egr', this)">
+          </label>
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Свідоцтво ПДВ
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('vat', this)">
+          </label>
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Статут
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('charter', this)">
+          </label>
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Договір
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('contract', this)">
+          </label>
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Довіреність
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('poa', this)">
+          </label>
+          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📄 Інше
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('other', this)">
+          </label>
+        </div>
+        <div id="cf-docs-individual" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px">
           <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
             📷 Паспорт
             <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('passport', this)">
@@ -14990,6 +15017,7 @@ function selectCompanySuggestion(companyName, name, phone, edrpou, clientId){
   }
   updateClientLinkButton();
   updateBmExtraContactsInfo(clientId);
+  applyLegalDefaultsToBooking(clientId);
   closeCompanySuggest();
 }
 function closeCompanySuggest(){
@@ -17908,6 +17936,7 @@ function openClientForm(id, defaultCategory){
     if(el) el.value = rf[f.id] || '';
   });
   document.getElementById('cf-name').value = c?.name || '';
+  if(cfCurrentCategory !== 'individual') loadCfCompanyExtra(c?.legalExtra);
   document.getElementById('cf-tier').innerHTML = CLIENT_TIERS.map(t=>`<option value="${t.key}">${t.icon} ${t.label}</option>`).join('');
   document.getElementById('cf-tier').value = c?.tier || 'new';
   document.getElementById('cf-phone').value = c?.phone || '';
@@ -17958,6 +17987,116 @@ function openClientForm(id, defaultCategory){
   if(id) renderClientBookingHistory(id);
   document.getElementById('client-form-overlay').style.display='flex';
 }
+// ── «Додатково для ЮР»: договір, умови, контакти, водії, довіреність ─────────────
+let _cfCompanyExtraRendered = false;
+let cfDrivers = [];
+function ceField(id, label, type, extra){
+  const dt = type === 'date' ? ' custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)' : '';
+  return `<div><label class="vf-lbl">${label}</label><input id="cf-ce-${id}" type="${type||'text'}" class="vf-inp${dt}" style="width:100%" ${extra||''}></div>`;
+}
+function ceSelect(id, label, opts, onchange){
+  return `<div><label class="vf-lbl">${label}</label><select id="cf-ce-${id}" class="vf-inp" style="width:100%"${onchange?` onchange="${onchange}"`:''}>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+}
+function renderCfCompanyExtra(){
+  if(_cfCompanyExtraRendered) return;
+  const wrap = document.getElementById('cf-company-extra');
+  if(!wrap) return;
+  const g = (cls, title, inner) => `<div class="msec ${cls}" style="margin-bottom:8px"><div class="cf-block-title" style="margin-bottom:8px">${title}</div>${inner}</div>`;
+  const row = (cols, inner) => `<div style="display:grid;grid-template-columns:${cols};gap:8px;margin-bottom:8px">${inner}</div>`;
+  wrap.innerHTML =
+    `<div class="cf-block-title" style="margin:14px 0 8px;font-size:12px">Додатково для ЮР</div>` +
+    g('msec-b1', 'Договір і умови',
+      row('1.3fr 1fr 1fr', ceField('contract-no','Рамковий договір №','text','placeholder="Д-2026/01"') + ceField('contract-date','Дата договору','date') + ceField('contract-until','Діє до','date')) +
+      row('1.3fr 1fr 1fr', ceSelect('tariff-type','Індивідуальний тариф',[['','— немає —'],['usd','$ на добу'],['percent','Знижка, %']]) + ceField('tariff-val','Значення','text','inputmode="decimal" placeholder="0"') + '<div></div>') +
+      row('1.3fr 1fr 1fr', ceSelect('terms','Умови оплати',[['','— не вказано —'],['prepay','Повна передоплата'],['prepay-part','Часткова передоплата'],['defer','Відстрочка']],'ceTermsChanged()') + `<div id="cf-ce-terms-val-wrap" style="display:none"><label class="vf-lbl" id="cf-ce-terms-val-lbl">Значення</label><input id="cf-ce-terms-val" type="text" inputmode="numeric" class="vf-inp" style="width:100%" placeholder="0"></div>` + '<div></div>') +
+      row('1fr 1fr 1fr', ceField('dep-amount','Депозит за замовчуванням','text','inputmode="decimal" placeholder="0"') + ceSelect('dep-cur','Валюта депозиту',[['$','$'],['₴','₴'],['€','€']]) + ceSelect('dep-method','Форма внесення',[['','—'],['cash','Готівка'],['card','Картка'],['bank','Банк']]))
+    ) +
+    g('msec-b2', 'Адреси і контакти',
+      row('1fr', ceField('fact-addr','Фактична / поштова адреса (якщо відрізняється від юридичної)','text')) +
+      row('1fr 1fr', ceField('signer-name','Підписант: ПІБ у родовому відмінку («в особі …»)','text','placeholder="Іваненка Івана Івановича"') + ceField('signer-pos','Посада підписанта у родовому відмінку','text','placeholder="директора"')) +
+      row('1.3fr 1fr 1.3fr', ceField('acc-name','Бухгалтерія: ПІБ','text') + ceField('acc-phone','Бухгалтерія: телефон','text','placeholder="+38 0"') + ceField('acc-email','Бухгалтерія: email','text')) +
+      row('1fr 1.3fr 1.3fr', ceSelect('edo','Електронний документообіг',[['','Ні'],['yes','Так']]) + ceField('edo-service','Сервіс ЕДО','text','placeholder="Вчасно / M.E.Doc…"') + ceField('edo-email','Email для документів','text'))
+    ) +
+    g('msec-b3', 'Водії та довіреність',
+      `<div id="cf-ce-drivers" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px"></div>` +
+      `<button type="button" onclick="ceAddDriver()" style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:6px;padding:5px 12px;font-size:11px;color:#374151;cursor:pointer;margin-bottom:10px">+ Додати водія</button>` +
+      row('1fr 1fr 1fr 1.6fr', ceField('poa-no','Довіреність №','text') + ceField('poa-date','Дата','date') + ceField('poa-until','Діє до','date') + ceField('poa-person','На кого видана','text'))
+    );
+  _cfCompanyExtraRendered = true;
+}
+function ceTermsChanged(){
+  const t = document.getElementById('cf-ce-terms')?.value || '';
+  const wrap = document.getElementById('cf-ce-terms-val-wrap'), lbl = document.getElementById('cf-ce-terms-val-lbl');
+  if(!wrap) return;
+  wrap.style.display = (t === 'prepay-part' || t === 'defer') ? '' : 'none';
+  if(lbl) lbl.textContent = t === 'defer' ? 'Днів відстрочки' : 'Передоплата, %';
+}
+function ceDriverRowHtml(d, i){
+  const v = x => escAttr(x == null ? '' : x);
+  const inp = (k, ph, w) => `<input type="text" class="vf-inp cf-ce-drv" data-k="${k}" value="${v(d[k])}" placeholder="${ph}" style="${w}">`;
+  return `<div class="cf-ce-drow" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 24px;gap:6px;align-items:center">${inp('name','ПІБ водія','width:100%')}${inp('phone','Телефон','width:100%')}${inp('license','Посвідчення №','width:100%')}<input type="date" class="vf-inp cf-ce-drv custom-dp-trigger" data-k="licenseExpiry" value="${v(d.licenseExpiry)}" title="Посвідчення діє до" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" style="width:100%"><button type="button" onclick="ceRemoveDriver(${i})" title="Прибрати" style="width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #fecaca;color:#dc2626;font-size:11px;cursor:pointer;padding:0">✕</button></div>`;
+}
+function ceSyncDrivers(){
+  const rows = document.querySelectorAll('#cf-ce-drivers > .cf-ce-drow');
+  if(!document.getElementById('cf-ce-drivers')) return;
+  cfDrivers = Array.from(rows).map(r => { const o = {}; r.querySelectorAll('.cf-ce-drv').forEach(i => { o[i.dataset.k] = i.value.trim(); }); return o; });
+}
+function ceRenderDrivers(){
+  const box = document.getElementById('cf-ce-drivers'); if(!box) return;
+  box.innerHTML = cfDrivers.length ? cfDrivers.map(ceDriverRowHtml).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic">Водіїв ще не додано</div>';
+}
+function ceAddDriver(){ ceSyncDrivers(); cfDrivers.push({}); ceRenderDrivers(); }
+function ceRemoveDriver(i){ ceSyncDrivers(); cfDrivers.splice(i, 1); ceRenderDrivers(); }
+function readCfCompanyExtra(){
+  if(!_cfCompanyExtraRendered) return {};
+  ceSyncDrivers();
+  const g = id => (document.getElementById('cf-ce-' + id)?.value || '').trim();
+  const num = id => parseThousands(g(id)) || 0;
+  const x = {
+    contract: { number: g('contract-no'), date: g('contract-date'), validUntil: g('contract-until') },
+    tariff: { type: g('tariff-type'), value: g('tariff-type') ? num('tariff-val') : 0 },
+    terms: { type: g('terms'), value: g('terms') ? num('terms-val') : 0 },
+    deposit: { amount: num('dep-amount'), currency: g('dep-cur') || '$', method: g('dep-method') },
+    factAddress: g('fact-addr'),
+    signer: { nameGen: g('signer-name'), positionGen: g('signer-pos') },
+    accountant: { name: g('acc-name'), phone: g('acc-phone'), email: g('acc-email') },
+    edo: { enabled: g('edo') === 'yes', service: g('edo-service'), email: g('edo-email') },
+    drivers: cfDrivers.filter(d => Object.values(d).some(Boolean)),
+    poa: { number: g('poa-no'), date: g('poa-date'), validUntil: g('poa-until'), person: g('poa-person') },
+  };
+  return x;
+}
+function loadCfCompanyExtra(x){
+  renderCfCompanyExtra();
+  x = x || {};
+  const set = (id, v) => { const el = document.getElementById('cf-ce-' + id); if(el) el.value = (v == null ? '' : v); };
+  const money = n => n ? Number(n).toLocaleString('uk-UA') : '';
+  set('contract-no', x.contract?.number); set('contract-date', x.contract?.date); set('contract-until', x.contract?.validUntil);
+  set('tariff-type', x.tariff?.type); set('tariff-val', money(x.tariff?.value));
+  set('terms', x.terms?.type); set('terms-val', x.terms?.value || ''); ceTermsChanged();
+  set('dep-amount', money(x.deposit?.amount)); set('dep-cur', x.deposit?.currency || '$'); set('dep-method', x.deposit?.method);
+  set('fact-addr', x.factAddress);
+  set('signer-name', x.signer?.nameGen); set('signer-pos', x.signer?.positionGen);
+  set('acc-name', x.accountant?.name); set('acc-phone', x.accountant?.phone); set('acc-email', x.accountant?.email);
+  set('edo', x.edo?.enabled ? 'yes' : ''); set('edo-service', x.edo?.service); set('edo-email', x.edo?.email);
+  set('poa-no', x.poa?.number); set('poa-date', x.poa?.date); set('poa-until', x.poa?.validUntil); set('poa-person', x.poa?.person);
+  cfDrivers = (x.drivers || []).map(d => ({...d}));
+  ceRenderDrivers();
+}
+// A new order for a legal-entity client picks up its agreed tariff and default deposit.
+function applyLegalDefaultsToBooking(clientId){
+  if(editBid || !clientId) return;
+  const x = (CLIENTS||[]).find(c => c.id === clientId)?.legalExtra;
+  if(!x) return;
+  if(x.tariff?.type === 'usd' && x.tariff.value){
+    const el = document.getElementById('bm-base-rate-excel');
+    if(el && !el.value.trim()){ el.value = Number(x.tariff.value).toLocaleString('uk-UA'); try{ autoFillRateFromBase(); }catch(e){} }
+  }
+  if(x.deposit?.amount){
+    const d = document.getElementById('bm-deposit');
+    if(d && !d.value.trim()){ d.value = Number(x.deposit.amount).toLocaleString('uk-UA'); try{ setDepositCur(x.deposit.currency || '$'); }catch(e){} }
+  }
+}
 let _cfCompanyFieldsRendered = false;
 function renderCfCompanyFields(){
   if(_cfCompanyFieldsRendered) return;
@@ -18004,6 +18143,10 @@ function setClientFormCategory(cat){
   document.querySelectorAll('.cf-individual-only').forEach(el => { el.style.display = isCompany ? 'none' : ''; });
   const companyFields = document.getElementById('cf-company-fields');
   if(companyFields) companyFields.style.display = isCompany ? 'block' : 'none';
+  if(isCompany) renderCfCompanyExtra();
+  const docsInd = document.getElementById('cf-docs-individual'), docsCmp = document.getElementById('cf-docs-company');
+  if(docsInd) docsInd.style.display = isCompany ? 'none' : 'grid';
+  if(docsCmp) docsCmp.style.display = isCompany ? 'grid' : 'none';
   const birthdateWrap = document.getElementById('cf-birthdate-wrap');
   if(birthdateWrap) birthdateWrap.style.display = isCompany ? 'none' : '';
   const nameLabel = document.querySelector('label[for="cf-name"]') || document.getElementById('cf-name')?.closest('div')?.querySelector('.vf-lbl');
@@ -18134,6 +18277,7 @@ async function saveClientForm(){
     companyName: repFields.name || '',
     edrpou: repFields.edrpou || '',
     repFields,
+    ...(isCompany ? { legalExtra: readCfCompanyExtra() } : {}),
     tier: document.getElementById('cf-tier').value,
     residency,
     phone: document.getElementById('cf-phone').value.trim(),
@@ -18205,7 +18349,7 @@ async function loadClientDocs(clientId){
 function renderClientDocsList(){
   const wrap = document.getElementById('cf-docs-list');
   if(!wrap) return;
-  const labels = {passport:'Паспорт', inn:'ІПН', license:'Водійське', other:'Інше'};
+  const labels = {passport:'Паспорт', inn:'ІПН', license:'Водійське', other:'Інше', egr:'Витяг з ЄДР', vat:'Свідоцтво ПДВ', charter:'Статут', contract:'Договір', poa:'Довіреність'};
   if(!CLIENT_DOCS.length){
     wrap.innerHTML = '<div style="font-size:11px;color:#9ca3af;font-style:italic">Ще немає завантажених фото</div>';
     return;

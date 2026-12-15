@@ -77,7 +77,7 @@ function vehicleDocLabel(key) {
   const m = /^work_(\d+)$/.exec(String(key));
   return m ? `Файл до роботи ТО №${m[1]}` : key;
 }
-const CLIENT_DOC_LABELS = { passport: 'Паспорт', inn: 'ІПН', license: 'Водійське', other: 'Інше' };
+const CLIENT_DOC_LABELS = { passport: 'Паспорт', inn: 'ІПН', license: 'Водійське', other: 'Інше', egr: 'Витяг з ЄДР', vat: 'Свідоцтво ПДВ', charter: 'Статут', contract: 'Договір', poa: 'Довіреність' };
 
 // ── Field labels used by the change lists ────────────────────────
 const BOOKING_LABELS = {
