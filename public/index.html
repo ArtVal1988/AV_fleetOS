@@ -2518,6 +2518,12 @@ input.dm-pf-val.tel{font-size:14px;}
   #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
   #bm-ext-print-debt-btn.has-pay{display:none!important}
   .ext-compact-box{padding-top:0}
+  /* regular order, narrower windows: the cost row shrinks instead of dropping «Курс» to a second line */
+  #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row{flex-wrap:nowrap!important;gap:6px!important}
+  #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row > .fin-days{flex:0 1 60px!important;min-width:46px!important}
+  #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-vartist-field{flex:0 1 110px!important;min-width:94px!important;width:auto!important}
+  #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-svc-chip-field{flex:0 1 94px!important;min-width:62px!important;width:auto!important}
+  #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-rate-row{flex:1 1 0!important;min-width:46px!important}
   #bm-ext-close-row{margin:0!important;grid-column:13/25;grid-row:3;align-self:center;justify-content:flex-end}
   #bm-ext-close-row.ready #bm-ext-save-btn{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
   #bm-ext-close-row{display:flex!important;gap:8px}
