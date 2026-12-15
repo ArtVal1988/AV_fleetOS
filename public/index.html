@@ -1211,19 +1211,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #bm-block-1 .bm-name-wrap.has-tier #bm-name-tier{display:none!important}
   #bm-block-1 .bm-name-wrap.has-tier #bm-name{border-color:var(--tier-col)!important}
   #bm-block-1 #bm-client-tier-icon{display:none!important}
-  #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:32px;box-sizing:border-box}
+  #bm-block-1 #bm-name,#bm-block-1 #bm-phone{height:37px;box-sizing:border-box}
+  #bm-block-1 .bm-name-wrap > #bm-name-label{display:none!important}
   #bm-block-1 #bm-name{flex:none!important;width:100%;font-size:14px;font-weight:600;color:#1d4ed8}
   #bm-block-1 #bm-name::placeholder{font-weight:400;color:#9ca3af}
   #bm-block-1 #bm-phone{font-size:13px;font-weight:600}
   #bm-block-1 #bm-phone::placeholder{font-weight:400}
-  #bm-block-1 #bm-goto-client-btn,#bm-block-1 #bm-add-client-btn,#bm-block-1 #bm-extra-contacts-btn{width:32px!important;height:32px!important;box-sizing:border-box}
-  #bm-block-1 #bm-client-tier-icon{display:grid;place-items:center;width:28px;height:32px;box-sizing:border-box;flex-shrink:0;font-size:20px!important;line-height:1;padding:0;background:none;border:none}
+  #bm-block-1 #bm-goto-client-btn,#bm-block-1 #bm-add-client-btn,#bm-block-1 #bm-extra-contacts-btn{width:37px!important;height:37px!important;box-sizing:border-box}
+  #bm-block-1 #bm-client-tier-icon{display:grid;place-items:center;width:30px;height:37px;box-sizing:border-box;flex-shrink:0;font-size:20px!important;line-height:1;padding:0;background:none;border:none}
   #bm-block-1 #bm-client-tier-icon > *{display:block;line-height:1;margin:0}
   #bm-block-1 #bm-client-tier-icon:empty{display:none}
   #bm-block-1 .phone-messenger-row{flex-wrap:wrap;row-gap:8px}
   #bm-block-1 .phone-input{flex:1 1 0;min-width:0}
   #bm-block-1 .messenger-icons{flex:1 1 100%;justify-content:space-between;gap:4px}
-  #bm-block-1 .msg-btn{width:32px;height:32px;border-radius:8px}
+  #bm-block-1 .msg-btn{width:37px;height:37px;border-radius:8px}
   #bm-block-1 .msg-popup{top:calc(100% + 4px)}
   /* company / ЄДРПОУ keep floating legends on the field border */
   #bm-block-1 .bm-cl-client .fg-pair .fg.fin-label-style{position:relative;margin-top:7px}
@@ -2422,9 +2423,9 @@ input.dm-pf-val.tel{font-size:14px;}
   .ext-addrow button{font:inherit;font-size:12px;font-weight:700;color:#1f6357;background:#fff;border:1.5px solid #1f6357;border-radius:14px;padding:3px 16px;cursor:pointer;white-space:nowrap}
   .ext-addrow button:hover{background:#eef7f5}
   /* chain rows */
-  .ech-r{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;margin:6px 0 0 50px;padding:0 8px 0 10px;background:#eef7f5;border:1px solid #cfe5e0;border-left:4px solid #1f6357;border-radius:8px;font-size:11px;color:#334155;white-space:nowrap}
-  .ech-r::before{content:'';position:absolute;left:-91px;top:13px;width:8px;height:8px;border-radius:50%;background:#1f6357}
-  .ech-r::after{content:'';position:absolute;left:-83px;width:75px;top:16px;border-top:1px dashed #9fc6bd;pointer-events:none}
+  .ech-r{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;margin:4px 0 0 0;padding:0 8px 0 10px;background:#eef7f5;border:1px solid #cfe5e0;border-left:4px solid #1f6357;border-radius:8px;font-size:11px;color:#334155;white-space:nowrap}
+  .ech-r::before{content:'';position:absolute;left:-41px;top:13px;width:8px;height:8px;border-radius:50%;background:#1f6357}
+  .ech-r::after{content:'';position:absolute;left:-33px;width:29px;top:16px;border-top:1px dashed #9fc6bd;pointer-events:none}
   .ech-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:#1f6357;color:#fff;font-size:10px;font-weight:700;flex:0 0 auto}
   .ech-d{font-weight:700;font-size:11.5px;color:#0f172a;font-family:var(--font-mono)}
   .ech-s{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#334155}
@@ -2437,9 +2438,6 @@ input.dm-pf-val.tel{font-size:14px;}
   .ech-b button.x{color:#dc2626}
   .ech-r.debt{background:#fff6f6;border-color:#f5c9c9;border-left-color:#dc2626}
   .ech-r.debt::before{background:#dc2626}.ech-r.debt .ech-n{background:#dc2626}
-  .ech-r.ech-init{margin:4px 0 0 0px}
-  .ech-r.ech-init::before{left:-41px}
-  .ech-r.ech-init::after{left:-33px;width:29px}
   .ech-init{background:#eaf1ff;border-color:#c7d7f5;border-left-color:#2563eb}
   .ech-init::before{background:#2563eb}.ech-init .ech-n{background:#2563eb;font-size:9px}
   .ech-fold{cursor:pointer}
@@ -2491,26 +2489,29 @@ input.dm-pf-val.tel{font-size:14px;}
   .ext-addpay{font:inherit;font-size:11.5px;font-weight:700;color:#374151;background:#f7f8fb;border:1px solid #d8dbe2;border-radius:6px;padding:4px 12px;cursor:pointer}
   .ext-addpay.on{background:#374151;color:#fff}
   .ext-pay-print{display:inline-block!important;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#1d4ed8;font-size:10px;padding:0}
-  #ext-rem-col{flex:0 0 31%!important;gap:0!important;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:12px 10px 8px;box-sizing:border-box;justify-content:space-between}
+  #ext-rem-col{flex:0 0 31%!important;gap:6px!important;box-sizing:border-box}
+  #ext-rem-col > div:first-child{flex:1 1 auto;position:relative;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:12px 10px 8px;box-sizing:border-box;align-items:center!important}
   #ext-rem-col .ext-compact-box{position:static!important}
   #ext-rem-col .ext-compact-label{left:6px!important;transform:none!important}
   #ext-rem-col .ext-remaining-display{border:none!important;background:transparent!important;height:30px!important;justify-content:center}
-  #ext-rem-col #ext-debt-at-date-widget{margin-top:6px!important}
+  #ext-rem-col #ext-debt-at-date-widget{margin-top:0!important}
   #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
   #bm-ext-print-debt-btn.has-pay{display:none!important}
+  #bm-ext-close-row{margin-top:2px!important}
+  #bm-ext-close-row:not([style*="none"]){display:flex!important;gap:8px}
+  #bm-ext-close-row .case-add-btn{flex:1 1 0;margin:0!important;width:auto!important}
   #ext-debt-at-date-widget{margin-top:8px!important}
   #ext-debt-toggle-btn{height:26px;box-sizing:border-box}
   #ext-debt-panel{position:absolute!important;right:0;top:calc(100% + 4px);width:330px!important;z-index:60;margin:0!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
   /* finance for the whole period */
   #bm-block-3.ext-fin #bm-pay2-cost,#bm-block-3.ext-fin #bm-pay2-pm{display:none!important}
   #bm-block-3.ext-fin #bm-pay2{position:relative}
-  #bm-block-3.ext-fin #bm-pay2::before{content:'ФІНАНСИ — ВЕСЬ ПЕРІОД';position:absolute;top:-8px;left:16px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.05em;color:#1f6357;background:linear-gradient(to bottom,#eff6ff 50%,#fff 50%);padding:0 6px;line-height:15px}
-  #bm-block-3.ext-fin #bm-pay2-whole{display:block!important;flex:1 1 0;min-width:0;padding:16px 14px 8px}
-  .fx-row{display:flex;gap:8px;align-items:stretch}.fx-row+.fx-row{margin-top:10px}
-  .fx-f{position:relative;flex:1 1 0;min-width:0;border:1px solid #a0b4dd;border-radius:6px;background:#fff;height:38px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}
+  #bm-block-3.ext-fin #bm-pay2-whole{display:block!important;flex:1 1 0;min-width:0;padding:2px 10px 10px;background:#fff;border:1px solid #c7d9f5;border-radius:8px}
+  .fx-row,.fx-row+.fx-row{display:flex;gap:8px;align-items:stretch;margin-top:7px;height:45px}
+  .fx-f{position:relative;flex:1 1 0;min-width:0;border:1px solid #a0b4dd;border-radius:6px;background:#fff;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}
   .fx-f>label{position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
   .fx-w2{flex:2 1 0}.fx-l{justify-content:flex-start}.fx-n{flex:.6 1 0}
-  .fx-big{height:38px;border:1.5px solid #2563eb;background:#f0f7f2;justify-content:space-between;gap:10px}
+  .fx-big{height:100%;border:1.5px solid #2563eb;background:#f0f7f2;justify-content:space-between;gap:10px}
   .fx-big .pw-desc{font-size:11px;font-weight:400;color:#64748b;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .fx-big .pw-sum{font-size:22px;color:#166534;flex:0 0 auto}
 }
@@ -4253,7 +4254,8 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
         
         <div id="bm-ext-close-row" style="display:none;margin-top:8px">
-          <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="width:100%;background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти продовження</button>
+          <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти продовження</button>
+          <button type="button" id="bm-ext-del-btn" class="case-add-btn" onclick="deleteActiveExtension()" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;position:relative;z-index:15;pointer-events:auto">🗑 Видалити продовження</button>
         </div>
       </div>
 
@@ -10596,6 +10598,15 @@ function moveReturnRow(toExtSection){
   const pl = document.getElementById('bm-pickup-label'), rl = document.getElementById('bm-return-label');
   if(pl) pl.textContent = hasExt ? '↪ Отримання' : 'Отримання';
   if(rl) rl.textContent = hasExt ? '↩ Повернення' : 'Повернення';
+}
+function deleteActiveExtension(){
+  if(!confirm('Видалити це продовження? Дані цього періоду буде втрачено.')) return;
+  editingExtHistoryIndex = null;   // really delete: do not put an edited period back into the history
+  const cb = document.getElementById('bm-ext-active');
+  cb.checked = false;
+  toggleExtensionSection();
+  renderExtTimeline();
+  updatePartialPaymentAvailability();
 }
 function clearActiveExtension(){
   if(!confirm('Прибрати це продовження? Незбережені дані буде очищено (історія попередніх продовжень залишиться).')) return;
