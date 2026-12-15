@@ -1900,10 +1900,10 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .erx-tr>div:nth-child(2){background:#fff3d6;align-items:center;font-weight:700;color:#b45309;font-size:14px;white-space:nowrap}
 .erx-tr>div:nth-child(3){background:#e3f5e9;align-items:center;font-weight:700;color:#1d4ed8;font-size:14px;white-space:nowrap}
 .erx-tr.hd>div{font-size:12.5px;font-weight:600;text-align:center;padding:9px 6px;white-space:normal;border-bottom:1px solid #334155;align-items:center}
-.erx-tr.hd>div{padding:9px 12px}
-.erx-tr.hd>div:first-child{background:#f1f5f9}
-.erx-tr.hd>div:nth-child(2){background:#fde68a}
-.erx-tr.hd>div:nth-child(3){background:#bbf7d0}
+.erx-tr.hd>div{padding:9px 12px;font-size:11.5px}
+.erx-uni .erx-tr.hd>div:first-child{background:#f1f5f9}
+.erx-uni .erx-tr.hd>div:nth-child(2){background:#fde68a}
+.erx-uni .erx-tr.hd>div:nth-child(3){background:#bbf7d0}
 .erx-tr.hd>div:first-child{background:#fff;color:#334155;text-align:left;align-items:flex-start;border-top:5px solid #6366f1}
 .erx-tr.hd>div:nth-child(2){color:#92400e;border-top:5px solid #f59e0b}
 .erx-tr.hd>div:nth-child(3){color:#166534;border-top:5px solid #16a34a}
@@ -15867,7 +15867,7 @@ function updateEarlyReturnUI(){
   const cell = v => v > 0.004 ? `<div><span>${money(v)}</span></div>` : (v < -0.004 ? `<div class="pay"><span>доплата ${money(-v)}</span></div>` : '<div></div>');
   const totA = r2(rows.reduce((t, r) => t + r.a, 0)), totC = r2(rows.reduce((t, r) => t + r.c, 0));
   const tbl = `<div class="erx-step fin"><i class="erx-dot"></i><span class="erx-lab">${stT === 'recalc' ? 'Перерахунок усього періоду оренди' : 'Розподіл фінансів'}</span><div class="erx-uni">`
-    + `<div class="erx-tr hd"><div>Що розподіляємо</div><div>+ компанії</div><div>Повернути клієнту</div></div>`
+    + `<div class="erx-tr hd"><div>Що розподіляємо</div><div>Плюс Компанії</div><div>Повернути Клієнту</div></div>`
     + rows.map(r => `<div class="erx-tr"><div class="erx-nm">${r.name}${r.sub ? `<small>${r.sub}</small>` : ''}</div>${cell(r.a)}${cell(r.c)}</div>`).join('')
     + `<div class="erx-tr tt"><div>Разом</div>${cell(totA)}${cell(totC)}</div></div></div>`;
   { const bad = !end || end >= earlyReturnPlannedEnd || Date.now() < erTmpWarnUntil; // wrong actual date → just highlight the field
