@@ -1664,6 +1664,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 #bm-sec-btn-ded{background:#fffbeb;border-color:#fcd34d;color:#92400e}
 #bm-sec-btn-er{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
 #bm-sec-btn-er .bm-sec-badge{background:#4f46e5;}
+#bm-sec-btn-er.erblocked{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .msec-er{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.07);border-left:3px solid #4f46e5;background:#eef2ff;}
 .er-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-radius:10px}
 .er-settle{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;margin-top:8px}
@@ -10551,6 +10552,7 @@ function extHistDebt(h){
   return Math.max(0, Math.round(((h.cost||0) - paid)*100)/100);
 }
 function extAddClick(){
+  if(isEarlyReturnActive()){ alert('Спершу скасуйте дострокове повернення — з ним продовження поки недоступні.'); return; }
   const st = document.getElementById('bm-status')?.value;
   if(!isRentedLikeStatus(st)){ alert('Спочатку встановіть статус "В оренді" — доти ці розділи недоступні.'); return; }
   extPanelOpen = true;
@@ -10601,6 +10603,7 @@ function extChainRefresh(){
   if(!chain || !add || !link) return;
   placeExtSection();
   extVatLabels();
+  try{ erBlockedRefresh(); }catch(e){}
   const desk = extDesk();
   const hist = currentExtHistory || [];
   const formOpen = !!document.getElementById('bm-ext-active')?.checked;
@@ -11068,6 +11071,7 @@ function activateBmSection(id){
     // not active yet (an active one was handled above as collapse/expand): switch the early return on
     activateEarlyReturn();
   } else if(id === 'ext'){
+    if(isEarlyReturnActive()){ alert('Спершу скасуйте дострокове повернення — з ним продовження поки недоступні.'); return; }
     if(!extPanelOpen) extPanelOpen = true;
     else if(!bmExtHasData()) extPanelOpen = false; // second click on an empty panel closes it
     else document.getElementById('bm-block-ext-section').scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -15219,6 +15223,16 @@ function erSvcRefundOf(entry, sum){
 // same everywhere; on production it stays dormant, so it can be tested without
 // affecting daily work — remove this one condition to launch it for everyone.
 function earlyReturnEnabled(){ return location.port === '3003'; }
+// «Достроково» does not know about extensions yet (it works on the main period only) → locked while the order has any
+function erBlockedByExt(){
+  return !isEarlyReturnActive() && ((currentExtHistory && currentExtHistory.length > 0) || !!document.getElementById('bm-ext-active')?.checked);
+}
+function erBlockedRefresh(){
+  const btn = document.getElementById('bm-sec-btn-er'); if(!btn) return;
+  const b = erBlockedByExt();
+  btn.classList.toggle('erblocked', b);
+  btn.title = b ? 'Недоступно: у замовленні є продовження' : '';
+}
 function isEarlyReturnActive(){ return earlyReturnEnabled() && !!document.getElementById('bm-early-return')?.checked; }
 function earlyUsedDays(){
   const start = document.getElementById('bm-start')?.value;
@@ -15326,6 +15340,7 @@ function onEarlyReturnToggle(){
 // «Достроково» button: switch the early return on. If today is inside the rental (before the
 // planned end) it becomes the actual return date — the operator can change it in «Повернення».
 function activateEarlyReturn(){
+  if(erBlockedByExt()){ alert('«Достроково» недоступне, поки в замовленні є продовження.'); return; }
   const cb = document.getElementById('bm-early-return');
   if(!cb || cb.checked) return;
   cb.checked = true;
@@ -15775,6 +15790,7 @@ function updateEarlyReturnUI(){
   const cb = document.getElementById('bm-early-return');
   if(!eligible && cb && cb.checked){ cb.checked = false; earlyReturnPlannedEnd = null; earlyReturnPlannedDays = 0; earlyReturnPlannedTime = ''; earlyReturnPlannedLoc = ''; earlyReturnPlannedRate = 0; if(typeof updateBmSectionButtons === 'function') updateBmSectionButtons(); } // e.g. client switched to a business type
   btn.style.display = eligible ? '' : 'none';
+  erBlockedRefresh();
   if(grid) grid.style.gridTemplateColumns = 'repeat(' + (eligible ? 6 : 5) + ',1fr)';
   const info = document.getElementById('bm-early-return-info');
   if(!info || !eligible || !cb || !cb.checked) return;
