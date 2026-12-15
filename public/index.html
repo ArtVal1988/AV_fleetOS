@@ -2524,6 +2524,28 @@ input.dm-pf-val.tel{font-size:14px;}
   #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
   #bm-ext-print-debt-btn.has-pay{display:none!important}
   .ext-compact-box{padding-top:0}
+  /* main order, partial payments: warm «debt» band (green once paid) */
+  #bm-main-payments-block{background:#fff7ed!important;border:1px solid #fdba74!important;border-left:5px solid #f59e0b!important;border-radius:8px!important;padding:10px 12px!important;margin-top:10px!important}
+  #bm-main-payments-block.paid{background:#f0fdf4!important;border-color:#86efac!important;border-left-color:#16a34a!important}
+  #bm-main-payments-wrap{margin:0!important}
+  #bm-main-payments-wrap > div{display:grid!important;grid-template-columns:1fr auto;gap:10px!important;align-items:stretch!important}
+  #bm-main-payments-column{width:auto!important;min-width:0;background:transparent!important;border:none!important;padding:0!important}
+  #bm-main-payments-list > div:first-child{margin-bottom:6px}
+  #bm-main-payments-list > div:first-child > span:first-child{color:#9a3412!important;font-size:11px!important;letter-spacing:.3px!important}
+  #bm-main-payments-block.paid #bm-main-payments-list > div:first-child > span:first-child{color:#166534!important}
+  #bm-main-payments-list > div:first-child > button{background:#f59e0b!important;border-color:#f59e0b!important;color:#fff!important;width:auto!important;padding:0 12px;height:26px!important;font-size:0!important;border-radius:13px!important}
+  #bm-main-payments-list > div:first-child > button::after{content:'+ Платіж';font-size:11.5px;font-weight:700}
+  #bm-main-payments-list > div:first-child > button[style*="#374151"]{background:#78350f!important;border-color:#78350f!important}
+  #bm-main-payments-list > div:first-child > button[style*="#374151"]::after{content:'✕ Закрити'}
+  #bm-main-payments-list > div:nth-child(2) > div{background:#fff;border:1px solid #fcd9a8!important;border-radius:8px;padding:6px 10px!important;margin-bottom:4px;border-bottom:1px solid #fcd9a8!important}
+  #bm-main-payments-block.paid #bm-main-payments-list > div:nth-child(2) > div{border-color:#bbf7d0!important}
+  #bm-main-payments-wrap .ext-compact-box{display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fee2e2;border:1.5px solid #fca5a5;border-radius:10px;min-width:150px;padding:6px 14px 8px!important}
+  #bm-main-payments-block.paid .ext-compact-box{background:#dcfce7;border-color:#86efac}
+  #bm-main-payments-wrap .ext-compact-label{position:static!important;display:block;transform:none!important;font-size:10px!important;letter-spacing:.3px;color:#991b1b!important;margin-bottom:2px;text-transform:uppercase}
+  #bm-main-payments-block.paid .ext-compact-label{color:#166534!important}
+  #bm-partial-remaining{border:none!important;background:transparent!important;height:auto!important;font-size:20px!important;font-weight:800!important}
+  #bm-main-payments-column [style*="align-items:end"]{background:#fff;border:1px solid #fcd9a8;border-radius:8px;padding:10px!important;margin-top:8px!important}
+  #bm-main-payments-column .vf-lbl{font-size:10px!important;color:#9a3412!important}
   /* regular order, narrower windows: the cost row shrinks instead of dropping «Курс» to a second line */
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row{flex-wrap:nowrap!important;gap:6px!important}
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row > .fin-days{flex:0 1 60px!important;min-width:46px!important}
@@ -11739,6 +11761,7 @@ function updateMainPaymentsUI(){
     if(remaining <= 0 && total > 0){ remEl.textContent = 'Оплачено'; remEl.style.color = '#16a34a'; }
     else { remEl.textContent = remaining.toLocaleString('uk-UA') + ' ' + cur; remEl.style.color = '#dc2626'; }
   }
+  document.getElementById('bm-main-payments-block')?.classList.toggle('paid', total > 0 && remaining <= 0);
   renderMainPaymentsList();
   updatePartialUI();
 }
