@@ -2463,13 +2463,21 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-normal-dates-wrap.ext-form #bm-block-ext-section::after{content:'';position:absolute;left:-35px;top:24px;width:31px;border-top:1px dashed #9fc6bd;pointer-events:none}
   #bm-block-ext-section #bm-ext-add-btn,#bm-block-ext-section #bm-ext-timeline,#bm-block-ext-section #bm-ext-cur-marker{display:none!important}
   #bm-block-ext-section #bm-ext-fields.ext-fields-block{border:none!important;background:transparent!important;padding:6px 0 0!important;box-shadow:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
-  #bm-ext-fields .ext-fin-row{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow:visible!important;padding:8px 0 0!important;align-items:flex-end!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(n){width:auto!important;min-width:0!important;margin:0!important;position:relative;padding-top:0!important;flex:1 1 0!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(1),#bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(2){flex-grow:1.3!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(3){flex-grow:.6!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(4){flex-grow:1.7!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(5){flex-grow:.8!important}
-  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(6),#bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(7){flex-grow:1.5!important}
+  /* variant B: one grid — a single row of 7 fields, payments + remaining debt, then a strip with debt-at-date and actions */
+  #bm-ext-fields:not([style*="none"]){display:grid!important;grid-template-columns:repeat(24,minmax(0,1fr));gap:12px 8px!important;align-items:stretch}
+  #bm-ext-fields .ext-fin-row{display:contents!important}
+  #bm-ext-fields > div:has(> #bm-ext-payments-column){display:contents!important}
+  #ext-rem-col{display:contents!important}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(n){width:auto!important;min-width:0!important;margin:0!important;position:relative;padding-top:0!important;align-self:end;grid-row:1}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(1){grid-column:1/5}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(2){grid-column:5/9}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(3){grid-column:9/11}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(4){grid-column:11/16}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(5){grid-column:16/18}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(6){grid-column:18/21}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(7){grid-column:21/25}
+  #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(4){grid-column:11/17}
+  #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(6){grid-column:17/21}
   #bm-ext-fields .ext-fin-row .ext-date-short{width:100%!important;max-width:none!important;font-size:11.5px!important;padding:0 3px!important}
   #bm-ext-fields .ext-fin-row .ext-cur-inline-wrap{width:100%!important}
   #bm-ext-fields .ext-fin-row input{font-size:11.5px!important;padding:0 3px!important}
@@ -2481,7 +2489,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-ext-fields .ext-compact-box > input,#bm-ext-fields .ext-compact-box > .ext-cur-inline-wrap,#bm-ext-fields .ext-compact-box > .ext-remaining-display{position:relative!important;z-index:1!important}
   /* lower row: payments box (legend on the border) | remaining debt + debt-at-date */
   #bm-ext-fields > div:has(> #bm-ext-payments-column){align-items:stretch!important;margin-top:12px!important;gap:8px!important}
-  #bm-ext-payments-column{width:auto!important;flex:1 1 0!important;min-width:0!important;position:relative;background:#fff!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:12px 10px 8px!important;min-height:62px;box-sizing:border-box}
+  #bm-ext-payments-column{grid-column:1/19;grid-row:2;width:auto!important;min-width:0!important;position:relative;background:#fff!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:12px 10px 8px!important;min-height:62px;box-sizing:border-box}
   .ext-pay-lg{display:block;position:absolute;top:-6px;left:6px;font-size:9px;color:#6b7280;background:#fff;padding:0 3px;line-height:11px}
   .ext-pay-hd{display:none!important}
   .epf-lg{display:block;position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;white-space:nowrap}
@@ -2496,7 +2504,7 @@ input.dm-pf-val.tel{font-size:14px;}
   .epf-rate,.epf-date{position:relative;width:auto!important}
   .epf-rate{flex:0 0 52px}.epf-date{flex:0 0 92px}
   .epf-rate input,.epf-date input{height:38px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;font-size:12.5px!important}
-  .epf-pm{position:relative;display:flex!important;align-items:center;gap:4px;height:38px!important;box-sizing:border-box;border:1px solid #a0b4dd!important;border-radius:6px!important;background:#fff!important;padding:3px 4px!important;flex:0 0 auto}
+  .epf-pm{position:relative;display:flex!important;align-items:center;gap:4px;height:38px!important;box-sizing:border-box;border:1px solid #a0b4dd!important;border-radius:6px!important;background:#fff!important;padding:3px 4px!important;flex:0 0 auto;flex-shrink:0!important;min-width:72px}
   .epf-pm .dep-cur-pill{width:28px!important;height:30px!important}
   .epf-save{height:38px!important;padding:0 10px!important;margin-left:auto;font-size:12px!important;border-radius:6px!important}
   .ext-pay-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2505,8 +2513,7 @@ input.dm-pf-val.tel{font-size:14px;}
   .ext-addpay{font:inherit;font-size:11.5px;font-weight:700;color:#374151;background:#f7f8fb;border:1px solid #d8dbe2;border-radius:6px;padding:4px 12px;cursor:pointer}
   .ext-addpay.on{background:#374151;color:#fff}
   .ext-pay-print{display:inline-block!important;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#1d4ed8;font-size:10px;padding:0}
-  #ext-rem-col{flex:0 0 27%!important;gap:6px!important;box-sizing:border-box}
-  #ext-rem-col > div:first-child{flex:1 1 auto;position:relative;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:12px 10px 8px;box-sizing:border-box;align-items:center!important}
+  #ext-rem-col > div:first-child{grid-column:19/25;grid-row:2;position:relative;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:12px 10px 8px;box-sizing:border-box;align-items:center!important}
   #ext-rem-col .ext-compact-box{position:static!important}
   #ext-rem-col .ext-compact-label{left:6px!important;transform:none!important}
   #ext-rem-col .ext-remaining-display{border:none!important;background:transparent!important;height:30px!important;justify-content:center}
@@ -2514,12 +2521,14 @@ input.dm-pf-val.tel{font-size:14px;}
   #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
   #bm-ext-print-debt-btn.has-pay{display:none!important}
   .ext-compact-box{padding-top:0}
-  #bm-ext-close-row{margin-top:2px!important}
+  #bm-ext-close-row{margin:0!important;grid-column:13/25;grid-row:3;align-self:center;justify-content:flex-end}
   #bm-ext-close-row.ready #bm-ext-save-btn{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
   #bm-ext-close-row{display:flex!important;gap:8px}
   #bm-ext-close-row:not(.ready) #bm-ext-save-btn{display:none}
   .ext-x-btn{display:none!important}
-  #bm-ext-close-row .case-add-btn{flex:1 1 0;margin:0!important;width:auto!important}
+  #bm-ext-close-row .case-add-btn{flex:0 0 auto;margin:0!important;width:auto!important;height:34px;padding:0 14px!important;font-size:12px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+  #ext-debt-at-date-widget{grid-column:1/13;grid-row:3;align-self:center;justify-self:start;width:280px;position:relative}
+  #ext-debt-panel{position:absolute!important;left:14px!important;right:auto!important;top:auto!important;bottom:52px;width:330px!important}
   #ext-debt-at-date-widget{margin-top:8px!important}
   #ext-debt-toggle-btn{height:26px;box-sizing:border-box}
   #ext-debt-panel{position:absolute!important;right:0;top:calc(100% + 4px);width:330px!important;z-index:60;margin:0!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
@@ -4275,8 +4284,8 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
         
         <div id="bm-ext-close-row" style="display:none;margin-top:8px">
-          <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти продовження</button>
-          <button type="button" id="bm-ext-del-btn" class="case-add-btn" onclick="deleteActiveExtension()" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;position:relative;z-index:15;pointer-events:auto">🗑 Видалити продовження</button>
+          <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти</button>
+          <button type="button" id="bm-ext-del-btn" class="case-add-btn" title="Видалити продовження" onclick="deleteActiveExtension()" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;position:relative;z-index:15;pointer-events:auto">🗑 Видалити</button>
         </div>
       </div>
 
@@ -11393,7 +11402,7 @@ function toggleExtensionSection(preserveExistingData){
         row.style.removeProperty('overflow-x');
       } else if(extDesk()){
         // desktop chain layout: one row of weighted columns (see CSS)
-        row.style.setProperty('display', 'flex', 'important');
+        row.style.setProperty('display', 'contents', 'important');
         row.style.removeProperty('flex-wrap');
         row.style.removeProperty('overflow-x');
       } else {
@@ -11923,7 +11932,7 @@ function updateExtensionPaidUI(){
     closeRow.style.display = ready ? '' : 'none';
     closeRow.classList.toggle('ready', ready);
     const sb = document.getElementById('bm-ext-save-btn');
-    if(sb) sb.textContent = ready ? '✓ Оплачено — зберегти продовження' : '💾 Зберегти продовження';
+    if(sb) sb.textContent = ready ? '✓ Зберегти' : '💾 Зберегти';
   }
   closeCustomDatePicker();
   closeCustomTimePicker();
