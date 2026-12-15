@@ -6427,7 +6427,7 @@ function showTooltip(e,bid,subContext){
   const ttWholeDays = countDays(b.start, getEffectiveEnd(b));
   const ttDepTotalHtml = (b.rate||b.deposit)?`<div style="display:flex;gap:6px;margin-top:6px">
       ${b.deposit?`<div class="tt-total-row" style="flex:1;margin-top:0;background:#fdf3e7"><span class="tt-total-label" style="color:#8a4b0f">Депозит</span><span class="tt-total-val" style="color:#8a4b0f"><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></span></div>`:''}
-      ${b.rate?`<div class="tt-total-row" style="flex:${(isCompanyClient && b.clientType!=='fop_no_vat')?'1.25':'1'};margin-top:0;white-space:nowrap"><span class="tt-total-label">${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом (з ПДВ)':'Загалом'}${hasExtPeriods?` · ${ttWholeDays} ${pluralDoba(ttWholeDays)}`:''}</span><span class="tt-total-val"><span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span></span></div>`:''}
+      ${b.rate?`<div class="tt-total-row" style="flex:${(isCompanyClient && b.clientType!=='fop_no_vat')?'1.25':'1'};margin-top:0;white-space:nowrap"><span class="tt-total-label">${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом (з ПДВ)':'Загалом'}</span><span class="tt-total-val">${hasExtPeriods?`<span>${ttWholeDays} ${pluralDoba(ttWholeDays)}</span>`:`<span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span>`}</span></div>`:''}
     </div>`:'';
   tt.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
