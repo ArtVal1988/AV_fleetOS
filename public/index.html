@@ -2500,7 +2500,9 @@ input.dm-pf-val.tel{font-size:14px;}
   .ext-compact-box{padding-top:0}
   #bm-ext-close-row{margin-top:2px!important}
   #bm-ext-close-row.ready #bm-ext-save-btn{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
-  #bm-ext-close-row:not([style*="none"]){display:flex!important;gap:8px}
+  #bm-ext-close-row{display:flex!important;gap:8px}
+  #bm-ext-close-row:not(.ready) #bm-ext-save-btn{display:none}
+  .ext-x-btn{display:none!important}
   #bm-ext-close-row .case-add-btn{flex:1 1 0;margin:0!important;width:auto!important}
   #ext-debt-at-date-widget{margin-top:8px!important}
   #ext-debt-toggle-btn{height:26px;box-sizing:border-box}
@@ -4164,7 +4166,7 @@ input.dm-pf-val.tel{font-size:14px;}
 
       <div id="bm-ext-cur-marker" class="ext-rail-cur" style="display:none"><div class="rrow">Поточне продовження</div></div>
       <div id="bm-ext-fields" class="ext-fields-block" style="display:none;position:relative">
-        <button type="button" onclick="clearActiveExtension()" title="Прибрати це продовження" style="position:absolute;top:-6px;right:-6px;z-index:2;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:22px;height:22px;cursor:pointer;color:#dc2626;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15)">✕</button>
+        <button type="button" class="ext-x-btn" onclick="clearActiveExtension()" title="Прибрати це продовження" style="position:absolute;top:-6px;right:-6px;z-index:2;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:22px;height:22px;cursor:pointer;color:#dc2626;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15)">✕</button>
         <div class="ext-fin-row" style="flex-wrap:nowrap;align-items:flex-end;gap:4px">
           <div class="ext-compact-box" style="flex:0 0 auto">
             <span class="ext-compact-label">З</span>
