@@ -2403,6 +2403,7 @@ input.dm-pf-val.tel{font-size:14px;}
 /* ===== Extensions on desktop: chain inside the dates block, whole-period finance (all desktop-only) ===== */
 .ext-chain,.ext-addrow,.ext-link{display:none!important}
 .ext-pay-lg,.ext-pay-foot,.ext-pay-print,.pay2-whole{display:none}
+.epf-lg{display:none}.epf-amt{display:contents}
 @media (min-width:641px) and (min-height:501px){
   /* compact service icons: icon only; a corner mark shows there is a price (₴ green / $ blue) */
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{width:30px!important;min-width:30px!important;padding:0!important;font-size:15px!important;position:relative;overflow:visible}
@@ -2483,13 +2484,28 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-ext-payments-column{width:auto!important;flex:1 1 0!important;min-width:0!important;position:relative;background:#fff!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:12px 10px 8px!important;min-height:62px;box-sizing:border-box}
   .ext-pay-lg{display:block;position:absolute;top:-6px;left:6px;font-size:9px;color:#6b7280;background:#fff;padding:0 3px;line-height:11px}
   .ext-pay-hd{display:none!important}
+  .epf-lg{display:block;position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;white-space:nowrap}
+  .epf-row{display:flex!important;flex-wrap:wrap!important;gap:10px 6px!important;align-items:flex-end!important;margin-top:10px}
+  .epf-amt{display:flex!important;align-items:center;position:relative;flex:1 1 90px;min-width:84px;height:38px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;padding:0 6px 0 0}
+  .epf-amt .epf-a{flex:1 1 auto;min-width:0;width:auto!important;position:static!important}
+  .epf-amt .epf-a input{height:36px!important;border:none!important;background:transparent!important;box-shadow:none!important;text-align:right;font-weight:700;font-size:14px;padding:0 6px!important}
+  #bm-block-ext-section #bm-ext-fields .epf-amt input,#bm-block-ext-section #bm-ext-payments-column .epf-amt input{border:none!important;background:transparent!important;box-shadow:none!important;height:36px!important}
+  .epf-amt .epf-cur{height:28px!important}
+  .epf-amt .epf-cur .dep-cur-pill{height:28px!important}
+  .epf-row .vf-lbl{position:absolute!important;top:-6px!important;left:6px!important;font-size:9px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#6b7280!important;background:#fff;padding:0 3px!important;line-height:11px!important;margin:0!important;z-index:2}
+  .epf-rate,.epf-date{position:relative;width:auto!important}
+  .epf-rate{flex:0 0 52px}.epf-date{flex:0 0 92px}
+  .epf-rate input,.epf-date input{height:38px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;font-size:12.5px!important}
+  .epf-pm{position:relative;display:flex!important;align-items:center;gap:4px;height:38px!important;box-sizing:border-box;border:1px solid #a0b4dd!important;border-radius:6px!important;background:#fff!important;padding:3px 4px!important;flex:0 0 auto}
+  .epf-pm .dep-cur-pill{width:28px!important;height:30px!important}
+  .epf-save{height:38px!important;padding:0 10px!important;margin-left:auto;font-size:12px!important;border-radius:6px!important}
   .ext-pay-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .ext-pay-list+.ext-pay-foot{justify-content:flex-end}
   .ext-nopay{font-size:11.5px;color:#9ca3af}
   .ext-addpay{font:inherit;font-size:11.5px;font-weight:700;color:#374151;background:#f7f8fb;border:1px solid #d8dbe2;border-radius:6px;padding:4px 12px;cursor:pointer}
   .ext-addpay.on{background:#374151;color:#fff}
   .ext-pay-print{display:inline-block!important;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#1d4ed8;font-size:10px;padding:0}
-  #ext-rem-col{flex:0 0 31%!important;gap:6px!important;box-sizing:border-box}
+  #ext-rem-col{flex:0 0 27%!important;gap:6px!important;box-sizing:border-box}
   #ext-rem-col > div:first-child{flex:1 1 auto;position:relative;background:#fff;border:1px solid #a0b4dd;border-radius:6px;padding:12px 10px 8px;box-sizing:border-box;align-items:center!important}
   #ext-rem-col .ext-compact-box{position:static!important}
   #ext-rem-col .ext-compact-label{left:6px!important;transform:none!important}
@@ -11987,28 +12003,30 @@ function renderExtPaymentsColumn(){
     <div class="ext-pay-foot">${list?'':'<span class="ext-nopay">Платежів ще немає</span>'}${isFullyPaid?'':`<button type="button" class="ext-addpay${showForm?' on':''}" onclick="toggleExtPaymentForm()">${showForm?'✕ Закрити':'+ Додати платіж'}</button>`}</div>
     ${showForm?`
     <div style="display:flex;flex-direction:column;gap:6px">
-    <div style="display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap">
-      <div style="width:75px">
+    <div class="epf-row" style="display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap">
+      <div class="epf-amt">
+      <div class="epf-a" style="width:75px">
         <label class="vf-lbl">Сума</label>
         <input type="text" inputmode="decimal" id="ext-new-payment-amount" class="vf-inp no-spinner" style="width:100%;height:32px" placeholder="0" oninput="formatExtAmountInput(this);extPayEqUpdate()">
       </div>
-      ${cur==='$' ? `<div style="display:flex;gap:2px;height:32px;align-items:center">
+      ${cur==='$' ? `<div class="epf-cur" style="display:flex;gap:2px;height:32px;align-items:center">
         <button type="button" id="ext-npc-usd" class="dep-cur-pill${extNewPaymentCur==='$'?' active':''}" onclick="setExtNewPaymentCur('$')" title="Оплата в доларах" style="width:24px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;font-weight:700">$</button>
         <button type="button" id="ext-npc-uah" class="dep-cur-pill${extNewPaymentCur==='₴'?' active':''}" onclick="setExtNewPaymentCur('₴')" title="Оплата в гривнях (зі своїм курсом)" style="width:24px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;font-weight:700">₴</button>
+      </div>` : ''}
       </div>
-      <div id="ext-new-payment-rate-wrap" style="width:44px;display:${extNewPaymentCur==='₴'?'block':'none'}">
+      ${cur==='$' ? `<div id="ext-new-payment-rate-wrap" class="epf-rate" style="width:44px;display:${extNewPaymentCur==='₴'?'block':'none'}">
         <label class="vf-lbl">Курс</label>
         <input type="text" inputmode="decimal" id="ext-new-payment-rate" class="vf-inp no-spinner" style="width:100%;height:32px;text-align:center;padding:0 3px" placeholder="00,00" oninput="formatExchangeRateInput(this);extPayEqUpdate()">
       </div>` : ''}
-      <div style="width:92px">
+      <div class="epf-date" style="width:92px">
         <label class="vf-lbl">Дата</label>
         <input type="date" id="ext-new-payment-date" class="custom-dp-trigger vf-inp" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" style="width:100%;height:32px;box-sizing:border-box;padding-left:6px">
       </div>
-      <div class="dep-inline-wrap" style="background:none;border:none;padding:0;height:32px">
+      <div class="dep-inline-wrap epf-pm" style="background:none;border:none;padding:0;height:32px"><span class="epf-lg">Форма оплати</span>
         <button type="button" id="ext-pm-btn-cash" class="dep-cur-pill active" onclick="setExtNewPaymentMethod('cash')" title="Готівка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
         <button type="button" id="ext-pm-btn-card" class="dep-cur-pill" onclick="setExtNewPaymentMethod('card')" title="Картка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
       </div>
-      <button type="button" onclick="addExtPayment()" style="height:32px;padding:0 8px;flex-shrink:0;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">${isEditing?'Зберегти':'Додати'}</button>
+      <button type="button" class="epf-save" onclick="addExtPayment()" style="height:32px;padding:0 8px;flex-shrink:0;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">Зберегти</button>
     </div>
     <div id="ext-new-payment-eq" style="display:none;font-size:12px;font-weight:700;color:${curColor('$')}"></div>
     </div>`:''}
