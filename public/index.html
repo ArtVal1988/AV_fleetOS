@@ -2497,7 +2497,9 @@ input.dm-pf-val.tel{font-size:14px;}
   #ext-rem-col #ext-debt-at-date-widget{margin-top:0!important}
   #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
   #bm-ext-print-debt-btn.has-pay{display:none!important}
+  .ext-compact-box{padding-top:0}
   #bm-ext-close-row{margin-top:2px!important}
+  #bm-ext-close-row.ready #bm-ext-save-btn{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
   #bm-ext-close-row:not([style*="none"]){display:flex!important;gap:8px}
   #bm-ext-close-row .case-add-btn{flex:1 1 0;margin:0!important;width:auto!important}
   #ext-debt-at-date-widget{margin-top:8px!important}
@@ -4209,7 +4211,7 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
         </div>
-        <div style="display:flex;align-items:flex-end;gap:10px;margin-top:6px">
+        <div style="display:flex;align-items:flex-end;gap:10px;margin-top:6px;margin-bottom:10px !important">
           <div id="bm-ext-payments-column" style="width:420px;flex-shrink:0;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px"><span class="ext-pay-lg">Платежі за це продовження</span>
             <div id="bm-ext-payments-list-area"></div>
             
@@ -11897,7 +11899,13 @@ function updateExtensionPaidUI(){
   }
 
   const closeRow = document.getElementById('bm-ext-close-row');
-  if(closeRow) closeRow.style.display = (total > 0 && paid >= total) ? '' : 'none';
+  if(closeRow){
+    const ready = total > 0 && paid >= total;
+    closeRow.style.display = ready ? '' : 'none';
+    closeRow.classList.toggle('ready', ready);
+    const sb = document.getElementById('bm-ext-save-btn');
+    if(sb) sb.textContent = ready ? '✓ Оплачено — зберегти продовження' : '💾 Зберегти продовження';
+  }
   closeCustomDatePicker();
   closeCustomTimePicker();
   showExtDebtAtDateWidget();
