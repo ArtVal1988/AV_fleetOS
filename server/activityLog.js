@@ -85,7 +85,7 @@ const BOOKING_LABELS = {
   clientType: 'Тип клієнта', orderCompany: 'Компанія',
   customer: 'Клієнт', 'customer.name': 'Клієнт (ПІБ)', 'customer.phone': 'Телефон', 'customer.company': 'Компанія клієнта',
   'customer.edrpou': 'ЄДРПОУ', 'customer.clientId': 'Картка клієнта',
-  vatRate: 'ПДВ, %', hasVatExempt: 'Без ПДВ', baseRateExcel: 'Базова ціна (Excel)', companyPercent: 'Відсоток компанії',
+  vatRate: 'ПДВ, %', hasVatExempt: 'Без ПДВ', baseRateExcel: 'Тариф (Excel)', companyPercent: 'Відсоток компанії',
   rateComment: 'Коментар до тарифу', exchangeRate: 'Курс',
   pickup: 'Видача', 'pickup.date': 'Дата видачі', 'pickup.time': 'Час видачі', 'pickup.loc': 'Місце видачі',
   ret: 'Повернення', 'ret.date': 'Дата повернення', 'ret.time': 'Час повернення', 'ret.loc': 'Місце повернення',

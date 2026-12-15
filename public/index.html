@@ -2474,11 +2474,13 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-ext-fields .ext-fin-row{display:grid!important;grid-column:1/25;grid-row:1;grid-auto-flow:column;grid-template-columns:1.3fr 1.3fr .6fr max-content .7fr 1.4fr 1.4fr;gap:8px;align-items:end;padding:0!important;overflow:visible!important}
   .bm-order-details-wrap:has(#bm-block-3.fin-has-vat) #bm-ext-rate2-field{display:none!important}
   #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) .ext-fin-row,.bm-order-details-wrap:has(#bm-block-3.fin-has-vat) #bm-ext-fields .ext-fin-row{grid-template-columns:1.3fr 1.3fr .6fr max-content 1.4fr 1.4fr}
-  /* «Баз. ставка» of the extension (legal entities): sits between «Діб» and «Вартість» */
+  /* «Тариф» of the extension (legal entities): sits between «Діб» and «Вартість» */
   .bm-order-details-wrap:has(#bm-block-3.fin-company) #bm-ext-fields .ext-fin-row > #bm-ext-base-field{display:block!important;order:1}
   .bm-order-details-wrap:has(#bm-block-3.fin-company) #bm-ext-fields .ext-fin-row > .ext-compact-box:nth-child(n+4):not(#bm-ext-base-field){order:2}
   .bm-order-details-wrap:has(#bm-block-3.fin-company) #bm-ext-fields .ext-fin-row{grid-template-columns:1.2fr 1.2fr .6fr .9fr max-content .7fr 1.4fr 1.4fr}
   .bm-order-details-wrap:has(#bm-block-3.fin-company) #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) .ext-fin-row,.bm-order-details-wrap:has(#bm-block-3.fin-company.fin-has-vat) #bm-ext-fields .ext-fin-row{grid-template-columns:1.2fr 1.2fr .6fr .9fr max-content 1.4fr 1.4fr}
+  /* VAT extension: «Вартість з ПДВ» only needs room for 99 999 */
+  .bm-order-details-wrap:has(#bm-block-3.fin-has-vat) #bm-block-ext-section #bm-ext-fields .ext-fin-row .ext-compact-box:has(#bm-ext-rate) .ext-cur-inline-wrap{width:78px!important}
   #bm-ext-fields > div:has(> #bm-ext-payments-column){display:contents!important}
   #ext-rem-col{display:contents!important}
   #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(n){width:auto!important;min-width:0!important;margin:0!important;position:relative;padding-top:0!important;align-self:end}
@@ -4056,7 +4058,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <span class="er-fv" id="er-fv-days" style="width:38px"></span>
         </div>
         <div class="fin-field fin-label-style" id="bm-base-rate-field" style="display:none;flex:0 0 70px;min-width:70px">
-          <label style="white-space:nowrap;text-align:center;width:100%" title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Якщо порожнє, у звіті використовується поле «Вартість». Завжди в $.">Баз. ставка</label>
+          <label style="white-space:nowrap;text-align:center;width:100%" title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Якщо порожнє, у звіті використовується поле «Вартість». Завжди в $.">Тариф</label>
           <div style="position:relative">
             <input type="text" inputmode="decimal" id="bm-base-rate-excel" placeholder="—" style="width:70px;text-align:center;font-size:14px;color:#1d4ed8;font-weight:600;padding-right:14px" oninput="formatRateInput(this);autoFillRateFromBase()">
             <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:11px;color:#1d4ed8;font-weight:600;pointer-events:none">$</span>
@@ -4179,7 +4181,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="pay2-pm" id="bm-pay2-pm"></div>
       </div>
       <div class="pay2-whole" id="bm-pay2-whole" style="display:none">
-        <div class="fx-row"><div class="fx-f fx-base" id="pw-base-field"><label title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Завжди в $.">Баз. ставка</label><input type="text" inputmode="decimal" id="pw-base-rate" placeholder="—" oninput="pwBaseInput(this)"><b>$</b></div><div class="fx-f fx-w2 fx-l"><label>Загальний період оренди</label><span id="pw-period">—</span></div><div class="fx-f fx-n"><label>Діб</label><span id="pw-days">—</span></div><div class="fx-f"><label>Послуги</label><span id="pw-svc">—</span></div></div>
+        <div class="fx-row"><div class="fx-f fx-base" id="pw-base-field"><label title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Завжди в $.">Тариф</label><input type="text" inputmode="decimal" id="pw-base-rate" placeholder="—" oninput="pwBaseInput(this)"><b>$</b></div><div class="fx-f fx-w2 fx-l"><label>Загальний період оренди</label><span id="pw-period">—</span></div><div class="fx-f fx-n"><label>Діб</label><span id="pw-days">—</span></div><div class="fx-f"><label>Послуги</label><span id="pw-svc">—</span></div></div>
         <div class="fx-row fx-vat" id="pw-vat-row"><div class="fx-f"><label>Оренда без ПДВ</label><span id="pw-net">—</span></div><div class="fx-f"><label id="pw-vat-lg">ПДВ</label><span id="pw-vat">—</span></div></div>
         <div class="fx-row"><div class="fx-f fx-big"><label id="pw-total-lg">Загалом</label><span class="pw-desc" id="pw-desc"></span><span class="pw-sum" id="pw-total">—</span></div></div>
       </div>
@@ -4314,7 +4316,7 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
           <div class="ext-compact-box" id="bm-ext-base-field" style="width:80px;display:none">
-            <span class="ext-compact-label" title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Завжди в $.">Баз. ставка</span>
+            <span class="ext-compact-label" title="Внутрішнє значення для звіту Excel — не впливає на документи для клієнта. Завжди в $.">Тариф</span>
             <div class="ext-cur-inline-wrap">
               <input type="text" inputmode="decimal" id="bm-ext-base-rate" class="no-spinner" placeholder="—" style="flex:1;min-width:0;text-align:right;padding:0 3px!important;color:#1d4ed8;font-weight:600" oninput="onExtBaseRateInput(this)">
               <span class="ext-cur-suffix" style="color:#1d4ed8">$</span>
@@ -7890,7 +7892,7 @@ const EDIT_HISTORY_FIELD_LABELS = {
   orderCompany:'Компанія замовлення', vehicleId:'Авто',
   // Nested (dot-path) fields within common object-type fields:
   'customer.name':'Клієнт', 'customer.phone':'Телефон клієнта', 'customer.company':'Компанія клієнта',
-  'customer.edrpou':'ЄДРПОУ', 'customer.clientId':'Прив\'язаний клієнт', baseRateExcel:'Базова ставка (Excel)', rateComment:'Коментар до ставки',
+  'customer.edrpou':'ЄДРПОУ', 'customer.clientId':'Прив\'язаний клієнт', baseRateExcel:'Тариф (Excel)', rateComment:'Коментар до ставки',
   'pickup.date':'Дата видачі', 'pickup.time':'Час видачі', 'pickup.loc':'Місце видачі',
   'ret.date':'Дата повернення', 'ret.time':'Час повернення', 'ret.loc':'Місце повернення',
   'extension.active':'Продовження активне', 'extension.fromDate':'Продовження від', 'extension.toDate':'Продовження до',
@@ -10701,7 +10703,7 @@ function extChainRefresh(){
   refreshWholeFin();
 }
 // Finance for the WHOLE period (initial period + all extensions) — replaces the per-order fields while extensions exist
-// «Баз. ставка» (internal Excel value) is edited here while the per-order fields are replaced by the whole-period block.
+// «Тариф» (internal Excel value) is edited here while the per-order fields are replaced by the whole-period block.
 function pwBaseInput(el){
   formatRateInput(el);
   const src = document.getElementById('bm-base-rate-excel'); if(src) src.value = el.value;
@@ -11710,7 +11712,7 @@ function setExtCurrency(cur){
   document.getElementById('bm-ext-currency').value = cur;
   onExtCurrencyChange();
 }
-// «Баз. ставка» of one extension (internal Excel value, always $). For legal entities only.
+// «Тариф» of one extension (internal Excel value, always $). For legal entities only.
 function setExtBaseRate(v){
   const el = document.getElementById('bm-ext-base-rate'); if(!el) return;
   const n = parseThousands(String(v==null?'':v));
