@@ -2524,11 +2524,27 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-ext-close-row:not(.ready) #bm-ext-save-btn{display:none}
   .ext-x-btn{display:none!important}
   #bm-ext-close-row .case-add-btn{flex:0 0 auto;margin:0!important;width:auto!important;height:34px;padding:0 14px!important;font-size:12px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
-  #ext-debt-at-date-widget{grid-column:1/13;grid-row:3;align-self:center;justify-self:start;width:280px;position:relative}
-  #ext-debt-panel{position:absolute!important;left:14px!important;right:auto!important;top:auto!important;bottom:52px;width:330px!important}
+  #ext-debt-at-date-widget{grid-column:1/13;grid-row:3;align-self:center;justify-self:start;width:210px;position:relative}
+  /* debt-at-date tooltip: a compact card with three lines (today / end of period / chosen date) */
+  #ext-debt-panel{position:absolute!important;left:14px!important;right:auto!important;top:calc(100% - 6px)!important;bottom:auto!important;width:400px!important;z-index:60;margin:0!important;padding:6px 14px!important;background:#fff!important;border:1px solid #fbe0c0!important;border-radius:12px!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+  #ext-debt-panel > div > div:nth-child(-n+2){display:none!important}
+  #ext-debt-panel > div{gap:0!important}
+  #ext-debt-panel > div > div:nth-child(3){display:grid!important;grid-template-columns:auto 1fr auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;row-gap:0!important;column-gap:0!important;border:none!important;padding:0!important;background:none!important;align-items:center}
+  #ext-debt-panel > div > div:nth-child(3) > div{height:40px;box-sizing:border-box;display:flex!important;align-items:center;padding:0!important;border-bottom:1px dashed #f0c896;text-align:left!important}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(3),#ext-debt-panel > div > div:nth-child(3) > div:nth-child(6),#ext-debt-panel > div > div:nth-child(3) > div:nth-child(9){border-bottom:none}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(-n+3){font-size:12.5px!important;color:#1f2937!important;font-weight:500!important;white-space:nowrap}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+4):nth-child(-n+6){font-size:12px!important;color:#6b7280!important;font-family:inherit!important;font-weight:400!important;padding-left:0!important}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7){text-align:right!important;justify-content:flex-end}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7) span{font-size:13px!important;font-weight:700!important}
+  #bm-block-ext-section #bm-ext-fields #ext-debt-panel #ext-debt-date-picked{border:none!important;border-bottom:1px solid #6b7280!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;padding:0 2px!important;width:96px!important;height:20px!important;color:#1d4ed8!important;text-align:left!important}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(-n+6){padding-right:14px!important}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7){white-space:nowrap}
+  #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7) span{white-space:nowrap}
+  #ext-debt-toggle-btn{height:34px!important}
+  #ext-debt-at-date-widget{width:210px}
+  #bm-ext-del-btn{order:-1}
   #ext-debt-at-date-widget{margin-top:8px!important}
   #ext-debt-toggle-btn{height:26px;box-sizing:border-box}
-  #ext-debt-panel{position:absolute!important;right:0;top:calc(100% + 4px);width:330px!important;z-index:60;margin:0!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
   /* finance for the whole period */
   #bm-block-3.ext-fin #bm-pay2-cost,#bm-block-3.ext-fin #bm-pay2-pm{display:none!important}
   #bm-block-3.ext-fin #bm-pay2{position:relative}
