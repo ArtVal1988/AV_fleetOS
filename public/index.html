@@ -2408,7 +2408,7 @@ input.dm-pf-val.tel{font-size:14px;}
 /* ===== Extensions on desktop: chain inside the dates block, whole-period finance (all desktop-only) ===== */
 .ext-chain,.ext-addrow,.ext-link{display:none!important}
 .ext-pay-lg,.ext-pay-foot,.ext-pay-print,.pay2-whole{display:none}
-.epf-lg{display:none}.epf-amt{display:contents}.mpf-cur{display:none}
+.epf-lg{display:none}.epf-amt{display:contents}.mpf-date{width:104px!important}
 @media (min-width:641px) and (min-height:501px){
   /* compact service icons: icon only; a corner mark shows there is a price (₴ green / $ blue) */
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{width:30px!important;min-width:30px!important;padding:0!important;font-size:15px!important;position:relative;overflow:visible}
@@ -2544,15 +2544,21 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-main-payments-wrap .ext-compact-label{position:static!important;display:block;transform:none!important;font-size:10px!important;letter-spacing:.3px;color:#991b1b!important;margin-bottom:2px;text-transform:uppercase}
   #bm-main-payments-block.paid .ext-compact-label{color:#166534!important}
   #bm-partial-remaining{border:none!important;background:transparent!important;height:auto!important;font-size:20px!important;font-weight:800!important}
-  #bm-main-payments-column .mpf-row{background:#fff;border:1px solid #fcd9a8;border-radius:8px;padding:14px 10px 10px!important;margin-top:8px!important}
+  #bm-main-payments-column .mpf-row{background:#fff;border:1px solid #fcd9a8;border-radius:8px;padding:14px 10px 10px!important;margin-top:8px!important;gap:10px 5px!important}
   #bm-main-payments-column .mpf-row .vf-lbl{color:#6b7280!important}
-  #bm-main-payments-column .mpf-row .epf-amt{background:#fffbeb;flex:1 1 110px;min-width:110px}
-  #bm-main-payments-column .mpf-row .epf-amt .epf-a input{text-align:center;font-size:14px}
-  #bm-main-payments-column .mpf-row .epf-amt .epf-cur{display:flex!important;align-items:center}
-  #bm-main-payments-column .mpf-row .epf-amt .epf-cur .dep-cur-pill{pointer-events:none;min-width:22px;padding:0 5px}
+  #bm-main-payments-column .mpf-row .epf-amt{background:#fffbeb;flex:1 1 90px;min-width:90px;padding:0 3px 0 0}
+  #bm-main-payments-column .mpf-row .epf-amt .epf-a input{text-align:center;font-size:14px;font-weight:700;padding:0!important}
+  #bm-main-payments-column .mpf-row .epf-cur{display:flex!important;align-items:center;gap:1px;height:30px!important}
+  #bm-main-payments-column .mpf-row .epf-cur .dep-cur-pill{height:24px!important;padding:0 4px!important;font-size:11px;min-width:0}
+  #bm-main-payments-column .mpf-row #main-npc-usd.active{background:#dbeafe;color:#1d4ed8}
+  #bm-main-payments-column .mpf-row #main-npc-uah.active{background:#dcfce7;color:#166534}
+  #bm-main-payments-column .mpf-row .mpf-date{flex:0 0 84px;min-width:0}
+  #bm-main-payments-column .mpf-row .mpf-date input{min-width:0!important;width:100%!important}
+  #bm-main-payments-column .mpf-row .epf-rate{flex:0 0 46px}
+  #bm-main-payments-column .mpf-row .mpf-date input{font-size:12px!important;padding-left:5px!important;padding-right:2px!important}
   #bm-main-payments-column .mpf-row .epf-save{margin-left:0}
-  #bm-main-payments-column .mpf-row .epf-pm{padding:6px 4px 3px!important}
-  #bm-main-payments-column .mpf-row .epf-pm .dep-cur-pill{height:100%!important;align-self:stretch}
+  #bm-main-payments-column .mpf-row .epf-pm{flex:0 0 104px;min-width:0!important;gap:3px;padding:8px 4px 4px!important}
+  #bm-main-payments-column .mpf-row .epf-pm .dep-cur-pill{flex:1;width:auto!important;height:auto!important;align-self:stretch}
   /* regular order, narrower windows: the cost row shrinks instead of dropping «Курс» to a second line */
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row{flex-wrap:nowrap!important;gap:6px!important}
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row > .fin-days{flex:0 1 60px!important;min-width:46px!important}
@@ -11744,10 +11750,12 @@ function togglePartialPayment(){
 // extension's currentExtPayments (see updateExtPaidSum/renderExtPaymentsColumn).
 let currentMainPayments = [];
 let mainPaymentFormOpen = false;
+let mainNewPaymentCur = null; // null = the order's own currency; '$' / '₴' = the payment is made in that currency
 let mainEditingPaymentIndex = null;
 function loadMainPayments(payments){
   currentMainPayments = (payments||[]).map(p=>({...p}));
   mainPaymentFormOpen = false;
+  mainNewPaymentCur = null;
   mainEditingPaymentIndex = null;
   updateMainPaymentsUI();
 }
@@ -11774,19 +11782,62 @@ function updateMainPaymentsUI(){
 }
 function toggleMainPaymentForm(){
   mainPaymentFormOpen = !mainPaymentFormOpen;
+  mainNewPaymentCur = null;
   mainEditingPaymentIndex = null;
   renderMainPaymentsList();
 }
 function editMainPayment(i){
   mainEditingPaymentIndex = i;
   mainPaymentFormOpen = true;
-  renderMainPaymentsList();
   const p = currentMainPayments[i];
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  const foreign = p.currency && p.currency !== cur && p.rate > 0 ? p.currency : null;
+  mainNewPaymentCur = foreign;
+  renderMainPaymentsList();
+  const shown = foreign ? (foreign==='₴' ? p.amountUah : p.amountUsd) : p.amount;
   const amountEl = document.getElementById('main-new-payment-amount');
-  if(amountEl) amountEl.value = p.amount ? p.amount.toLocaleString('uk-UA') : '';
+  if(amountEl) amountEl.value = shown ? shown.toLocaleString('uk-UA') : '';
+  const rateEl = document.getElementById('main-new-payment-rate');
+  if(rateEl && foreign) rateEl.value = String(p.rate).replace('.',',');
+  mainPayEqUpdate();
   const dateEl = document.getElementById('main-new-payment-date');
   if(dateEl) dateEl.value = p.date || '';
   setMainNewPaymentMethod(p.method || 'cash');
+}
+function mainPayDefaultRate(){
+  const r = parseFloat((document.getElementById('bm-exchange-rate')?.value || '').replace(',','.')) || 0;
+  return r > 0 ? String(r).replace('.',',') : '';
+}
+function setMainNewPaymentCur(c){
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  mainNewPaymentCur = (c === cur) ? null : c;
+  document.getElementById('main-npc-usd')?.classList.toggle('active', c==='$');
+  document.getElementById('main-npc-uah')?.classList.toggle('active', c==='₴');
+  const amt = document.getElementById('main-new-payment-amount');
+  if(amt) amt.style.color = curColor(c);
+  const wrap = document.getElementById('main-new-payment-rate-wrap');
+  if(wrap) wrap.style.display = mainNewPaymentCur ? 'block' : 'none';
+  const rateEl = document.getElementById('main-new-payment-rate');
+  if(mainNewPaymentCur && rateEl && !rateEl.value) rateEl.value = mainPayDefaultRate();
+  if(amt) formatExtAmountInput(amt);
+  mainPayEqUpdate();
+}
+function mainPayEqUpdate(){
+  const eq = document.getElementById('main-new-payment-eq');
+  if(!eq) return;
+  const cur = document.getElementById('bm-currency')?.value || '$';
+  if(!mainNewPaymentCur){ eq.style.display = 'none'; return; }
+  const amt = parseThousands(document.getElementById('main-new-payment-amount')?.value);
+  const rate = parseFloat((document.getElementById('main-new-payment-rate')?.value || '').replace(',','.')) || 0;
+  eq.style.display = 'block';
+  eq.style.color = curColor(cur);
+  eq.textContent = (amt > 0 && rate > 0)
+    ? '≈ ' + fmtSmart(mainPayConvert(amt, mainNewPaymentCur, rate)) + ' ' + cur + ' (за курсом ' + fmtSmart(rate) + ')'
+    : '≈ — ' + cur + ' (вкажіть суму і курс)';
+}
+// rate = ₴ per 1 $. $ → ₴ multiplies, ₴ → $ divides.
+function mainPayConvert(amt, from, rate){
+  return Math.round((from==='$' ? amt * rate : amt / rate) * 100) / 100;
 }
 let mainNewPaymentMethod = 'cash';
 function setMainNewPaymentMethod(m){
@@ -11799,6 +11850,15 @@ function addMainPayment(){
   const dateEl = document.getElementById('main-new-payment-date');
   let amount = parseThousands(amountEl.value);
   if(!amount || amount <= 0){ alert('Вкажіть суму платежу'); return; }
+  const orderCur = document.getElementById('bm-currency')?.value || '$';
+  // A payment in the other currency is converted by its own rate; the original amount is kept alongside.
+  let fxInfo = null;
+  if(mainNewPaymentCur && mainNewPaymentCur !== orderCur){
+    const rate = parseFloat((document.getElementById('main-new-payment-rate')?.value || '').replace(',','.')) || 0;
+    if(!(rate > 0)){ alert('Вкажіть курс для оплати в іншій валюті'); return; }
+    fxInfo = mainNewPaymentCur === '₴' ? { currency:'₴', amountUah: amount, rate } : { currency:'$', amountUsd: amount, rate };
+    amount = mainPayConvert(amount, mainNewPaymentCur, rate);
+  }
   const total = getMainBookingTotal();
   const isEditing = mainEditingPaymentIndex !== null;
   const otherPaymentsTotal = currentMainPayments.reduce((s,p,i)=>i===mainEditingPaymentIndex?s:s+(p.amount||0), 0);
@@ -11814,6 +11874,7 @@ function addMainPayment(){
   if(wouldExceed && !isEditing && !hasExtensionAlready){
     excess = Math.round((otherPaymentsTotal + amount - total) * 100) / 100;
     amount = Math.round((amount - excess) * 100) / 100;
+    fxInfo = null; // the capped amount no longer matches the original foreign amount
   } else if(wouldExceed){
     if(!confirm(`Сума перевищить загальну вартість замовлення (${fmtSmart(total)}). Все одно ${isEditing?'зберегти':'додати'}?`)) return;
   }
@@ -11821,12 +11882,13 @@ function addMainPayment(){
   const paymentDate = dateEl.value || '';
   const paymentMethod = mainNewPaymentMethod;
   if(isEditing){
-    currentMainPayments[mainEditingPaymentIndex] = { amount, date: paymentDate, method: paymentMethod };
+    currentMainPayments[mainEditingPaymentIndex] = { amount, date: paymentDate, method: paymentMethod, ...(fxInfo||{}) };
     mainEditingPaymentIndex = null;
   } else {
-    currentMainPayments.push({ amount, date: paymentDate, method: paymentMethod });
+    currentMainPayments.push({ amount, date: paymentDate, method: paymentMethod, ...(fxInfo||{}) });
   }
   mainNewPaymentMethod = 'cash';
+  mainNewPaymentCur = null;
   mainPaymentFormOpen = false;
   updateMainPaymentsUI();
 
@@ -11885,7 +11947,9 @@ function renderMainPaymentsList(){
   const list = currentMainPayments.map((p,i) => {
     return `
     <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px${i===mainEditingPaymentIndex?';background:#eff6ff':''}">
-      <span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>
+      ${(p.currency && p.currency!==cur && p.rate>0)
+        ? `<span style="font-weight:700;color:${curColor(p.currency)}">${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}</span><span style="color:#6b7280;font-size:10.5px">(${fmtSmart(p.rate)})</span><span style="font-weight:700;color:${curColor(cur)}">≈ ${fmtSmart(p.amount)} ${cur}</span>`
+        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}
       <span style="color:#9ca3af;flex:1">${p.date?fmt(p.date):''}${p.method?(p.method==='cash'?' · готівка':' · картка'):''}</span>
       <button type="button" onclick="generateMainPaymentAct(${i}, this)" title="Сформувати акт продовження" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:11px;padding:0">🖨️</button>
       <button type="button" onclick="editMainPayment(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#374151;font-size:11px;padding:0">✎</button>
@@ -11894,6 +11958,7 @@ function renderMainPaymentsList(){
   }).join('');
   const isEditing = mainEditingPaymentIndex !== null;
   const showForm = mainPaymentFormOpen && (isEditing || !isFullyPaid);
+  const effCur = mainNewPaymentCur || cur;
   col.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі основного періоду</span>
@@ -11903,13 +11968,20 @@ function renderMainPaymentsList(){
     ${showForm?`
     <div class="epf-row mpf-row" style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin-top:8px">
       <div class="epf-amt">
-        <div class="epf-a" style="flex:1;min-width:100px">
+        <div class="epf-a" style="flex:1;min-width:70px">
           <label class="vf-lbl">Сума</label>
-          <input type="text" inputmode="decimal" id="main-new-payment-amount" class="vf-inp no-spinner" style="width:100%;height:32px;color:${curColor(cur)}" placeholder="0" oninput="formatExtAmountInput(this)">
+          <input type="text" inputmode="decimal" id="main-new-payment-amount" class="vf-inp no-spinner" style="width:100%;height:32px;color:${curColor(effCur)}" placeholder="0" oninput="formatExtAmountInput(this);mainPayEqUpdate()">
         </div>
-        <div class="epf-cur mpf-cur"><span class="dep-cur-pill active" style="display:inline-flex;align-items:center;justify-content:center;font-weight:700">${cur}</span></div>
+        <div class="epf-cur mpf-cur">
+          <button type="button" id="main-npc-usd" class="dep-cur-pill${effCur==='$'?' active':''}" onclick="setMainNewPaymentCur('$')" title="Оплата в доларах">$</button>
+          <button type="button" id="main-npc-uah" class="dep-cur-pill${effCur==='₴'?' active':''}" onclick="setMainNewPaymentCur('₴')" title="Оплата в гривнях">₴</button>
+        </div>
       </div>
-      <div class="epf-date" style="width:92px">
+      <div id="main-new-payment-rate-wrap" class="epf-rate" style="width:46px;display:${mainNewPaymentCur?'block':'none'}">
+        <label class="vf-lbl">Курс</label>
+        <input type="text" inputmode="decimal" id="main-new-payment-rate" class="vf-inp no-spinner" style="width:100%;height:32px;text-align:center;padding:0 3px" placeholder="00,00" value="${mainNewPaymentCur?mainPayDefaultRate():''}" oninput="formatExchangeRateInput(this);mainPayEqUpdate()">
+      </div>
+      <div class="epf-date mpf-date" style="width:80px">
         <label class="vf-lbl">Дата</label>
         <input type="date" id="main-new-payment-date" class="custom-dp-trigger vf-inp" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" style="width:100%;height:32px;box-sizing:border-box;padding-left:6px">
       </div>
@@ -11917,7 +11989,8 @@ function renderMainPaymentsList(){
         <button type="button" id="main-pm-btn-cash" class="dep-cur-pill active" onclick="setMainNewPaymentMethod('cash')" title="Готівка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
         <button type="button" id="main-pm-btn-card" class="dep-cur-pill" onclick="setMainNewPaymentMethod('card')" title="Картка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
       </div>
-      <button type="button" class="epf-save" onclick="addMainPayment()" style="height:32px;padding:0 12px;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">${isEditing?'Зберегти':'Додати'}</button>
+      <button type="button" class="epf-save" onclick="addMainPayment()" style="height:32px;width:70px;padding:0;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">${isEditing?'Зберегти':'Додати'}</button>
+      <div id="main-new-payment-eq" style="display:none;flex:0 0 100%;font-size:12px;font-weight:700"></div>
     </div>`:''}
   `;
   const dateEl = document.getElementById('main-new-payment-date');
