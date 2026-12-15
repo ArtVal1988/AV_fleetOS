@@ -995,11 +995,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .ext-cur-suffix{font-family:var(--font-mono);font-size:12px;font-weight:600;color:#6b7280;padding-right:8px;flex-shrink:0;}
 .dep-amount-input{flex:1;border:none;background:transparent;padding:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;min-width:0;}
 .dep-cur-pill{border:none;background:none;font-size:11px;font-family:var(--font-mono);font-weight:600;cursor:pointer;padding:4px 5px;border-radius:4px;color:#9ca3af;transition:all .15s;flex-shrink:0;}
-#pm-btn-cash,#dep-pm-btn-cash,#ext-pm-btn-cash{background:#66dbe3!important;color:#0a4548!important;opacity:.25;}
-#pm-btn-card,#dep-pm-btn-card,#ext-pm-btn-card{background:#ffcfab!important;color:#7c3a12!important;opacity:.25;}
+#pm-btn-cash,#dep-pm-btn-cash,#ext-pm-btn-cash,#main-pm-btn-cash{background:#66dbe3!important;color:#0a4548!important;opacity:.25;}
+#pm-btn-card,#dep-pm-btn-card,#ext-pm-btn-card,#main-pm-btn-card{background:#ffcfab!important;color:#7c3a12!important;opacity:.25;}
 #dep-pm-btn-mixed,#pm-btn-mixed{background:#749190!important;color:#1b3433!important;opacity:.25;}
-#pm-btn-cash,#dep-pm-btn-cash,#pm-btn-card,#dep-pm-btn-card,#dep-pm-btn-mixed,#pm-btn-mixed,#ext-pm-btn-cash,#ext-pm-btn-card{box-shadow:0 0 0 1px #d4a92c inset;}
-#dep-pm-btn-mixed.active,#pm-btn-mixed.active,#pm-btn-cash.active,#dep-pm-btn-cash.active,#pm-btn-card.active,#dep-pm-btn-card.active,#ext-pm-btn-cash.active,#ext-pm-btn-card.active{opacity:1;box-shadow:0 0 0 1px rgba(0,0,0,.15) inset;}
+#pm-btn-cash,#dep-pm-btn-cash,#pm-btn-card,#dep-pm-btn-card,#dep-pm-btn-mixed,#pm-btn-mixed,#ext-pm-btn-cash,#ext-pm-btn-card,#main-pm-btn-cash,#main-pm-btn-card{box-shadow:0 0 0 1px #d4a92c inset;}
+#dep-pm-btn-mixed.active,#pm-btn-mixed.active,#pm-btn-cash.active,#dep-pm-btn-cash.active,#pm-btn-card.active,#dep-pm-btn-card.active,#ext-pm-btn-cash.active,#ext-pm-btn-card.active,#main-pm-btn-cash.active,#main-pm-btn-card.active{opacity:1;box-shadow:0 0 0 1px rgba(0,0,0,.15) inset;}
 .dep-cur-pill.active{background:#f0d060;color:#374151;}
 .dep-cur-pill.active[onclick*="'$'"]{background:#dbeafe;color:#1d4ed8;}
 .dep-cur-pill.active[onclick*="₴"]{background:#dcfce7;color:#166534;}
@@ -2408,7 +2408,7 @@ input.dm-pf-val.tel{font-size:14px;}
 /* ===== Extensions on desktop: chain inside the dates block, whole-period finance (all desktop-only) ===== */
 .ext-chain,.ext-addrow,.ext-link{display:none!important}
 .ext-pay-lg,.ext-pay-foot,.ext-pay-print,.pay2-whole{display:none}
-.epf-lg{display:none}.epf-amt{display:contents}
+.epf-lg{display:none}.epf-amt{display:contents}.mpf-cur{display:none}
 @media (min-width:641px) and (min-height:501px){
   /* compact service icons: icon only; a corner mark shows there is a price (₴ green / $ blue) */
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{width:30px!important;min-width:30px!important;padding:0!important;font-size:15px!important;position:relative;overflow:visible}
@@ -2537,17 +2537,22 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-main-payments-list > div:first-child > button::after{content:'+ Платіж';font-size:11.5px;font-weight:700}
   #bm-main-payments-list > div:first-child > button[style*="background:#374151"]{background:#78350f!important;border-color:#78350f!important}
   #bm-main-payments-list > div:first-child > button[style*="background:#374151"]::after{content:'✕ Закрити'}
-  #bm-main-payments-list > div:nth-child(2) > div{background:#fff;border:1px solid #fcd9a8!important;border-radius:8px;padding:6px 10px!important;margin-bottom:4px;border-bottom:1px solid #fcd9a8!important}
-  #bm-main-payments-block.paid #bm-main-payments-list > div:nth-child(2) > div{border-color:#bbf7d0!important}
+  #bm-main-payments-list > .mpay-list > div{background:#fff;border:1px solid #fcd9a8!important;border-radius:8px;padding:6px 10px!important;margin-bottom:4px;border-bottom:1px solid #fcd9a8!important}
+  #bm-main-payments-block.paid #bm-main-payments-list > .mpay-list > div{border-color:#bbf7d0!important}
   #bm-main-payments-wrap .ext-compact-box{display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fee2e2;border:1.5px solid #fca5a5;border-radius:10px;min-width:150px;padding:6px 14px 8px!important}
   #bm-main-payments-block.paid .ext-compact-box{background:#dcfce7;border-color:#86efac}
   #bm-main-payments-wrap .ext-compact-label{position:static!important;display:block;transform:none!important;font-size:10px!important;letter-spacing:.3px;color:#991b1b!important;margin-bottom:2px;text-transform:uppercase}
   #bm-main-payments-block.paid .ext-compact-label{color:#166534!important}
   #bm-partial-remaining{border:none!important;background:transparent!important;height:auto!important;font-size:20px!important;font-weight:800!important}
-  #bm-main-payments-column [style*="align-items:end"]{background:#fff;border:1px solid #fcd9a8;border-radius:8px;padding:10px!important;margin-top:8px!important}
-  #bm-main-payments-column .vf-lbl{font-size:10px!important;color:#9a3412!important}
-  #bm-main-payments-column [style*="align-items:end"] > div:nth-child(2){width:150px!important;flex:0 0 150px}
-  #bm-main-payments-column #main-new-payment-date{padding-left:8px!important;padding-right:6px!important;font-size:12px!important;min-width:0}
+  #bm-main-payments-column .mpf-row{background:#fff;border:1px solid #fcd9a8;border-radius:8px;padding:14px 10px 10px!important;margin-top:8px!important}
+  #bm-main-payments-column .mpf-row .vf-lbl{color:#6b7280!important}
+  #bm-main-payments-column .mpf-row .epf-amt{background:#fffbeb;flex:1 1 110px;min-width:110px}
+  #bm-main-payments-column .mpf-row .epf-amt .epf-a input{text-align:center;font-size:14px}
+  #bm-main-payments-column .mpf-row .epf-amt .epf-cur{display:flex!important;align-items:center}
+  #bm-main-payments-column .mpf-row .epf-amt .epf-cur .dep-cur-pill{pointer-events:none;min-width:22px;padding:0 5px}
+  #bm-main-payments-column .mpf-row .epf-save{margin-left:0}
+  #bm-main-payments-column .mpf-row .epf-pm{padding:6px 4px 3px!important}
+  #bm-main-payments-column .mpf-row .epf-pm .dep-cur-pill{height:100%!important;align-self:stretch}
   /* regular order, narrower windows: the cost row shrinks instead of dropping «Курс» to a second line */
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row{flex-wrap:nowrap!important;gap:6px!important}
   #bm-block-3:not(.fin-company):not(.er-fin-struck) #bm-fin-main-row > .fin-days{flex:0 1 60px!important;min-width:46px!important}
@@ -11894,22 +11899,25 @@ function renderMainPaymentsList(){
       <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі основного періоду</span>
       ${isFullyPaid?'':`<button type="button" onclick="toggleMainPaymentForm()" title="${showForm?'Сховати форму':'Додати платіж'}" style="background:${showForm?'#374151':'#f7f8fb'};color:${showForm?'#fff':'#374151'};border:1px solid #d8dbe2;border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex-shrink:0">+</button>`}
     </div>
-    ${list?`<div style="max-height:160px;overflow-y:auto">${list}</div>`:''}
+    ${list?`<div class="mpay-list" style="max-height:160px;overflow-y:auto">${list}</div>`:''}
     ${showForm?`
-    <div style="display:flex;gap:6px;align-items:end;flex-wrap:wrap;margin-top:8px">
-      <div style="flex:1;min-width:100px">
-        <label class="vf-lbl">Сума</label>
-        <input type="text" inputmode="decimal" id="main-new-payment-amount" class="vf-inp no-spinner" style="width:100%;height:32px" placeholder="0" oninput="formatExtAmountInput(this)">
+    <div class="epf-row mpf-row" style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin-top:8px">
+      <div class="epf-amt">
+        <div class="epf-a" style="flex:1;min-width:100px">
+          <label class="vf-lbl">Сума</label>
+          <input type="text" inputmode="decimal" id="main-new-payment-amount" class="vf-inp no-spinner" style="width:100%;height:32px;color:${curColor(cur)}" placeholder="0" oninput="formatExtAmountInput(this)">
+        </div>
+        <div class="epf-cur mpf-cur"><span class="dep-cur-pill active" style="display:inline-flex;align-items:center;justify-content:center;font-weight:700">${cur}</span></div>
       </div>
-      <div style="width:100px">
+      <div class="epf-date" style="width:92px">
         <label class="vf-lbl">Дата</label>
-        <input type="date" id="main-new-payment-date" class="custom-dp-trigger vf-inp" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" style="width:100%;height:32px;box-sizing:border-box">
+        <input type="date" id="main-new-payment-date" class="custom-dp-trigger vf-inp" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)" style="width:100%;height:32px;box-sizing:border-box;padding-left:6px">
       </div>
-      <div class="dep-inline-wrap" style="background:none;border:none;padding:0;height:32px">
-        <button type="button" id="main-pm-btn-cash" class="dep-cur-pill active" onclick="setMainNewPaymentMethod('cash')" title="Готівка" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
-        <button type="button" id="main-pm-btn-card" class="dep-cur-pill" onclick="setMainNewPaymentMethod('card')" title="Картка" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
+      <div class="dep-inline-wrap epf-pm" style="background:none;border:none;padding:0;height:32px"><span class="epf-lg">Форма оплати</span>
+        <button type="button" id="main-pm-btn-cash" class="dep-cur-pill active" onclick="setMainNewPaymentMethod('cash')" title="Готівка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></button>
+        <button type="button" id="main-pm-btn-card" class="dep-cur-pill" onclick="setMainNewPaymentMethod('card')" title="Картка" style="width:28px;height:32px;display:flex;align-items:center;justify-content:center;padding:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></button>
       </div>
-      <button type="button" onclick="addMainPayment()" style="height:32px;padding:0 12px;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">${isEditing?'Зберегти':'Додати'}</button>
+      <button type="button" class="epf-save" onclick="addMainPayment()" style="height:32px;padding:0 12px;background:#374151;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">${isEditing?'Зберегти':'Додати'}</button>
     </div>`:''}
   `;
   const dateEl = document.getElementById('main-new-payment-date');
