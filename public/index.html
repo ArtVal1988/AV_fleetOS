@@ -2398,6 +2398,109 @@ input.dm-pf-val.tel{font-size:14px;}
 .veh-name-click:hover .veh-name{color:#2563eb;}
 .veh-name-click:hover .veh-plate-badge{border-color:#93c5fd;}
 
+
+/* ===== Extensions on desktop: chain inside the dates block, whole-period finance (all desktop-only) ===== */
+.ext-chain,.ext-addrow,.ext-link{display:none!important}
+.ext-pay-lg,.ext-pay-foot,.ext-pay-print,.pay2-whole{display:none}
+@media (min-width:641px) and (min-height:501px){
+  /* compact service icons: icon only; a corner mark shows there is a price (₴ green / $ blue) */
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on{width:30px!important;min-width:30px!important;padding:0!important;font-size:15px!important;position:relative;overflow:visible}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on span{display:none!important}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on:has(span)::after{content:'$';position:absolute;top:-6px;right:-6px;min-width:14px;height:14px;border-radius:7px;background:#2563eb;color:#fff;font-size:9px;font-weight:800;line-height:14px;text-align:center;border:1.5px solid #fff;box-sizing:content-box}
+  #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.on.uah:has(span)::after{content:'₴';background:#16a34a}
+  /* the separate «Продовження» button of the lower row is gone: the chain has its own button */
+  #bm-sec-btn-ext{display:none!important}
+  #bm-sec-nav-grid{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}
+  .ext-chain:not([style*="none"]){display:block!important}
+  .ext-addrow:not([style*="none"]){display:flex!important}
+  .ext-link:not([style*="none"]){display:flex!important}
+  .ext-link{justify-content:flex-end;margin:4px 6px 0 0;height:18px}
+  .ext-link span{font-size:11.5px;font-weight:700;color:#1f6357;border-bottom:1px dashed #1f6357;cursor:pointer}
+  .ext-link span:hover{color:#14532d;border-bottom-style:solid}
+  .ext-addrow{align-items:center;gap:10px;margin:10px 0 0 50px;height:26px}
+  .ext-addrow::before,.ext-addrow::after{content:'';flex:1;border-top:1.5px dashed #9fc6bd}
+  .ext-addrow button{font:inherit;font-size:12px;font-weight:700;color:#1f6357;background:#fff;border:1.5px solid #1f6357;border-radius:14px;padding:3px 16px;cursor:pointer;white-space:nowrap}
+  .ext-addrow button:hover{background:#eef7f5}
+  /* chain rows */
+  .ech-r{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;margin:6px 0 0 50px;padding:0 8px 0 10px;background:#eef7f5;border:1px solid #cfe5e0;border-left:4px solid #1f6357;border-radius:8px;font-size:11px;color:#334155;white-space:nowrap}
+  .ech-r::before{content:'';position:absolute;left:-91px;top:13px;width:8px;height:8px;border-radius:50%;background:#1f6357}
+  .ech-r::after{content:'';position:absolute;left:-83px;width:75px;top:16px;border-top:1px dashed #9fc6bd;pointer-events:none}
+  .ech-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:#1f6357;color:#fff;font-size:10px;font-weight:700;flex:0 0 auto}
+  .ech-d{font-weight:700;font-size:11.5px;color:#0f172a;font-family:var(--font-mono)}
+  .ech-s{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#334155}
+  .ech-ok{color:#16a34a;font-weight:700}
+  .ech-debt{margin-left:auto;color:#dc2626;font-weight:700;white-space:nowrap}
+  .ech-b{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
+  .ech-debt+.ech-b{margin-left:0}
+  .ech-b button{width:20px;height:20px;border-radius:4px;background:#fff;border:1px solid #e5e7eb;font-size:11px;line-height:18px;padding:0;cursor:pointer;color:#6b7280}
+  .ech-b button:first-child{border-color:#bfdbfe;color:#1d4ed8;font-size:10px}
+  .ech-b button.x{color:#dc2626}
+  .ech-r.debt{background:#fff6f6;border-color:#f5c9c9;border-left-color:#dc2626}
+  .ech-r.debt::before{background:#dc2626}.ech-r.debt .ech-n{background:#dc2626}
+  .ech-init{background:#eaf1ff;border-color:#c7d7f5;border-left-color:#2563eb}
+  .ech-init::before{background:#2563eb}.ech-init .ech-n{background:#2563eb;font-size:9px}
+  .ech-fold{cursor:pointer}
+  .ech-fold::before{background:#94a3b8}
+  .ech-cv{margin-left:8px;color:#64748b;font-size:11px;flex:0 0 auto}
+  .ech-fold .ech-s{flex:0 1 auto}
+  .ech-fold:not(.debt) .ech-cv{margin-left:auto}
+  .ech-fold.debt .ech-cv{margin-left:8px}
+  /* dates block in extension mode: pickup / return are dark bars (the existing .ext-styled look), timeline badge next to «Повернення» */
+  #bm-normal-dates-wrap.ext-on .bm-period-tl .tl-badge{top:auto;bottom:12px;transform:translateX(-50%)}
+  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{display:block;border:none;border-radius:8px;padding:19px 10px 9px;margin-bottom:0}
+  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled{background:#14532d}
+  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{background:#0f172a}
+  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{margin-top:12px}
+  #bm-normal-dates-wrap.ext-on #bm-pickup-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on #bm-return-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled > .lr-label{top:3px;left:12px;font-size:10px;letter-spacing:.04em;color:#fff;background:none;padding:0;font-weight:600}
+  /* the open extension form = a card of the chain */
+  #bm-normal-dates-wrap:not(.ext-form) #bm-block-ext-section{display:none!important}
+  #bm-normal-dates-wrap.ext-form #bm-block-ext-section{position:relative;background:#eef7f5!important;border:1px solid #cfe5e0!important;border-left:4px solid #1f6357!important;border-radius:10px!important;padding:12px 14px!important;margin:8px 0 0 50px!important}
+  #bm-normal-dates-wrap.ext-form #bm-block-ext-section.ext-has-debt{border-left-color:#dc2626!important}
+  #bm-normal-dates-wrap.ext-form #bm-block-ext-section::before{content:'';position:absolute;left:-91px;top:20px;width:8px;height:8px;border-radius:50%;background:#1f6357;border:none}
+  #bm-normal-dates-wrap.ext-form #bm-block-ext-section.ext-has-debt::before{background:#dc2626}
+  #bm-block-ext-section #bm-ext-add-btn,#bm-block-ext-section #bm-ext-timeline,#bm-block-ext-section #bm-ext-cur-marker{display:none!important}
+  #bm-block-ext-section #bm-ext-fields.ext-fields-block{border:none!important;background:transparent!important;padding:6px 0 0!important;box-shadow:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+  #bm-ext-fields .ext-fin-row{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:8px!important;overflow:visible!important;padding:8px 0 0!important;align-items:end!important}
+  #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(n){width:auto!important;min-width:0!important;margin:0!important;grid-column:auto!important;grid-row:1!important;position:relative;padding-top:0!important;flex:none!important}
+  #bm-ext-fields .ext-fin-row .ext-date-short{width:100%!important;max-width:none!important;font-size:11.5px!important;padding:0 3px!important}
+  #bm-ext-fields .ext-fin-row .ext-cur-inline-wrap{width:100%!important}
+  #bm-ext-fields .ext-fin-row input{font-size:11.5px!important;padding:0 3px!important}
+  #bm-ext-fields .ext-fin-row .ext-cur-inline-wrap .dep-cur-pill{padding:3px 2px!important;font-size:10px!important;min-width:0!important}
+  #bm-ext-fields .ext-fin-row .ext-cur-inline-wrap .dep-inline-wrap{padding:0 2px 0 0!important;gap:1px!important}
+  #bm-block-ext-section .ext-compact-label{position:absolute!important;top:-6px!important;left:6px!important;z-index:9!important;font-size:9px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#6b7280!important;background:linear-gradient(to bottom,#eef7f5 7px,#fff 7px)!important;padding:0 3px!important;line-height:11px!important;transform:none!important;white-space:nowrap}
+  #bm-block-ext-section #bm-ext-fields input,#bm-block-ext-section .ext-cur-inline-wrap,#bm-block-ext-section .ext-remaining-display{height:38px!important;box-sizing:border-box!important;border:1px solid #a0b4dd!important;border-radius:6px!important;background:#fff!important}
+  #bm-ext-fields .ext-cur-inline-wrap input{border:none!important;box-shadow:none!important;background:transparent!important}
+  #bm-ext-fields .ext-compact-box > input,#bm-ext-fields .ext-compact-box > .ext-cur-inline-wrap,#bm-ext-fields .ext-compact-box > .ext-remaining-display{position:relative!important;z-index:1!important}
+  /* lower row: payments box (legend on the border) | remaining debt + debt-at-date */
+  #bm-ext-fields > div:has(> #bm-ext-payments-column){align-items:flex-start!important;margin-top:12px!important;gap:8px!important}
+  #bm-ext-payments-column{width:auto!important;flex:1 1 0!important;min-width:0!important;position:relative;background:#fff!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:12px 10px 8px!important;min-height:62px;box-sizing:border-box}
+  .ext-pay-lg{display:block;position:absolute;top:-6px;left:6px;font-size:9px;color:#6b7280;background:#fff;padding:0 3px;line-height:11px}
+  .ext-pay-hd{display:none!important}
+  .ext-pay-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ext-pay-list+.ext-pay-foot{justify-content:flex-end}
+  .ext-nopay{font-size:11.5px;color:#9ca3af}
+  .ext-addpay{font:inherit;font-size:11.5px;font-weight:700;color:#374151;background:#f7f8fb;border:1px solid #d8dbe2;border-radius:6px;padding:4px 12px;cursor:pointer}
+  .ext-addpay.on{background:#374151;color:#fff}
+  .ext-pay-print{display:inline-block!important;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#1d4ed8;font-size:10px;padding:0}
+  #ext-rem-col{flex:0 0 31%!important;gap:0!important}
+  #ext-rem-col .ext-remaining-display{flex-direction:row!important;white-space:nowrap;gap:4px;font-size:15px!important}
+  #bm-ext-print-debt-btn.has-pay{display:none!important}
+  #ext-debt-at-date-widget{margin-top:8px!important}
+  #ext-debt-toggle-btn{height:26px;box-sizing:border-box}
+  #ext-debt-panel{position:absolute!important;right:0;top:calc(100% + 4px);width:330px!important;z-index:60;margin:0!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
+  /* finance for the whole period */
+  #bm-block-3.ext-fin #bm-pay2-cost,#bm-block-3.ext-fin #bm-pay2-pm{display:none!important}
+  #bm-block-3.ext-fin #bm-pay2{position:relative}
+  #bm-block-3.ext-fin #bm-pay2::before{content:'ФІНАНСИ — ВЕСЬ ПЕРІОД';position:absolute;top:-8px;left:16px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.05em;color:#1f6357;background:linear-gradient(to bottom,#eff6ff 50%,#fff 50%);padding:0 6px;line-height:15px}
+  #bm-block-3.ext-fin #bm-pay2-whole{display:block!important;flex:1 1 0;min-width:0;padding:16px 14px 8px}
+  .fx-row{display:flex;gap:8px;align-items:stretch}.fx-row+.fx-row{margin-top:10px}
+  .fx-f{position:relative;flex:1 1 0;min-width:0;border:1px solid #a0b4dd;border-radius:6px;background:#fff;height:38px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}
+  .fx-f>label{position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
+  .fx-w2{flex:2 1 0}.fx-l{justify-content:flex-start}.fx-n{flex:.6 1 0}
+  .fx-big{height:38px;border:1.5px solid #2563eb;background:#f0f7f2;justify-content:space-between;gap:10px}
+  .fx-big .pw-desc{font-size:11px;font-weight:400;color:#64748b;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .fx-big .pw-sum{font-size:22px;color:#166534;flex:0 0 auto}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3724,6 +3827,8 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
         <div class="svc-strip" id="svc-strip-pickup"></div>
       </div>
+      <div id="bm-ext-chain" class="ext-chain" style="display:none"></div>
+      <div id="bm-ext-add" class="ext-addrow" style="display:none"><button type="button" onclick="extAddClick()">+ Додати продовження</button></div>
 
       <div class="logistics-row" id="bm-return-row" style="margin-top:8px">
         <div class="lr-label" id="bm-return-label">Повернення</div>
@@ -3739,6 +3844,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="svc-strip" id="svc-strip-return"></div>
       </div>
       <div id="bm-return-anchor-normal"></div>
+      <div id="bm-ext-link" class="ext-link" style="display:none"><span onclick="extAddClick()">↷ Продовжити оренду</span></div>
     <div class="msec-inner-sep" id="bm-block-extras">
       <!-- EXTRAS TOGGLE -->
       <button type="button" class="extras-toggle" id="extras-toggle-btn" onclick="toggleExtrasPanel()">
@@ -3954,6 +4060,10 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div class="pay2-pm" id="bm-pay2-pm"></div>
       </div>
+      <div class="pay2-whole" id="bm-pay2-whole" style="display:none">
+        <div class="fx-row"><div class="fx-f fx-w2 fx-l"><label>Загальний період оренди</label><span id="pw-period">—</span></div><div class="fx-f fx-n"><label>Діб</label><span id="pw-days">—</span></div><div class="fx-f"><label>Послуги</label><span id="pw-svc">—</span></div></div>
+        <div class="fx-row"><div class="fx-f fx-big"><label id="pw-total-lg">Загалом</label><span class="pw-desc" id="pw-desc"></span><span class="pw-sum" id="pw-total">—</span></div></div>
+      </div>
       <div class="pay2-dep" id="bm-pay2-dep">
         <div class="fin-field fin-deposit fin-label-style" id="bm-deposit-field" style="flex:0 0 auto;min-width:0">
           <label style="white-space:nowrap;text-align:center;width:100%">Депозит</label>
@@ -4027,6 +4137,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <div id="bm-ext-hover-popup" style="display:none;position:absolute;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:40;min-width:260px;padding:10px;font-size:11.5px"></div>
     </div>
 
+    <div id="bm-ext-home"></div>
     <div class="msec msec-ext" id="bm-block-ext-section">
       <input type="checkbox" id="bm-ext-active" onchange="toggleExtensionSection()" style="display:none">
 
@@ -4052,7 +4163,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <input type="number" id="bm-ext-days" class="no-spinner" style="width:100%;height:36px;text-align:center;box-sizing:border-box;padding:0 3px!important;border:1px solid #d8dbe2;border-radius:6px" min="1" oninput="extDaysOverridden=true;extTotalOverridden=false;recalcExtensionCost()">
           </div>
           <div class="ext-compact-box" style="width:115px">
-            <span class="ext-compact-label">Ціна</span>
+            <span class="ext-compact-label">Вартість за добу</span>
             <div class="ext-cur-inline-wrap">
               <input type="text" inputmode="decimal" id="bm-ext-rate" class="no-spinner" style="flex:1;min-width:0;text-align:right;padding:0 3px!important" oninput="formatExtAmountInput(this);extRateCurrencyAnchor=document.getElementById('bm-ext-currency').value;extTotalOverridden=false;recalcExtensionCost()">
               <select id="bm-ext-currency" onchange="onExtCurrencyChange()" style="display:none">
@@ -4085,24 +4196,21 @@ input.dm-pf-val.tel{font-size:14px;}
           </div>
         </div>
         <div style="display:flex;align-items:flex-end;gap:10px;margin-top:6px">
-          <div id="bm-ext-payments-column" style="width:420px;flex-shrink:0;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px">
+          <div id="bm-ext-payments-column" style="width:420px;flex-shrink:0;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px"><span class="ext-pay-lg">Платежі за це продовження</span>
             <div id="bm-ext-payments-list-area"></div>
-            <div id="ext-debt-at-date-widget" style="display:none;margin-top:8px"><button type="button" id="ext-debt-toggle-btn" onclick="toggleExtDebtWidget()" title="Показати борг станом на дату" style="display:flex;width:100%;box-sizing:border-box;justify-content:center;align-items:center;gap:6px;background:#fef9f3;border:1px solid #fbe0c0;color:#c2610d;border-radius:6px;padding:5px 8px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap">
-              <span id="ext-debt-toggle-icon" style="display:none">⊕</span>
-              <span>🧮 Борг станом на дату</span>
-              <span class="extras-toggle-chevron" id="ext-debt-chevron" style="font-size:9px">▾</span>
-            </button></div>
+            
           </div>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative">
+          <div id="ext-rem-col" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative">
           <div style="display:flex;align-items:flex-end;gap:6px"><div class="ext-compact-box" style="min-width:0;text-align:center;flex:1">
             <span class="ext-compact-label" style="left:50%;transform:translateX(-50%)">Залишок боргу</span>
             <div class="ext-remaining-display" id="bm-ext-remaining" style="height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0">0 $</div>
           </div><button type="button" id="bm-ext-print-debt-btn" onclick="generateExtensionAct(this)" title="Роздрукувати акт продовження із залишком боргу" style="display:none;flex-shrink:0;width:34px;height:36px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:6px;cursor:pointer;font-size:15px;padding:0">🖨️</button></div>
-          
-          </div>
-          <button type="button" id="bm-ext-gen-act-btn" onclick="generateExtensionAct()" title="Сформувати акт продовження" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:6px;width:30px;height:36px;cursor:pointer;font-size:14px;flex-shrink:0">🖨️</button>
-        </div>
-        <div class="extras-panel" id="ext-debt-panel" style="display:none;width:100%;box-sizing:border-box;margin-top:8px;padding:14px;background:linear-gradient(135deg,#fef9f3,#fdf4ec);border:1px solid #fbe0c0;border-radius:12px;box-shadow:0 1px 3px rgba(194,97,13,.08)">
+          <div id="ext-debt-at-date-widget" style="display:none;margin-top:8px"><button type="button" id="ext-debt-toggle-btn" onclick="toggleExtDebtWidget()" title="Показати борг станом на дату" style="display:flex;width:100%;box-sizing:border-box;justify-content:center;align-items:center;gap:6px;background:#fef9f3;border:1px solid #fbe0c0;color:#c2610d;border-radius:6px;padding:5px 8px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap">
+              <span id="ext-debt-toggle-icon" style="display:none">⊕</span>
+              <span>🧮 Борг станом на дату</span>
+              <span class="extras-toggle-chevron" id="ext-debt-chevron" style="font-size:9px">▾</span>
+            </button></div>
+          <div class="extras-panel" id="ext-debt-panel" style="display:none;width:100%;box-sizing:border-box;margin-top:8px;padding:14px;background:linear-gradient(135deg,#fef9f3,#fdf4ec);border:1px solid #fbe0c0;border-radius:12px;box-shadow:0 1px 3px rgba(194,97,13,.08)">
           <div style="display:flex;flex-direction:column;gap:8px">
             <div style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #fbe0c0;border-radius:8px;padding:8px 10px;text-align:center">
               <span style="font-size:14px;flex-shrink:0">📍</span>
@@ -4126,6 +4234,11 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
           </div>
+          
+          </div>
+          <button type="button" id="bm-ext-gen-act-btn" onclick="generateExtensionAct()" title="Сформувати акт продовження" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:6px;width:30px;height:36px;cursor:pointer;font-size:14px;flex-shrink:0">🖨️</button>
+        </div>
+        
         <div id="bm-ext-close-row" style="display:none;margin-top:8px">
           <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="width:100%;background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти продовження</button>
         </div>
@@ -10346,12 +10459,122 @@ let extDaysOverridden = false;
 let extTotalOverridden = false;
 let extTotalCurTouched = false, extPaidCurTouched = false;
 
+// ===== Extensions on desktop: one chain inside the «Дати» block =====
+// Отримання → Початок (initial period) → saved extensions (folded once there are 5+) → the open extension form
+// → «+ Додати продовження» → Повернення. Finance switches to the whole period. Phones keep the old layout.
+const EXT_DESK_MQ = window.matchMedia('(min-width:641px) and (min-height:501px)');
+function extDesk(){ return EXT_DESK_MQ.matches; }
+let extChainExpanded = false;
+function extPlural(n){ const a=n%10,b=n%100; return (a===1&&b!==11)?'продовження':((a>=2&&a<=4&&(b<10||b>=20))?'продовження':'продовжень'); }
+function placeExtSection(){
+  const sec = document.getElementById('bm-block-ext-section'), home = document.getElementById('bm-ext-home'), add = document.getElementById('bm-ext-add');
+  if(!sec || !home || !add) return;
+  if(extDesk()){ if(sec.nextElementSibling !== add) add.parentNode.insertBefore(sec, add); }
+  else if(sec.previousElementSibling !== home) home.after(sec);
+}
+function extFormHasDates(){ return !!(document.getElementById('bm-ext-active')?.checked && getExtDateField('bm-ext-from') && getExtDateField('bm-ext-to')); }
+function extHistDebt(h){
+  const paid = (h.payments && h.payments.length) ? h.payments.reduce((s,p)=>s+(p.amount||0),0) : (h.amountPaid||0);
+  return Math.max(0, Math.round(((h.cost||0) - paid)*100)/100);
+}
+function extAddClick(){
+  const st = document.getElementById('bm-status')?.value;
+  if(!isRentedLikeStatus(st)){ alert('Спочатку встановіть статус "В оренді" — доти ці розділи недоступні.'); return; }
+  extPanelOpen = true;
+  openExtensionForNewEntry();
+  updateBmSectionButtons();
+}
+function extChainToggleFold(){ extChainExpanded = !extChainExpanded; extChainRefresh(); }
+function extChainHtml(){
+  const hist = currentExtHistory || [];
+  const bf = window.__baseFin || {};
+  const cur = bf.cur || document.getElementById('bm-currency')?.value || '$';
+  const ex = parseFloat((document.getElementById('bm-exchange-rate')?.value||'').replace(',','.')) || 0;
+  const start = document.getElementById('bm-start')?.value, end = document.getElementById('bm-end')?.value;
+  const days = bf.days || 0, rate = bf.rate || 0, svc = bf.extrasTotal || 0, total = bf.grandTotal || 0;
+  const eq = (n, c, e) => (c==='₴' && e>0) ? ' ('+fmtSmart(n/e)+' $)' : '';
+  let html = '';
+  if(start && end){
+    html += `<div class="ech-r ech-init"><b class="ech-n">Початок</b><span class="ech-d">${fmt(start)}–${fmt(end)}</span><span class="ech-s">${days} ${pluralDoba(days)} × ${fmtSmart(rate)} ${cur}${eq(rate,cur,ex)}${svc>0?' + послуги '+fmtSmart(svc)+' '+cur:''} = ${fmtSmart(total)} ${cur}${ex?' ('+fmtSmart(ex)+')':''} · <span class="ech-ok">✓</span></span></div>`;
+  }
+  const row = (h,i) => {
+    const debt = extHistDebt(h), cu = h.currency;
+    const e2 = h.totalExchangeRate||0;
+    return `<div class="ech-r${debt>0.005?' debt':''}"><b class="ech-n">${i+1}</b><span class="ech-d">${fmt(h.fromDate)}–${fmt(h.toDate)}</span><span class="ech-s">${h.days||''} ${pluralDoba(h.days||0)} × ${fmtSmart(h.rate||0)} ${cu}${eq(h.rate||0,cu,e2)} = ${fmtSmart(h.cost||0)} ${cu}${e2?' ('+fmtSmart(e2)+')':''}${debt>0.005?'':' · <span class="ech-ok">✓</span>'}</span>${debt>0.005?`<span class="ech-debt">борг ${fmtSmart(debt)} ${cu}</span>`:''}<span class="ech-b"><button type="button" onclick="generateExtHistoryAct(${i})" title="Сформувати акт продовження">🖨️</button><button type="button" onclick="editExtHistoryEntry(${i})" title="Редагувати">✎</button><button type="button" class="x" onclick="deleteExtHistoryEntry(${i})" title="Видалити">✕</button></span></div>`;
+  };
+  const n = hist.length, foldN = n >= 5 ? n - 3 : 0;
+  if(foldN > 0){
+    const part = hist.slice(0, foldN);
+    const sumBy = {}; let dd = 0, debtBy = {};
+    part.forEach(h => { sumBy[h.currency] = (sumBy[h.currency]||0) + (h.cost||0); dd += h.days||0; const d = extHistDebt(h); if(d>0.005) debtBy[h.currency] = (debtBy[h.currency]||0) + d; });
+    const sumTxt = Object.entries(sumBy).map(([c,v]) => fmtSmart(v)+' '+c).join(' + ');
+    const debtTxt = Object.entries(debtBy).map(([c,v]) => fmtSmart(v)+' '+c).join(' + ');
+    html += `<div class="ech-r ech-fold${debtTxt?' debt':''}" onclick="extChainToggleFold()" title="${extChainExpanded?'Згорнути':'Розгорнути'}"><b class="ech-n">1–${foldN}</b><span class="ech-d">${fmt(part[0].fromDate)}–${fmt(part[foldN-1].toDate)}</span><span class="ech-s">${dd} ${pluralDoba(dd)} = ${sumTxt}</span>${debtTxt?`<span class="ech-debt">борг ${debtTxt}</span>`:''}<span class="ech-cv">${extChainExpanded?'▴ згорнути':'▸ розгорнути'}</span></div>`;
+    if(extChainExpanded) hist.slice(0, foldN).forEach((h,i) => { html += row(h,i); });
+  }
+  hist.forEach((h,i) => { if(i >= foldN) html += row(h,i); });
+  return html;
+}
+function extChainRefresh(){
+  const chain = document.getElementById('bm-ext-chain'), add = document.getElementById('bm-ext-add'), link = document.getElementById('bm-ext-link');
+  if(!chain || !add || !link) return;
+  placeExtSection();
+  const desk = extDesk();
+  const hist = currentExtHistory || [];
+  const formOpen = !!document.getElementById('bm-ext-active')?.checked;
+  const hasExt = hist.length > 0 || formOpen;
+  const statusOk = isRentedLikeStatus(document.getElementById('bm-status')?.value);
+  const wrap = document.getElementById('bm-normal-dates-wrap');
+  if(wrap){ wrap.classList.toggle('ext-on', desk && hasExt); wrap.classList.toggle('ext-form', desk && formOpen); }
+  const sec = document.getElementById('bm-block-ext-section');
+  if(sec){
+    const owe = parseThousands(document.getElementById('bm-ext-total')?.value) - (parseThousands(document.getElementById('bm-ext-paid')?.value)||0);
+    sec.classList.toggle('ext-has-debt', formOpen && owe > 0.005);
+  }
+  if(!desk){ chain.style.display = 'none'; add.style.display = 'none'; link.style.display = 'none'; refreshWholeFin(); return; }
+  chain.innerHTML = hasExt ? extChainHtml() : '';
+  chain.style.display = hasExt ? '' : 'none';
+  add.style.display = (statusOk && (hist.length > 0 || extFormHasDates())) ? '' : 'none';
+  link.style.display = (!hasExt && statusOk) ? '' : 'none';
+  refreshWholeFin();
+}
+// Finance for the WHOLE period (initial period + all extensions) — replaces the per-order fields while extensions exist
+function refreshWholeFin(){
+  const blk = document.getElementById('bm-block-3'); if(!blk) return;
+  const hist = currentExtHistory || [];
+  const formAct = extFormHasDates();
+  const on = extDesk() && (hist.length > 0 || formAct);
+  blk.classList.toggle('ext-fin', !!on);
+  if(!on) return;
+  const bf = window.__baseFin || {};
+  const cur = bf.cur || document.getElementById('bm-currency')?.value || '$';
+  const sums = {}; const add = (c,v) => { if(v) sums[c] = (sums[c]||0) + v; };
+  add(cur, bf.grandTotal || 0);
+  let extDays = 0, extN = 0; const extSums = {};
+  const addExt = (c,v,d) => { extN++; extDays += d||0; if(v) extSums[c] = (extSums[c]||0) + v; add(c,v); };
+  hist.forEach(h => addExt(h.currency, h.cost||0, h.days||0));
+  if(formAct) addExt(document.getElementById('bm-ext-currency')?.value || cur, parseThousands(document.getElementById('bm-ext-total')?.value)||0, parseFloat(document.getElementById('bm-ext-days')?.value)||0);
+  const days = (bf.days || 0) + extDays;
+  const txt = m => Object.entries(m).map(([c,v]) => fmtSmart(v)+' '+c).join(' + ') || '0 '+cur;
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  const start = document.getElementById('bm-start')?.value, ret = document.getElementById('bm-return-date')?.value;
+  set('pw-period', (start&&ret) ? fmt(start)+' → '+fmt(ret) : '—');
+  set('pw-days', days ? fmtSmart(days) : '—');
+  set('pw-svc', (bf.extrasTotal>0) ? fmtSmart(bf.extrasTotal)+' '+cur : '—');
+  set('pw-total-lg', 'Загалом · '+fmtSmart(days)+' '+pluralDoba(days));
+  const rent = Math.max(0, (bf.grandTotal||0) - (bf.extrasTotal||0));
+  set('pw-desc', 'оренда '+fmtSmart(rent)+' '+cur+((bf.extrasTotal>0)?' + послуги '+fmtSmart(bf.extrasTotal):'')+' + '+extN+' '+extPlural(extN)+' '+txt(extSums));
+  set('pw-total', txt(sums));
+}
+EXT_DESK_MQ.addEventListener && EXT_DESK_MQ.addEventListener('change', () => { try{ moveReturnRow(false); extChainRefresh(); updateBmSectionButtons(); }catch(e){} });
+
 function moveReturnRow(toExtSection){
   const row = document.getElementById('bm-return-row');
   // The final return sits under the extensions whenever there are any: either the extension
   // form is open, or saved periods exist (they are listed in the «Продовження» timeline).
   const hasExt = !!toExtSection || (currentExtHistory && currentExtHistory.length>0) || !!document.getElementById('bm-ext-active')?.checked;
-  const anchor = document.getElementById(hasExt ? 'bm-return-anchor-ext' : 'bm-return-anchor-normal');
+  // desktop: the return row always stays in the dates block (the chain of extensions sits above it)
+  const anchor = document.getElementById((hasExt && !extDesk()) ? 'bm-return-anchor-ext' : 'bm-return-anchor-normal');
   if(row && anchor) anchor.parentNode.insertBefore(row, anchor);
   // pickup/return get the tooltip-like green / dark look while the order has extensions
   const pRow = document.getElementById('bm-pickup-row');
@@ -10851,6 +11074,7 @@ function updateBmSectionButtons(){
     el.textContent = show ? n : '';
     el.style.display = show ? 'block' : 'none';
   });
+  try{ extChainRefresh(); }catch(e){ console.error(e); }
 }
 function toggleFinesSection(){
   const panel = document.getElementById('bm-fines-panel');
@@ -11120,6 +11344,11 @@ function toggleExtensionSection(preserveExistingData){
       // Phone: a 12-column grid with two lines (see the mobile CSS); desktop keeps one scrolling row
       if(isMobileViewport()){
         row.style.removeProperty('display');
+        row.style.removeProperty('flex-wrap');
+        row.style.removeProperty('overflow-x');
+      } else if(extDesk()){
+        // desktop chain layout: equal-width columns (see CSS)
+        row.style.setProperty('display', 'grid', 'important');
         row.style.removeProperty('flex-wrap');
         row.style.removeProperty('overflow-x');
       } else {
@@ -11703,6 +11932,7 @@ function renderExtPaymentsColumn(){
       <span style="flex:1;min-width:8px"></span>
       <span style="color:#6b7280;font-size:11px;white-space:nowrap">${p.date?fmt(p.date):''}</span>
       ${p.method ? `<span title="${p.method==='cash'?'Готівка':'Картка'}" style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:${p.method==='cash'?'#66dbe3':'#ffcfab'}"><span style="width:12px;height:12px;display:block;line-height:0">${p.method==='cash'?EXTPM_CASH_SVG:EXTPM_CARD_SVG}</span></span>` : ''}
+      <button type="button" class="ext-pay-print" onclick="generateExtensionAct(this)" title="Роздрукувати акт продовження із залишком боргу">🖨️</button>
       <button type="button" onclick="editExtPayment(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#374151;font-size:11px;padding:0">✎</button>
       <button type="button" onclick="deleteExtPayment(${i})" title="Видалити" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
     </div>`).join('');
@@ -11710,14 +11940,16 @@ function renderExtPaymentsColumn(){
   const showForm = extPaymentFormOpen && (isEditing || !isFullyPaid);
   // Once payments exist each payment row has its own printer; the general one is only for an unpaid extension.
   document.getElementById('bm-ext-gen-act-btn')?.classList.toggle('has-pay', currentExtPayments.length > 0);
+  document.getElementById('bm-ext-print-debt-btn')?.classList.toggle('has-pay', currentExtPayments.length > 0);
   col.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <div class="ext-pay-hd" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі за це продовження</span>
       <span style="display:flex;align-items:center;gap:8px">
         ${isFullyPaid?'':`<button type="button" onclick="toggleExtPaymentForm()" title="${showForm?'Сховати форму':'Додати платіж'}" style="background:${showForm?'#374151':'#f7f8fb'};color:${showForm?'#fff':'#374151'};border:1px solid #d8dbe2;border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex-shrink:0">+</button>`}
       </span>
     </div>
-    ${list?`<div style="max-height:160px;overflow-y:auto;margin-bottom:8px">${list}</div>`:''}
+    ${list?`<div class="ext-pay-list" style="max-height:160px;overflow-y:auto;margin-bottom:8px">${list}</div>`:''}
+    <div class="ext-pay-foot">${list?'':'<span class="ext-nopay">Платежів ще немає</span>'}${isFullyPaid?'':`<button type="button" class="ext-addpay${showForm?' on':''}" onclick="toggleExtPaymentForm()">${showForm?'✕ Закрити':'+ Додати платіж'}</button>`}</div>
     ${showForm?`
     <div style="display:flex;flex-direction:column;gap:6px">
     <div style="display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap">
@@ -12087,7 +12319,7 @@ function renderExtTimeline(){
   const wrap = document.getElementById('bm-ext-timeline');
   if(!wrap) return;
   moveReturnRow(false); // keeps the return row under the extensions while any exist
-  if(!currentExtHistory.length && !editBid){ wrap.style.display='none'; return; }
+  if(!currentExtHistory.length && !editBid){ wrap.style.display='none'; try{ extChainRefresh(); }catch(e){} return; }
 
   const b = editBid ? bookings.find(x=>x.id===editBid) : null;
   let originalRowHtml = '';
@@ -12140,6 +12372,7 @@ function renderExtTimeline(){
   wrap.innerHTML = summaryHtml + ((originalRowHtml || historyRowsHtml) ? `<div class="ext-rail">${originalRowHtml}${historyRowsHtml}</div>` : '');
   wrap.style.display = (originalRowHtml || historyRowsHtml) ? '' : 'none';
   updateExtCurMarker();
+  try{ extChainRefresh(); }catch(e){ console.error(e); }
 }
 
 async function generateExtHistoryAct(index){
@@ -15678,6 +15911,8 @@ function updateVatPreview(){
   const extrasTotal = Math.round((extrasOrigNative + extrasUahAsOrig) * 100) / 100;
 
   const grandTotal = Math.round((gross + extrasTotal) * 100) / 100;
+  window.__baseFin = {cur, days, rate, gross, extrasTotal, grandTotal, exRate};
+  try{ extChainRefresh(); }catch(e){}
 
   // Whenever a ₴-priced extra can't yet be folded into the order currency,
   // flag the exchange-rate field so it's obvious why the $ total looks incomplete.
