@@ -2466,7 +2466,8 @@ input.dm-pf-val.tel{font-size:14px;}
   /* variant B: one grid — a single row of 7 fields, payments + remaining debt, then a strip with debt-at-date and actions */
   #bm-ext-fields:not([style*="none"]){display:grid!important;grid-template-columns:repeat(24,minmax(0,1fr));gap:12px 8px!important;align-items:stretch}
   #bm-ext-fields .ext-fin-row{display:grid!important;grid-column:1/25;grid-row:1;grid-auto-flow:column;grid-template-columns:1.3fr 1.3fr .6fr max-content .7fr 1.4fr 1.4fr;gap:8px;align-items:end;padding:0!important;overflow:visible!important}
-  #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) .ext-fin-row{grid-template-columns:1.3fr 1.3fr .6fr max-content 1.4fr 1.4fr}
+  .bm-order-details-wrap:has(#bm-block-3.fin-has-vat) #bm-ext-rate2-field{display:none!important}
+  #bm-ext-fields:has(#bm-ext-rate2-field[style*="none"]) .ext-fin-row,.bm-order-details-wrap:has(#bm-block-3.fin-has-vat) #bm-ext-fields .ext-fin-row{grid-template-columns:1.3fr 1.3fr .6fr max-content 1.4fr 1.4fr}
   #bm-ext-fields > div:has(> #bm-ext-payments-column){display:contents!important}
   #ext-rem-col{display:contents!important}
   #bm-ext-fields .ext-fin-row>.ext-compact-box:nth-child(n){width:auto!important;min-width:0!important;margin:0!important;position:relative;padding-top:0!important;align-self:end}
@@ -2558,6 +2559,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-block-3.ext-fin #bm-pay2-whole{display:block!important;flex:1 1 0;min-width:0;padding:7.5px 10px 10px;background:#fff;border:1px solid #c7d9f5;border-radius:8px}
   .fx-row{display:flex;gap:8px;align-items:stretch;margin-top:6.5px;height:38px}
   .fx-row+.fx-row{margin-top:8px;height:45px}
+  .fx-row.fx-vat{display:none;height:38px}
+  #bm-block-3.fin-has-vat .fx-row.fx-vat{display:flex}
   .fx-f{position:relative;flex:1 1 0;min-width:0;border:1px solid #a0b4dd;border-radius:6px;background:#fff;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}
   .fx-f>label{position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
   .fx-w2{flex:2 1 0}.fx-l{justify-content:flex-start}.fx-n{flex:.6 1 0}
@@ -4126,6 +4129,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div class="pay2-whole" id="bm-pay2-whole" style="display:none">
         <div class="fx-row"><div class="fx-f fx-w2 fx-l"><label>Загальний період оренди</label><span id="pw-period">—</span></div><div class="fx-f fx-n"><label>Діб</label><span id="pw-days">—</span></div><div class="fx-f"><label>Послуги</label><span id="pw-svc">—</span></div></div>
+        <div class="fx-row fx-vat" id="pw-vat-row"><div class="fx-f"><label>Оренда без ПДВ</label><span id="pw-net">—</span></div><div class="fx-f"><label id="pw-vat-lg">ПДВ</label><span id="pw-vat">—</span></div></div>
         <div class="fx-row"><div class="fx-f fx-big"><label id="pw-total-lg">Загалом</label><span class="pw-desc" id="pw-desc"></span><span class="pw-sum" id="pw-total">—</span></div></div>
       </div>
       <div class="pay2-dep" id="bm-pay2-dep">
@@ -10557,15 +10561,15 @@ function extChainHtml(){
   const ex = parseFloat((document.getElementById('bm-exchange-rate')?.value||'').replace(',','.')) || 0;
   const start = document.getElementById('bm-start')?.value, end = document.getElementById('bm-end')?.value;
   const days = bf.days || 0, rate = bf.rate || 0, svc = bf.extrasTotal || 0, total = bf.grandTotal || 0;
-  const eq = (n, c, e) => (c==='₴' && e>0) ? ' ('+fmtSmart(n/e)+' $)' : '';
+  const eq = (n, c, e) => (!bf.isVat && c==='₴' && e>0) ? ' ('+fmtSmart(n/e)+' $)' : '';
   let html = '';
   if(start && end){
-    html += `<div class="ech-r ech-init"><b class="ech-n">Початок</b><span class="ech-d">${fmt(start)}–${fmt(end)}</span><span class="ech-s">${days} ${pluralDoba(days)} × ${fmtSmart(rate)} ${cur}${eq(rate,cur,ex)}${svc>0?' + послуги '+fmtSmart(svc)+' '+cur:''} = ${fmtSmart(total)} ${cur}${ex?' ('+fmtSmart(ex)+')':''} · <span class="ech-ok">✓</span></span></div>`;
+    html += `<div class="ech-r ech-init"><b class="ech-n">Початок</b><span class="ech-d">${fmt(start)}–${fmt(end)}</span><span class="ech-s">${days} ${pluralDoba(days)} × ${fmtSmart(rate)} ${cur}${eq(rate,cur,ex)}${svc>0?' + послуги '+fmtSmart(svc)+' '+cur:''} = ${fmtSmart(total)} ${cur}${(ex&&!bf.isVat)?' ('+fmtSmart(ex)+')':''} · <span class="ech-ok">✓</span></span></div>`;
   }
   const row = (h,i) => {
     const debt = extHistDebt(h), cu = h.currency;
     const e2 = h.totalExchangeRate||0;
-    return `<div class="ech-r${debt>0.005?' debt':''}"><b class="ech-n">${i+1}</b><span class="ech-d">${fmt(h.fromDate)}–${fmt(h.toDate)}</span><span class="ech-s">${h.days||''} ${pluralDoba(h.days||0)} × ${fmtSmart(h.rate||0)} ${cu}${eq(h.rate||0,cu,e2)} = ${fmtSmart(h.cost||0)} ${cu}${e2?' ('+fmtSmart(e2)+')':''}${debt>0.005?'':' · <span class="ech-ok">✓</span>'}</span>${debt>0.005?`<span class="ech-debt">борг ${fmtSmart(debt)} ${cu}</span>`:''}<span class="ech-b"><button type="button" onclick="generateExtHistoryAct(${i})" title="Сформувати акт продовження">🖨️</button><button type="button" onclick="editExtHistoryEntry(${i})" title="Редагувати">✎</button><button type="button" class="x" onclick="deleteExtHistoryEntry(${i})" title="Видалити">✕</button></span></div>`;
+    return `<div class="ech-r${debt>0.005?' debt':''}"><b class="ech-n">${i+1}</b><span class="ech-d">${fmt(h.fromDate)}–${fmt(h.toDate)}</span><span class="ech-s">${h.days||''} ${pluralDoba(h.days||0)} × ${fmtSmart(h.rate||0)} ${cu}${eq(h.rate||0,cu,e2)} = ${fmtSmart(h.cost||0)} ${cu}${(e2&&!bf.isVat)?' ('+fmtSmart(e2)+')':''}${debt>0.005?'':' · <span class="ech-ok">✓</span>'}</span>${debt>0.005?`<span class="ech-debt">борг ${fmtSmart(debt)} ${cu}</span>`:''}<span class="ech-b"><button type="button" onclick="generateExtHistoryAct(${i})" title="Сформувати акт продовження">🖨️</button><button type="button" onclick="editExtHistoryEntry(${i})" title="Редагувати">✎</button><button type="button" class="x" onclick="deleteExtHistoryEntry(${i})" title="Видалити">✕</button></span></div>`;
   };
   const n = hist.length, foldN = n >= 5 ? n - 3 : 0;
   if(foldN > 0){
@@ -10626,7 +10630,15 @@ function refreshWholeFin(){
   set('pw-period', (start&&ret) ? fmt(start)+' → '+fmt(ret) : '—');
   set('pw-days', days ? fmtSmart(days) : '—');
   set('pw-svc', (bf.extrasTotal>0) ? fmtSmart(bf.extrasTotal)+' '+cur : '—');
-  set('pw-total-lg', 'Загалом · '+fmtSmart(days)+' '+pluralDoba(days));
+  set('pw-total-lg', (bf.isVat ? 'Загалом з ПДВ · ' : 'Загалом · ')+fmtSmart(days)+' '+pluralDoba(days));
+  if(bf.isVat){
+    const rentAll = (bf.gross||0) + (extSums[cur]||0);   // rent is entered VAT-inclusive; services are not taxed here
+    const pct = bf.vatPct || 20;
+    const net = Math.round(rentAll/(1+pct/100)*100)/100;
+    set('pw-net', fmtSmart(net)+' '+cur);
+    set('pw-vat', fmtSmart(Math.round((rentAll-net)*100)/100)+' '+cur);
+    set('pw-vat-lg', 'ПДВ '+pct+'%');
+  }
   const rent = Math.max(0, (bf.grandTotal||0) - (bf.extrasTotal||0));
   set('pw-desc', 'оренда '+fmtSmart(rent)+' '+cur+((bf.extrasTotal>0)?' + послуги '+fmtSmart(bf.extrasTotal):'')+' + '+extN+' '+extPlural(extN)+' '+txt(extSums));
   set('pw-total', txt(sums));
@@ -15993,7 +16005,7 @@ function updateVatPreview(){
   const extrasTotal = Math.round((extrasOrigNative + extrasUahAsOrig) * 100) / 100;
 
   const grandTotal = Math.round((gross + extrasTotal) * 100) / 100;
-  window.__baseFin = {cur, days, rate, gross, extrasTotal, grandTotal, exRate};
+  window.__baseFin = {cur, days, rate, gross, extrasTotal, grandTotal, exRate, isVat, vatPct};
   try{ extChainRefresh(); }catch(e){}
 
   // Whenever a ₴-priced extra can't yet be folded into the order currency,
