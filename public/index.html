@@ -1732,6 +1732,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .er-fv .erv-new{font-weight:700}
 .tot-was{display:none}
 .dp-total-desc{display:none}
+.vat-pills{display:none!important}
 .er-fin{display:none!important}
 .er-fin-struck #bm-paymethod-icons-wrap{pointer-events:none}
 /* секція «Достроково»: смуга фактичного повернення + фінанси «Фактично» (насичений фіолетовий) + дубль депозиту */
@@ -1866,6 +1867,27 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
   #bm-normal-dates-wrap:has(#bm-return-row) .lr-label{position:absolute;top:-6px;left:8px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#eff6ff;padding:0 4px;line-height:11px;z-index:3}
   #bm-normal-dates-wrap:has(#bm-return-row) #bm-pickup-label,#bm-normal-dates-wrap:has(#bm-return-row) #bm-return-label{color:#6b7280}
   #bm-normal-dates-wrap:has(#bm-return-row) .svc-tg:not(.on){display:none}
+  /* ── legal entities (ЮР без ПДВ / з ПДВ): no payment-method column, «Частково» sits inside «Загалом», VAT plates under the fields ── */
+  #bm-block-3.fin-company #bm-paymethod-field{display:none!important}
+  #bm-block-3.fin-company #bm-dual-total > .vat-table-row:not(#dp-total-row){display:none!important}
+  #bm-block-3.fin-company .dp-total-desc{display:none!important}
+  #bm-block-3.fin-company #bm-fin-main-row{flex-wrap:nowrap!important;justify-content:flex-start;gap:4px!important}
+  #bm-block-3.fin-company #bm-fin-main-row .fin-days{flex:0 0 60px!important;min-width:60px!important}
+  #bm-block-3.fin-company #bm-fin-main-row .fin-days input{width:60px!important}
+  #bm-block-3.fin-company #bm-fin-main-row #bm-base-rate-field{flex:0 0 72px!important;min-width:72px!important}
+  #bm-block-3.fin-company #bm-base-rate-field input{width:72px!important;font-size:13px!important}
+  #bm-block-3.fin-company #bm-fin-main-row #bm-rate-row{flex:0 0 52px!important;width:52px!important;min-width:52px!important}
+  #bm-block-3.fin-company #bm-fin-main-row #bm-vartist-field{flex:0 0 132px!important;width:132px!important;min-width:0!important}
+  #bm-block-3.fin-company #bm-fin-main-row #bm-svc-chip-field{flex:1 1 0!important;width:auto!important;min-width:60px!important}
+  #bm-block-3.fin-company #bm-vat-status-label{font-size:10px;padding:0 4px}
+  #bm-block-3.fin-company .pay2-pm.in-total{flex:0 0 150px!important;width:150px!important;min-width:0;border:none!important;padding:0!important;background:transparent!important;display:flex;align-self:center;margin-right:auto}
+  #bm-block-3.fin-company .pay2-pm.in-total .pp-switch{height:30px}
+  #bm-block-3.fin-company .pay2-pm.in-total .pp-legend{background:linear-gradient(to bottom,#f2faf5 7px,transparent 7px)}
+  #bm-block-3.fin-company #dp-total-row .dp-total-lcell{flex-wrap:nowrap}
+  .vat-pills:not([hidden]){display:flex!important;gap:4px;margin-top:11px}
+  .vat-pills .vp-f{flex:1 1 0;min-width:0;position:relative;height:38px}
+  .vat-pills .vp-val{height:38px;box-sizing:border-box;border:1px solid #c7d2e8;border-radius:6px;background:#f5f6f8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#334155;white-space:nowrap}
+  #bm-block-3.fin-company #bm-fin-main-row + .vat-pills{margin-bottom:11px}
   /* early return: the planned-days badge turns grey with red digits (no strike-through) */
   .bm-period-tl.er-red .tl-badge{background:#e5e7eb;border-color:#d1d5db;color:#dc2626;text-decoration:none}
   .bm-period-tl.er-red .tl-line{background:#cbd5e1}
@@ -3868,6 +3890,11 @@ input.dm-pf-val.tel{font-size:14px;}
         </div>
 
 
+      </div>
+      <div class="vat-pills" id="bm-vat-pills" hidden>
+        <div class="fin-field fin-label-style vp-f"><label>Без ПДВ / доба</label><div class="vp-val" id="vp-day">—</div></div>
+        <div class="fin-field fin-label-style vp-f"><label>Всього без ПДВ</label><div class="vp-val" id="vp-net">—</div></div>
+        <div class="fin-field fin-label-style vp-f"><label id="vp-vat-label">ПДВ</label><div class="vp-val" id="vp-vat">—</div></div>
       </div>
       <div id="bm-pay-mixed-note-wrap" style="display:none;margin-top:8px">
         <input type="text" id="bm-pay-mixed-note" placeholder="Вартість, змішана оплата. Напр.: 15 000₴ карткою + 50$ готівкою" style="width:100%;padding:7px 10px;border:1px solid #f0d060;background:#fffbeb;border-radius:6px;font-family:var(--font-mono);font-size:13px;font-weight:600;outline:none;text-align:right;box-sizing:border-box">
@@ -11284,10 +11311,16 @@ function placePayColumn(){
   const col = document.getElementById('bm-pay2-pm'), pm = document.getElementById('bm-paymethod-field'), sw = document.getElementById('bm-partial-toggle-row');
   if(!col || !pm || !sw) return;
   const desk = window.matchMedia('(min-width:641px) and (min-height:501px)').matches;
+  const company = (document.getElementById('bm-client-type')?.value || 'individual') !== 'individual';
+  const cost = document.getElementById('bm-pay2-cost'), lc = document.querySelector('#dp-total-row .dp-total-lcell');
   if(desk){
     if(pm.parentNode !== col) col.appendChild(pm);
     if(sw.parentNode !== col) col.appendChild(sw);
+    // legal entities: no payment-method column — only the «Частково» switch, inside the «Загалом» field
+    if(company && lc && col.parentNode !== lc){ lc.appendChild(col); col.classList.add('in-total'); }
+    else if(!company && cost && col.parentNode !== cost){ cost.appendChild(col); col.classList.remove('in-total'); }
   } else {
+    if(col.parentNode !== cost && cost){ cost.appendChild(col); col.classList.remove('in-total'); }
     const mainRow = document.getElementById('bm-fin-main-row'), lcell = document.querySelector('#dp-total-row .dp-total-lcell');
     if(pm.parentNode === col && mainRow) mainRow.appendChild(pm);
     if(sw.parentNode === col && lcell) lcell.appendChild(sw);
@@ -14045,7 +14078,9 @@ function setClientType(type, isUserAction = true){
   const isCompany = type !== 'individual';    // показати поля компанії
   const isVat     = type === 'fop' || type === 'tov'; // показати ПДВ
   document.getElementById('bm-vartist-field')?.closest('.fin-row')?.classList.toggle('company-fin-order', isCompany);
+  { const b3 = document.getElementById('bm-block-3'); if(b3){ b3.classList.toggle('fin-company', isCompany); b3.classList.toggle('fin-has-vat', isVat); } }
   updatePartnerPercentVisibility();
+  try{ placePayColumn(); }catch(e){}
 
   // За замовчуванням ФОП/ТОВ рахують у гривні — перемикаємо валюту автоматично,
   // але ЛИШЕ якщо ставку ще не вписано (щоб не зачепити вже введені дані при
@@ -15595,8 +15630,7 @@ function updateVatPreview(){
   const vatStatusLabelEl = document.getElementById('bm-vat-status-label');
   if(vatStatusLabelEl && isCompany){
     const baseText = isVat ? 'з ПДВ' : 'без ПДВ';
-    const usdEquiv = (isVat && cur==='₴' && exRate>0 && rate>0) ? ` (${fmtSmart(rate/exRate)} $)` : '';
-    vatStatusLabelEl.textContent = baseText + usdEquiv;
+    vatStatusLabelEl.textContent = baseText; // no $ conversion in the finance block
   }
 
   // "Вартість за 1 добу без ПДВ" — only meaningful for VAT payers (ФОП/ТОВ з ПДВ);
@@ -15626,7 +15660,7 @@ function updateVatPreview(){
 
   // Show dual total whenever we have a rate and dates — needed for all client types now
   // (days override, services, and surcharge must always be visible/editable).
-  if(!startVal || !endVal || !rate){ if(dualTotal) dualTotal.style.display='none'; return; }
+  if(!startVal || !endVal || !rate){ if(dualTotal) dualTotal.style.display='none'; const vpl = document.getElementById('bm-vat-pills'); if(vpl) vpl.hidden = true; return; }
 
   const autoDays = countBillableDays(startVal, document.getElementById('bm-pickup-time')?.value, endVal, document.getElementById('bm-return-time')?.value);
   if(daysInput && !daysOverrideTouched) daysInput.value = autoDays;
@@ -15694,9 +15728,7 @@ function updateVatPreview(){
     }
     grossPerDayForeign = toForeign(rate)!==null ? toForeign(rate) : (exRate>0 ? rate/exRate : null);
   }
-  document.getElementById('dp-total-label').innerHTML = (isVat && grossPerDayForeign!==null)
-    ? `Загалом з ПДВ <span style="font-weight:500;color:#002aa0;font-size:10px">(${days} ${pluralDoba(days)} × ${fmtSmart(grossPerDayForeign)} ${foreignSym})</span>`
-    : (isVat ? 'Загалом з ПДВ' : 'Загалом'); // no VAT (individual) -> plain «Загалом»
+  document.getElementById('dp-total-label').innerHTML = isVat ? 'Загалом з ПДВ' : 'Загалом'; // no VAT (individual) -> plain «Загалом»; no $ conversion
 
   // Послуги (includes Доплата, since it's now a regular toggleable extra) —
   // both columns always shown; the foreign-currency side derives via the
@@ -15731,6 +15763,19 @@ function updateVatPreview(){
     if(ex !== null) dt.dataset.exact = String(Math.round(ex * 100) / 100); else delete dt.dataset.exact; }
   document.getElementById('dp-total-uah').textContent = grandTotalUahColumn > 0 ? (isCompany?fmtSmart(grandTotalUahColumn):Math.round(grandTotalUahColumn).toLocaleString('uk-UA')) + ' ₴' : '—';
   const extrasFullTotal = Math.round((extrasSplitFull.origSum + (exRate > 0 ? Math.round(extrasSplitFull.uahSum/exRate*100)/100 : 0)) * 100) / 100;
+  { // legal entities with VAT: three read-only plates under the main fields (order currency only)
+    const pl = document.getElementById('bm-vat-pills');
+    if(pl){
+      pl.hidden = !isVat;
+      if(isVat){
+        const pick = (idF, idU) => (cur === '₴' ? document.getElementById(idU) : document.getElementById(idF))?.textContent || '—';
+        document.getElementById('vp-day').textContent = pick('dp-perday-vat', 'dp-perday-vat-uah');
+        document.getElementById('vp-net').textContent = pick('dp-net-total', 'dp-net-total-uah');
+        document.getElementById('vp-vat').textContent = pick('dp-vat', 'dp-vat-uah');
+        document.getElementById('vp-vat-label').textContent = 'ПДВ ' + vatPct + '%';
+      }
+    }
+  }
   try{ erApplyTotalView({rate, extrasTotal: extrasFullTotal, extrasOrigNative: extrasSplitFull.origSum, extrasUahNative: extrasSplitFull.uahSum, anchorNonUah, needsConv, exRate, isCompany, fmtF: v => fmtF(v), fmtT: v => fmtInt(v) + ' ' + foreignSym, grandTotal, days}); }catch(e){ console.error(e); }
   if(document.getElementById('bm-partial-active')?.checked) updateMainPaymentsUI(); else updatePartialUI();
   try{ kmResRender(); }catch(err){ console.error(err); }
