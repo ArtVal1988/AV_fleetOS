@@ -1435,7 +1435,6 @@ input[type=time]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;
   .lr-date-display{display:block!important;}
   .lr-date{flex:0 0 92px!important;padding-left:6px!important;padding-right:4px!important;font-size:12px;font-weight:400}
   .lr-time{flex:0 0 54px!important;font-weight:400;padding-left:6px!important;padding-right:4px!important;-webkit-appearance:none;appearance:none;background-image:none!important;text-align:center;text-align-last:center}
-  .client-row-icon{background:none!important;border-radius:0!important;width:auto!important;height:auto!important;}
   .ext-history-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   #dash-stale-km-section{display:block!important;}
   #bm-ext-from,#bm-ext-to{width:100px!important;text-align:center;}
@@ -2693,6 +2692,47 @@ input.dm-pf-val.tel{font-size:14px;}
   #cfz-b-files #cf-docs-individual,#cfz-b-files #cf-docs-company{gap:6px!important;margin-bottom:10px!important}
   #cfz-b-files #cf-docs-individual label{padding:7px 2px!important;font-size:9px!important;letter-spacing:.2px!important;white-space:nowrap;text-transform:uppercase}
 }
+
+/* ── Clients panel: filters on the left, list on the right ── */
+.clp-count{font-size:11px;font-weight:700;background:#eef2ff;color:#4338ca;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.clp-fld{position:relative;flex:1;max-width:300px}
+.clp-fld > label{position:absolute;top:-6px;left:9px;font-size:9px;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;z-index:2}
+.clp-fld > input,.clp-fld > select{width:100%;height:36px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;font-family:inherit;font-size:13px;padding:0 10px;background:#fff;outline:none}
+#clp-body{display:flex;align-items:stretch}
+#clp-side{flex:none;width:210px;border-right:1px solid #e5e7eb;padding:16px;background:#f8fafc;display:flex;flex-direction:column;gap:16px}
+.clp-grp h6{margin:0 0 8px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#64748b}
+.clp-it{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 8px;border-radius:6px;color:#334155;cursor:pointer;margin-bottom:2px}
+.clp-it:hover{background:#eaf1fb}
+.clp-it.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+.clp-it i{margin-left:auto;font-style:normal;font-size:10px;color:#64748b}
+#clients-panel-list{flex:1;min-width:0;padding:16px 20px}
+.client-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #e3e9f3;border-radius:9px;margin-bottom:7px;background:#fff}
+.client-row:hover{border-color:#93c5fd;background:#f8fbff}
+.client-row-num{flex:none;width:26px;text-align:right;font-size:11px;color:#9ca3af;font-family:var(--font-mono)}
+.client-row-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;box-sizing:border-box}
+.client-row-namephone{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.client-row-name{font-size:13px;font-weight:600;color:#1a1d26;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.client-row-phone{font-size:12px;color:#6b7280;white-space:nowrap}
+.client-row-date{flex:none;font-size:11px;color:#9ca3af;white-space:nowrap;width:74px;text-align:right}
+.client-row-tag{flex:none}
+.client-edit-btn{font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600}
+.clp-tag{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.clp-tag.fiz{background:#eef2ff;color:#4338ca}.clp-tag.fop{background:#fff7ed;color:#c2410c}.clp-tag.tov{background:#ecfeff;color:#0e7490}.clp-tag.nr{background:#f1f5f9;color:#475569}
+@media (min-width:641px){#clients-panel-box{width:1040px!important}}
+@media (max-width:640px){
+  #clp-body{flex-direction:column}
+  #clp-side{width:auto;border-right:none;border-bottom:1px solid #e5e7eb;padding:8px 12px;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center}
+  .clp-grp{display:flex;flex-wrap:wrap;gap:6px}
+  .clp-grp h6{display:none}
+  .clp-it{margin:0;padding:4px 9px;border:1px solid #c7d2e8;border-radius:14px;background:#fff}
+  .clp-it i{margin-left:4px}
+  .clp-sort{flex:1 1 100%;max-width:none;margin-top:4px}
+  #clients-panel-list{padding:10px 12px}
+  .client-row-tag{display:none}
+  .clp-fld{max-width:none}
+  #clients-panel-header{flex-wrap:wrap}
+  #clients-panel-header .clp-fld{order:3;flex:1 1 100%}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3229,15 +3269,15 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- CLIENTS PANEL (list) -->
 <div id="clients-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:820px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+  <div id="clients-panel-box" style="background:#fff;border-radius:16px;width:820px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="clients-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">👤 Клієнти</div>
-      <input id="cl-search" type="text" placeholder="Пошук за ПІБ, телефоном…" oninput="renderClientsPanelList()"
-        style="flex:1;padding:8px 12px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;max-width:280px">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">👤 Клієнти <span id="clp-count" class="clp-count"></span></div>
+      <div class="clp-fld"><label>Пошук</label><input id="cl-search" type="text" placeholder="ПІБ, телефон, паспорт, ID…" oninput="renderClientsPanelList()"></div>
       <button onclick="openClientForm(null)" id="add-client-btn" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="acb-icon">+</span><span class="acb-text"> Додати клієнта</span></button>
       <button onclick="closeClientsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
-    <div style="padding:20px 28px">
+    <div id="clp-body">
+      <div id="clp-side"></div>
       <div id="clients-panel-list"></div>
     </div>
   </div>
@@ -17969,41 +18009,83 @@ async function loadClientsFromServer(){
   if(Array.isArray(r)) CLIENTS = r;
   try{ updateClientLinkButton(); }catch(e){} // refresh the tier sticker in an open booking form
 }
+let _clpStatus = 'all', _clpCat = 'all', _clpSort = 'new';
 function openClientsPanel(){
   document.getElementById('clients-panel-overlay').style.display='flex';
   document.getElementById('cl-search').value='';
+  _clpStatus = 'all'; _clpCat = 'all'; _clpSort = 'new';
   loadClientsFromServer().then(renderClientsPanelList);
   renderClientsPanelList();
 }
 function closeClientsPanel(){
   document.getElementById('clients-panel-overlay').style.display='none';
 }
+function clpSet(kind, v){
+  if(kind === 'status') _clpStatus = v; else if(kind === 'cat') _clpCat = v; else _clpSort = v;
+  renderClientsPanelList();
+}
+function clpNorm(v){ return String(v==null?'':v).toLowerCase().replace(/[\s\-.]/g,''); }
+function clpIsCompany(c){ return !!(c.category && c.category !== 'individual'); }
+function clpIsNonres(c){ return !clpIsCompany(c) && c.residency === 'nonresident'; }
+function clpCatTag(c){
+  if(clpIsNonres(c)) return '<span class="clp-tag nr">🌍 Нерезидент</span>';
+  if(!clpIsCompany(c)) return '<span class="clp-tag fiz">ФІЗ</span>';
+  return c.category === 'fop' ? '<span class="clp-tag tov">ФОП/ТОВ · ПДВ</span>' : '<span class="clp-tag fop">ФОП/ТОВ</span>';
+}
 function renderClientsPanelList(){
   const list = document.getElementById('clients-panel-list');
   const q = (document.getElementById('cl-search')?.value||'').trim().toLowerCase();
   const digits = q.replace(/\D/g,'');
-  const matches = c => (!q || (c.name||'').toLowerCase().includes(q) || (c.companyName||'').toLowerCase().includes(q) || (digits && (c.phone||'').replace(/\D/g,'').includes(digits)))
+  const qn = clpNorm(q);
+  const docMatch = c => qn.length >= 2 && [c.passportNum, c.idcardNum, c.nrPassportNum].some(d => clpNorm(d).includes(qn));
+  const baseMatch = c => (!q || (c.name||'').toLowerCase().includes(q) || (c.companyName||'').toLowerCase().includes(q) || (digits && /^[\d\s+\-().]+$/.test(q) && (c.phone||'').replace(/\D/g,'').includes(digits)) || docMatch(c))
     && (!IS_ACCOUNTANT_ROLE || (c.category ? c.category!=='individual' : bookings.some(b => b.customer?.clientId===c.id && b.clientType && b.clientType!=='individual')));
-  const items = CLIENTS.filter(matches);
+  const base = CLIENTS.filter(baseMatch);
+  const inCat = c => _clpCat === 'all' || (_clpCat === 'individual' && !clpIsCompany(c)) || (_clpCat === 'company' && clpIsCompany(c)) || (_clpCat === 'nonres' && clpIsNonres(c));
+  const inStatus = c => _clpStatus === 'all' || (c.tier || 'new') === _clpStatus;
+  let items = base.filter(c => inCat(c) && inStatus(c));
   const chronoOrder = new Map();
   CLIENTS.slice().sort((a,b)=>a.id-b.id).forEach((c,i)=>chronoOrder.set(c.id, i+1));
+  if(_clpSort === 'old') items.sort((a,b)=>a.id-b.id);
+  else if(_clpSort === 'name') items.sort((a,b)=>String(clpIsCompany(a)?(a.companyName||a.name):a.name||'').localeCompare(String(clpIsCompany(b)?(b.companyName||b.name):b.name||''),'uk'));
+  else items.sort((a,b)=>b.id-a.id);
+  // sidebar (filters with counts)
+  const cnt = (arr, f) => arr.filter(f).length;
+  const stItem = (key, label, n) => `<div class="clp-it${_clpStatus===key?' on':''}" onclick="clpSet('status','${key}')">${label}<i>${n}</i></div>`;
+  const catItem = (key, label, n) => `<div class="clp-it${_clpCat===key?' on':''}" onclick="clpSet('cat','${key}')">${label}<i>${n}</i></div>`;
+  const byCat = base.filter(inCat), byStatus = base.filter(inStatus);
+  const side = document.getElementById('clp-side');
+  if(side){
+    side.innerHTML =
+      '<div class="clp-grp"><h6>Статус</h6>' + stItem('all','Усі',byCat.length) +
+        CLIENT_TIERS.map(t => stItem(t.key, `${t.icon} ${escHtml(t.label)}`, cnt(byCat, c => (c.tier||'new') === t.key))).join('') + '</div>' +
+      '<div class="clp-grp"><h6>Категорія</h6>' + catItem('all','Усі',byStatus.length) +
+        catItem('individual','ФІЗ',cnt(byStatus, c => !clpIsCompany(c))) +
+        catItem('company','ФОП/ТОВ',cnt(byStatus, clpIsCompany)) +
+        catItem('nonres','🌍 Нерезиденти',cnt(byStatus, clpIsNonres)) + '</div>' +
+      `<div class="clp-fld clp-sort"><label>Сортування</label><select onchange="clpSet('sort',this.value)"><option value="new"${_clpSort==='new'?' selected':''}>Спочатку нові</option><option value="old"${_clpSort==='old'?' selected':''}>Спочатку старі</option><option value="name"${_clpSort==='name'?' selected':''}>За ім'ям (А–Я)</option></select></div>`;
+  }
+  const cntEl = document.getElementById('clp-count');
+  if(cntEl) cntEl.textContent = items.length === CLIENTS.length ? CLIENTS.length : items.length + ' / ' + CLIENTS.length;
   if(!items.length){
-    list.innerHTML = '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:20px 4px;text-align:center">Немає клієнтів. Натисніть "+ Додати клієнта".</div>';
+    list.innerHTML = '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:20px 4px;text-align:center">' + (CLIENTS.length ? 'Нічого не знайдено.' : 'Немає клієнтів. Натисніть "+ Додати клієнта".') + '</div>';
     return;
   }
   list.innerHTML = items.map(c => {
     const activeMsgs = Object.entries(c.messengers||{}).filter(([,m])=>m.active&&m.contact);
-    const msgIcon = activeMsgs.map(([type,m])=>`<a href="${getMsgUrl(type, m.contact, c.phone, c.name)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block;vertical-align:middle;margin-left:5px"><img src="${MSG_ICON_DATA[type]}" width="13" height="13" style="display:block;border-radius:3px" title="${MSG_CONFIG[type]?.label||type}"></a>`).join('');
+    const msgIcon = activeMsgs.map(([type,m])=>`<a href="${getMsgUrl(type, m.contact, c.phone, c.name)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block;vertical-align:middle;margin-left:5px"><img src="${MSG_ICON_DATA[type]}" width="14" height="14" style="display:block;border-radius:3px" title="${MSG_CONFIG[type]?.label||type}"></a>`).join('');
     const tierInfo = CTM[c.tier || 'new'] || CTM.new;
-    return `<div class="client-row" style="display:flex;align-items:center;gap:10px;padding:5px 5px;border:1px solid rgba(0,0,0,.2);border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,.75)">
-      <div class="client-row-num" style="flex-shrink:0;font-size:11px;color:#9ca3af;font-family:var(--font-mono);width:24px;text-align:right">${chronoOrder.get(c.id)}</div>
-      <div class="client-row-icon" title="${tierInfo.label}" style="width:34px;height:34px;border-radius:50%;background:${tierInfo.color}18;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${tierInfo.icon}</div>
-      <div class="client-row-namephone" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px">
-        <div class="client-row-name" style="flex:1;min-width:0;font-size:13px;font-weight:600;color:#1a1d26">${c.category && c.category!=='individual' ? (c.companyName||'—') + (c.name ? ` <span style="font-weight:400;color:#6b7280">· ${c.name}</span>` : '') : (c.name||'—')}</div>
-        <div class="client-row-phone" style="flex-shrink:0;font-size:12px;color:#6b7280;white-space:nowrap"><span>${c.phone||''}${msgIcon}</span><span class="client-row-phone-date">${c.createdAt?fmtCaseDate(parseUtcTimestamp(c.createdAt)):''}</span></div>
+    const created = c.createdAt ? fmtCaseDate(parseUtcTimestamp(c.createdAt)) : '';
+    return `<div class="client-row">
+      <div class="client-row-num">${chronoOrder.get(c.id)}</div>
+      <div class="client-row-icon" title="${tierInfo.label}" style="background:${tierInfo.color}18;border:1.5px solid ${tierInfo.color}44">${tierInfo.icon}</div>
+      <div class="client-row-namephone">
+        <div class="client-row-name">${clpIsCompany(c) ? (c.companyName||'—') + (c.name ? ` <span style="font-weight:400;color:#6b7280">· ${c.name}</span>` : '') : (c.name||'—')}</div>
+        <div class="client-row-phone"><span>${c.phone||''}${msgIcon}</span><span class="client-row-phone-date">${created}</span></div>
       </div>
-      <div class="client-row-date" style="flex-shrink:0;font-size:11px;color:#9ca3af;white-space:nowrap">${c.createdAt?fmtCaseDate(parseUtcTimestamp(c.createdAt)):''}</div>
-      <button onclick="openClientForm(${c.id})" class="client-edit-btn" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600"><span class="ceb-icon">✎</span><span class="ceb-text"> Редагувати</span></button>
+      <div class="client-row-tag">${clpCatTag(c)}</div>
+      <div class="client-row-date">${created}</div>
+      <button onclick="openClientForm(${c.id})" class="client-edit-btn"><span class="ceb-icon">✎</span><span class="ceb-text"> Редагувати</span></button>
     </div>`;
   }).join('');
 }
