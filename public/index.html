@@ -2646,14 +2646,16 @@ input.dm-pf-val.tel{font-size:14px;}
   .cfz-chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #c7d2e8;color:#334155}
   .cfz-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
   .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .cfz-col > .cfz-g:last-child{flex:1}
+  .cfz-col:last-child > .cfz-g:last-child{flex:1}
   .cfz-g{background:#fff;border:1px solid #c7d2e8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
   .cfz-h{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
   .cfz-b{padding:14px 12px 2px;flex:1}
   .cfz-row{display:flex;gap:10px;margin-bottom:12px}
   .cfz-g .extras-toggle{width:100%;border:none;border-radius:0;background:#eef3fb;color:#1e3a8a;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.2px;padding:7px 12px;border-bottom:1px solid transparent}
   .cfz-g .extras-toggle:hover{background:#e3ebf8}
-  .cfz-g:has(.extras-panel:not([style*="display: none"])) .extras-toggle{border-bottom-color:#c7d2e8}
+  .cfz-g:has(.extras-panel:not([style*="display: none"]):not([style*="display:none"])) .extras-toggle,#cfz-g-passport .extras-toggle,#cfz-g-idcard .extras-toggle{border-bottom-color:#c7d2e8}
+  .cfz-addr{padding:2px 12px 2px}
+  .cfz-g:has(.extras-panel:is([style*="display: none"],[style*="display:none"])) .cfz-addr{padding-top:14px}
   .cfz-g .extras-panel{padding:14px 12px 2px!important;margin:0!important;background:none!important;border:none!important}
   #cfz-g-notes{padding:0}
   #cf-notes-wrap{margin:0!important;padding:0!important;border:none!important}
@@ -2673,7 +2675,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #cfz-g-passport .cf-row,#cfz-g-idcard .cf-row{flex-wrap:wrap;gap:12px 10px!important;margin:0 0 12px!important}
   #cfz-g-passport .cf-row > div,#cfz-g-idcard .cf-row > div{flex:1 1 calc(50% - 5px)!important;min-width:0}
   #cfz-g-passport .cf-row > div:nth-child(3){flex-basis:100%!important}
-  #cfz-b-addr #cf-address-wrap{margin:0 0 12px!important}
+  #cfz-addr-passport #cf-address-wrap,#cfz-addr-idcard > div{margin:0 0 12px!important;position:relative}
   #cfz-b-nr .cf-block-title{display:none}
   #cfz-b-nr .cf-row{flex-wrap:wrap;gap:12px 10px!important;margin:0 0 12px!important}
   #cfz-b-files #cf-block-docs{background:none!important;border:none!important;border-left:none!important;padding:0!important;margin:0!important;border-radius:0!important}
@@ -3252,14 +3254,13 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="cfz-cols">
           <div class="cfz-col">
             <div class="cfz-g" id="cfz-g-person"><div class="cfz-h">Особа</div><div class="cfz-b"><div class="cfz-row" id="cfz-row-a"></div><div class="cfz-row" id="cfz-row-b"></div></div></div>
-            <div class="cfz-g" id="cfz-g-passport"></div>
+            <div class="cfz-g" id="cfz-g-passport"><div id="cfz-top-passport"></div><div class="cfz-addr" id="cfz-addr-passport"></div></div>
             <div class="cfz-g" id="cfz-g-nr"><div class="cfz-h">Закордонний паспорт</div><div class="cfz-b" id="cfz-b-nr"></div></div>
-            <div class="cfz-g" id="cfz-g-addr"><div class="cfz-h">Проживання</div><div class="cfz-b" id="cfz-b-addr"></div></div>
             <div class="cfz-g" id="cfz-g-notes"></div>
           </div>
           <div class="cfz-col">
             <div class="cfz-g" id="cfz-g-contacts"><div class="cfz-h">Контакти</div><div class="cfz-b" id="cfz-b-contacts"></div></div>
-            <div class="cfz-g" id="cfz-g-idcard"></div>
+            <div class="cfz-g" id="cfz-g-idcard"><div id="cfz-top-idcard"></div><div class="cfz-addr" id="cfz-addr-idcard"><div><label class="vf-lbl">Місце проживання/прописки</label><input id="cf-address-2" type="text" class="vf-inp" placeholder="м. Київ, вул. ..." style="width:100%" oninput="cfzMirrorAddr(this)"></div></div></div>
             <div class="cfz-g" id="cfz-g-files"><div class="cfz-h">Файли</div><div class="cfz-b" id="cfz-b-files"></div></div>
           </div>
         </div>
@@ -18057,6 +18058,7 @@ function openClientForm(id, defaultCategory){
   document.getElementById('cf-history-section').style.display = id ? 'block' : 'none';
   if(id) renderClientBookingHistory(id);
   document.getElementById('client-form-overlay').style.display='flex';
+  cfzMirrorAddr(document.getElementById('cf-address'));
   cfzUpdateHead();
 }
 // ── «Додатково для ЮР»: договір, умови, контакти, водії, довіреність ─────────────
@@ -18299,9 +18301,9 @@ const _cfzPh = {};
 const CFZ_MAP = [
   ['cf-name-wrap','cfz-row-a'],['cf-tier-wrap','cfz-row-a'],['cf-birthdate-wrap','cfz-row-b'],['cf-inn-row','cfz-row-b'],
   ['cf-phone-row','cfz-b-contacts'],['cf-extra-contacts-section','cfz-b-contacts'],
-  ['cf-passport-toggle-btn','cfz-g-passport'],['cf-doc-passport-fields','cfz-g-passport'],
-  ['cf-idcard-toggle-btn','cfz-g-idcard'],['cf-doc-idcard-fields','cfz-g-idcard'],
-  ['cf-address-wrap','cfz-b-addr'],['cf-nonresident-fields','cfz-b-nr'],
+  ['cf-passport-toggle-btn','cfz-top-passport'],['cf-doc-passport-fields','cfz-top-passport'],
+  ['cf-idcard-toggle-btn','cfz-top-idcard'],['cf-doc-idcard-fields','cfz-top-idcard'],
+  ['cf-address-wrap','cfz-addr-passport'],['cf-nonresident-fields','cfz-b-nr'],
   ['cf-block-docs','cfz-b-files'],['cf-notes-wrap','cfz-g-notes']
 ];
 function cfzApply(on){
@@ -18326,10 +18328,16 @@ function cfzApply(on){
   }
   _cfzOn = on;
 }
+function cfzMirrorAddr(src){
+  const a = document.getElementById('cf-address'), b = document.getElementById('cf-address-2');
+  if(!a || !b) return;
+  if(src === b) a.value = b.value; else b.value = a.value;
+}
 function cfzVis(){
   if(!_cfzOn) return;
+  cfzMirrorAddr(document.getElementById('cf-address'));
   const res = cfCurrentResidency !== 'nonresident';
-  ['cfz-g-passport','cfz-g-idcard','cfz-g-addr'].forEach(id=>{ const e = document.getElementById(id); if(e) e.style.display = res ? '' : 'none'; });
+  ['cfz-g-passport','cfz-g-idcard'].forEach(id=>{ const e = document.getElementById(id); if(e) e.style.display = res ? '' : 'none'; });
   const nr = document.getElementById('cfz-g-nr'); if(nr) nr.style.display = res ? 'none' : '';
   cfzUpdateHead();
 }
@@ -18358,7 +18366,7 @@ function cfzUpdateHead(){
   else if(v('cf-idcard-num')) chips.push('<span class="cfz-chip">ID '+escHtml(v('cf-idcard-num'))+'</span>');
   h.innerHTML = '<div class="cfz-av">'+escHtml(ini)+'</div><div><div class="cfz-nm'+(name?'':' empty')+'">'+(name ? escHtml(name) : 'Новий клієнт')+'</div><div class="cfz-chips">'+chips.join('')+'</div></div>';
 }
-document.addEventListener('input', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
+document.addEventListener('input', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')){ if(e.target.id === 'cf-address') cfzMirrorAddr(e.target); cfzUpdateHead(); } });
 document.addEventListener('change', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
 if(CFZ_MQ.addEventListener) CFZ_MQ.addEventListener('change', cfzSync);
 function toggleCfNotesPanel(){
