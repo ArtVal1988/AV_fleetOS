@@ -18042,7 +18042,7 @@ function clpTrident(sz){
 function clpCatTag(c){
   if(clpIsNonres(c)) return '<span class="clp-tag nr">🌍 Нерезидент</span>';
   if(!clpIsCompany(c)) return '<span class="clp-tag fiz">' + clpTrident(9) + ' Фізична особа</span>';
-  return c.category === 'fop' ? '<span class="clp-tag tov">ФОП/ТОВ · ПДВ</span>' : '<span class="clp-tag fop">ФОП/ТОВ</span>';
+  return c.category === 'fop' ? '<span class="clp-tag tov">Юридична особа · ПДВ</span>' : '<span class="clp-tag fop">Юридична особа</span>';
 }
 function renderClientsPanelList(){
   const list = document.getElementById('clients-panel-list');
@@ -18073,7 +18073,7 @@ function renderClientsPanelList(){
         CLIENT_TIERS.map(t => stItem(t.key, `${t.icon} ${escHtml(t.label)}`, cnt(byCat, c => (c.tier||'new') === t.key))).join('') + '</div>' +
       '<div class="clp-grp"><h6>Категорія</h6>' + catItem('all','Усі',byStatus.length) +
         catItem('individual',clpTrident(11) + ' Фізичні особи',cnt(byStatus, c => !clpIsCompany(c))) +
-        catItem('company','ФОП/ТОВ',cnt(byStatus, clpIsCompany)) +
+        catItem('company','Юридичні особи',cnt(byStatus, clpIsCompany)) +
         catItem('nonres','🌍 Нерезиденти',cnt(byStatus, clpIsNonres)) + '</div>' +
       `<div class="clp-fld clp-sort"><label>Сортування</label><select onchange="clpSet('sort',this.value)"><option value="new"${_clpSort==='new'?' selected':''}>Спочатку нові</option><option value="old"${_clpSort==='old'?' selected':''}>Спочатку старі</option><option value="name"${_clpSort==='name'?' selected':''}>За ім'ям (А–Я)</option></select></div>`;
   }
