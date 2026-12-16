@@ -2721,7 +2721,13 @@ input.dm-pf-val.tel{font-size:14px;}
 .clp-tag .clp-ua{margin-right:3px}
 .clp-it .clp-ua{margin:0 3px 0 2px}
 .clp-tag.fiz{background:#eef2ff;color:#4338ca}.clp-tag.fop{background:#fff7ed;color:#c2410c}.clp-tag.tov{background:#ecfeff;color:#0e7490}.clp-tag.nr{background:#f1f5f9;color:#475569}
-@media (min-width:641px){#clients-panel-box{width:1040px!important}}
+@media (min-width:641px){
+  #clients-panel-box{width:1040px!important;display:flex!important;flex-direction:column;overflow:hidden!important}
+  #clients-panel-header{flex:none}
+  #clp-body{flex:1;min-height:0}
+  #clp-side{overflow-y:auto}
+  #clients-panel-list{overflow-y:auto}
+}
 @media (max-width:640px){
   #clp-body{flex-direction:column}
   #clp-side{width:auto;border-right:none;border-bottom:1px solid #e5e7eb;padding:8px 12px;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center}
