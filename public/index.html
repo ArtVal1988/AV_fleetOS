@@ -18089,7 +18089,7 @@ function renderClientsPanelList(){
     const created = c.createdAt ? fmtCaseDate(parseUtcTimestamp(c.createdAt)) : '';
     return `<div class="client-row">
       <div class="client-row-num">${chronoOrder.get(c.id)}</div>
-      <div class="client-row-icon" title="${tierInfo.label}" style="background:${tierInfo.color}18;border:1.5px solid ${tierInfo.color}44">${tierInfo.icon}${(!clpIsCompany(c) && !clpIsNonres(c)) ? '<span class="clp-ua clp-ua-badge" title="Україна">' + clpTrident(8, true) + '</span>' : ''}</div>
+      <div class="client-row-icon" title="${tierInfo.label}" style="background:${tierInfo.color}18;border:1.5px solid ${tierInfo.color}44">${tierInfo.icon}</div>
       <div class="client-row-namephone">
         <div class="client-row-name">${clpIsCompany(c) ? (c.companyName||'—') + (c.name ? ` <span style="font-weight:400;color:#6b7280">· ${c.name}</span>` : '') : (c.name||'—')}</div>
         <div class="client-row-phone"><span>${c.phone||''}${msgIcon}</span><span class="client-row-phone-date">${created}</span></div>
