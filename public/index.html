@@ -2646,7 +2646,10 @@ input.dm-pf-val.tel{font-size:14px;}
   .cfz-chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #c7d2e8;color:#334155}
   .cfz-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
   .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .cfz-col:last-child > .cfz-g:last-child{flex:1}
+  #cfz-g-history{display:contents}
+  #cfz-g-history #cf-history-section{background:#fff!important;border:1px solid #c7d2e8!important;border-left:1px solid #c7d2e8!important;border-radius:10px!important;padding:0 0 12px!important;margin:0!important;overflow:hidden}
+  #cfz-g-history .cf-block-title{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;margin:0 0 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px;text-transform:none}
+  #cfz-g-history #cf-history-list{padding:0 12px}
   .cfz-g{background:#fff;border:1px solid #c7d2e8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
   .cfz-h{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
   .cfz-b{padding:14px 12px 2px;flex:1}
@@ -3256,12 +3259,13 @@ input.dm-pf-val.tel{font-size:14px;}
             <div class="cfz-g" id="cfz-g-person"><div class="cfz-h">Особа</div><div class="cfz-b"><div class="cfz-row" id="cfz-row-a"></div><div class="cfz-row" id="cfz-row-b"></div></div></div>
             <div class="cfz-g" id="cfz-g-passport"><div id="cfz-top-passport"></div><div class="cfz-addr" id="cfz-addr-passport"></div></div>
             <div class="cfz-g" id="cfz-g-nr"><div class="cfz-h">Закордонний паспорт</div><div class="cfz-b" id="cfz-b-nr"></div></div>
-            <div class="cfz-g" id="cfz-g-notes"></div>
+            <div id="cfz-g-history"></div>
           </div>
           <div class="cfz-col">
             <div class="cfz-g" id="cfz-g-contacts"><div class="cfz-h">Контакти</div><div class="cfz-b" id="cfz-b-contacts"></div></div>
             <div class="cfz-g" id="cfz-g-idcard"><div id="cfz-top-idcard"></div><div class="cfz-addr" id="cfz-addr-idcard"><div><label class="vf-lbl">Місце проживання/прописки</label><input id="cf-address-2" type="text" class="vf-inp" placeholder="м. Київ, вул. ..." style="width:100%" oninput="cfzMirrorAddr(this)"></div></div></div>
             <div class="cfz-g" id="cfz-g-files"><div class="cfz-h">Файли</div><div class="cfz-b" id="cfz-b-files"></div></div>
+            <div class="cfz-g" id="cfz-g-notes"></div>
           </div>
         </div>
       </div>
@@ -18304,7 +18308,7 @@ const CFZ_MAP = [
   ['cf-passport-toggle-btn','cfz-top-passport'],['cf-doc-passport-fields','cfz-top-passport'],
   ['cf-idcard-toggle-btn','cfz-top-idcard'],['cf-doc-idcard-fields','cfz-top-idcard'],
   ['cf-address-wrap','cfz-addr-passport'],['cf-nonresident-fields','cfz-b-nr'],
-  ['cf-block-docs','cfz-b-files'],['cf-notes-wrap','cfz-g-notes']
+  ['cf-block-docs','cfz-b-files'],['cf-history-section','cfz-g-history'],['cf-notes-wrap','cfz-g-notes']
 ];
 function cfzApply(on){
   if(on === _cfzOn) return;
