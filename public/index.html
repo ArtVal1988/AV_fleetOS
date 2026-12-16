@@ -2626,6 +2626,60 @@ input.dm-pf-val.tel{font-size:14px;}
   .fx-big .pw-desc{font-size:11px;font-weight:400;color:#64748b;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .fx-big .pw-sum{font-size:22px;color:#166534;flex:0 0 auto}
 }
+
+/* ── Client form (ФІЗ): dossier header + two asymmetric columns, labels on the border (desktop only) ── */
+#cfz-layout{display:none}
+@media (min-width:641px) and (min-height:501px){
+  #client-form-overlay.cfz-on > div{width:1000px!important;max-width:calc(100vw - 24px)!important}
+  #client-form-overlay.cfz-on > div > div[style*="padding:16px 24px 12px"]{padding:10px 18px!important}
+  #client-form-overlay.cfz-on > div > div[style*="padding:16px 24px;"]{padding:14px 18px 12px!important}
+  #client-form-overlay.cfz-on #cfz-layout{display:block}
+  #client-form-overlay.cfz-on #cf-block-main,#client-form-overlay.cfz-on #cf-block-passport{background:none!important;border:none!important;border-left:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+  #client-form-overlay.cfz-on #cf-block-passport{display:none}
+  #client-form-overlay.cfz-on .client-type-switcher{margin-bottom:12px!important}
+  #client-form-overlay.cfz-on .ct-btn{padding:7px 8px!important}
+  #cfz-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:12px 16px;margin:0 0 14px}
+  .cfz-av{width:44px;height:44px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+  .cfz-nm{font-size:16px;font-weight:800;color:#0f172a;line-height:1.2}
+  .cfz-nm.empty{color:#94a3b8;font-weight:600}
+  .cfz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .cfz-chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #c7d2e8;color:#334155}
+  .cfz-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .cfz-col > .cfz-g:last-child{flex:1}
+  .cfz-g{background:#fff;border:1px solid #c7d2e8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .cfz-h{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
+  .cfz-b{padding:14px 12px 2px;flex:1}
+  .cfz-row{display:flex;gap:10px;margin-bottom:12px}
+  .cfz-g .extras-toggle{width:100%;border:none;border-radius:0;background:#eef3fb;color:#1e3a8a;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.2px;padding:7px 12px;border-bottom:1px solid transparent}
+  .cfz-g .extras-toggle:hover{background:#e3ebf8}
+  .cfz-g:has(.extras-panel:not([style*="display: none"])) .extras-toggle{border-bottom-color:#c7d2e8}
+  .cfz-g .extras-panel{padding:14px 12px 2px!important;margin:0!important;background:none!important;border:none!important}
+  #cfz-g-notes{padding:0}
+  #cf-notes-wrap{margin:0!important;padding:0!important;border:none!important}
+  #client-form-overlay.cfz-on #cf-notes{margin:0 0 12px!important;min-height:64px;resize:none}
+  /* labels sit on the field border */
+  #client-form-overlay.cfz-on div:has(> .vf-lbl){position:relative}
+  #client-form-overlay.cfz-on .vf-lbl{position:absolute!important;top:-6px;left:9px;z-index:2;font-size:9px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#6b7280!important;background:#fff;padding:0 3px!important;line-height:11px!important;margin:0!important;pointer-events:none;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+  #client-form-overlay.cfz-on .vf-inp{height:36px!important;box-sizing:border-box;border:1px solid #a0b4dd!important;border-radius:6px!important;font-size:13px!important;background:#fff;padding:0 10px!important}
+  #client-form-overlay.cfz-on select.vf-inp{padding:0 6px!important}
+  #client-form-overlay.cfz-on textarea.vf-inp{height:auto!important;padding:8px 10px!important}
+  #cfz-row-a #cf-name-wrap{flex:2.2 1 0!important;min-width:0}
+  #cfz-row-a #cf-tier-wrap{flex:1 1 0!important;min-width:0}
+  #cfz-row-b #cf-birthdate-wrap{flex:1 1 0!important;min-width:0}
+  #cfz-row-b #cf-inn-row{flex:1 1 0!important;max-width:none!important;margin:0!important;min-width:0}
+  #cfz-b-contacts #cf-phone-row{margin:0 0 12px!important;flex:none!important}
+  #cfz-b-contacts #cf-extra-contacts-section{margin:0 0 12px!important;background:#f8fafc!important;border:1px dashed #cbd5e1!important;border-radius:6px!important;padding:6px 10px!important}
+  #cfz-g-passport .cf-row,#cfz-g-idcard .cf-row{flex-wrap:wrap;gap:12px 10px!important;margin:0 0 12px!important}
+  #cfz-g-passport .cf-row > div,#cfz-g-idcard .cf-row > div{flex:1 1 calc(50% - 5px)!important;min-width:0}
+  #cfz-g-passport .cf-row > div:nth-child(3){flex-basis:100%!important}
+  #cfz-b-addr #cf-address-wrap{margin:0 0 12px!important}
+  #cfz-b-nr .cf-block-title{display:none}
+  #cfz-b-nr .cf-row{flex-wrap:wrap;gap:12px 10px!important;margin:0 0 12px!important}
+  #cfz-b-files #cf-block-docs{background:none!important;border:none!important;border-left:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+  #cfz-b-files #cf-docs-individual,#cfz-b-files #cf-docs-company{gap:6px!important;margin-bottom:10px!important}
+  #cfz-b-files #cf-docs-individual label{padding:7px 2px!important;font-size:9px!important;letter-spacing:.2px!important;white-space:nowrap;text-transform:uppercase}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3193,12 +3247,29 @@ input.dm-pf-val.tel{font-size:14px;}
         <button type="button" class="ct-btn" data-cat="fop_no_vat" onclick="setClientFormCategory('fop_no_vat')">ФОП / ТОВ без ПДВ</button>
         <button type="button" class="ct-btn" data-cat="fop" onclick="setClientFormCategory('fop')">ФОП / ТОВ з ПДВ</button>
       </div>
+      <div id="cfz-layout">
+        <div id="cfz-head"></div>
+        <div class="cfz-cols">
+          <div class="cfz-col">
+            <div class="cfz-g" id="cfz-g-person"><div class="cfz-h">Особа</div><div class="cfz-b"><div class="cfz-row" id="cfz-row-a"></div><div class="cfz-row" id="cfz-row-b"></div></div></div>
+            <div class="cfz-g" id="cfz-g-passport"></div>
+            <div class="cfz-g" id="cfz-g-nr"><div class="cfz-h">Закордонний паспорт</div><div class="cfz-b" id="cfz-b-nr"></div></div>
+            <div class="cfz-g" id="cfz-g-addr"><div class="cfz-h">Проживання</div><div class="cfz-b" id="cfz-b-addr"></div></div>
+            <div class="cfz-g" id="cfz-g-notes"></div>
+          </div>
+          <div class="cfz-col">
+            <div class="cfz-g" id="cfz-g-contacts"><div class="cfz-h">Контакти</div><div class="cfz-b" id="cfz-b-contacts"></div></div>
+            <div class="cfz-g" id="cfz-g-idcard"></div>
+            <div class="cfz-g" id="cfz-g-files"><div class="cfz-h">Файли</div><div class="cfz-b" id="cfz-b-files"></div></div>
+          </div>
+        </div>
+      </div>
       <div class="cf-row" style="display:flex;gap:10px;margin-bottom:10px">
-        <div class="cf-full" style="flex:2">
+        <div class="cf-full" id="cf-name-wrap" style="flex:2">
           <label class="vf-lbl">ПІБ</label>
           <input id="cf-name" type="text" class="vf-inp" placeholder="Іваненко Олена Петрівна" style="width:100%">
         </div>
-        <div style="flex:1">
+        <div id="cf-tier-wrap" style="flex:1">
           <label class="vf-lbl">Тип клієнта</label>
           <select id="cf-tier" class="vf-inp" style="width:100%"></select>
         </div>
@@ -3325,7 +3396,7 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
           </div>
         </div>
-        <div style="margin-top:12px">
+        <div id="cf-address-wrap" style="margin-top:12px">
           <label class="vf-lbl">Місце проживання/прописки</label>
           <input id="cf-address" type="text" class="vf-inp" placeholder="м. Київ, вул. ..." style="width:100%">
         </div>
@@ -3411,7 +3482,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="cf-block-title">Історія замовлень</div>
         <div id="cf-history-list" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
-      <div class="msec-inner-sep">
+      <div class="msec-inner-sep" id="cf-notes-wrap">
         <button type="button" class="extras-toggle" id="cf-notes-toggle-btn" onclick="toggleCfNotesPanel()">
           <span id="cf-notes-toggle-icon">⊕</span>
           <span>Нотатки</span>
@@ -17986,6 +18057,7 @@ function openClientForm(id, defaultCategory){
   document.getElementById('cf-history-section').style.display = id ? 'block' : 'none';
   if(id) renderClientBookingHistory(id);
   document.getElementById('client-form-overlay').style.display='flex';
+  cfzUpdateHead();
 }
 // ── «Додатково для ЮР»: договір, умови, контакти, водії, довіреність ─────────────
 let _cfCompanyExtraRendered = false;
@@ -18159,6 +18231,7 @@ function setClientFormCategory(cat){
     applyResidencyLock(false);
     setClientResidency(cfCurrentResidency);
   }
+  cfzSync();
 }
 let cfCurrentResidency = 'resident';
 let cfResidencyLocked = false;
@@ -18174,6 +18247,7 @@ function setClientResidency(type){
   resBtn.style.cssText = baseStyle + (isResident ? 'border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8' : 'border:1px solid #e5e7eb;background:#f7f8fb;color:#9ca3af');
   nrBtn.style.cssText = baseStyle + (!isResident ? 'border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8' : 'border:1px solid #e5e7eb;background:#f7f8fb;color:#9ca3af');
   resBtn.dataset.selected = isResident;
+  cfzVis();
 }
 function applyResidencyLock(locked){
   cfResidencyLocked = locked;
@@ -18218,6 +18292,75 @@ function updateCfDocLock(){
 document.addEventListener('input', e => {
   if(e.target.closest('#cf-doc-passport-fields') || e.target.closest('#cf-doc-idcard-fields')) updateCfDocLock();
 });
+// ── ФІЗ: нова розкладка картки (шапка-досьє + дві колонки), тільки на десктопі ──
+const CFZ_MQ = window.matchMedia('(min-width:641px) and (min-height:501px)');
+let _cfzOn = false;
+const _cfzPh = {};
+const CFZ_MAP = [
+  ['cf-name-wrap','cfz-row-a'],['cf-tier-wrap','cfz-row-a'],['cf-birthdate-wrap','cfz-row-b'],['cf-inn-row','cfz-row-b'],
+  ['cf-phone-row','cfz-b-contacts'],['cf-extra-contacts-section','cfz-b-contacts'],
+  ['cf-passport-toggle-btn','cfz-g-passport'],['cf-doc-passport-fields','cfz-g-passport'],
+  ['cf-idcard-toggle-btn','cfz-g-idcard'],['cf-doc-idcard-fields','cfz-g-idcard'],
+  ['cf-address-wrap','cfz-b-addr'],['cf-nonresident-fields','cfz-b-nr'],
+  ['cf-block-docs','cfz-b-files'],['cf-notes-wrap','cfz-g-notes']
+];
+function cfzApply(on){
+  if(on === _cfzOn) return;
+  const ov = document.getElementById('client-form-overlay');
+  if(!ov) return;
+  if(on){
+    CFZ_MAP.forEach(([id,tgt])=>{
+      const n = document.getElementById(id), t = document.getElementById(tgt);
+      if(!n || !t) return;
+      if(!_cfzPh[id]) _cfzPh[id] = document.createComment('cfz:'+id);
+      if(n.parentNode) n.parentNode.insertBefore(_cfzPh[id], n);
+      t.appendChild(n);
+    });
+    ov.classList.add('cfz-on');
+  } else {
+    CFZ_MAP.slice().reverse().forEach(([id])=>{
+      const n = document.getElementById(id), ph = _cfzPh[id];
+      if(n && ph && ph.parentNode) ph.parentNode.insertBefore(n, ph);
+    });
+    ov.classList.remove('cfz-on');
+  }
+  _cfzOn = on;
+}
+function cfzVis(){
+  if(!_cfzOn) return;
+  const res = cfCurrentResidency !== 'nonresident';
+  ['cfz-g-passport','cfz-g-idcard','cfz-g-addr'].forEach(id=>{ const e = document.getElementById(id); if(e) e.style.display = res ? '' : 'none'; });
+  const nr = document.getElementById('cfz-g-nr'); if(nr) nr.style.display = res ? 'none' : '';
+  cfzUpdateHead();
+}
+function cfzSync(){
+  cfzApply(CFZ_MQ.matches && cfCurrentCategory === 'individual');
+  cfzVis();
+}
+function cfzUpdateHead(){
+  const h = document.getElementById('cfz-head');
+  if(!h || !_cfzOn) return;
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const fd = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m ? m[3]+'.'+m[2]+'.'+m[1] : d; };
+  const name = v('cf-name');
+  const ini = name ? name.split(/\s+/).slice(0,2).map(x=>(x[0]||'').toUpperCase()).join('') : '+';
+  const t = CTM[v('cf-tier')] || CLIENT_TIERS[0];
+  const chips = [`<span class="cfz-chip" style="background:${t.color}1a;border-color:${t.color}66;color:${t.color}">${t.icon} ${escHtml(t.label)}</span>`];
+  if(cfCurrentResidency === 'nonresident'){
+    chips.push('<span class="cfz-chip">🌍 Нерезидент'+(v('cf-nr-citizenship') ? ' · '+escHtml(v('cf-nr-citizenship')) : '')+'</span>');
+  }
+  if(v('cf-phone')) chips.push('<span class="cfz-chip">📞 '+escHtml(v('cf-phone'))+'</span>');
+  if(v('cf-inn')) chips.push('<span class="cfz-chip">ІПН '+escHtml(v('cf-inn'))+'</span>');
+  if(v('cf-birthdate')) chips.push('<span class="cfz-chip">🎂 '+escHtml(fd(v('cf-birthdate')))+'</span>');
+  if(cfCurrentResidency === 'nonresident'){
+    if(v('cf-nr-passport-num')) chips.push('<span class="cfz-chip">Паспорт '+escHtml(v('cf-nr-passport-num'))+'</span>');
+  } else if(v('cf-passport-num')) chips.push('<span class="cfz-chip">Паспорт '+escHtml(v('cf-passport-num'))+'</span>');
+  else if(v('cf-idcard-num')) chips.push('<span class="cfz-chip">ID '+escHtml(v('cf-idcard-num'))+'</span>');
+  h.innerHTML = '<div class="cfz-av">'+escHtml(ini)+'</div><div><div class="cfz-nm'+(name?'':' empty')+'">'+(name ? escHtml(name) : 'Новий клієнт')+'</div><div class="cfz-chips">'+chips.join('')+'</div></div>';
+}
+document.addEventListener('input', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
+document.addEventListener('change', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
+if(CFZ_MQ.addEventListener) CFZ_MQ.addEventListener('change', cfzSync);
 function toggleCfNotesPanel(){
   const panel = document.getElementById('cf-notes-panel');
   const icon = document.getElementById('cf-notes-toggle-icon');
