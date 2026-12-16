@@ -2720,6 +2720,9 @@ input.dm-pf-val.tel{font-size:14px;}
 .clp-ua{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:linear-gradient(#0057b8 50%,#ffd700 50%);vertical-align:-1px;box-shadow:0 0 0 1px #fff,0 0 0 2px #cbd5e1}
 .clp-tag .clp-ua{margin-right:3px}
 .clp-it .clp-ua{margin:0 3px 0 2px}
+.clp-co{flex:none;fill:none;stroke:#475569;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.clp-tag .clp-co{stroke:currentColor;margin-right:2px;vertical-align:-2px}
+.clp-it .clp-co{margin:0 3px 0 1px}
 .clp-tag.fiz{background:#eef2ff;color:#4338ca}.clp-tag.fop{background:#fff7ed;color:#c2410c}.clp-tag.tov{background:#ecfeff;color:#0e7490}.clp-tag.nr{background:#f1f5f9;color:#475569}
 @media (min-width:641px){
   #clients-panel-box{width:1040px!important;display:flex!important;flex-direction:column;overflow:hidden!important}
@@ -18039,10 +18042,14 @@ function clpIsNonres(c){ return !clpIsCompany(c) && c.residency === 'nonresident
 function clpTrident(sz){
   return `<span class="clp-ua" title="Україна"></span>`;
 }
+function clpCompanyIcon(sz){
+  sz = sz || 14;
+  return `<svg class="clp-co" viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>`;
+}
 function clpCatTag(c){
   if(clpIsNonres(c)) return '<span class="clp-tag nr">🌍 Нерезидент</span>';
   if(!clpIsCompany(c)) return '<span class="clp-tag fiz">' + clpTrident(9) + ' Фізична особа</span>';
-  return c.category === 'fop' ? '<span class="clp-tag tov">Юридична особа · ПДВ</span>' : '<span class="clp-tag fop">Юридична особа</span>';
+  return c.category === 'fop' ? '<span class="clp-tag tov">' + clpCompanyIcon(12) + ' Юридична особа · ПДВ</span>' : '<span class="clp-tag fop">' + clpCompanyIcon(12) + ' Юридична особа</span>';
 }
 function renderClientsPanelList(){
   const list = document.getElementById('clients-panel-list');
@@ -18073,7 +18080,7 @@ function renderClientsPanelList(){
         CLIENT_TIERS.map(t => stItem(t.key, `${t.icon} ${escHtml(t.label)}`, cnt(byCat, c => (c.tier||'new') === t.key))).join('') + '</div>' +
       '<div class="clp-grp"><h6>Категорія</h6>' + catItem('all','Усі',byStatus.length) +
         catItem('individual',clpTrident(11) + ' Фізичні особи',cnt(byStatus, c => !clpIsCompany(c))) +
-        catItem('company','Юридичні особи',cnt(byStatus, clpIsCompany)) +
+        catItem('company',clpCompanyIcon(15) + ' Юридичні особи',cnt(byStatus, clpIsCompany)) +
         catItem('nonres','🌍 Нерезиденти',cnt(byStatus, clpIsNonres)) + '</div>' +
       `<div class="clp-fld clp-sort"><label>Сортування</label><select onchange="clpSet('sort',this.value)"><option value="new"${_clpSort==='new'?' selected':''}>Спочатку нові</option><option value="old"${_clpSort==='old'?' selected':''}>Спочатку старі</option><option value="name"${_clpSort==='name'?' selected':''}>За ім'ям (А–Я)</option></select></div>`;
   }
