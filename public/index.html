@@ -2653,6 +2653,14 @@ input.dm-pf-val.tel{font-size:14px;}
   .cfz-g{background:#fff;border:1px solid #c7d2e8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
   .cfz-h{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
   .cfz-b{padding:14px 12px 2px;flex:1}
+  .cfz-h,#cfz-g-history .cf-block-title{display:flex!important;align-items:center;cursor:pointer;user-select:none}
+  .cfz-h::after,#cfz-g-history .cf-block-title::after{content:'▾';margin-left:auto;font-size:10px;color:#64748b;transition:transform .15s}
+  .cfz-g.cfz-closed > .cfz-h::after,#cf-history-section.cfz-closed .cf-block-title::after{transform:rotate(-90deg)}
+  .cfz-g.cfz-closed > .cfz-b{display:none}
+  .cfz-g.cfz-closed > .cfz-h,#cf-history-section.cfz-closed .cf-block-title{border-bottom-color:transparent!important}
+  #cf-history-section.cfz-closed .cf-block-title{margin-bottom:0!important}
+  #cf-history-section.cfz-closed #cf-history-list{display:none}
+  #cfz-g-history #cf-history-section.cfz-closed{padding-bottom:0!important}
   .cfz-row{display:flex;gap:10px;margin-bottom:12px}
   .cfz-g .extras-toggle{width:100%;border:none;border-radius:0;background:#eef3fb;color:#1e3a8a;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.2px;padding:7px 12px;border-bottom:1px solid transparent}
   .cfz-g .extras-toggle:hover{background:#e3ebf8}
@@ -18372,6 +18380,13 @@ function cfzUpdateHead(){
 document.addEventListener('input', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')){ if(e.target.id === 'cf-address') cfzMirrorAddr(e.target); cfzUpdateHead(); } });
 document.addEventListener('change', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
 if(CFZ_MQ.addEventListener) CFZ_MQ.addEventListener('change', cfzSync);
+document.addEventListener('click', e => {
+  if(!_cfzOn || !e.target.closest) return;
+  const h = e.target.closest('.cfz-h, #cfz-g-history .cf-block-title');
+  if(!h) return;
+  const card = h.closest('.cfz-g, #cf-history-section');
+  if(card) card.classList.toggle('cfz-closed');
+});
 function toggleCfNotesPanel(){
   const panel = document.getElementById('cf-notes-panel');
   const icon = document.getElementById('cf-notes-toggle-icon');
