@@ -18356,7 +18356,7 @@ function cfzUpdateHead(){
   const fd = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m ? m[3]+'.'+m[2]+'.'+m[1] : d; };
   const name = v('cf-name');
   const t = CTM[v('cf-tier')] || CLIENT_TIERS[0];
-  const chips = [`<span class="cfz-chip" style="background:${t.color}1a;border-color:${t.color}66;color:${t.color}">${t.icon} ${escHtml(t.label)}</span>`];
+  const chips = [];
   if(cfCurrentResidency === 'nonresident'){
     chips.push('<span class="cfz-chip">🌍 Нерезидент'+(v('cf-nr-citizenship') ? ' · '+escHtml(v('cf-nr-citizenship')) : '')+'</span>');
   }
