@@ -18385,6 +18385,7 @@ function toggleCfDocPanel(type){
   panel.style.display = isOpen ? 'none' : 'block';
   if(icon) icon.textContent = isOpen ? '⊕' : '⊖';
   if(chevron) chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  if(typeof cfzAddrVis === 'function') cfzAddrVis();
 }
 function updateCfDocLock(){
   const passportHasData = ['cf-passport-num','cf-passport-date','cf-passport-issuer'].some(id=>document.getElementById(id)?.value.trim());
@@ -18446,6 +18447,15 @@ function cfzMirrorAddr(src){
   if(!a || !b) return;
   if(src === b) a.value = b.value; else b.value = a.value;
 }
+// Місце проживання показуємо лише в тій картці документа, що обрана (паспорт АБО ID-картка)
+function cfzAddrVis(){
+  if(!_cfzOn) return;
+  const open = t => { const p = document.getElementById('cf-doc-'+t+'-fields'); return !!p && p.style.display !== 'none'; };
+  const pOpen = open('passport'), iOpen = open('idcard');
+  const pa = document.getElementById('cfz-addr-passport'), ia = document.getElementById('cfz-addr-idcard');
+  if(pa) pa.style.display = (iOpen && !pOpen) ? 'none' : '';
+  if(ia) ia.style.display = (pOpen && !iOpen) ? 'none' : '';
+}
 function cfzVis(){
   if(!_cfzOn) return;
   cfzMirrorAddr(document.getElementById('cf-address'));
@@ -18461,6 +18471,7 @@ function cfzSync(){
 function cfzUpdateHead(){
   const h = document.getElementById('cfz-head');
   if(!h || !_cfzOn) return;
+  cfzAddrVis();
   const v = id => (document.getElementById(id)?.value || '').trim();
   const fd = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m ? m[3]+'.'+m[2]+'.'+m[1] : d; };
   const name = v('cf-name');
