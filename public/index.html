@@ -2745,6 +2745,40 @@ input.dm-pf-val.tel{font-size:14px;}
   #clients-panel-header{flex-wrap:wrap}
   #clients-panel-header .clp-fld{order:3;flex:1 1 100%}
 }
+
+#vfz-layout{display:none}
+/* ── Vehicle form: identity sidebar + cards, labels on the border (desktop only) ── */
+@media (min-width:641px) and (min-height:501px){
+  #vehicle-form-overlay.vfz-on #vehicle-form-box{width:1020px!important;background:#f8fafd!important}
+  #vehicle-form-overlay.vfz-on #vfz-layout{display:block}
+  #vehicle-form-overlay.vfz-on .msec-b1,#vehicle-form-overlay.vfz-on .msec-b4{display:none!important}
+  #vehicle-form-overlay.vfz-on #vf-opts-block{border:none!important;background:none!important;padding:0!important;margin:0!important}
+  #vehicle-form-overlay.vfz-on #vf-opts-block > div:first-child{display:none}
+  #vehicle-form-overlay.vfz-on .vfz-cols{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+  #vehicle-form-overlay.vfz-on .vfz-side{background:#eaf1ff;border:1px solid #d3e0fa;border-radius:12px;padding:18px 14px}
+  #vehicle-form-overlay.vfz-on .vfz-side-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
+  #vehicle-form-overlay.vfz-on .vfz-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #vehicle-form-overlay.vfz-on .vfz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff;overflow:hidden}
+  #vehicle-form-overlay.vfz-on .vfz-h{padding:8px 14px;background:#eef3fd;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#1e3a8a;border-bottom:1px solid #dfe8f8}
+  #vehicle-form-overlay.vfz-on .vfz-b{padding:16px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
+  #vehicle-form-overlay.vfz-on .vfz-b1{display:block;padding:14px}
+  #vehicle-form-overlay.vfz-on .vfz-f{position:relative;margin:0!important;min-width:0;grid-area:auto!important}
+  #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
+  #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#eaf1ff}
+  #vehicle-form-overlay.vfz-on .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-f select.vf-inp{height:36px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 10px!important;font-size:12.5px!important;width:100%;box-sizing:border-box;background:#fff}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{height:36px;font-size:11px!important;padding:0 10px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink-status{margin-top:2px}
+  #vehicle-form-overlay.vfz-on #vf-options-chips{margin-bottom:10px!important}
+  #vfz-head{text-align:center;margin-bottom:18px}
+  .vfz-logo{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid #bcd0f5;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:26px;font-weight:800;color:#fff}
+  .vfz-logo img{width:70%;height:70%;object-fit:contain}
+  .vfz-nm{font-size:16px;font-weight:800;color:#0f1f4a;letter-spacing:.2px;line-height:1.25}
+  .vfz-nm.empty{color:#94a3b8;font-weight:600}
+  .vfz-plate{display:inline-flex;align-items:stretch;border:2px solid #111;border-radius:6px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:34px;margin-top:10px}
+  .vfz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;width:16px;padding-bottom:2px}
+  .vfz-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;min-width:60px;justify-content:center}
+  .vfz-plate.empty{border-color:#cbd5e1;color:#cbd5e1}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3745,13 +3779,28 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- ADD / EDIT VEHICLE MODAL -->
 <div id="vehicle-form-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:600;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 24px);max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+  <div id="vehicle-form-box" style="background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 24px);max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div style="padding:22px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
       <div style="font-size:16px;font-weight:700;color:#1a1d26" id="vf-title">+ Нове авто</div>
       <button onclick="closeVehicleForm()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div style="padding:22px 28px;display:flex;flex-direction:column;gap:18px">
       <input type="hidden" id="vf-id">
+
+      <div id="vfz-layout">
+        <div class="vfz-cols">
+          <aside class="vfz-side">
+            <div id="vfz-head"></div>
+            <div class="vfz-side-grid" id="vfz-b-side"></div>
+          </aside>
+          <div class="vfz-main">
+            <div class="vfz-g"><div class="vfz-h">Власник і техпаспорт</div><div class="vfz-b" id="vfz-b-owner"></div></div>
+            <div class="vfz-g"><div class="vfz-h">Технічні характеристики</div><div class="vfz-b" id="vfz-b-tech"></div></div>
+            <div class="vfz-g"><div class="vfz-h">Тариф і посилання</div><div class="vfz-b" id="vfz-b-links"></div></div>
+            <div class="vfz-g"><div class="vfz-h">Додаткові опції</div><div class="vfz-b vfz-b1" id="vfz-b-opts"></div></div>
+          </div>
+        </div>
+      </div>
 
       <div class="msec-b1">
       <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">🚘 Основне</div>
@@ -3811,8 +3860,8 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="msec-b4">
       <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">⚙ Технічні характеристики</div>
       <div class="vf-tech-fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">
-        <div style="grid-area:engine"><label class="vf-lbl">Двигун</label><input id="vf-engine" type="number" step="0.1" class="vf-inp no-spinner" placeholder="1.6"></div>
-        <div style="grid-area:power"><label class="vf-lbl">Потужн</label><input id="vf-power" type="number" class="vf-inp no-spinner" placeholder="120"></div>
+        <div style="grid-area:engine"><label class="vf-lbl">Двигун, л</label><input id="vf-engine" type="number" step="0.1" class="vf-inp no-spinner" placeholder="1.6"></div>
+        <div style="grid-area:power"><label class="vf-lbl">Потужність, к.с.</label><input id="vf-power" type="number" class="vf-inp no-spinner" placeholder="120"></div>
         <div style="grid-area:transmission"><label class="vf-lbl">Тип КПП</label>
           <select id="vf-transmission" class="vf-inp">
             <option value="">—</option><option>Автомат</option><option>Механіка</option><option>Робот</option><option>Варіатор</option>
@@ -3838,7 +3887,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       </div>
 
-      <div class="msec-b3">
+      <div class="msec-b3" id="vf-opts-block">
       <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">✨ Додаткові опції</div>
       <div id="vf-options-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
       <div style="display:flex;gap:8px;margin-bottom:6px">
@@ -20057,6 +20106,108 @@ function deleteVehicleCategory(name){
 
 // ── ADD / EDIT VEHICLE FORM ───────────────────────────────────────
 let vfOptions = [];
+
+// ── Авто: нова розкладка картки (бокова колонка + блоки), тільки на десктопі ──
+const VFZ_MQ = window.matchMedia('(min-width:641px) and (min-height:501px)');
+let _vfzOn = false;
+const _vfzPh = {};
+// [id поля, контейнер, колонок займає]
+const VFZ_MAP = [
+  ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',2],['vf-vin','vfz-b-side',2],
+  ['vf-year','vfz-b-side',1],['vf-category','vfz-b-side',1],['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],
+  ['vf-owner-name','vfz-b-owner',2],['vf-owner-phone','vfz-b-owner',1],['vf-owner-inn','vfz-b-owner',1],
+  ['vf-sts-number','vfz-b-owner',1],['vf-sts-date','vfz-b-owner',1],
+  ['vf-engine','vfz-b-tech',1],['vf-power','vfz-b-tech',1],['vf-transmission','vfz-b-tech',1],['vf-drive','vfz-b-tech',1],
+  ['vf-fuel','vfz-b-tech',1],['vf-consumption','vfz-b-tech',1],['vf-climate','vfz-b-tech',2],
+  ['vf-tariff-class','vfz-b-links',2],['vf-pricelink','vfz-b-links',2],['vf-pricelink2','vfz-b-links',2]
+];
+function vfzWrap(id){
+  const e = document.getElementById(id);
+  if(!e) return null;
+  return id === 'vf-pricelink' ? e.parentElement.parentElement : e.parentElement;
+}
+function vfzApply(on){
+  if(on === _vfzOn) return;
+  const ov = document.getElementById('vehicle-form-overlay');
+  if(!ov) return;
+  if(on){
+    VFZ_MAP.forEach(([id,tgt,span])=>{
+      const n = vfzWrap(id), t = document.getElementById(tgt);
+      if(!n || !t) return;
+      if(!_vfzPh[id]) _vfzPh[id] = document.createComment('vfz:'+id);
+      if(n.parentNode) n.parentNode.insertBefore(_vfzPh[id], n);
+      n.classList.add('vfz-f');
+      n.dataset.vfzSpan = span;
+      n.style.gridColumn = span > 1 ? 'span '+span : '';
+      t.appendChild(n);
+    });
+    const ob = document.getElementById('vf-opts-block'), ot = document.getElementById('vfz-b-opts');
+    if(ob && ot){
+      if(!_vfzPh['opts']) _vfzPh['opts'] = document.createComment('vfz:opts');
+      if(ob.parentNode) ob.parentNode.insertBefore(_vfzPh['opts'], ob);
+      ot.appendChild(ob);
+    }
+    ov.classList.add('vfz-on');
+  } else {
+    VFZ_MAP.slice().reverse().forEach(([id])=>{
+      const n = vfzWrap(id), ph = _vfzPh[id];
+      if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridColumn = ''; }
+    });
+    const ob = document.getElementById('vf-opts-block'), ph = _vfzPh['opts'];
+    if(ob && ph && ph.parentNode) ph.parentNode.insertBefore(ob, ph);
+    ov.classList.remove('vfz-on');
+  }
+  _vfzOn = on;
+}
+// Лого марки: кладіть файли в public/brands/<марка>.svg (або .png), напр. toyota.svg, mercedes-benz.png.
+// Якщо файлу немає — показується кольорове коло з першою літерою марки.
+const _vfzNoLogo = new Set();
+function vfzBrandSlug(b){ return String(b||'').toLowerCase().trim().replace(/[^a-z0-9а-яіїєґ]+/g,'-').replace(/^-+|-+$/g,''); }
+function vfzLogoHtml(brand){
+  const b = String(brand||'').trim();
+  if(!b) return '<div class="vfz-logo" style="background:#cbd5e1">🚘</div>';
+  const slug = vfzBrandSlug(b);
+  let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
+  const mono = '<div class="vfz-logo" style="background:hsl('+h+',45%,45%)">'+escHtml(b.charAt(0).toUpperCase())+'</div>';
+  if(!slug || _vfzNoLogo.has(slug)) return mono;
+  return '<div class="vfz-logo"><img alt="" src="/brands/'+slug+'.svg" '
+    + 'onerror="vfzLogoFallback(this,\''+slug+'\')"></div>';
+}
+function vfzLogoFallback(img, slug){
+  if(!img.dataset.png){ img.dataset.png = '1'; img.src = '/brands/'+slug+'.png'; return; }
+  _vfzNoLogo.add(slug);
+  const box = img.parentNode, b = (document.getElementById('vf-brand')?.value||'').trim();
+  let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
+  box.style.background = 'hsl('+h+',45%,45%)';
+  box.textContent = b.charAt(0).toUpperCase();
+}
+function vfzUpdateHead(){
+  const h = document.getElementById('vfz-head');
+  if(!h || !_vfzOn) return;
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const brand = v('vf-brand');
+  const name = [brand, v('vf-model'), v('vf-year')].filter(Boolean).join(' ');
+  const plate = v('vf-plate');
+  const key = brand.toLowerCase();
+  if(h.dataset.brand !== key){
+    h.dataset.brand = key;
+    h.querySelector('.vfz-logo-wrap')?.remove();
+    const w = document.createElement('div'); w.className = 'vfz-logo-wrap'; w.innerHTML = vfzLogoHtml(brand);
+    h.prepend(w);
+  }
+  let nm = h.querySelector('.vfz-nm'); if(!nm){ nm = document.createElement('div'); h.appendChild(nm); }
+  nm.className = 'vfz-nm' + (name ? '' : ' empty'); nm.textContent = name || 'Нове авто';
+  let pl = h.querySelector('.vfz-plate-wrap'); if(!pl){ pl = document.createElement('div'); pl.className = 'vfz-plate-wrap'; h.appendChild(pl); }
+  pl.innerHTML = '<span class="vfz-plate'+(plate?'':' empty')+'"><i>UA</i><b>'+escHtml(plate || 'AA0000AA')+'</b></span>';
+}
+function vfzSync(){
+  vfzApply(VFZ_MQ.matches);
+  const h = document.getElementById('vfz-head'); if(h) delete h.dataset.brand;
+  vfzUpdateHead();
+}
+document.addEventListener('input', e => { if(_vfzOn && e.target.closest && e.target.closest('#vehicle-form-overlay')) vfzUpdateHead(); });
+if(VFZ_MQ.addEventListener) VFZ_MQ.addEventListener('change', vfzSync);
+
 function openVehicleForm(vehicleId){
   document.getElementById('vf-error').style.display='none';
   document.getElementById('vf-id').value = vehicleId || '';
@@ -20097,6 +20248,7 @@ function openVehicleForm(vehicleId){
   document.getElementById('vf-tariff-class').value = v?.tariffClass || '';
 
   document.getElementById('vehicle-form-overlay').style.display = 'flex';
+  vfzSync();
 }
 function closeVehicleForm(){
   document.getElementById('vehicle-form-overlay').style.display = 'none';
