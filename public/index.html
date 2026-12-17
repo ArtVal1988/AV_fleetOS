@@ -2773,10 +2773,10 @@ input.dm-pf-val.tel{font-size:14px;}
 .vfi-sub{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b;display:flex;align-items:center;gap:8px}
 .vfi-sub::after{content:'';flex:1;height:1px;background:#e2e8f5}
 .vfi-qs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.vfi-q{border:1px solid #dfe8f8;border-radius:8px;padding:6px 9px;font-size:11px;background:#f8fafd;min-width:0;cursor:pointer}
-.vfi-q b{display:flex;justify-content:space-between;font-size:11px;color:#1e3a8a}
-.vfi-q b em{font-style:normal}
-.vfi-q span{display:block;color:#64748b;font-size:10.5px;margin-top:2px;white-space:nowrap}
+.vfi-q{border:1px solid #dfe8f8;border-radius:8px;padding:6px 8px;font-size:11px;background:#f8fafd;min-width:0;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.vfi-q b{font-size:11px;color:#1e3a8a}
+.vfi-q em{font-style:normal;margin-left:auto;font-size:11px}
+.vfi-q span{color:#64748b;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
 .vfi-q.paid{background:#f0fdf4;border-color:#c9efd5}.vfi-q.paid b{color:#166534}
 .vfi-q.next{background:#fff7ed;border-color:#fdd9b0}.vfi-q.next b{color:#c2410c}
 .vfi-q.off,.vfi-q.nr{opacity:.55}
@@ -20474,7 +20474,7 @@ function vfiRender(v){
   const E = escAttr;
   const fD = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
   const fDs = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'}) : '—';
-  const fM = n => n ? Number(n).toLocaleString('uk-UA')+' ₴' : '—';
+  const fM = n => n ? Number(n).toLocaleString('uk-UA')+'\u00a0₴' : '—';
   const dword = n => { const a=Math.abs(n)%100, b=a%10; return (a>10&&a<20)?'днів':(b===1?'день':(b>=2&&b<=4?'дні':'днів')); };
   const fld = (lbl,val,span,click) => '<div class="vfz-f" style="grid-column:span '+span+'"><label class="vf-lbl">'+lbl+'</label><input class="vf-inp vfi-ro" readonly value="'+E(val)+'"'+(click?' onclick="'+click+'" title="Натисніть, щоб редагувати"':'')+'></div>';
   const ib = (txt,title,click,cls) => '<button type="button" class="vfi-ib '+(cls||'')+'" title="'+title+'" onclick="'+click+'">'+txt+'</button>';
@@ -20539,14 +20539,14 @@ function vfiRender(v){
       const isNext = !p.paid && !p.noRenewal && !inactive && (kaskoActiveUnpaid(k).sort((a,b)=>new Date(a.date)-new Date(b.date))[0]===p);
       const ic = st==='norenew' ? '⛔' : (p.paid ? '✓' : (isNext ? '⏳' : '●'));
       const lbl = k.paymentType==='quarterly' ? 'Q'+p.quarter : 'Платіж';
-      return '<div class="vfi-q'+(p.paid?' paid':'')+(isNext?' next':'')+(inactive?' off':'')+(st==='norenew'?' nr':'')+'" onclick="openKaskoPayMenu(event,this,\'view\','+v.id+','+(p.quarter??0)+',\''+st+'\')" title="Змінити статус оплати"><b>'+lbl+'<em>'+ic+'</em></b><span>'+fDs(p.date)+' · '+fM(p.amount)+'</span></div>';
+      return '<div class="vfi-q'+(p.paid?' paid':'')+(isNext?' next':'')+(inactive?' off':'')+(st==='norenew'?' nr':'')+'" onclick="openKaskoPayMenu(event,this,\'view\','+v.id+','+(p.quarter??0)+',\''+st+'\')" title="Змінити статус оплати"><b>'+lbl+'</b><span>'+fDs(p.date)+' · '+fM(p.amount)+'</span><em>'+ic+'</em></div>';
     }).join('');
     const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
     kaBody = fld('Страховик',k.insurer||'',6,ek)+fld('Номер договору',k.policyNum||'',6,ek)+
-      fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
-      fld('Страхова сума',fM(k.insuredSum),12,ek)+
-      fld('Страховий платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),12,ek)+
-      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),12,ek)+
+      fld('Початок',fD(k.start),4,ek)+fld('Закінчення',fD(k.end),4,ek)+
+      fld('Страхова сума',fM(k.insuredSum),4,ek)+
+      fld('Платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),6,ek)+
+      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),6,ek)+
       (k.notes?fld('Нотатки',k.notes,12,ek):'')+
       (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
       '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
