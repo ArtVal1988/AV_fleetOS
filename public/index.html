@@ -2815,6 +2815,13 @@ input.dm-pf-val.tel{font-size:14px;}
 .vfr-wr .st.planned{background:#eff6ff;color:#1d4ed8}.vfr-wr .st.progress{background:#fff8e6;color:#92400e}
 .vfr-wr .m{grid-column:1;color:#64748b;font-size:10.5px}
 .vfr-wr .c{grid-row:1/3;grid-column:2;text-align:right;font-weight:800;font-size:12px;color:#0f1f4a;align-self:center;white-space:nowrap}
+.vfr-tl{grid-column:1/-1;position:relative;padding-left:22px}
+.vfr-tl::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:#dfe8f8}
+.vfr-y{font-size:10px;font-weight:800;letter-spacing:.7px;color:#64748b;margin:4px 0 8px}
+.vfr-it{position:relative;margin-bottom:10px}
+.vfr-it::before{content:'';position:absolute;left:-21px;top:14px;width:10px;height:10px;border-radius:50%;background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb;z-index:1}
+.vfr-it.unplanned::before{background:#f59e0b;box-shadow:0 0 0 1px #f59e0b}
+.vfr-it.parts_purchase::before{background:#7c3aed;box-shadow:0 0 0 1px #7c3aed}
 .vfr-rowt{grid-column:1/-1;display:grid;grid-template-columns:128px 1fr;align-items:center;gap:8px;font-size:11.5px}
 .vfr-rowt .lb{color:#475569;font-weight:700}
 .vfr-rowt .vv{display:flex;gap:6px;flex-wrap:wrap}
@@ -20585,14 +20592,18 @@ function vfrRender(v){
   // ── Роботи ──
   const works = (v.works||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
   const stLabel = {done:'Виконано',planned:'Заплановано',progress:'В роботі'};
+  let _lastY = null;
   const wrows = works.map(w=>{
     const matCost = (w.materials||[]).reduce((a,m)=>a+(m.price||0)*(m.qty||1),0);
     const total = (w.labor||0)+matCost;
-    return '<div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+(w.status==='done'?'':'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>')+'</div>'+
+    const yr = w.date ? String(w.date).slice(0,4) : '—';
+    const yh = (yr!==_lastY) ? '<div class="vfr-y">'+yr+'</div>' : '';
+    _lastY = yr;
+    return yh+'<div class="vfr-it '+E(w.type)+'"><div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+(w.status==='done'?'':'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>')+'</div>'+
       '<div class="m">📅 '+fD(w.date)+(w.mileage?' · 🚗 '+fK(w.mileage)+' км':'')+(w.garage?' · 🔧 '+E(w.garage):'')+((w.materials||[]).length?' · 🧩 '+w.materials.length:'')+'</div>'+
-      (total>0?'<div class="c">'+fM(total)+'</div>':'')+'</div>';
+      (total>0?'<div class="c">'+fM(total)+'</div>':'')+'</div></div>';
   }).join('');
-  const wkCard = '<div class="vfz-g vfr-wk"><div class="vfz-h"><span>🔧 Проведені роботи</span><span class="vfi-hb">'+(works.length?'<span class="vfi-cnt" style="color:#0f766e">'+works.length+'</span>':'')+'<button type="button" class="vfi-ib" title="Додати роботу" onclick="vfrOpenWork('+id+')">+</button></span></div><div class="vfz-b vfr-list">'+(wrows||'<div class="vfi-none" style="grid-column:1/-1">Проведених робіт ще немає<button type="button" class="vfi-addbtn" onclick="vfrOpenWork('+id+')">+ Додати роботу</button></div>')+'</div></div>';
+  const wkCard = '<div class="vfz-g vfr-wk"><div class="vfz-h"><span>🔧 Проведені роботи</span><span class="vfi-hb">'+(works.length?'<span class="vfi-cnt" style="color:#0f766e">'+works.length+'</span>':'')+'<button type="button" class="vfi-ib" title="Додати роботу" onclick="vfrOpenWork('+id+')">+</button></span></div><div class="vfz-b vfr-list">'+(wrows?'<div class="vfr-tl">'+wrows+'</div>':'<div class="vfi-none" style="grid-column:1/-1">Проведених робіт ще немає<button type="button" class="vfi-addbtn" onclick="vfrOpenWork('+id+')">+ Додати роботу</button></div>')+'</div></div>';
 
   // ── Технічні рідини та запчастини ──
   const t = v.tech || {};
