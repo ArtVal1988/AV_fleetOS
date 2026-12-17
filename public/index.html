@@ -2812,7 +2812,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .dm-doc-item{min-width:0;overflow:hidden}
   #vehicle-form-overlay.vfz-on .vfz-dgrid{align-items:stretch}
   #vehicle-form-overlay.vfz-on .vfz-dcol > .vfz-g:last-child{flex:1}
-  #vehicle-form-overlay.vfz-on .vfz-g-owner .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-tr .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-sts .vfz-h{height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding-top:0;padding-bottom:0}
+  #vehicle-form-overlay.vfz-on .vfz-g-owner .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-tr .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-sts .vfz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding-top:0;padding-bottom:0}
+  #vehicle-form-overlay.vfz-on .vfz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;padding-top:0;padding-bottom:0}
   #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-checklist{grid-template-columns:1fr}
   #vehicle-form-overlay.vfz-on #dm-sts-slot{grid-template-columns:1fr}
   #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-doc-item{grid-column:1/-1}
@@ -2841,7 +2842,9 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#eaf1ff}
   #vehicle-form-overlay.vfz-on .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-f select.vf-inp{height:36px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 10px!important;font-size:12.5px!important;width:100%;box-sizing:border-box;background:#fff}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{height:36px;font-size:11px!important;padding:0 10px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{position:absolute;right:4px;top:4px;height:28px;font-size:10.5px!important;padding:0 8px!important;border-radius:5px!important;z-index:3}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{padding-right:84px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{text-overflow:ellipsis}
   #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink-status{margin-top:2px}
   #vehicle-form-overlay.vfz-on #vf-options-chips{margin-bottom:10px!important}
   #vfz-head{text-align:center;margin-bottom:18px}
@@ -3943,7 +3946,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="vfz-main">
             <div class="vfz-tabs" id="vfz-tabs">
               <button type="button" class="on" data-t="data" onclick="vfzTab('data')">🚗 Дані авто</button>
-              <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи <em id="vfz-tc-docs"></em></button>
+              <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи</button>
             </div>
             <div class="vfz-pane on" id="vfz-p-data">
               <div class="vfz-g"><div class="vfz-h">Технічні характеристики</div><div class="vfz-b" id="vfz-b-tech"></div></div>
@@ -4010,9 +4013,9 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div style="margin-top:10px">
         <label class="vf-lbl">🔗 Посилання TopRent</label>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;position:relative">
           <input id="vf-pricelink" type="url" class="vf-inp" placeholder="https://toprent.ua/uk/skoda-rapid-2015" style="flex:1">
-          <button type="button" id="vf-update-specs-btn" onclick="fetchAndApplySpecsInForm()" style="flex-shrink:0;background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="vfus-icon">🔄</span><span class="vfus-text"> Оновити характеристики</span></button>
+          <button type="button" id="vf-update-specs-btn" onclick="fetchAndApplySpecsInForm()" style="flex-shrink:0;background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="vfus-icon">🔄</span><span class="vfus-text"> Оновити</span></button>
         </div>
         <div id="vf-pricelink-status" style="font-size:10px;color:#9ca3af;margin-top:4px"></div>
       </div>
@@ -20370,7 +20373,7 @@ const VFZ_MAP = [
   ['vf-sts-number','vfz-b-sts',6],['vf-sts-date','vfz-b-sts',6],
   ['vf-engine','vfz-b-tech',3],['vf-power','vfz-b-tech',3],['vf-fuel','vfz-b-tech',3],['vf-consumption','vfz-b-tech',3],
   ['vf-transmission','vfz-b-tech',4],['vf-drive','vfz-b-tech',4],['vf-climate','vfz-b-tech',4],
-  ['vf-pricelink','vfz-b-links',7],['vf-pricelink2','vfz-b-links',5],['vf-tariff-class','vfz-b-links',12]
+  ['vf-pricelink','vfz-b-links',4],['vf-pricelink2','vfz-b-links',4],['vf-tariff-class','vfz-b-links',4]
 ];
 const VFZ_SHORT = [];
 // Блоки, що переїжджають цілком (у вкладки: Власник / Техпаспорт / Дані авто)
@@ -20384,8 +20387,6 @@ function vfzTab(t){
 function vfzUpdateTabCounts(v){
   const f = v?.docs?.files || {};
   const n = ['owner_passport','trusted_passport','agency_contract','poa_owner','tech_passport'].reduce((a,k)=>a+((f[k]||[]).length),0);
-  const d = document.getElementById('vfz-tc-docs');
-  if(d) d.textContent = n ? n+' '+(n===1?'файл':(n<5?'файли':'файлів')) : '';
 }
 function vfzWrap(id){
   const e = document.getElementById(id);
