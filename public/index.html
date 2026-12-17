@@ -2795,7 +2795,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .vlp-ln{flex:1;height:1px;background:#e5e7eb}
 .vlp-row{display:flex;align-items:center;gap:12px;padding:6px 12px;border:1px solid #e3e9f3;border-radius:9px;margin-bottom:7px;background:#fff}
 .vlp-row:hover{border-color:#93c5fd;background:#f8fbff}
-.vlp-l1{display:flex;align-items:center;gap:10px;flex:1.3;min-width:0}
+.vlp-l1{display:flex;align-items:center;gap:10px;flex:1.7;min-width:0}
 .vlp-l2{flex:1.1;min-width:0;border-left:1px solid #eef2f9;padding-left:12px}
 .vlp-l3{flex:1;min-width:0;border-left:1px solid #eef2f9;padding-left:12px}
 .vlp-nmbox{min-width:0;flex:1}
@@ -2804,7 +2804,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .vlp-vin{font-family:var(--font-mono);font-size:11.5px;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vlp-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none;cursor:pointer}
 .vlp-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
-.vlp-plate b{padding:0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;min-width:92px;box-sizing:border-box}
+.vlp-plate b{padding:0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;box-sizing:border-box;white-space:nowrap;width:calc(var(--vlp-pn,8)*(1.12ch + 1px) + 18px)}
 .vlp-logo{flex:none;display:flex}
 .vlp-logo .vfz-logo{width:34px;height:34px;margin:0;border:none;font-size:14px;font-weight:800;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .vlp-logo .vfz-logo img{width:70%;height:70%;object-fit:contain}
@@ -20020,6 +20020,8 @@ function renderVehiclesPanelList(){
       + (archCat ? it(_vlpCat===archCat.name, `vlpSetCat(${CATEGORIES.indexOf(archCat)})`, '<span class="vlp-ico">📦</span><span class="vlp-lbl">Архів</span>', q ? q2(archCat) : archCat.vehicles.length, 'Архів') : '')
       + '<div class="clp-it vlp-addcat" style="color:#2563eb;margin-top:8px" onclick="toggleNewCatRow()" title="Додати розділ"><span class="vlp-plus">＋</span><span class="vlp-lbl">Розділ</span></div></div>';
   }
+  // ширина блоку номера = за найдовшим номером серед усіх авто (щоб колонки не «плавали»)
+  list.style.setProperty('--vlp-pn', String(Math.max(8, ...CATEGORIES.flatMap(c => c.vehicles.map(v => String(v.plate||'').length)))));
   const shown = CATEGORIES.filter(cat => q ? true : (_vlpCat === 'all' ? !isArch(cat) : cat.name === _vlpCat));
   const html = shown.map(cat => {
     const ci = CATEGORIES.indexOf(cat);
