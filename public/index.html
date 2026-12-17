@@ -2762,7 +2762,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-h{padding:8px 14px;background:#eef3fd;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#1e3a8a;border-bottom:1px solid #dfe8f8}
   #vehicle-form-overlay.vfz-on .vfz-b{padding:16px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
   #vehicle-form-overlay.vfz-on .vfz-b1{display:block;padding:14px}
-  #vehicle-form-overlay.vfz-on .vfz-f{position:relative;margin:0!important;min-width:0;grid-area:auto!important}
+  #vehicle-form-overlay.vfz-on .vfz-f{position:relative;margin:0!important;min-width:0}
   #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#eaf1ff}
   #vehicle-form-overlay.vfz-on .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-f select.vf-inp{height:36px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 10px!important;font-size:12.5px!important;width:100%;box-sizing:border-box;background:#fff}
@@ -20229,8 +20229,8 @@ let _vfzOn = false;
 const _vfzPh = {};
 // [id поля, контейнер, колонок займає]
 const VFZ_MAP = [
-  ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',2],['vf-vin','vfz-b-side',2],
-  ['vf-year','vfz-b-side',1],['vf-category','vfz-b-side',1],['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],
+  ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',2],['vf-year','vfz-b-side',2],
+  ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-vin','vfz-b-side',2],['vf-category','vfz-b-side',2],
   ['vf-owner-name','vfz-b-owner',2],['vf-owner-phone','vfz-b-owner',1],['vf-owner-inn','vfz-b-owner',1],
   ['vf-sts-number','vfz-b-owner',1],['vf-sts-date','vfz-b-owner',1],
   ['vf-engine','vfz-b-tech',1],['vf-power','vfz-b-tech',1],['vf-transmission','vfz-b-tech',1],['vf-drive','vfz-b-tech',1],
@@ -20253,7 +20253,8 @@ function vfzApply(on){
       if(!_vfzPh[id]) _vfzPh[id] = document.createComment('vfz:'+id);
       if(n.parentNode) n.parentNode.insertBefore(_vfzPh[id], n);
       n.classList.add('vfz-f');
-      n.dataset.vfzSpan = span;
+      if(n.dataset.vfzGa === undefined) n.dataset.vfzGa = n.style.gridArea || '';
+      n.style.gridArea = 'auto';
       n.style.gridColumn = span > 1 ? 'span '+span : '';
       t.appendChild(n);
     });
@@ -20267,7 +20268,7 @@ function vfzApply(on){
   } else {
     VFZ_MAP.slice().reverse().forEach(([id])=>{
       const n = vfzWrap(id), ph = _vfzPh[id];
-      if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridColumn = ''; }
+      if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridArea = n.dataset.vfzGa || ''; }
     });
     const ob = document.getElementById('vf-opts-block'), ph = _vfzPh['opts'];
     if(ob && ph && ph.parentNode) ph.parentNode.insertBefore(ob, ph);
