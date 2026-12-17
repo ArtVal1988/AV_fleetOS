@@ -2810,6 +2810,19 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .voi-grid[data-c="3"] > :nth-child(3){grid-column:1/-1}
   #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-checklist{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
   #vehicle-form-overlay.vfz-on .dm-doc-item{min-width:0;overflow:hidden}
+  #vehicle-form-overlay.vfz-on .vfz-dgrid{align-items:stretch}
+  #vehicle-form-overlay.vfz-on .vfz-dcol > .vfz-g:last-child{flex:1}
+  #vehicle-form-overlay.vfz-on .vfz-g-owner .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-tr .vfz-h,#vehicle-form-overlay.vfz-on .vfz-g-sts .vfz-h{height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding-top:0;padding-bottom:0}
+  #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-checklist{grid-template-columns:1fr}
+  #vehicle-form-overlay.vfz-on #dm-sts-slot{grid-template-columns:1fr}
+  #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-doc-item{grid-column:1/-1}
+  #vehicle-form-overlay .dm-doc-item{position:relative}
+  #vehicle-form-overlay .dm-doc-item .dm-doc-head-row{padding-right:34px;min-height:24px}
+  #vehicle-form-overlay .dm-doc-item .dm-add-file-btn{position:absolute;top:6px;right:8px;width:24px;height:24px;padding:0;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font-size:0;border:1px solid #bcd0f5;background:#fff;color:#2563eb}
+  #vehicle-form-overlay .dm-doc-item .dm-add-file-btn::before{content:'+';font-size:17px;line-height:1;font-family:inherit;font-weight:600}
+  #vehicle-form-overlay .dm-doc-item .dm-add-file-btn:hover{background:#2563eb;color:#fff;border-color:#2563eb}
+  #vehicle-form-overlay .dm-doc-item .dm-file-count{display:none}
+  #vehicle-form-overlay .dm-doc-item .dm-attach-area{margin-top:2px}
   #vehicle-form-overlay.vfz-on .dm-doc-name{white-space:normal;font-size:11.5px;line-height:1.25}
   #vehicle-form-overlay.vfz-on #dm-poa-item > div{grid-template-columns:1fr!important}
   #vehicle-form-overlay.vfz-on #dm-trusted-slot:empty{display:none}
@@ -3944,8 +3957,8 @@ input.dm-pf-val.tel{font-size:14px;}
                   <div class="vfz-g vfz-g-owner"><div class="vfz-h">👤 Власник</div><div class="vfz-b" id="vfz-b-owner"></div><div class="vfz-b vfz-b1" id="vfz-b-odocs" style="padding-top:0"></div></div>
                 </div>
                 <div class="vfz-dcol">
-                  <div class="vfz-g vfz-g-tr" id="vfz-g-trusted" style="display:none"><div class="vfz-h vfz-h-x"><span>🤝 Довірена особа</span><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
                   <div class="vfz-g vfz-g-sts"><div class="vfz-h">📋 Техпаспорт</div><div class="vfz-b" id="vfz-b-sts"></div><div class="vfz-b vfz-b1" id="vfz-b-stsdocs" style="padding-top:0"></div></div>
+                  <div class="vfz-g vfz-g-tr" id="vfz-g-trusted" style="display:none"><div class="vfz-h vfz-h-x"><span>🤝 Довірена особа</span><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
                 </div>
               </div>
               <div id="vfz-b-add"></div>
@@ -4054,8 +4067,8 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="vf-docs-title" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">📄 Документи</div>
       <div id="vf-owner-id" class="voi-wrap" data-p="voi"></div>
       <div class="docs-modal-body dm-edit-active" id="dm-body"></div>
-      <div id="dm-sts-slot" class="dm-checklist" style="margin-top:10px"></div>
-      <div id="dm-photo-slot" style="margin-top:10px"></div>
+      <div id="dm-sts-slot" class="dm-checklist dm-edit-active" style="margin-top:10px"></div>
+      <div id="dm-photo-slot" class="dm-edit-active" style="margin-top:10px"></div>
       </div>
 
       <div class="msec-b2" id="vf-trusted-sec" style="display:none">
@@ -4066,7 +4079,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="vfz-f" style="grid-column:span 6"><label class="vf-lbl">ІПН</label><input id="vti-inn" type="text" class="vf-inp" placeholder="1234567890"></div>
         </div>
         <div class="voi-wrap" id="vf-trusted-id" data-p="vti" style="margin-top:14px"></div>
-        <div id="dm-trusted-slot" class="dm-checklist" style="margin-top:14px;grid-template-columns:1fr"></div>
+        <div id="dm-trusted-slot" class="dm-checklist dm-edit-active" style="margin-top:14px;grid-template-columns:1fr"></div>
       </div>
 
       <div id="dm-add-slot"></div>
@@ -14552,7 +14565,7 @@ function renderDocsModalBody(v){
           '</div>'+
         '</div>';
       }
-      return '<div class="dm-doc-item'+(has?' has':'')+'">'+ 
+      return '<div class="dm-doc-item'+(has?' has':'')+'" data-key="'+d.key+'">'+ 
         '<div class="dm-doc-head-row">'+
           '<span class="dm-doc-icon">'+d.icon+'</span><span class="dm-doc-name">'+d.name+'</span>'+
         '</div>'+
