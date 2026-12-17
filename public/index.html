@@ -2747,6 +2747,15 @@ input.dm-pf-val.tel{font-size:14px;}
 }
 
 #vfz-layout{display:none}
+#vf-docs-sec .docs-modal-body{padding:0}
+#vf-docs-sec .vf-docs-pass{max-width:260px;margin-bottom:18px;padding-top:4px}
+#vf-docs-sec label,#vf-docs-sec .dm-edit-only label{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600}
+#vf-docs-sec .vf-docs-pass label.vf-lbl{font-size:9px!important}
+#vf-docs-sec .dm-edit-only{margin-top:6px}
+#vf-docs-sec .dm-edit-only .dm-sec-title{font-size:10.5px;letter-spacing:.6px}
+#vf-docs-sec .dm-edit-only > div:last-child{flex-direction:row!important;flex-wrap:wrap;gap:8px 22px!important}
+#vehicle-form-overlay.vfz-on #vf-docs-sec .docs-modal-body{padding:0}
+#vehicle-form-overlay.vfz-on #vf-docs-sec .dm-sec:last-child{margin-bottom:0}
 /* ── Vehicle form: identity sidebar + cards, labels on the border (desktop only) ── */
 @media (min-width:641px) and (min-height:501px){
   #vehicle-form-overlay.vfz-on #vehicle-form-box{width:1020px!important;background:#f8fafd!important}
@@ -2754,6 +2763,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .msec-b1,#vehicle-form-overlay.vfz-on .msec-b4{display:none!important}
   #vehicle-form-overlay.vfz-on #vf-opts-block{border:none!important;background:none!important;padding:0!important;margin:0!important}
   #vehicle-form-overlay.vfz-on #vf-opts-block > div:first-child{display:none}
+  #vehicle-form-overlay.vfz-on #vf-docs-sec{border:none!important;background:none!important;padding:0!important;margin:0!important}
+  #vehicle-form-overlay.vfz-on #vf-docs-sec > .vf-docs-title{display:none}
   #vehicle-form-overlay.vfz-on .vfz-cols{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
   #vehicle-form-overlay.vfz-on .vfz-side{background:#eaf1ff;border:1px solid #d3e0fa;border-radius:12px;padding:18px 14px}
   #vehicle-form-overlay.vfz-on .vfz-side-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
@@ -3855,7 +3866,7 @@ input.dm-pf-val.tel{font-size:14px;}
 <!-- ADD / EDIT VEHICLE MODAL -->
 <div id="vehicle-form-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:600;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div id="vehicle-form-box" style="background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 24px);max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:22px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
+    <div style="padding:22px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:5">
       <div style="font-size:16px;font-weight:700;color:#1a1d26" id="vf-title">+ Нове авто</div>
       <button onclick="closeVehicleForm()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
@@ -3873,6 +3884,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <div class="vfz-g"><div class="vfz-h">Технічні характеристики</div><div class="vfz-b" id="vfz-b-tech"></div></div>
             <div class="vfz-g"><div class="vfz-h">Тариф і посилання</div><div class="vfz-b" id="vfz-b-links"></div></div>
             <div class="vfz-g"><div class="vfz-h">Додаткові опції</div><div class="vfz-b vfz-b1" id="vfz-b-opts"></div></div>
+            <div class="vfz-g" id="vfz-g-docs"><div class="vfz-h">Документи</div><div class="vfz-b vfz-b1" id="vfz-b-docs"></div></div>
           </div>
         </div>
       </div>
@@ -3971,6 +3983,11 @@ input.dm-pf-val.tel{font-size:14px;}
         <button type="button" onclick="addVehicleOption()" style="background:#f0f7ff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:0 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Додати</button>
       </div>
       <div style="font-size:10px;color:#9ca3af">Вводьте будь-які опції — список не обмежений і зберігається довільно.</div>
+      </div>
+
+      <div class="msec-b2" id="vf-docs-sec">
+      <div class="vf-docs-title" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">📄 Документи</div>
+      <div class="docs-modal-body dm-edit-active" id="dm-body"></div>
       </div>
 
       <div id="vf-error" style="display:none;color:#dc2626;font-size:11px;padding:9px 12px;background:#fee2e2;border-radius:6px"></div>
@@ -14271,28 +14288,20 @@ function toggleDocsEditMode(){
   }
 }
 
+// «Документи» тепер живуть у картці авто (блок «Документи»): іконка відкриває картку і прокручує до нього.
 function openDocsModal(vid){
   clearTimeout(ttHideTimer); tt.classList.remove('visible'); ttShownBid=null;
-  const v = ALL_VEHICLES.find(x=>x.id===vid);
-  if(!v) return;
-  docsVehicleId = vid;
-  docsEditMode = false;
-  const btn = document.getElementById('dm-edit-btn');
-  const saveBtn = document.getElementById('dm-save-btn');
-  if(btn){ btn.textContent='✏ Редагувати'; btn.style.background=''; btn.style.borderColor=''; btn.style.color=''; }
-  if(saveBtn) saveBtn.style.display='none';
-  document.getElementById('dm-body').classList.remove('dm-edit-active');
-  document.getElementById('dm-plate').textContent = v.plate;
-  document.getElementById('dm-vehname').textContent = stripYear(v.name);
-  renderDocsModalBody(v);
-  document.getElementById('docs-modal').classList.add('open');
-  document.getElementById('docs-modal').querySelector('.docs-modal')?.scrollTo(0,0);
-  loadVehicleDocuments(vid);
+  if(!ALL_VEHICLES.find(x=>x.id===vid)) return;
+  openVehicleForm(vid);
+  setTimeout(()=>{
+    const sec = document.getElementById('vf-docs-sec');
+    if(sec) sec.scrollIntoView({block:'start', behavior:'smooth'});
+  }, 60);
 }
 
 function closeDocsModal(){
-  document.getElementById('docs-modal').classList.remove('open');
   docsVehicleId = null;
+  docsEditMode = false;
 }
 
 function renderDocsModalBody(v){
@@ -14373,7 +14382,10 @@ function renderDocsModalBody(v){
     </div>`;
   }
 
-  const ownerHtml = personCard(v.owner || {}, 'Власник', 'owner', '🧑', 'dm-owner');
+  // У картці авто ПІБ/телефон/ІПН власника, техпаспорт і VIN вже є у своїх блоках — тут лише паспорт власника.
+  const ownerHtml = `<div class="dm-sec vf-docs-pass">
+      <div class="vfz-f"><label class="vf-lbl">Паспорт власника</label><input type="text" id="dm-owner-passport" class="vf-inp" value="${(v.owner?.passport||'').replace(/"/g,'&quot;')}" placeholder="АА 123456"></div>
+    </div>`;
 
   // Trusted person — show card with remove btn, or "add" button
   const trustedHtml = !(en.trusted || v.trusted) ? '' : v.trusted
@@ -14467,7 +14479,7 @@ function renderDocsModalBody(v){
   </div>`;
 
   const handoverHtml = (en.handoverPhotos || (v.handoverPhotos||[]).length>0) ? buildHandoverPhotoSection(v) : '';
-  document.getElementById('dm-body').innerHTML = activationHtml + topGrid + ownerHtml + trustedHtml + checkHtml + handoverHtml;
+  document.getElementById('dm-body').innerHTML = ownerHtml + trustedHtml + checkHtml + handoverHtml + activationHtml;
   applyDocsFieldEditability();
 }
 
@@ -14610,6 +14622,12 @@ function syncDocsFieldsToVehicle(v){
     v.owner.phone = val('dm-owner-phone') || '';
     v.owner.passport = val('dm-owner-passport') || '';
     v.owner.inn = val('dm-owner-inn') || '';
+  }
+
+  const opp = document.getElementById('dm-owner-passport');
+  if(opp){
+    if(!v.owner) v.owner = {};
+    v.owner.passport = opp.value.trim();
   }
 
   // Довірена особа
@@ -20270,6 +20288,12 @@ function vfzApply(on){
       ot.appendChild(ob);
     }
     VFZ_SHORT.forEach(([id,txt])=>{ const l = vfzWrap(id)?.querySelector('label.vf-lbl'); if(l){ if(l.dataset.full===undefined) l.dataset.full = l.textContent; l.textContent = txt; } });
+    const db = document.getElementById('vf-docs-sec'), dt = document.getElementById('vfz-b-docs');
+    if(db && dt){
+      if(!_vfzPh['docs']) _vfzPh['docs'] = document.createComment('vfz:docs');
+      if(db.parentNode) db.parentNode.insertBefore(_vfzPh['docs'], db);
+      dt.appendChild(db);
+    }
     ov.classList.add('vfz-on');
   } else {
     VFZ_SHORT.forEach(([id])=>{ const l = vfzWrap(id)?.querySelector('label.vf-lbl'); if(l && l.dataset.full!==undefined) l.textContent = l.dataset.full; });
@@ -20279,6 +20303,8 @@ function vfzApply(on){
     });
     const ob = document.getElementById('vf-opts-block'), ph = _vfzPh['opts'];
     if(ob && ph && ph.parentNode) ph.parentNode.insertBefore(ob, ph);
+    const db2 = document.getElementById('vf-docs-sec'), ph2 = _vfzPh['docs'];
+    if(db2 && ph2 && ph2.parentNode) ph2.parentNode.insertBefore(db2, ph2);
     ov.classList.remove('vfz-on');
   }
   _vfzOn = on;
@@ -20396,6 +20422,19 @@ function openVehicleForm(vehicleId){
   }
   document.getElementById('vehicle-form-overlay').style.display = 'flex';
   vfzSync();
+  // Блок «Документи» (у картці існуючого авто; для нового — після збереження)
+  const dmb = document.getElementById('dm-body');
+  if(v){
+    docsVehicleId = v.id;
+    docsEditMode = true;
+    dmb.classList.add('dm-edit-active');
+    renderDocsModalBody(v);
+    loadVehicleDocuments(v.id);
+  } else {
+    docsVehicleId = null;
+    docsEditMode = false;
+    dmb.innerHTML = '<div style="font-size:12px;color:#9ca3af;padding:6px 2px">Документи й файли можна додати після збереження авто — відкрийте його картку ще раз.</div>';
+  }
 }
 function vfArchiveClick(){
   const id = parseInt(document.getElementById('vf-id').value);
@@ -20409,6 +20448,8 @@ function vfArchiveClick(){
 }
 function closeVehicleForm(){
   document.getElementById('vehicle-form-overlay').style.display = 'none';
+  docsVehicleId = null;
+  docsEditMode = false;
 }
 function renderVehicleOptionChips(){
   const wrap = document.getElementById('vf-options-chips');
@@ -20477,6 +20518,7 @@ function saveVehicleForm(){
     // both ALL_VEHICLES and its category's vehicles array).
     const v = ALL_VEHICLES.find(x=>x.id===id);
     if(!v){ errEl.textContent='Авто не знайдено'; errEl.style.display='block'; return; }
+    if(docsVehicleId === id) syncDocsFieldsToVehicle(v); // довірена особа, паспорт власника
     v.name = displayName;
     v.plate = plate;
     v.vin = vin;
@@ -21935,25 +21977,6 @@ function startAutoRefresh(){
   </div>
 </div>
 
-<!-- DOCS MODAL -->
-<div class="docs-modal-overlay" id="docs-modal">
-  <div class="docs-modal">
-    <div class="docs-modal-head">
-      <div class="ins-head-vehicle">
-        <span class="veh-plate-badge" id="dm-plate"></span>
-        <span class="ins-veh-name" id="dm-vehname"></span>
-      </div>
-      <div class="docs-modal-title">Документи</div>
-      <button class="docs-modal-x" onclick="closeDocsModal()">✕</button>
-    </div>
-    <div class="docs-modal-body" id="dm-body"></div>
-    <div class="docs-modal-footer">
-      <button class="btn btn-ghost" onclick="closeDocsModal()">Закрити</button>
-      <button id="dm-edit-btn" class="btn btn-ghost" onclick="toggleDocsEditMode()" style="border-color:#2563eb;color:#2563eb">✏ Редагувати</button>
-      <button id="dm-save-btn" class="btn btn-primary" onclick="saveDocChanges()" style="display:none">Зберегти зміни</button>
-    </div>
-  </div>
-</div>
 <script>
 // ── TEST-SITE MARKER ────────────────────────────────────────────
 // The SAME index.html is deployed to the test site (port 3003) and to
