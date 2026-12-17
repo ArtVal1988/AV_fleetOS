@@ -372,7 +372,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .vf-tech-fields.vf-tech-fields [style*="grid-area:drive"] select,
   .vf-tech-fields.vf-tech-fields [style*="grid-area:fuel"] select{height:33px!important;}
   #vf-bodytype{height:33px!important;}
-  #vf-update-specs-btn .vfus-text{display:none!important;}
+  #vf-update-specs-btn .vfus-text,#vf-update-specs-btn2 .vfus-text{display:none!important;}
   .vf-keep-2col.vf-keep-2col{grid-template-columns:1fr 1fr!important;}
   .bmc-full{display:none!important;}
   .bmc-short{display:inline!important;}
@@ -2842,8 +2842,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#eaf1ff}
   #vehicle-form-overlay.vfz-on .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-f select.vf-inp{height:36px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 10px!important;font-size:12.5px!important;width:100%;box-sizing:border-box;background:#fff}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{position:absolute;right:4px;top:4px;height:28px;width:30px;font-size:14px!important;padding:0!important;border-radius:5px!important;z-index:3;display:flex;align-items:center;justify-content:center}
-  #vehicle-form-overlay.vfz-on #vf-update-specs-btn .vfus-text{display:none!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn,#vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn2{position:absolute;right:4px;top:4px;height:28px;width:30px;font-size:14px!important;padding:0!important;border-radius:5px!important;z-index:3;display:flex;align-items:center;justify-content:center}
+  #vehicle-form-overlay.vfz-on #vf-update-specs-btn .vfus-text,#vehicle-form-overlay.vfz-on #vf-update-specs-btn2 .vfus-text{display:none!important}
   #vehicle-form-overlay.vfz-on .vfz-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
   #vehicle-form-overlay.vfz-on .vfz-g2 > .vfz-g{display:flex;flex-direction:column}
   #vehicle-form-overlay.vfz-on .vfz-g2 .vfz-b{flex:1;align-content:start}
@@ -2852,9 +2852,9 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-g-tar .vfz-h{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bb}
   #vehicle-form-overlay.vfz-on .vfz-g-opt .vfz-h{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
   #vehicle-form-overlay.vfz-on .vfz-g-eng .vfz-h{background:#e4edff;color:#1d4ed8}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{padding-right:42px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink,#vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink2{padding-right:42px!important}
   #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{text-overflow:ellipsis}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink-status{margin-top:2px}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink-status,#vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink2-status{margin-top:2px}
   #vehicle-form-overlay.vfz-on #vf-options-chips{margin-bottom:10px!important}
   #vfz-head{text-align:center;margin-bottom:18px}
   .vfz-logo{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid #bcd0f5;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:26px;font-weight:800;color:#fff}
@@ -4032,7 +4032,11 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div style="margin-top:10px">
         <label class="vf-lbl">🔗 Посилання RentPlus</label>
-        <input id="vf-pricelink2" type="url" class="vf-inp" placeholder="https://rentplus.com.ua/uk/skoda-rapid/" style="width:100%">
+        <div style="display:flex;gap:8px;position:relative">
+          <input id="vf-pricelink2" type="url" class="vf-inp" placeholder="https://rentplus.com.ua/uk/skoda-rapid/" style="flex:1">
+          <button type="button" id="vf-update-specs-btn2" class="vf-update-specs-btn" onclick="fetchAndApplySpecsInForm(2)" title="Оновити характеристики за посиланням" style="flex-shrink:0;background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="vfus-icon">🔄</span><span class="vfus-text"> Оновити</span></button>
+        </div>
+        <div id="vf-pricelink2-status" style="font-size:10px;color:#9ca3af;margin-top:4px"></div>
       </div>
       </div>
 
@@ -9635,9 +9639,10 @@ function copyVehicleLink(url, btn){
     fallbackCopy();
   }
 }
-async function fetchAndApplySpecsInForm(){
-  const url = document.getElementById('vf-pricelink').value.trim();
-  const statusEl = document.getElementById('vf-pricelink-status');
+async function fetchAndApplySpecsInForm(which){
+  const sfx = which === 2 ? '2' : '';
+  const url = document.getElementById('vf-pricelink'+sfx).value.trim();
+  const statusEl = document.getElementById('vf-pricelink'+sfx+'-status');
   if(!url){ statusEl.textContent = 'Спочатку вкажіть посилання.'; statusEl.style.color = '#dc2626'; return; }
   statusEl.textContent = '⏳ Завантаження з сайту...'; statusEl.style.color = '#9ca3af';
   try{
@@ -20402,7 +20407,7 @@ function vfzUpdateTabCounts(v){
 function vfzWrap(id){
   const e = document.getElementById(id);
   if(!e) return null;
-  return id === 'vf-pricelink' ? e.parentElement.parentElement : e.parentElement;
+  return (id === 'vf-pricelink' || id === 'vf-pricelink2') ? e.parentElement.parentElement : e.parentElement;
 }
 function vfzApply(on){
   if(on === _vfzOn) return;
