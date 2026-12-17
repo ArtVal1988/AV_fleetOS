@@ -2746,7 +2746,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #clients-panel-header .clp-fld{order:3;flex:1 1 100%}
 }
 
-#cal-osago-modal,#cal-kasko-modal,#cal-case-modal{z-index:650}
+#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#add-work-modal{z-index:650}
 /* ── Вкладка «Страхування» ── */
 #vfi-root{display:flex;flex-direction:column;gap:14px;min-width:0}
 .vfi-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -2796,6 +2796,38 @@ input.dm-pf-val.tel{font-size:14px;}
 #vehicle-form-overlay.vfz-on .vfi-ka .vfz-h{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
 #vehicle-form-overlay.vfz-on .vfi-cs .vfz-h{background:#fde8e8;color:#b91c1c;border-bottom-color:#f8d0d0}
 #vehicle-form-overlay.vfz-on #vfi-root .vfz-h{justify-content:space-between}
+
+/* ── Вкладка «Ремонти» ── */
+#vfr-root{display:flex;flex-direction:column;gap:14px;min-width:0}
+.vfr-k{position:relative}
+.vfr-eb{position:absolute;top:10px;right:10px;width:20px;height:20px;font-size:12px}
+.vfr-ed{display:flex;gap:6px;align-items:center;margin-top:2px}
+.vfr-ed .vf-inp{height:34px;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font:inherit;font-size:12.5px;min-width:0;flex:1;width:100%;box-sizing:border-box}
+.vfr-ed .u{font-size:10.5px;color:#64748b;white-space:nowrap}
+.vfr-ok,.vfr-no{width:28px;height:28px;border-radius:6px;border:1px solid #bcd0f5;background:#fff;cursor:pointer;font-size:13px;flex-shrink:0;padding:0}
+.vfr-ok{color:#166534;border-color:#86efac;background:#f0fdf4}.vfr-no{color:#6b7280}
+.vfr-list{max-height:640px;overflow-y:auto}
+.vfr-wr{grid-column:1/-1;border:1px solid #e5e7eb;border-left:3px solid #2563eb;border-radius:8px;padding:8px 10px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px;cursor:pointer}
+.vfr-wr:hover{border-color:#bcd0f5;border-left-color:inherit;background:#f8fbff}
+.vfr-wr.unplanned{border-left-color:#f59e0b}.vfr-wr.parts_purchase{border-left-color:#7c3aed}
+.vfr-wr .t{font-weight:700;color:#0f1f4a}
+.vfr-wr .st{display:inline-block;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:6px;background:#dcfce7;color:#166534}
+.vfr-wr .st.planned{background:#eff6ff;color:#1d4ed8}.vfr-wr .st.progress{background:#fff8e6;color:#92400e}
+.vfr-wr .m{grid-column:1;color:#64748b;font-size:10.5px}
+.vfr-wr .c{grid-row:1/3;grid-column:2;text-align:right;font-weight:800;font-size:12px;color:#0f1f4a;align-self:center;white-space:nowrap}
+.vfr-rowt{grid-column:1/-1;display:grid;grid-template-columns:128px 1fr;align-items:center;gap:8px;font-size:11.5px}
+.vfr-rowt .lb{color:#475569;font-weight:700}
+.vfr-rowt .vv{display:flex;gap:6px;flex-wrap:wrap}
+.vfr-rowt .vv span{background:#f4f7fc;border:1px solid #e1e8f5;border-radius:6px;padding:4px 8px;font-size:11px;color:#0f1f4a}
+.vfr-rowt .vv .vfr-ti{height:30px;border:1px solid #cddcf7;border-radius:6px;padding:0 8px;font:inherit;font-size:11px;flex:1;min-width:70px;box-sizing:border-box}
+.vfr-note{height:60px;width:100%;grid-column:1/-1;padding:8px;border:1px solid #cddcf7;border-radius:6px;font:inherit;font-size:12px;box-sizing:border-box;resize:vertical}
+.vfr-notetx{grid-column:1/-1;font-size:12px;color:#475569;white-space:pre-wrap}
+.vfr-tbtn{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.vfr-ok2{background:#2563eb;color:#fff;border:none;border-radius:6px;padding:7px 16px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.vfr-no2{background:#fff;color:#64748b;border:1px solid #d1d5db;border-radius:6px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer}
+#vehicle-form-overlay.vfz-on .vfr-wk .vfz-h{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+#vehicle-form-overlay.vfz-on .vfr-te .vfz-h{background:#eef2f7;color:#334155;border-bottom-color:#dde4ee}
+#vehicle-form-overlay.vfz-on #vfr-root .vfz-h{justify-content:space-between}
 
 #vfz-layout{display:none}
 .vfz-tabs{display:none}
@@ -4008,6 +4040,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <button type="button" class="on" data-t="data" onclick="vfzTab('data')">🚗 Дані авто</button>
               <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи</button>
               <button type="button" data-t="ins" onclick="vfzTab('ins')">🛡 Страхування</button>
+              <button type="button" data-t="rep" onclick="vfzTab('rep')">🔧 Ремонти</button>
             </div>
             <div class="vfz-pane on" id="vfz-p-data">
               <div class="vfz-g2">
@@ -4018,6 +4051,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="vfz-g" id="vfz-g-photos" style="display:none"><div class="vfz-h">Фото авто на момент передачі компанії</div><div class="vfz-b vfz-b1" id="vfz-b-photos"></div></div>
             </div>
             <div class="vfz-pane" id="vfz-p-ins"><div id="vfi-root"></div></div>
+            <div class="vfz-pane" id="vfz-p-rep"><div id="vfr-root"></div></div>
             <div class="vfz-pane" id="vfz-p-docs">
               <div class="vfz-dgrid">
                 <div class="vfz-dcol">
@@ -13313,6 +13347,7 @@ function setLastServiceKm(vid, value, dateValue){
   render();
 }
 function renderToKmBar(v){
+  try{ vfrRefresh(v); }catch(e){ console.error(e); }
   const svc = v.service || {};
   const cur  = v.currentKm  ?? svc.lastKm  ?? 0;
   const next = v.nextServiceKm ?? svc.nextKm  ?? 0;
@@ -13407,6 +13442,7 @@ function renderToTabs(v){
   document.getElementById('to-tab-all').innerHTML =
     (allWorks.length ? allWorks.map(workRow).join('') : '<div class="to-empty">Проведених робіт ще немає</div>') +
     '<button class="to-add-btn" onclick="openAddWorkModal()">+ Додати роботу</button>';
+  try{ vfrRefresh(v); }catch(e){ console.error(e); }
 }
 
 // ── «Технічні рідини та запчастини» of a vehicle: what oil / coolant / pads / discs / bulbs it takes (stored in vehicle.tech) ──
@@ -20453,8 +20489,137 @@ let _vfzTab = 'data';
 function vfzTab(t){
   _vfzTab = t || 'data';
   document.querySelectorAll('#vfz-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===_vfzTab));
-  ['data','docs','ins'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
+  ['data','docs','ins','rep'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
   if(_vfzTab==='ins') vfiRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value)));
+  if(_vfzTab==='rep'){ _vfrEdit = null; _vfrTech = false; vfrRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value))); }
+}
+
+/* ── Вкладка «Ремонти» в картці авто ── */
+let _vfrEdit = null, _vfrTech = false;
+function vfrRefresh(v){
+  const ov = document.getElementById('vehicle-form-overlay');
+  if(!ov || ov.style.display!=='flex' || !v) return;
+  if(parseInt(document.getElementById('vf-id').value) !== v.id) return;
+  vfrRender(v);
+}
+function vfrEdit(k){ _vfrEdit = (_vfrEdit===k ? null : k); vfrRefresh(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value))); }
+function vfrOpenWork(vid, wid){ toVehicleId = vid; if(wid) openWorkDetail(wid); else openAddWorkModal(); }
+function vfrSaveKm(vid){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
+  const val = document.getElementById('vfr-in-km').value;
+  renderToKmBar(v); // гарантуємо наявність прихованого поля, через яке працює стара логіка
+  document.getElementById('to-km-input-'+vid).value = val;
+  _vfrEdit = null;
+  saveCurrentKm(vid);
+  vfrRefresh(v);
+}
+function vfrSaveInterval(vid){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
+  const val = parseThousands(document.getElementById('vfr-in-int').value);
+  if(!(val>0)){ alert('Введіть коректний інтервал ТО'); return; }
+  toVehicleId = vid; _vfrEdit = null;
+  setServiceInterval(vid, document.getElementById('vfr-in-int').value);
+  persistVehicle(v);
+  vfrRefresh(v);
+}
+function vfrSaveLast(vid){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
+  const d = document.getElementById('vfr-in-ld').value, km = document.getElementById('vfr-in-lk').value;
+  if(!(parseThousands(km)>0)){ alert('Введіть пробіг останнього ТО'); return; }
+  _vfrEdit = null;
+  setLastServiceKm(vid, km, d);
+  vfrRefresh(v);
+}
+function vfrTechToggle(on){ _vfrTech = on; vfrRefresh(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value))); }
+function vfrSaveTech(vid){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
+  const tech = {};
+  document.querySelectorAll('#vfr-root .vfr-ti').forEach(i => {
+    const val = i.value.trim(); if(!val) return;
+    (tech[i.dataset.k] = tech[i.dataset.k] || {})[i.dataset.f] = val;
+  });
+  const note = (document.getElementById('vfr-tech-note')?.value || '').trim();
+  if(note) tech.note = note;
+  v.tech = tech;
+  persistVehicle(v);
+  _vfrTech = false;
+  vfrRefresh(v);
+}
+function vfrRender(v){
+  const root = document.getElementById('vfr-root');
+  if(!root) return;
+  if(!v){
+    root.innerHTML = '<div class="vfz-g"><div class="vfi-empty">Ремонти й ТО можна вести після збереження авто — відкрийте картку авто ще раз.</div></div>';
+    return;
+  }
+  const E = escAttr, id = v.id;
+  const svc = v.service || {};
+  const cur = v.currentKm ?? svc.lastKm ?? 0;
+  const next = v.nextServiceKm ?? svc.nextKm ?? 0;
+  const si = v.serviceInterval ?? svc.interval ?? 15000;
+  const kmLeft = next - cur;
+  const fD = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
+  const fM = n => n ? Number(n).toLocaleString('uk-UA')+'\u00a0₴' : '—';
+  const fK = n => Number(n||0).toLocaleString('uk-UA');
+  const eb = (k,title) => '<button type="button" class="vfi-ib vfr-eb" title="'+title+'" onclick="vfrEdit(\''+k+'\')">✎</button>';
+  const edRow = (inner,save) => '<div class="vfr-ed">'+inner+'<button type="button" class="vfr-ok" onclick="'+save+'" title="Зберегти">✓</button><button type="button" class="vfr-no" onclick="vfrEdit(null)" title="Скасувати">✕</button></div>';
+
+  // ── KPI ──
+  let col, bg, bdr;
+  if(kmLeft <= 1000){ col='#ef4444'; bg='#fef2f2'; bdr='#fecaca'; }
+  else if(kmLeft <= 3000){ col='#c2410c'; bg='#fffaf3'; bdr='#fdd9b0'; }
+  else { col='#166534'; bg='#fff'; bdr='#d6e0f5'; }
+  const barCol = kmLeft<=1000 ? '#ef4444' : (kmLeft<=3000 ? '#f97316' : '#22c55e');
+  const pct = next>0 ? Math.min(100,Math.max(0,Math.round(cur/next*100))) : 0;
+  const kKm = '<div class="vfi-kpi vfr-k" style="border-color:#e3d9fb">'+eb('km','Скоригувати пробіг')+'<div class="l">🚗 Пробіг</div>'+
+    (_vfrEdit==='km' ? edRow('<input id="vfr-in-km" class="vf-inp" inputmode="numeric" value="'+fK(cur)+'" oninput="formatKmInput(this)"><span class="u">км</span>','vfrSaveKm('+id+')')
+     : '<div class="v" style="color:#4c00ce">'+fK(cur)+' км</div><div class="d">'+(v.currentKmDate?'оновлено '+fD(v.currentKmDate):'дата не вказана')+'</div>')+'</div>';
+  const kNext = '<div class="vfi-kpi vfr-k" style="border-color:'+bdr+';background:'+bg+'">'+eb('int','Змінити інтервал ТО')+'<div class="l">'+(kmLeft<=0&&next>0?'⚠ ТО прострочено':'⏱ До наступного ТО')+'</div>'+
+    (_vfrEdit==='int' ? edRow('<input id="vfr-in-int" class="vf-inp" inputmode="numeric" value="'+fK(si)+'" oninput="formatKmInput(this)"><span class="u">км інтервал</span>','vfrSaveInterval('+id+')')
+     : (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км · інтервал '+fK(si)+'</div><div class="vfi-prog"><i style="width:'+pct+'%;background:'+barCol+'"></i></div>'
+        : '<div class="v" style="color:#9ca3af">Не задано</div><div class="d">вкажіть останнє ТО</div>'))+'</div>';
+  const kLast = '<div class="vfi-kpi vfr-k">'+eb('last','Змінити останнє ТО')+'<div class="l">🔧 Останнє ТО</div>'+
+    (_vfrEdit==='last' ? edRow('<input id="vfr-in-ld" class="vf-inp" type="date" value="'+E(svc.lastDate||new Date().toISOString().split('T')[0])+'"><input id="vfr-in-lk" class="vf-inp" inputmode="numeric" placeholder="км" value="'+(svc.lastKm?fK(svc.lastKm):'')+'" oninput="formatKmInput(this)">','vfrSaveLast('+id+')')
+     : '<div class="v" style="color:#0f766e">'+(svc.lastDate?fD(svc.lastDate):'—')+'</div><div class="d">'+(svc.lastKm?fK(svc.lastKm)+' км':'пробіг не вказано')+'</div>')+'</div>';
+
+  // ── Роботи ──
+  const works = (v.works||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const stLabel = {done:'Виконано',planned:'Заплановано',progress:'В роботі'};
+  const wrows = works.map(w=>{
+    const matCost = (w.materials||[]).reduce((a,m)=>a+(m.price||0)*(m.qty||1),0);
+    const total = (w.labor||0)+matCost;
+    return '<div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span></div>'+
+      '<div class="m">📅 '+fD(w.date)+(w.mileage?' · 🚗 '+fK(w.mileage)+' км':'')+(w.garage?' · 🔧 '+E(w.garage):'')+((w.materials||[]).length?' · 🧩 '+w.materials.length:'')+'</div>'+
+      (total>0?'<div class="c">'+fM(total)+'</div>':'')+'</div>';
+  }).join('');
+  const wkCard = '<div class="vfz-g vfr-wk"><div class="vfz-h"><span>🔧 Проведені роботи</span><span class="vfi-hb">'+(works.length?'<span class="vfi-cnt" style="color:#0f766e">'+works.length+'</span>':'')+'<button type="button" class="vfi-ib" title="Додати роботу" onclick="vfrOpenWork('+id+')">+</button></span></div><div class="vfz-b vfr-list">'+(wrows||'<div class="vfi-none" style="grid-column:1/-1">Проведених робіт ще немає<button type="button" class="vfi-addbtn" onclick="vfrOpenWork('+id+')">+ Додати роботу</button></div>')+'</div></div>';
+
+  // ── Технічні рідини та запчастини ──
+  const t = v.tech || {};
+  let tbody = '';
+  if(_vfrTech){
+    TECH_FIELDS.forEach(r=>{
+      if(r.sec){ tbody += '<div class="vfi-sub">'+r.sec+'</div>'; return; }
+      tbody += '<div class="vfr-rowt"><div class="lb">'+r.icon+' '+r.label+'</div><div class="vv">'+r.fields.map(f=>'<input type="text" class="vf-inp vfr-ti" data-k="'+r.key+'" data-f="'+f[0]+'" placeholder="'+E(f[1])+' ('+E(f[2])+')" title="'+E(f[1])+'" value="'+E((t[r.key]||{})[f[0]]||'')+'">').join('')+'</div></div>';
+    });
+    tbody += '<div class="vfi-sub">Примітка</div><textarea id="vfr-tech-note" class="vf-inp vfr-note" placeholder="Додаткова інформація (допуски, особливості…)">'+E(t.note||'')+'</textarea>'+
+      '<div class="vfr-tbtn"><button type="button" class="vfr-no2" onclick="vfrTechToggle(false)">Скасувати</button><button type="button" class="vfr-ok2" onclick="vfrSaveTech('+id+')">Зберегти</button></div>';
+  } else {
+    let sec = null, secHtml = '', any = false;
+    const flush = () => { if(secHtml){ tbody += '<div class="vfi-sub">'+sec+'</div>'+secHtml; any = true; } secHtml=''; };
+    TECH_FIELDS.forEach(r=>{
+      if(r.sec){ flush(); sec = r.sec; return; }
+      const vals = r.fields.map(f=>[f, (t[r.key]||{})[f[0]]]).filter(x=>x[1]);
+      if(!vals.length) return;
+      secHtml += '<div class="vfr-rowt"><div class="lb">'+r.icon+' '+r.label+'</div><div class="vv">'+vals.map(([f,val])=>'<span title="'+E(f[1])+'">'+E(val)+(f[0]==='vol'?' л':'')+'</span>').join('')+'</div></div>';
+    });
+    flush();
+    if(t.note){ tbody += '<div class="vfi-sub">Примітка</div><div class="vfr-notetx">'+E(t.note)+'</div>'; any = true; }
+    if(!any) tbody = '<div class="vfi-none" style="grid-column:1/-1">Дані не заповнено<button type="button" class="vfi-addbtn" onclick="vfrTechToggle(true)">+ Заповнити</button></div>';
+  }
+  const teCard = '<div class="vfz-g vfr-te"><div class="vfz-h"><span>🛢 Технічні рідини та запчастини</span>'+(_vfrTech?'':'<button type="button" class="vfi-ib" title="Редагувати" onclick="vfrTechToggle(true)">✎</button>')+'</div><div class="vfz-b vfr-tb">'+tbody+'</div></div>';
+
+  root.innerHTML = '<div class="vfi-kpis">'+kKm+kNext+kLast+'</div><div class="vfi-g2">'+wkCard+teCard+'</div>';
 }
 
 /* ── Вкладка «Страхування» в картці авто ── */
