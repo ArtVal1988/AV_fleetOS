@@ -2761,6 +2761,9 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff;overflow:hidden}
   #vehicle-form-overlay.vfz-on .vfz-h{padding:8px 14px;background:#eef3fd;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#1e3a8a;border-bottom:1px solid #dfe8f8}
   #vehicle-form-overlay.vfz-on .vfz-b{padding:16px 14px 12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 10px}
+  #vehicle-form-overlay.vfz-on #vfz-b-owner{grid-template-columns:minmax(0,1fr) 100px 124px 100px 100px}
+  #vehicle-form-overlay.vfz-on #vfz-b-owner .vf-inp{padding:0 6px!important;font-size:12px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{white-space:nowrap}
   #vehicle-form-overlay.vfz-on .vfz-b1{display:block;padding:14px}
   #vehicle-form-overlay.vfz-on .vfz-f{position:relative;margin:0!important;min-width:0}
   #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
@@ -20229,14 +20232,15 @@ let _vfzOn = false;
 const _vfzPh = {};
 // [id поля, контейнер, колонок займає]
 const VFZ_MAP = [
-  ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',2],['vf-year','vfz-b-side',2],
+  ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',1],['vf-year','vfz-b-side',1],
   ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-vin','vfz-b-side',2],['vf-category','vfz-b-side',2],
-  ['vf-owner-name','vfz-b-owner',4],['vf-owner-inn','vfz-b-owner',4],['vf-owner-phone','vfz-b-owner',4],
-  ['vf-sts-number','vfz-b-owner',6],['vf-sts-date','vfz-b-owner',6],
+  ['vf-owner-name','vfz-b-owner',1],['vf-owner-inn','vfz-b-owner',1],['vf-owner-phone','vfz-b-owner',1],
+  ['vf-sts-number','vfz-b-owner',1],['vf-sts-date','vfz-b-owner',1],
   ['vf-engine','vfz-b-tech',3],['vf-power','vfz-b-tech',3],['vf-fuel','vfz-b-tech',3],['vf-consumption','vfz-b-tech',3],
   ['vf-transmission','vfz-b-tech',4],['vf-drive','vfz-b-tech',4],['vf-climate','vfz-b-tech',4],
   ['vf-pricelink','vfz-b-links',7],['vf-pricelink2','vfz-b-links',5],['vf-tariff-class','vfz-b-links',12]
 ];
+const VFZ_SHORT = [['vf-owner-inn','ІПН'],['vf-owner-phone','Телефон'],['vf-sts-number','№ техпаспорта'],['vf-sts-date','Дата видачі']];
 function vfzWrap(id){
   const e = document.getElementById(id);
   if(!e) return null;
@@ -20264,8 +20268,10 @@ function vfzApply(on){
       if(ob.parentNode) ob.parentNode.insertBefore(_vfzPh['opts'], ob);
       ot.appendChild(ob);
     }
+    VFZ_SHORT.forEach(([id,txt])=>{ const l = vfzWrap(id)?.querySelector('label.vf-lbl'); if(l){ if(l.dataset.full===undefined) l.dataset.full = l.textContent; l.textContent = txt; } });
     ov.classList.add('vfz-on');
   } else {
+    VFZ_SHORT.forEach(([id])=>{ const l = vfzWrap(id)?.querySelector('label.vf-lbl'); if(l && l.dataset.full!==undefined) l.textContent = l.dataset.full; });
     VFZ_MAP.slice().reverse().forEach(([id])=>{
       const n = vfzWrap(id), ph = _vfzPh[id];
       if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridArea = n.dataset.vfzGa || ''; }
