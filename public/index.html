@@ -2806,22 +2806,19 @@ input.dm-pf-val.tel{font-size:14px;}
 .vfr-ed .u{font-size:10.5px;color:#64748b;white-space:nowrap}
 .vfr-ok,.vfr-no{width:28px;height:28px;border-radius:6px;border:1px solid #bcd0f5;background:#fff;cursor:pointer;font-size:13px;flex-shrink:0;padding:0}
 .vfr-ok{color:#166534;border-color:#86efac;background:#f0fdf4}.vfr-no{color:#6b7280}
-.vfr-list{max-height:640px;overflow-y:auto}
-.vfr-wr{grid-column:1/-1;border:1px solid #e5e7eb;border-left:3px solid #2563eb;border-radius:8px;padding:8px 10px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px;cursor:pointer}
-.vfr-wr:hover{border-color:#bcd0f5;border-left-color:inherit;background:#f8fbff}
-.vfr-wr.unplanned{border-left-color:#f59e0b}.vfr-wr.parts_purchase{border-left-color:#7c3aed}
-.vfr-wr .t{font-weight:700;color:#0f1f4a}
-.vfr-wr .st{display:inline-block;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:6px;background:#dcfce7;color:#166534}
-.vfr-wr .st.planned{background:#eff6ff;color:#1d4ed8}.vfr-wr .st.progress{background:#fff8e6;color:#92400e}
-.vfr-wr .m{grid-column:1;color:#64748b;font-size:10.5px}
-.vfr-wr .c{grid-row:1/3;grid-column:2;text-align:right;font-weight:800;font-size:12px;color:#0f1f4a;align-self:center;white-space:nowrap}
-.vfr-tl{grid-column:1/-1;position:relative;padding-left:22px}
-.vfr-tl::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:#dfe8f8}
-.vfr-y{font-size:10px;font-weight:800;letter-spacing:.7px;color:#64748b;margin:4px 0 8px}
-.vfr-it{position:relative;margin-bottom:10px}
-.vfr-it::before{content:'';position:absolute;left:-21px;top:14px;width:10px;height:10px;border-radius:50%;background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb;z-index:1}
-.vfr-it.unplanned::before{background:#f59e0b;box-shadow:0 0 0 1px #f59e0b}
-.vfr-it.parts_purchase::before{background:#7c3aed;box-shadow:0 0 0 1px #7c3aed}
+#vehicle-form-overlay.vfz-on .vfz-g.vfr-wk > .vfr-list{max-height:560px;overflow-y:auto;display:block;padding:8px 14px 10px}
+.vfr-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.vfr-tbl th{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#64748b;text-align:left;padding:4px 8px;border-bottom:1px solid #e2e8f5;position:sticky;top:0;background:#fff}
+.vfr-tbl td{padding:8px;border-bottom:1px solid #eef2f8;color:#0f1f4a;vertical-align:middle}
+.vfr-tbl tr[onclick]{cursor:pointer}
+.vfr-tbl tr[onclick]:hover td{background:#f8fbff}
+.vfr-tbl td.n{font-weight:700}
+.vfr-tbl td.r{text-align:right;font-weight:800;white-space:nowrap}
+.vfr-tbl td small{display:block;color:#64748b;font-weight:400;font-size:10.5px;margin-top:1px}
+.vfr-tag{display:inline-block;font-size:10px;font-weight:700;border-radius:8px;padding:1px 8px}
+.vfr-tag.pl{background:#eff6ff;color:#1d4ed8}.vfr-tag.un{background:#fef3c7;color:#92400e}.vfr-tag.pp{background:#efe9fd;color:#5b21b6}
+.vfr-st{display:inline-block;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:6px;background:#eff6ff;color:#1d4ed8}
+.vfr-st.progress{background:#fff8e6;color:#92400e}
 .vfr-rowt{grid-column:1/-1;display:grid;grid-template-columns:128px 1fr;align-items:center;gap:8px;font-size:11.5px}
 .vfr-rowt .lb{color:#475569;font-weight:700}
 .vfr-rowt .vv{display:flex;gap:6px;flex-wrap:wrap}
@@ -20592,18 +20589,20 @@ function vfrRender(v){
   // ── Роботи ──
   const works = (v.works||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
   const stLabel = {done:'Виконано',planned:'Заплановано',progress:'В роботі'};
-  let _lastY = null;
+  const tagL = {planned:'Планове', unplanned:'Ремонт', parts_purchase:'Закупка'};
+  const tagC = {planned:'pl', unplanned:'un', parts_purchase:'pp'};
+  const nowY = new Date().getFullYear();
+  let yearSum = 0;
   const wrows = works.map(w=>{
     const matCost = (w.materials||[]).reduce((a,m)=>a+(m.price||0)*(m.qty||1),0);
     const total = (w.labor||0)+matCost;
-    const yr = w.date ? String(w.date).slice(0,4) : '—';
-    const yh = (yr!==_lastY) ? '<div class="vfr-y">'+yr+'</div>' : '';
-    _lastY = yr;
-    return yh+'<div class="vfr-it '+E(w.type)+'"><div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+(w.status==='done'?'':'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>')+'</div>'+
-      '<div class="m">📅 '+fD(w.date)+(w.mileage?' · 🚗 '+fK(w.mileage)+' км':'')+(w.garage?' · 🔧 '+E(w.garage):'')+((w.materials||[]).length?' · 🧩 '+w.materials.length:'')+'</div>'+
-      (total>0?'<div class="c">'+fM(total)+'</div>':'')+'</div></div>';
+    if(w.date && new Date(w.date).getFullYear()===nowY) yearSum += total;
+    return '<tr onclick="vfrOpenWork('+id+','+w.id+')"><td><span class="vfr-tag '+(tagC[w.type]||'pl')+'">'+(tagL[w.type]||'Робота')+'</span></td>'+
+      '<td class="n">'+E(w.name)+(w.status && w.status!=='done' ? '<span class="vfr-st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>' : '')+
+        ((w.garage||(w.materials||[]).length) ? '<small>'+(w.garage?'🔧 '+E(w.garage):'')+(w.garage&&(w.materials||[]).length?' · ':'')+((w.materials||[]).length?'🧩 '+w.materials.length+' матер.':'')+'</small>' : '')+'</td>'+
+      '<td>'+fD(w.date)+'</td><td>'+(w.mileage?fK(w.mileage)+' км':'—')+'</td><td class="r">'+(total>0?fM(total):'—')+'</td></tr>';
   }).join('');
-  const wkCard = '<div class="vfz-g vfr-wk"><div class="vfz-h"><span>🔧 Проведені роботи</span><span class="vfi-hb">'+(works.length?'<span class="vfi-cnt" style="color:#0f766e">'+works.length+'</span>':'')+'<button type="button" class="vfi-ib" title="Додати роботу" onclick="vfrOpenWork('+id+')">+</button></span></div><div class="vfz-b vfr-list">'+(wrows?'<div class="vfr-tl">'+wrows+'</div>':'<div class="vfi-none" style="grid-column:1/-1">Проведених робіт ще немає<button type="button" class="vfi-addbtn" onclick="vfrOpenWork('+id+')">+ Додати роботу</button></div>')+'</div></div>';
+  const wkCard = '<div class="vfz-g vfr-wk"><div class="vfz-h"><span>🔧 Проведені роботи</span><span class="vfi-hb">'+(works.length?'<span class="vfi-cnt" style="color:#0f766e">Витрати за '+nowY+': '+fM(yearSum)+'</span>':'')+'<button type="button" class="vfi-ib" title="Додати роботу" onclick="vfrOpenWork('+id+')">+</button></span></div><div class="vfz-b vfr-list">'+(wrows?'<table class="vfr-tbl"><tr><th>Тип</th><th>Робота</th><th>Дата</th><th>Пробіг</th><th style="text-align:right">Сума</th></tr>'+wrows+'</table>':'<div class="vfi-none" style="grid-column:1/-1">Проведених робіт ще немає<button type="button" class="vfi-addbtn" onclick="vfrOpenWork('+id+')">+ Додати роботу</button></div>')+'</div></div>';
 
   // ── Технічні рідини та запчастини ──
   const t = v.tech || {};
@@ -20630,7 +20629,7 @@ function vfrRender(v){
   }
   const teCard = '<div class="vfz-g vfr-te"><div class="vfz-h"><span>🛢 Технічні рідини та запчастини</span>'+(_vfrTech?'':'<button type="button" class="vfi-ib" title="Редагувати" onclick="vfrTechToggle(true)">✎</button>')+'</div><div class="vfz-b vfr-tb">'+tbody+'</div></div>';
 
-  root.innerHTML = '<div class="vfi-kpis">'+kKm+kNext+kLast+'</div><div class="vfi-g2">'+wkCard+teCard+'</div>';
+  root.innerHTML = '<div class="vfi-kpis">'+kKm+kNext+kLast+'</div>'+wkCard+teCard;
 }
 
 /* ── Вкладка «Страхування» в картці авто ── */
