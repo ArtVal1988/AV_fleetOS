@@ -2756,8 +2756,10 @@ input.dm-pf-val.tel{font-size:14px;}
 #vf-trusted-sec .voi-del:hover{background:#fee2e2}
 #vf-trusted-sec .voi-wrap .voi-title{display:none}
 #vehicle-form-overlay.vfz-on #vf-trusted-sec{border:none!important;background:none!important;padding:0!important;margin:0!important}
-#vehicle-form-overlay.vfz-on #vf-trusted-sec > .voi-head > .voi-title{display:none}
-#vehicle-form-overlay.vfz-on #vf-trusted-sec > .voi-head{justify-content:flex-end}
+#vehicle-form-overlay.vfz-on #vf-trusted-sec > .voi-head{display:none}
+#vehicle-form-overlay.vfz-on .vfz-h-x{display:flex;align-items:center;justify-content:space-between}
+.vti-x{background:none;border:none;color:#9ca3af;font-size:15px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:5px}
+.vti-x:hover{color:#dc2626;background:#fee2e2}
 #vehicle-form-overlay.vfz-on #vf-trusted-sec .voi-wrap{margin-bottom:0}
 #vehicle-form-overlay.vfz-on #vf-trusted-sec .voi-grid:first-of-type{margin-top:2px!important}
 #vf-owner-id .voi-title{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#2563eb;margin:0 0 8px}
@@ -3928,7 +3930,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="vfz-sec vfz-sec-owner">
                 <div class="vfz-sec-h"><span>👤</span> Власник</div>
                 <div class="vfz-g"><div class="vfz-h">Дані та документи власника</div><div class="vfz-b" id="vfz-b-owner"></div><div class="vfz-b vfz-b1" id="vfz-b-odocs" style="padding-top:0"></div></div>
-                <div class="vfz-g" id="vfz-g-trusted" style="display:none"><div class="vfz-h">Довірена особа</div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
+                <div class="vfz-g" id="vfz-g-trusted" style="display:none"><div class="vfz-h vfz-h-x"><span>Довірена особа</span><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
               </div>
               <div class="vfz-sec vfz-sec-sts">
                 <div class="vfz-sec-h"><span>📋</span> Техпаспорт</div>
@@ -4044,7 +4046,7 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
 
       <div class="msec-b2" id="vf-trusted-sec" style="display:none">
-        <div class="voi-head"><div class="voi-title" style="margin:0">🤝 Довірена особа</div><button type="button" class="voi-del" onclick="vtiRemove()">✕ Видалити</button></div>
+        <div class="voi-head"><div class="voi-title" style="margin:0">🤝 Довірена особа</div><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div>
         <div class="voi-grid" style="--c:12;margin-top:14px">
           <div class="vfz-f" style="grid-column:span 6"><label class="vf-lbl">ПІБ довіреної особи</label><input id="vti-name" type="text" class="vf-inp" placeholder="Прізвище Ім'я По-батькові"></div>
           <div class="vfz-f" style="grid-column:span 3"><label class="vf-lbl">Телефон</label><input id="vti-phone" type="text" class="vf-inp" placeholder="+38 067 000 00 00" oninput="onPhoneInput(this)"></div>
