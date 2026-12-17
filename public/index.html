@@ -2746,6 +2746,57 @@ input.dm-pf-val.tel{font-size:14px;}
   #clients-panel-header .clp-fld{order:3;flex:1 1 100%}
 }
 
+#cal-osago-modal,#cal-kasko-modal,#cal-case-modal{z-index:650}
+/* ── Вкладка «Страхування» ── */
+#vfi-root{display:flex;flex-direction:column;gap:14px;min-width:0}
+.vfi-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vfi-kpi{border:1px solid #d6e0f5;border-radius:10px;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vfi-kpi .l{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b}
+.vfi-kpi .v{font-size:22px;font-weight:800;line-height:1.1}
+.vfi-kpi .d{font-size:11.5px;color:#475569}
+.vfi-prog{height:6px;background:#e5eaf5;border-radius:4px;overflow:hidden;margin-top:4px}
+.vfi-prog i{display:block;height:100%;border-radius:4px}
+.vfi-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.vfi-g2 > .vfz-g{display:flex;flex-direction:column}
+.vfi-g2 > .vfz-g > .vfz-b{flex:1;align-content:start}
+.vfi-ib{width:22px;height:22px;border-radius:50%;border:1px solid #bcd0f5;background:#fff;color:#2563eb;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;padding:0;text-transform:none;letter-spacing:0}
+.vfi-ib:hover{background:#2563eb;color:#fff;border-color:#2563eb}
+.vfi-ib.del{color:#dc2626;border-color:#fbcaca;font-size:11px}
+.vfi-ib.del:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+.vfi-hb{display:inline-flex;align-items:center;gap:6px}
+.vfi-cnt{font-size:10px;font-weight:800;border-radius:10px;padding:2px 9px;background:#fff;color:#b91c1c;text-transform:none;letter-spacing:0}
+.vfi-ro{cursor:pointer;background:#fff!important}
+.vfi-none{grid-column:1/-1;text-align:center;color:#9ca3af;font-size:12px;padding:14px 4px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.vfi-addbtn{border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:8px;padding:7px 16px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.vfi-addbtn:hover{background:#eef4ff}
+.vfi-empty{padding:18px;font-size:12px;color:#9ca3af}
+.vfi-sub{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b;display:flex;align-items:center;gap:8px}
+.vfi-sub::after{content:'';flex:1;height:1px;background:#e2e8f5}
+.vfi-qs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vfi-q{border:1px solid #dfe8f8;border-radius:8px;padding:6px 9px;font-size:11px;background:#f8fafd;min-width:0;cursor:pointer}
+.vfi-q b{display:flex;justify-content:space-between;font-size:11px;color:#1e3a8a}
+.vfi-q b em{font-style:normal}
+.vfi-q span{display:block;color:#64748b;font-size:10.5px;margin-top:2px;white-space:nowrap}
+.vfi-q.paid{background:#f0fdf4;border-color:#c9efd5}.vfi-q.paid b{color:#166534}
+.vfi-q.next{background:#fff7ed;border-color:#fdd9b0}.vfi-q.next b{color:#c2410c}
+.vfi-q.off,.vfi-q.nr{opacity:.55}
+.vfi-closed{grid-column:1/-1;padding:7px 10px;border-radius:6px;background:#f3f4f6;border:1px solid #d1d5db;color:#4b5563;font-size:11px;font-weight:700}
+.vfi-tiles{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:8px}
+.vfi-tiles .dm-doc-item{margin:0!important}
+.vfi-reqt{font-size:11px;color:#64748b;padding:2px 0 4px}
+.vfi-photos{grid-column:1/-1}
+.vfi-photos .msec-inner-sep{margin-top:0!important}
+.vfi-case{grid-column:1/-1;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;background:#fff;cursor:pointer}
+.vfi-case:hover{border-color:#bcd0f5;background:#f8fbff}
+.vfi-case .t{font-weight:700;color:#0f1f4a}
+.vfi-case .s{grid-column:1;color:#64748b;font-size:10.5px}
+.vfi-case .a{grid-row:1/3;grid-column:2;text-align:right;font-size:11px;color:#2563eb;font-weight:700;align-self:center}
+.vfi-case .badge{display:inline-block;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;margin-left:6px}
+#vehicle-form-overlay.vfz-on .vfi-os .vfz-h{background:#e4edff;color:#1d4ed8}
+#vehicle-form-overlay.vfz-on .vfi-ka .vfz-h{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
+#vehicle-form-overlay.vfz-on .vfi-cs .vfz-h{background:#fde8e8;color:#b91c1c;border-bottom-color:#f8d0d0}
+#vehicle-form-overlay.vfz-on #vfi-root .vfz-h{justify-content:space-between}
+
 #vfz-layout{display:none}
 .vfz-tabs{display:none}
 #vf-docs-sec .docs-modal-body{padding:0}
@@ -3956,6 +4007,7 @@ input.dm-pf-val.tel{font-size:14px;}
             <div class="vfz-tabs" id="vfz-tabs">
               <button type="button" class="on" data-t="data" onclick="vfzTab('data')">🚗 Дані авто</button>
               <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи</button>
+              <button type="button" data-t="ins" onclick="vfzTab('ins')">🛡 Страхування</button>
             </div>
             <div class="vfz-pane on" id="vfz-p-data">
               <div class="vfz-g2">
@@ -3965,6 +4017,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="vfz-g vfz-g-opt"><div class="vfz-h">✨ Додаткові опції</div><div class="vfz-b vfz-b1" id="vfz-b-opts"></div></div>
               <div class="vfz-g" id="vfz-g-photos" style="display:none"><div class="vfz-h">Фото авто на момент передачі компанії</div><div class="vfz-b vfz-b1" id="vfz-b-photos"></div></div>
             </div>
+            <div class="vfz-pane" id="vfz-p-ins"><div id="vfi-root"></div></div>
             <div class="vfz-pane" id="vfz-p-docs">
               <div class="vfz-dgrid">
                 <div class="vfz-dcol">
@@ -13716,6 +13769,7 @@ function renderInsuranceModal(v){
     '<div class="im-section osago"><div class="im-sec-head"><div class="im-sec-label osago">ОСЦПВ — Обов’язкове</div><span class="im-type-badge">обов’язкове</span></div>'+osagoHtml+'</div>' +
     '<div class="im-section kasko"><div class="im-sec-head"><div class="im-sec-label kasko">КАСКО — Добровільне</div><span class="im-type-badge">добровільне</span></div>'+kaskoHtml+'</div>' +
     buildInsuranceCasesSection(v);
+  try{ vfiRefresh(v); }catch(e){ console.error(e); }
 }
 
 function fmtCaseDate(s){ return s ? new Date(s).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—'; }
@@ -14611,6 +14665,7 @@ function renderDocsModalBody(v){
   const _gp = document.getElementById('vfz-g-photos'); if(_gp) _gp.style.display = _ph ? '' : 'none';
   vfzUpdateTabCounts(v);
   applyDocsFieldEditability();
+  try{ vfiRefresh(v); }catch(e){ console.error(e); }
 }
 
 function poaExpiryView(exp){
@@ -20398,7 +20453,120 @@ let _vfzTab = 'data';
 function vfzTab(t){
   _vfzTab = t || 'data';
   document.querySelectorAll('#vfz-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===_vfzTab));
-  ['data','docs'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
+  ['data','docs','ins'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
+  if(_vfzTab==='ins') vfiRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value)));
+}
+
+/* ── Вкладка «Страхування» в картці авто ── */
+function vfiRefresh(v){
+  const ov = document.getElementById('vehicle-form-overlay');
+  if(!ov || ov.style.display!=='flex' || !v) return;
+  if(parseInt(document.getElementById('vf-id').value) !== v.id) return;
+  vfiRender(v);
+}
+function vfiRender(v){
+  const root = document.getElementById('vfi-root');
+  if(!root) return;
+  if(!v){
+    root.innerHTML = '<div class="vfz-g"><div class="vfi-empty">Страхування можна додати після збереження авто — відкрийте картку авто ще раз.</div></div>';
+    return;
+  }
+  const E = escAttr;
+  const fD = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
+  const fDs = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'}) : '—';
+  const fM = n => n ? Number(n).toLocaleString('uk-UA')+' ₴' : '—';
+  const dword = n => { const a=Math.abs(n)%100, b=a%10; return (a>10&&a<20)?'днів':(b===1?'день':(b>=2&&b<=4?'дні':'днів')); };
+  const fld = (lbl,val,span,click) => '<div class="vfz-f" style="grid-column:span '+span+'"><label class="vf-lbl">'+lbl+'</label><input class="vf-inp vfi-ro" readonly value="'+E(val)+'"'+(click?' onclick="'+click+'" title="Натисніть, щоб редагувати"':'')+'></div>';
+  const ib = (txt,title,click,cls) => '<button type="button" class="vfi-ib '+(cls||'')+'" title="'+title+'" onclick="'+click+'">'+txt+'</button>';
+  const prog = (pct,col) => '<div class="vfi-prog"><i style="width:'+pct+'%;background:'+col+'"></i></div>';
+  const fileTile = (ic,name,key) => '<div class="dm-doc-item'+((v.docs?.files?.[key]||[]).length?' has':'')+'"><div class="dm-doc-head-row"><span class="dm-doc-icon">'+ic+'</span><span class="dm-doc-name">'+name+'</span></div>'+buildAttachArea(v,key)+'</div>';
+
+  // ── KPI ──
+  const o = v.osago, k = v.kasko, cases = v.insuranceCases || [];
+  let kOs;
+  if(!o){
+    kOs = '<div class="vfi-kpi"><div class="l">🛡 ОСЦПВ</div><div class="v" style="color:#9ca3af">Немає</div><div class="d">Поліс не додано</div></div>';
+  } else {
+    const d = daysFromNow(o.end), col = insColor(d);
+    const big = d<0 ? 'Прострочено' : (d===0 ? 'Сьогодні' : d+' '+dword(d));
+    const pct = d<0 ? 100 : Math.max(0,Math.min(100,Math.round((365-d)/365*100)));
+    const bg = d<=30 ? (d<=5?'#fef2f2;border-color:#fecaca':'#fffaf3;border-color:#fdd9b0') : '#fff';
+    kOs = '<div class="vfi-kpi" style="background:'+bg+'"><div class="l">🛡 ОСЦПВ</div><div class="v" style="color:'+col+'">'+big+'</div><div class="d">'+(d<0?'закінчився ':'діє до ')+fD(o.end)+(o.insurer?' · '+E(o.insurer):'')+'</div>'+prog(pct,col)+'</div>';
+  }
+  let kKa;
+  if(!k){
+    kKa = '<div class="vfi-kpi"><div class="l">🛡 КАСКО</div><div class="v" style="color:#9ca3af">Немає</div><div class="d">Поліс не додано</div></div>';
+  } else if(isKaskoClosed(v)){
+    kKa = '<div class="vfi-kpi"><div class="l">🛡 КАСКО</div><div class="v" style="color:#6b7280">Закрито</div><div class="d">договір без продовження</div></div>';
+  } else {
+    const info = calKaskoInfo(v), pays = k.payments||[];
+    const paidN = pays.filter(p=>p.paid).length, pct = pays.length ? Math.round(paidN/pays.length*100) : 0;
+    const expired = k.end && daysFromNow(k.end) < 0;
+    let det;
+    if(info && !info.isEnd){
+      const pay = kaskoActiveUnpaid(k).sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
+      det = 'наступний платіж '+(k.paymentType==='quarterly'?info.label+' · ':'')+fDs(info.date)+(pay&&pay.amount?' · '+fM(pay.amount):'');
+    } else det = 'діє до '+fD(k.end)+(k.insurer?' · '+E(k.insurer):'');
+    const pcol = (info && !info.isEnd && info.days!==null && info.days<=5) ? '#ef4444' : '#22c55e';
+    kKa = '<div class="vfi-kpi"><div class="l">🛡 КАСКО</div><div class="v" style="color:'+(expired?'#ef4444':'#166534')+'">'+(expired?'закінчився':'діє')+'</div><div class="d">'+det+'</div>'+prog(pct,pcol)+'</div>';
+  }
+  const paidSum = cases.filter(c=>c.status==='paid').reduce((a,c)=>a+(Number(c.payoutAmount)||0),0);
+  const inWork = cases.filter(c=>c.status==='filed'||c.status==='processing').length;
+  const kCs = '<div class="vfi-kpi"><div class="l">📂 Випадки</div><div class="v" style="color:'+(cases.length?'#b91c1c':'#9ca3af')+'">'+cases.length+'</div><div class="d">'+(cases.length ? (paidSum?'виплачено '+fM(paidSum):'без виплат')+(inWork?' · '+inWork+' в роботі':'') : 'немає зареєстрованих')+'</div></div>';
+
+  // ── ОСЦПВ ──
+  const eo = 'openCalOsagoEdit('+v.id+')';
+  let osBody;
+  if(!o){
+    osBody = '<div class="vfi-none">Поліс ОСЦПВ не додано<button type="button" class="vfi-addbtn" onclick="'+eo+'">+ Додати ОСЦПВ</button></div>';
+  } else {
+    osBody = fld('Страховик',o.insurer||'',6,eo)+fld('Номер полісу',o.policyNum||'',6,eo)+fld('Закінчення',fD(o.end),12,eo)+(o.notes?fld('Нотатки',o.notes,12,eo):'')+
+      '<div class="vfi-tiles">'+fileTile('📄','Поліс ОСЦПВ','osago-policy')+'</div>';
+  }
+  const osCard = '<div class="vfz-g vfi-os"><div class="vfz-h"><span>🛡 ОСЦПВ</span>'+(o?ib('✎','Редагувати ОСЦПВ',eo):ib('+','Додати ОСЦПВ',eo))+'</div><div class="vfz-b dm-edit-active">'+osBody+'</div></div>';
+
+  // ── КАСКО ──
+  const ek = 'openCalKaskoEdit('+v.id+')';
+  let kaBody;
+  if(!k){
+    kaBody = '<div class="vfi-none">Поліс КАСКО не додано<button type="button" class="vfi-addbtn" onclick="'+ek+'">+ Додати КАСКО</button></div>';
+  } else {
+    const pays = (k.paymentType==='quarterly'
+      ? [1,2,3,4].flatMap(q=>(k.payments||[]).filter(p=>p.quarter===q))
+      : (k.payments||[]));
+    const chips = pays.map(p=>{
+      const st = kaskoPayState(p), inactive = kaskoPayInactive(k,p);
+      const isNext = !p.paid && !p.noRenewal && !inactive && (kaskoActiveUnpaid(k).sort((a,b)=>new Date(a.date)-new Date(b.date))[0]===p);
+      const ic = st==='norenew' ? '⛔' : (p.paid ? '✓' : (isNext ? '⏳' : '●'));
+      const lbl = k.paymentType==='quarterly' ? 'Q'+p.quarter : 'Платіж';
+      return '<div class="vfi-q'+(p.paid?' paid':'')+(isNext?' next':'')+(inactive?' off':'')+(st==='norenew'?' nr':'')+'" onclick="openKaskoPayMenu(event,this,\'view\','+v.id+','+(p.quarter??0)+',\''+st+'\')" title="Змінити статус оплати"><b>'+lbl+'<em>'+ic+'</em></b><span>'+fDs(p.date)+' · '+fM(p.amount)+'</span></div>';
+    }).join('');
+    const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
+    kaBody = fld('Страховик',k.insurer||'',6,ek)+fld('Номер договору',k.policyNum||'',6,ek)+
+      fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
+      fld('Страхова сума',fM(k.insuredSum),12,ek)+
+      fld('Страховий платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),12,ek)+
+      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),12,ek)+
+      (k.notes?fld('Нотатки',k.notes,12,ek):'')+
+      (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
+      '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
+      '<div class="vfi-sub">Документи</div><div class="vfi-tiles">'+fileTile('📄','Договір КАСКО','kasko-policy')+fileTile('🧾','Рахунок для оплати','kasko-invoice')+
+      '<div class="dm-doc-item'+(hasReq?' has':'')+' vfi-req" onclick="'+(hasReq?'openKaskoReqView('+v.id+')':ek)+'" style="cursor:pointer"><div class="dm-doc-head-row"><span class="dm-doc-icon">💳</span><span class="dm-doc-name">Реквізити</span></div><div class="vfi-reqt">'+(hasReq?'Переглянути реквізити':'Не заповнено — додайте в редагуванні')+'</div></div></div>'+
+      '<div class="vfi-photos">'+buildKaskoPhotoSection(v)+'</div>';
+  }
+  const kaCard = '<div class="vfz-g vfi-ka"><div class="vfz-h"><span>🛡 КАСКО</span><span class="vfi-hb">'+(k?ib('🗑','Видалити КАСКО','deleteCalKasko('+v.id+')','del'):'')+(k?ib('✎','Редагувати КАСКО',ek):ib('+','Додати КАСКО',ek))+'</span></div><div class="vfz-b dm-edit-active">'+kaBody+'</div></div>';
+
+  // ── Випадки ──
+  const list = cases.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>{
+    const cat = CASE_CATEGORIES.find(x=>x.key===c.category)||CASE_CATEGORIES[CASE_CATEGORIES.length-1];
+    const st = CASE_STATUSES.find(x=>x.key===c.status)||CASE_STATUSES[0];
+    const nf = (c.files||[]).length;
+    const amt = c.status==='paid' ? 'Виплата '+fM(c.payoutAmount) : (Number(c.damageAmount)>0 ? 'Збиток '+fM(c.damageAmount) : '');
+    return '<div class="vfi-case" onclick="openCaseModal('+v.id+','+c.id+')"><div class="t">'+cat.icon+' '+E(c.title||cat.label)+'<span class="badge" style="background:'+st.color+'22;color:'+st.color+'">'+st.label+'</span></div><div class="s">'+fD(c.date)+' · '+(c.policy==='osago'?'ОСЦПВ':'КАСКО')+(c.description?' · '+E(c.description):'')+(nf?' · 📎 '+nf:'')+'</div>'+(amt?'<div class="a">'+amt+'</div>':'')+'</div>';
+  }).join('');
+  const csCard = '<div class="vfz-g vfi-cs"><div class="vfz-h"><span>📂 Страхові випадки</span><span class="vfi-hb">'+(cases.length?'<span class="vfi-cnt">'+cases.length+'</span>':'')+ib('+','Додати випадок','openCaseModal('+v.id+')')+'</span></div><div class="vfz-b">'+(list||'<div class="vfi-none" style="grid-column:1/-1">Немає зареєстрованих випадків</div>')+'</div></div>';
+
+  root.innerHTML = '<div class="vfi-kpis">'+kOs+kKa+kCs+'</div><div class="vfi-g2">'+osCard+kaCard+'</div>'+csCard;
 }
 function vfzUpdateTabCounts(v){
   const f = v?.docs?.files || {};
