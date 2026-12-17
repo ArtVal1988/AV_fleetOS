@@ -2789,7 +2789,9 @@ input.dm-pf-val.tel{font-size:14px;}
 .vlp-cat-head{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
 .vlp-grab{cursor:grab;color:#9ca3af;font-size:14px;flex-shrink:0;user-select:none}
 .vlp-color{width:20px;height:20px;padding:0;border:1px solid #d1d5db;border-radius:5px;cursor:pointer;flex-shrink:0}
-.vlp-cat-input{min-width:60px;max-width:360px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border:1px solid transparent;background:transparent;outline:none;padding:4px 6px;border-radius:5px;font-family:inherit}
+.vlp-autow{display:inline-grid;min-width:60px;max-width:100%;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-family:inherit}
+.vlp-autow::after{content:attr(data-v) " ";visibility:hidden;white-space:pre;grid-area:1/1;padding:4px 8px;border:1px solid transparent;pointer-events:none}
+.vlp-cat-input{grid-area:1/1;width:0;min-width:100%;box-sizing:border-box;font:inherit;letter-spacing:inherit;text-transform:inherit;border:1px solid transparent;background:transparent;outline:none;padding:4px 8px;border-radius:5px}
 .vlp-cat-input:hover,.vlp-cat-input:focus{border-color:#cbd5e1;background:#fff}
 .vlp-cat-title{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 .vlp-ln{flex:1;height:1px;background:#e5e7eb}
@@ -20041,8 +20043,9 @@ function renderVehiclesPanelList(){
         </div>
         <input type="color" value="${cat.colorHex}" oninput="categoryColorLive('${nameJs}',this)" onchange="categoryColorLive('${nameJs}',this)"
           title="Обрати колір розділу" class="vlp-color">
-        <input type="text" value="${cat.name.replace(/"/g,'&quot;')}" onchange="renameVehicleCategory('${nameJs}',this.value)"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" class="vlp-cat-input" style="color:${cat.colorHex};width:${Math.max(cat.name.length+3,8)}ch">
+        <label class="vlp-autow" data-v="${escAttr(cat.name)}"><input type="text" value="${cat.name.replace(/"/g,'&quot;')}" onchange="renameVehicleCategory('${nameJs}',this.value)"
+          oninput="this.parentNode.dataset.v=this.value"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" class="vlp-cat-input" style="color:${cat.colorHex}"></label>
         <span class="clp-count" style="margin:0">${vehicles.length}</span>
         <span class="vlp-ln"></span>
         <button onclick="deleteVehicleCategory('${nameJs}')" title="Видалити розділ"
