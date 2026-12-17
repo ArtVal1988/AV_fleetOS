@@ -2779,6 +2779,58 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;min-width:60px;justify-content:center}
   .vfz-plate.empty{border-color:#cbd5e1;color:#cbd5e1}
 }
+
+/* ── Vehicles panel: filters sidebar + rows (plate first) ── */
+#vlp-body{display:flex;align-items:stretch}
+#vlp-side{flex:none;width:215px;border-right:1px solid #e5e7eb;padding:16px;background:#f8fafc}
+#vehicles-panel-list{flex:1;min-width:0;padding:16px 20px}
+.vlp-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.vlp-block{margin-bottom:14px}
+.vlp-cat-head{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.vlp-grab{cursor:grab;color:#9ca3af;font-size:14px;flex-shrink:0;user-select:none}
+.vlp-color{width:20px;height:20px;padding:0;border:1px solid #d1d5db;border-radius:5px;cursor:pointer;flex-shrink:0}
+.vlp-cat-input{min-width:60px;max-width:360px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border:1px solid transparent;background:transparent;outline:none;padding:4px 6px;border-radius:5px;font-family:inherit}
+.vlp-cat-input:hover,.vlp-cat-input:focus{border-color:#cbd5e1;background:#fff}
+.vlp-cat-title{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.vlp-ln{flex:1;height:1px;background:#e5e7eb}
+.vlp-row{display:flex;align-items:center;gap:12px;padding:6px 12px;border:1px solid #e3e9f3;border-radius:9px;margin-bottom:7px;background:#fff}
+.vlp-row:hover{border-color:#93c5fd;background:#f8fbff}
+.vlp-l1{display:flex;align-items:center;gap:10px;flex:1.3;min-width:0}
+.vlp-l2{flex:1.1;min-width:0;border-left:1px solid #eef2f9;padding-left:12px}
+.vlp-l3{flex:1;min-width:0;border-left:1px solid #eef2f9;padding-left:12px}
+.vlp-nmbox{min-width:0;flex:1}
+.vlp-nm{font-size:13px;font-weight:700;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlp-sub{font-size:11px;color:#6b7280;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlp-vin{font-family:var(--font-mono);font-size:11.5px;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlp-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none;cursor:pointer}
+.vlp-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
+.vlp-plate b{padding:0 8px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;min-width:92px;box-sizing:border-box}
+.vlp-logo{flex:none;display:flex}
+.vlp-logo .vfz-logo{width:34px;height:34px;margin:0;border:none;font-size:14px;font-weight:800;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.vlp-logo .vfz-logo img{width:70%;height:70%;object-fit:contain}
+.veh-row-actions{display:flex;gap:6px;flex-shrink:0;white-space:nowrap}
+.vlp-btn{font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600}
+.vlp-btn-ok{border-color:#86efac;color:#166534}
+@media (min-width:641px){
+  #vehicles-panel-box{display:flex!important;flex-direction:column;overflow:hidden!important}
+  #veh-panel-header{flex:none}
+  #vlp-body{flex:1;min-height:0}
+  #vlp-side,#vehicles-panel-list{overflow-y:auto}
+}
+@media (max-width:640px){
+  #vlp-body{flex-direction:column}
+  #vlp-side{width:auto;border-right:none;border-bottom:1px solid #e5e7eb;padding:8px 12px}
+  #vlp-side .clp-grp{display:flex;flex-wrap:wrap;gap:6px}
+  #vlp-side .clp-grp h6{display:none}
+  #vlp-side .clp-it{margin:0;padding:4px 9px;border:1px solid #c7d2e8;border-radius:14px;background:#fff}
+  #vlp-side .clp-it i{margin-left:4px}
+  #vehicles-panel-list{padding:10px 12px}
+  .vlp-row{padding:5px 8px;gap:8px}
+  .vlp-l2,.vlp-l3{display:none}
+  .vlp-logo{display:none}
+  #veh-panel-header .clp-fld{order:3;flex:1 1 100%;max-width:none}
+  .vlp-cat-input{max-width:140px}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3043,22 +3095,22 @@ input.dm-pf-val.tel{font-size:14px;}
 </div>
 
 <div id="vehicles-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:1180px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+  <div id="vehicles-panel-box" style="background:#fff;border-radius:16px;width:1180px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="veh-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🚗 Автомобілі</div>
-      <input id="veh-search" type="text" placeholder="Пошук за номером, маркою, моделлю…" oninput="renderVehiclesPanelList()"
-        style="flex:1;padding:8px 12px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;max-width:280px">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🚗 Автомобілі <span id="vlp-count" class="clp-count"></span></div>
+      <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Номер, марка, модель, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
       <button onclick="openVehicleForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Авто</button>
       <button onclick="toggleNewCatRow()" style="background:#f0f7ff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Розділ</button>
       <button onclick="closeVehiclesPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
-    <div style="padding:20px 28px">
-      <div id="veh-panel-newcat-row" style="display:none;gap:8px;margin-bottom:18px">
+    <div id="veh-panel-newcat-row" style="display:none;gap:8px;padding:12px 24px;border-bottom:1px solid #e5e7eb;background:#f8fafc">
         <input id="veh-new-cat" type="text" placeholder="Назва нового розділу…"
           style="flex:1;padding:8px 12px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none"
           onkeydown="if(event.key==='Enter'){event.preventDefault();addVehicleCategory();}">
         <button onclick="addVehicleCategory()" style="background:#f0f7ff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:0 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Додати розділ</button>
       </div>
+    <div id="vlp-body">
+      <div id="vlp-side"></div>
       <div id="vehicles-panel-list"></div>
     </div>
   </div>
@@ -3900,9 +3952,12 @@ input.dm-pf-val.tel{font-size:14px;}
 
       <div id="vf-error" style="display:none;color:#dc2626;font-size:11px;padding:9px 12px;background:#fee2e2;border-radius:6px"></div>
     </div>
-    <div style="padding:14px 28px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e5e7eb;position:sticky;bottom:0;background:#fff">
-      <button onclick="closeVehicleForm()" class="btn btn-ghost">Скасувати</button>
-      <button onclick="saveVehicleForm()" class="btn btn-primary">Зберегти авто</button>
+    <div style="padding:14px 28px;display:flex;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid #e5e7eb;position:sticky;bottom:0;background:#fff">
+      <button id="vf-archive-btn" onclick="vfArchiveClick()" class="btn btn-ghost" style="color:#6b7280;display:none">📦 В архів</button>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button onclick="closeVehicleForm()" class="btn btn-ghost">Скасувати</button>
+        <button onclick="saveVehicleForm()" class="btn btn-primary">Зберегти авто</button>
+      </div>
     </div>
   </div>
 </div>
@@ -19894,7 +19949,9 @@ function copyAlSnapshot(){
   navigator.clipboard.writeText(text).then(()=>alert('✅ Скопійовано в буфер обміну')).catch(()=>alert('Не вдалося скопіювати'));
 }
 
+let _vlpCat = 'all';
 function openVehiclesPanel(){
+  _vlpCat = 'all';
   document.getElementById('vehicles-panel-overlay').style.display='flex';
   document.getElementById('veh-search').value='';
   renderVehiclesPanelList();
@@ -19902,78 +19959,105 @@ function openVehiclesPanel(){
 function closeVehiclesPanel(){
   document.getElementById('vehicles-panel-overlay').style.display='none';
 }
+function vlpSetCat(i){
+  _vlpCat = i < 0 ? 'all' : (CATEGORIES[i] ? CATEGORIES[i].name : 'all');
+  renderVehiclesPanelList();
+  const l = document.getElementById('vehicles-panel-list'); if(l) l.scrollTop = 0;
+}
 function renderVehiclesPanelList(){
   const list = document.getElementById('vehicles-panel-list');
   const q = (document.getElementById('veh-search')?.value||'').trim().toLowerCase();
-  const matches = v => !q || v.name.toLowerCase().includes(q) || v.plate.toLowerCase().includes(q) || (v.vin||'').toLowerCase().includes(q);
+  const qd = q.replace(/\D/g,'');
+  const qn = q.replace(/[\s\-.]/g,'');
+  const matches = v => !q || v.name.toLowerCase().includes(q) || v.plate.toLowerCase().replace(/\s/g,'').includes(qn)
+    || (v.vin||'').toLowerCase().includes(q) || (v.sts?.number||'').toLowerCase().replace(/\s/g,'').includes(qn)
+    || (v.owner?.name||'').toLowerCase().includes(q)
+    || (qd.length >= 3 && /^[\d\s+\-().]+$/.test(q) && (v.owner?.phone||'').replace(/\D/g,'').includes(qd));
+  const isArch = c => c.name === 'Архів';
+  if(_vlpCat !== 'all' && !CATEGORIES.some(c => c.name === _vlpCat)) _vlpCat = 'all';
   const defaultPalette = ['#a78bfa','#60a5fa','#4ade80','#fbbf24','#f87171','#9ca3af'];
   let colorIdx = 0;
-  const html = CATEGORIES.map(cat => {
+  CATEGORIES.forEach(cat => { if(!cat.colorHex) cat.colorHex = defaultPalette[colorIdx % defaultPalette.length]; colorIdx++; });
+  const q2 = (c) => c.vehicles.filter(matches).length;
+  const activeCats = CATEGORIES.filter(c => !isArch(c));
+  const archCat = CATEGORIES.find(isArch);
+  const totalActive = activeCats.reduce((n,c) => n + c.vehicles.length, 0);
+  const foundActive = activeCats.reduce((n,c) => n + q2(c), 0);
+  const cnt = document.getElementById('vlp-count');
+  if(cnt) cnt.textContent = q ? (foundActive + (archCat ? q2(archCat) : 0)) + ' / ' + (totalActive + (archCat ? archCat.vehicles.length : 0)) : String(totalActive);
+  // sidebar
+  const side = document.getElementById('vlp-side');
+  if(side){
+    const it = (on, onclick, inner, n) => `<div class="clp-it${on?' on':''}" onclick="${onclick}">${inner}<i>${n}</i></div>`;
+    side.innerHTML = '<div class="clp-grp"><h6>Розділи</h6>'
+      + it(_vlpCat==='all', 'vlpSetCat(-1)', 'Усі', q ? foundActive : totalActive)
+      + activeCats.map(c => it(_vlpCat===c.name, `vlpSetCat(${CATEGORIES.indexOf(c)})`, `<span class="vlp-dot" style="background:${c.colorHex}"></span>${escHtml(c.name)}`, q ? q2(c) : c.vehicles.length)).join('')
+      + (archCat ? it(_vlpCat===archCat.name, `vlpSetCat(${CATEGORIES.indexOf(archCat)})`, '📦 Архів', q ? q2(archCat) : archCat.vehicles.length) : '')
+      + '<div class="clp-it" style="color:#2563eb;margin-top:8px" onclick="toggleNewCatRow()">＋ Розділ</div></div>';
+  }
+  const shown = CATEGORIES.filter(cat => q ? true : (_vlpCat === 'all' ? !isArch(cat) : cat.name === _vlpCat));
+  const html = shown.map(cat => {
+    const ci = CATEGORIES.indexOf(cat);
     const vehicles = cat.vehicles.filter(matches);
     if(!vehicles.length && q) return ''; // hide only when an active search finds nothing here
-    if(!cat.colorHex) cat.colorHex = defaultPalette[colorIdx % defaultPalette.length]; // stable once assigned
-    colorIdx++;
-    const tint = hexToRgba(cat.colorHex, .09);
-    return `<div id="veh-cat-block-${CATEGORIES.indexOf(cat)}" data-cat-idx="${CATEGORIES.indexOf(cat)}" class="veh-cat-block"
-        ondragover="catRowDragOver(event)" ondrop="catRowDrop(event)" ondragend="catRowDragEnd(event)"
-        style="margin-bottom:16px;padding:14px 16px;border-radius:10px;border:1px solid rgba(0,0,0,.07);box-shadow:inset 3px 0 0 ${cat.colorHex};background:${tint}">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    const arch = isArch(cat);
+    const nameJs = cat.name.replace(/'/g,"\\'");
+    const controls = arch ? `<span class="vlp-cat-title" style="color:#6b7280">📦 ${escHtml(cat.name)}</span>` : `
         <span draggable="true" ondragstart="catRowDragStart(event)"
           onmousedown="this.closest('[data-cat-idx]').draggable=true" onmouseup="this.closest('[data-cat-idx]').draggable=false"
-          style="cursor:grab;color:#9ca3af;font-size:14px;flex-shrink:0;user-select:none" title="Перетягніть, щоб змінити порядок розділів">⠿</span>
+          class="vlp-grab" title="Перетягніть, щоб змінити порядок розділів">⠿</span>
         <div style="display:flex;flex-direction:column;gap:1px;flex-shrink:0">
-          <button onclick="moveCategory(${CATEGORIES.indexOf(cat)},-1)" ${CATEGORIES.indexOf(cat)===0?'disabled':''} title="Перемістити розділ вгору"
-            style="background:none;border:none;padding:0;margin:0;line-height:1;font-size:11px;color:${CATEGORIES.indexOf(cat)===0?'#d1d5db':'#6b7280'};cursor:${CATEGORIES.indexOf(cat)===0?'default':'pointer'}">▲</button>
-          <button onclick="moveCategory(${CATEGORIES.indexOf(cat)},1)" ${CATEGORIES.indexOf(cat)===CATEGORIES.length-1?'disabled':''} title="Перемістити розділ вниз"
-            style="background:none;border:none;padding:0;margin:0;line-height:1;font-size:11px;color:${CATEGORIES.indexOf(cat)===CATEGORIES.length-1?'#d1d5db':'#6b7280'};cursor:${CATEGORIES.indexOf(cat)===CATEGORIES.length-1?'default':'pointer'}">▼</button>
+          <button onclick="moveCategory(${ci},-1)" ${ci===0?'disabled':''} title="Перемістити розділ вгору"
+            style="background:none;border:none;padding:0;margin:0;line-height:1;font-size:11px;color:${ci===0?'#d1d5db':'#6b7280'};cursor:${ci===0?'default':'pointer'}">▲</button>
+          <button onclick="moveCategory(${ci},1)" ${ci===CATEGORIES.length-1?'disabled':''} title="Перемістити розділ вниз"
+            style="background:none;border:none;padding:0;margin:0;line-height:1;font-size:11px;color:${ci===CATEGORIES.length-1?'#d1d5db':'#6b7280'};cursor:${ci===CATEGORIES.length-1?'default':'pointer'}">▼</button>
         </div>
-        <input type="color" value="${cat.colorHex}" oninput="categoryColorLive('${cat.name.replace(/'/g,"\\'")}',this)" onchange="categoryColorLive('${cat.name.replace(/'/g,"\\'")}',this)"
-          title="Обрати колір розділу" style="width:22px;height:22px;padding:0;border:1px solid #d1d5db;border-radius:5px;cursor:pointer;flex-shrink:0">
-        <input type="text" value="${cat.name}" onchange="renameVehicleCategory('${cat.name.replace(/'/g,"\\'")}',this.value)"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
-          style="flex:1;min-width:0;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;border:1px solid #e5e7eb;background:#fff;outline:none;padding:5px 8px;border-radius:5px">
-        <button onclick="deleteVehicleCategory('${cat.name.replace(/'/g,"\\'")}')" title="Видалити розділ"
-          style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:12px;padding:2px 4px;flex-shrink:0">🗑</button>
-      </div>
-      ${vehicles.length ? vehicles.map((v,idx) => `
-        <div class="veh-row" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
-          ${q?'':'ondragstart="vehRowDragStart(event)" ondragover="vehRowDragOver(event)" ondrop="vehRowDrop(event)" ondragend="vehRowDragEnd(event)"'}
-          style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(0,0,0,.06);border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,.75)">
-          <span style="cursor:${q?'default':'grab'};color:#c7c7c7;font-size:13px;flex-shrink:0;user-select:none" title="${q?'':'Перетягніть, щоб змінити порядок'}">⠿</span>
-          <div class="veh-row-line1" style="display:flex;align-items:center;gap:10px;flex:1.2;min-width:0">
-            <span onclick="openDocsModal(${v.id})" title="Відкрити документи" style="cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;background:#fff;border:1px solid #d8dbe2;border-radius:5px;padding:4px 8px;flex-shrink:0">${v.plate}</span>
-            <div style="flex:1;min-width:0">
-              <div style="font-size:13px;font-weight:600;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${(v.specs?.brand || v.specs?.model) ? `${v.specs.brand||''} ${v.specs.model||''}`.trim() : v.name}</div>
-              <div class="veh-col-year" style="font-size:11px;color:#6b7280;margin-top:2px">${v.specs?.year || '—'}</div>
+        <input type="color" value="${cat.colorHex}" oninput="categoryColorLive('${nameJs}',this)" onchange="categoryColorLive('${nameJs}',this)"
+          title="Обрати колір розділу" class="vlp-color">
+        <input type="text" value="${cat.name.replace(/"/g,'&quot;')}" onchange="renameVehicleCategory('${nameJs}',this.value)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" class="vlp-cat-input" style="color:${cat.colorHex};width:${Math.max(cat.name.length+3,8)}ch">
+        <span class="clp-count" style="margin:0">${vehicles.length}</span>
+        <span class="vlp-ln"></span>
+        <button onclick="deleteVehicleCategory('${nameJs}')" title="Видалити розділ"
+          style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:12px;padding:2px 4px;flex-shrink:0">🗑</button>`;
+    return `<div id="veh-cat-block-${ci}" data-cat-idx="${ci}" class="veh-cat-block vlp-block"
+        ondragover="catRowDragOver(event)" ondrop="catRowDrop(event)" ondragend="catRowDragEnd(event)">
+      <div class="vlp-cat-head">${controls}</div>
+      ${vehicles.length ? vehicles.map((v,idx) => {
+        const brandModel = (v.specs?.brand || v.specs?.model) ? `${v.specs.brand||''} ${v.specs.model||''}`.trim() : v.name;
+        const sub = [v.specs?.year, v.specs?.color].filter(Boolean).join(' · ') || '—';
+        return `
+        <div class="veh-row vlp-row" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
+          ${q?'':'ondragstart="vehRowDragStart(event)" ondragover="vehRowDragOver(event)" ondrop="vehRowDrop(event)" ondragend="vehRowDragEnd(event)"'}>
+          <div class="veh-row-line1 vlp-l1">
+            <span class="vlp-plate" onclick="openDocsModal(${v.id})" title="Відкрити документи"><i>UA</i><b>${escHtml(v.plate)}</b></span>
+            <span class="vlp-logo">${vfzLogoHtml(v.specs?.brand, 'vfz-logo')}</span>
+            <div class="vlp-nmbox">
+              <div class="vlp-nm">${escHtml(brandModel)}</div>
+              <div class="veh-col-year vlp-sub">${escHtml(sub)}</div>
             </div>
           </div>
           ${(v.owner?.name || v.owner?.phone || v.owner?.inn) ? `
-          <div class="veh-row-line2" style="flex:1.4;min-width:0;border-left:1px solid rgba(0,0,0,.06);padding-left:12px">
-            <div style="font-size:13px;font-weight:600;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:text">${v.owner?.name||'—'}</div>
-            ${(v.owner?.phone || v.owner?.inn) ? `<div draggable="false" style="font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;user-select:text">${[v.owner.phone,v.owner.inn?'ІПН '+v.owner.inn:''].filter(Boolean).join(' · ')}</div>` : ''}
-          </div>` : ''}
+          <div class="veh-row-line2 vlp-l2">
+            <div class="vlp-nm" style="user-select:text">${escHtml(v.owner?.name||'—')}</div>
+            ${(v.owner?.phone || v.owner?.inn) ? `<div class="vlp-sub" draggable="false" style="user-select:text">${escHtml([v.owner.phone,v.owner.inn?'ІПН '+v.owner.inn:''].filter(Boolean).join(' · '))}</div>` : ''}
+          </div>` : '<div class="veh-row-line2 vlp-l2"></div>'}
           ${(v.vin || v.sts?.number) ? `
-          <div class="veh-row-line3" style="flex:1;min-width:0;border-left:1px solid rgba(0,0,0,.06);padding-left:12px">
-            <div draggable="false" style="font-size:13px;font-weight:600;color:#1a1d26;font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:text">${v.vin||'—'}</div>
-            <div draggable="false" style="font-size:11px;color:#6b7280;margin-top:2px;user-select:text">${v.sts?.number||'—'}${v.sts?.date?' від '+fmtCaseDate(v.sts.date):''}</div>
-          </div>` : ''}
+          <div class="veh-row-line3 vlp-l3">
+            <div class="vlp-vin" draggable="false" style="user-select:text">${escHtml(v.vin||'—')}</div>
+            <div class="vlp-sub" draggable="false" style="user-select:text">${escHtml(v.sts?.number||'—')}${v.sts?.date?' від '+fmtCaseDate(v.sts.date):''}</div>
+          </div>` : '<div class="veh-row-line3 vlp-l3"></div>'}
           <div class="veh-row-actions">
-          <button onclick="openVehicleForm(${v.id})"
-            style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600">
+          ${arch ? `
+          <button onclick="restoreVehicleFromArchive(${v.id})" class="vlp-btn vlp-btn-ok">
+            <span class="vra-icon">↩</span><span class="vra-text"> Відновити</span>
+          </button>` : ''}
+          <button onclick="openVehicleForm(${v.id})" class="vlp-btn">
             <span class="vra-icon">✎</span><span class="vra-text"> Редагувати</span>
           </button>
-          ${cat.name==='Архів' ? `
-          <button onclick="restoreVehicleFromArchive(${v.id})"
-            style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #86efac;background:#fff;color:#166534;font-family:inherit;font-weight:600">
-            <span class="vra-icon">↩</span><span class="vra-text"> Відновити</span>
-          </button>` : `
-          <button onclick="archiveVehicle(${v.id})"
-            style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#6b7280;font-family:inherit;font-weight:600">
-            <span class="vra-icon">📦</span><span class="vra-text"> В архів</span>
-          </button>`}
           </div>
-        </div>
-      `).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic;padding:4px 2px">Немає авто в цьому розділі</div>'}
+        </div>`;
+      }).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic;padding:4px 2px">Немає авто в цьому розділі</div>'}
     </div>`;
   }).join('');
   list.innerHTML = html || '<div style="text-align:center;padding:30px;color:#9ca3af;font-size:12px">Нічого не знайдено</div>';
@@ -20163,20 +20247,21 @@ function vfzApply(on){
 // Якщо файлу немає — показується кольорове коло з першою літерою марки.
 const _vfzNoLogo = new Set();
 function vfzBrandSlug(b){ return String(b||'').toLowerCase().trim().replace(/[^a-z0-9а-яіїєґ]+/g,'-').replace(/^-+|-+$/g,''); }
-function vfzLogoHtml(brand){
+function vfzLogoHtml(brand, cls){
+  cls = cls || 'vfz-logo';
   const b = String(brand||'').trim();
-  if(!b) return '<div class="vfz-logo" style="background:#cbd5e1">🚘</div>';
+  if(!b) return '<div class="'+cls+'" style="background:#cbd5e1">🚘</div>';
   const slug = vfzBrandSlug(b);
   let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
-  const mono = '<div class="vfz-logo" style="background:hsl('+h+',45%,45%)">'+escHtml(b.charAt(0).toUpperCase())+'</div>';
+  const mono = '<div class="'+cls+'" style="background:hsl('+h+',45%,45%)">'+escHtml(b.charAt(0).toUpperCase())+'</div>';
   if(!slug || _vfzNoLogo.has(slug)) return mono;
-  return '<div class="vfz-logo"><img alt="" src="/brands/'+slug+'.svg" '
+  return '<div class="'+cls+'"><img alt="" data-brand="'+escAttr(b)+'" src="/brands/'+slug+'.svg" '
     + 'onerror="vfzLogoFallback(this,\''+slug+'\')"></div>';
 }
 function vfzLogoFallback(img, slug){
   if(!img.dataset.png){ img.dataset.png = '1'; img.src = '/brands/'+slug+'.png'; return; }
   _vfzNoLogo.add(slug);
-  const box = img.parentNode, b = (document.getElementById('vf-brand')?.value||'').trim();
+  const box = img.parentNode, b = (img.dataset.brand||'').trim();
   let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
   box.style.background = 'hsl('+h+',45%,45%)';
   box.textContent = b.charAt(0).toUpperCase();
@@ -20247,8 +20332,24 @@ function openVehicleForm(vehicleId){
     TARIFF_CLASSES.map(c=>`<option value="${c.key}">${c.label} (${fmt1(c.rate)} ₴/км)</option>`).join('');
   document.getElementById('vf-tariff-class').value = v?.tariffClass || '';
 
+  const ab = document.getElementById('vf-archive-btn');
+  if(ab){
+    const inArch = !!v && !!CATEGORIES.find(c=>c.name==='Архів')?.vehicles.includes(v);
+    ab.style.display = v ? '' : 'none';
+    ab.innerHTML = inArch ? '↩ Відновити з архіву' : '📦 В архів';
+  }
   document.getElementById('vehicle-form-overlay').style.display = 'flex';
   vfzSync();
+}
+function vfArchiveClick(){
+  const id = parseInt(document.getElementById('vf-id').value);
+  const v = ALL_VEHICLES.find(x=>x.id===id);
+  if(!v) return;
+  const arch = CATEGORIES.find(c=>c.name==='Архів');
+  const was = !!arch && arch.vehicles.includes(v);
+  if(was) restoreVehicleFromArchive(id); else archiveVehicle(id);
+  const now = !!CATEGORIES.find(c=>c.name==='Архів')?.vehicles.includes(v);
+  if(now !== was) closeVehicleForm();
 }
 function closeVehicleForm(){
   document.getElementById('vehicle-form-overlay').style.display = 'none';
