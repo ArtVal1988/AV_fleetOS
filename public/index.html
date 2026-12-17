@@ -2842,8 +2842,17 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-f > label.vf-lbl{position:absolute!important;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px!important;letter-spacing:.2px!important;text-transform:none!important;color:#6b7280!important;z-index:2;line-height:12px;margin:0!important;font-weight:600}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#eaf1ff}
   #vehicle-form-overlay.vfz-on .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-f select.vf-inp{height:36px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 10px!important;font-size:12.5px!important;width:100%;box-sizing:border-box;background:#fff}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{position:absolute;right:4px;top:4px;height:28px;font-size:10.5px!important;padding:0 8px!important;border-radius:5px!important;z-index:3}
-  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{padding-right:84px!important}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-update-specs-btn{position:absolute;right:4px;top:4px;height:28px;width:30px;font-size:14px!important;padding:0!important;border-radius:5px!important;z-index:3;display:flex;align-items:center;justify-content:center}
+  #vehicle-form-overlay.vfz-on #vf-update-specs-btn .vfus-text{display:none!important}
+  #vehicle-form-overlay.vfz-on .vfz-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  #vehicle-form-overlay.vfz-on .vfz-g2 > .vfz-g{display:flex;flex-direction:column}
+  #vehicle-form-overlay.vfz-on .vfz-g2 .vfz-b{flex:1;align-content:start}
+  #vehicle-form-overlay.vfz-on .vfz-sub{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b;display:flex;align-items:center;gap:8px;margin-bottom:-4px}
+  #vehicle-form-overlay.vfz-on .vfz-sub::after{content:'';flex:1;height:1px;background:#e2e8f5}
+  #vehicle-form-overlay.vfz-on .vfz-g-tar .vfz-h{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bb}
+  #vehicle-form-overlay.vfz-on .vfz-g-opt .vfz-h{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
+  #vehicle-form-overlay.vfz-on .vfz-g-eng .vfz-h{background:#e4edff;color:#1d4ed8}
+  #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{padding-right:42px!important}
   #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink{text-overflow:ellipsis}
   #vehicle-form-overlay.vfz-on .vfz-f #vf-pricelink-status{margin-top:2px}
   #vehicle-form-overlay.vfz-on #vf-options-chips{margin-bottom:10px!important}
@@ -3949,9 +3958,11 @@ input.dm-pf-val.tel{font-size:14px;}
               <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи</button>
             </div>
             <div class="vfz-pane on" id="vfz-p-data">
-              <div class="vfz-g"><div class="vfz-h">Технічні характеристики</div><div class="vfz-b" id="vfz-b-tech"></div></div>
-              <div class="vfz-g"><div class="vfz-h">Тариф і посилання</div><div class="vfz-b" id="vfz-b-links"></div></div>
-              <div class="vfz-g"><div class="vfz-h">Додаткові опції</div><div class="vfz-b vfz-b1" id="vfz-b-opts"></div></div>
+              <div class="vfz-g2">
+                <div class="vfz-g vfz-g-eng"><div class="vfz-h">⚙ Технічні характеристики</div><div class="vfz-b" id="vfz-b-tech"><div class="vfz-sub" style="order:0">Двигун</div><div class="vfz-sub" style="order:2">Трансмісія і комфорт</div></div></div>
+                <div class="vfz-g vfz-g-tar"><div class="vfz-h">💰 Тариф і посилання</div><div class="vfz-b" id="vfz-b-links"></div></div>
+              </div>
+              <div class="vfz-g vfz-g-opt"><div class="vfz-h">✨ Додаткові опції</div><div class="vfz-b vfz-b1" id="vfz-b-opts"></div></div>
               <div class="vfz-g" id="vfz-g-photos" style="display:none"><div class="vfz-h">Фото авто на момент передачі компанії</div><div class="vfz-b vfz-b1" id="vfz-b-photos"></div></div>
             </div>
             <div class="vfz-pane" id="vfz-p-docs">
@@ -4015,7 +4026,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <label class="vf-lbl">🔗 Посилання TopRent</label>
         <div style="display:flex;gap:8px;position:relative">
           <input id="vf-pricelink" type="url" class="vf-inp" placeholder="https://toprent.ua/uk/skoda-rapid-2015" style="flex:1">
-          <button type="button" id="vf-update-specs-btn" onclick="fetchAndApplySpecsInForm()" style="flex-shrink:0;background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="vfus-icon">🔄</span><span class="vfus-text"> Оновити</span></button>
+          <button type="button" id="vf-update-specs-btn" onclick="fetchAndApplySpecsInForm()" title="Оновити характеристики за посиланням" style="flex-shrink:0;background:#f0fdf4;border:1px solid #86efac;color:#166534;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="vfus-icon">🔄</span><span class="vfus-text"> Оновити</span></button>
         </div>
         <div id="vf-pricelink-status" style="font-size:10px;color:#9ca3af;margin-top:4px"></div>
       </div>
@@ -20371,9 +20382,9 @@ const VFZ_MAP = [
   ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-vin','vfz-b-side',2],['vf-category','vfz-b-side',2],
   ['vf-owner-name','vfz-b-owner',12],['vf-owner-inn','vfz-b-owner',6],['vf-owner-phone','vfz-b-owner',6],
   ['vf-sts-number','vfz-b-sts',6],['vf-sts-date','vfz-b-sts',6],
-  ['vf-engine','vfz-b-tech',3],['vf-power','vfz-b-tech',3],['vf-fuel','vfz-b-tech',3],['vf-consumption','vfz-b-tech',3],
-  ['vf-transmission','vfz-b-tech',4],['vf-drive','vfz-b-tech',4],['vf-climate','vfz-b-tech',4],
-  ['vf-pricelink','vfz-b-links',4],['vf-pricelink2','vfz-b-links',4],['vf-tariff-class','vfz-b-links',4]
+  ['vf-engine','vfz-b-tech',6,1],['vf-power','vfz-b-tech',6,1],['vf-fuel','vfz-b-tech',6,1],['vf-consumption','vfz-b-tech',6,1],
+  ['vf-transmission','vfz-b-tech',6,3],['vf-drive','vfz-b-tech',6,3],['vf-climate','vfz-b-tech',12,3],
+  ['vf-tariff-class','vfz-b-links',12],['vf-pricelink','vfz-b-links',12],['vf-pricelink2','vfz-b-links',12]
 ];
 const VFZ_SHORT = [];
 // Блоки, що переїжджають цілком (у вкладки: Власник / Техпаспорт / Дані авто)
@@ -20398,7 +20409,7 @@ function vfzApply(on){
   const ov = document.getElementById('vehicle-form-overlay');
   if(!ov) return;
   if(on){
-    VFZ_MAP.forEach(([id,tgt,span])=>{
+    VFZ_MAP.forEach(([id,tgt,span,ord])=>{
       const n = vfzWrap(id), t = document.getElementById(tgt);
       if(!n || !t) return;
       if(!_vfzPh[id]) _vfzPh[id] = document.createComment('vfz:'+id);
@@ -20407,6 +20418,7 @@ function vfzApply(on){
       if(n.dataset.vfzGa === undefined) n.dataset.vfzGa = n.style.gridArea || '';
       n.style.gridArea = 'auto';
       n.style.gridColumn = span > 1 ? 'span '+span : '';
+      n.style.order = ord || '';
       t.appendChild(n);
     });
     const ob = document.getElementById('vf-opts-block'), ot = document.getElementById('vfz-b-opts');
@@ -20429,7 +20441,7 @@ function vfzApply(on){
     VFZ_SHORT.forEach(([id])=>{ const l = vfzWrap(id)?.querySelector('label.vf-lbl'); if(l && l.dataset.full!==undefined) l.textContent = l.dataset.full; });
     VFZ_MAP.slice().reverse().forEach(([id])=>{
       const n = vfzWrap(id), ph = _vfzPh[id];
-      if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridArea = n.dataset.vfzGa || ''; }
+      if(n && ph && ph.parentNode){ ph.parentNode.insertBefore(n, ph); n.classList.remove('vfz-f'); n.style.gridArea = n.dataset.vfzGa || ''; n.style.order = ''; }
     });
     const ob = document.getElementById('vf-opts-block'), ph = _vfzPh['opts'];
     if(ob && ph && ph.parentNode) ph.parentNode.insertBefore(ob, ph);
