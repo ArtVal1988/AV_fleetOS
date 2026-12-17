@@ -2831,6 +2831,22 @@ input.dm-pf-val.tel{font-size:14px;}
   #veh-panel-header .clp-fld{order:3;flex:1 1 100%;max-width:none}
   .vlp-cat-input{max-width:140px}
 }
+
+.vlp-toggle{display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b;cursor:pointer;margin-bottom:12px;padding:4px 8px;border-radius:6px;user-select:none}
+.vlp-toggle:hover{background:#eaf1fb;color:#1d4ed8}
+.vlp-toggle span{font-size:15px;font-weight:700;line-height:1}
+.vlp-plus{font-size:14px;line-height:1}
+@media (min-width:641px){
+  #vlp-side{transition:width .15s}
+  #vlp-side.vlp-collapsed{width:62px;padding:16px 8px}
+  #vlp-side.vlp-collapsed .vlp-toggle{justify-content:center;padding:4px 0}
+  #vlp-side.vlp-collapsed .vlp-toggle b,#vlp-side.vlp-collapsed .clp-grp h6,#vlp-side.vlp-collapsed .vlp-lbl{display:none}
+  #vlp-side.vlp-collapsed .clp-it{flex-direction:column;gap:3px;padding:7px 0;align-items:center;justify-content:center}
+  #vlp-side.vlp-collapsed .clp-it i{margin:0}
+  #vlp-side.vlp-collapsed .clp-it .vlp-dot{width:12px;height:12px}
+  #vlp-side.vlp-collapsed .clp-it:first-of-type{}
+}
+@media (max-width:640px){ .vlp-toggle{display:none} }
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -3099,8 +3115,8 @@ input.dm-pf-val.tel{font-size:14px;}
     <div id="veh-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
       <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🚗 Автомобілі <span id="vlp-count" class="clp-count"></span></div>
       <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Номер, марка, модель, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
-      <button onclick="openVehicleForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Авто</button>
-      <button onclick="toggleNewCatRow()" style="background:#f0f7ff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Розділ</button>
+      <button onclick="openVehicleForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Додати автомобіль</button>
+      
       <button onclick="closeVehiclesPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div id="veh-panel-newcat-row" style="display:none;gap:8px;padding:12px 24px;border-bottom:1px solid #e5e7eb;background:#f8fafc">
@@ -19950,6 +19966,13 @@ function copyAlSnapshot(){
 }
 
 let _vlpCat = 'all';
+let _vlpCollapsed = false;
+try{ _vlpCollapsed = localStorage.getItem('vlpCollapsed') === '1'; }catch(e){}
+function vlpToggleSide(){
+  _vlpCollapsed = !_vlpCollapsed;
+  try{ localStorage.setItem('vlpCollapsed', _vlpCollapsed ? '1' : '0'); }catch(e){}
+  renderVehiclesPanelList();
+}
 function openVehiclesPanel(){
   _vlpCat = 'all';
   document.getElementById('vehicles-panel-overlay').style.display='flex';
@@ -19988,12 +20011,14 @@ function renderVehiclesPanelList(){
   // sidebar
   const side = document.getElementById('vlp-side');
   if(side){
-    const it = (on, onclick, inner, n) => `<div class="clp-it${on?' on':''}" onclick="${onclick}">${inner}<i>${n}</i></div>`;
-    side.innerHTML = '<div class="clp-grp"><h6>Розділи</h6>'
-      + it(_vlpCat==='all', 'vlpSetCat(-1)', 'Усі', q ? foundActive : totalActive)
-      + activeCats.map(c => it(_vlpCat===c.name, `vlpSetCat(${CATEGORIES.indexOf(c)})`, `<span class="vlp-dot" style="background:${c.colorHex}"></span>${escHtml(c.name)}`, q ? q2(c) : c.vehicles.length)).join('')
-      + (archCat ? it(_vlpCat===archCat.name, `vlpSetCat(${CATEGORIES.indexOf(archCat)})`, '📦 Архів', q ? q2(archCat) : archCat.vehicles.length) : '')
-      + '<div class="clp-it" style="color:#2563eb;margin-top:8px" onclick="toggleNewCatRow()">＋ Розділ</div></div>';
+    const it = (on, onclick, inner, n, tip) => `<div class="clp-it${on?' on':''}" onclick="${onclick}" title="${escAttr(tip||'')}">${inner}<i>${n}</i></div>`;
+    side.classList.toggle('vlp-collapsed', _vlpCollapsed);
+    side.innerHTML = '<div class="vlp-toggle" onclick="vlpToggleSide()" title="'+(_vlpCollapsed?'Розгорнути меню':'Звернути меню')+'"><span>'+(_vlpCollapsed?'»':'«')+'</span><b>Звернути</b></div>'
+      + '<div class="clp-grp"><h6>Розділи</h6>'
+      + it(_vlpCat==='all', 'vlpSetCat(-1)', '<span>Усі</span>', q ? foundActive : totalActive, 'Усі')
+      + activeCats.map(c => it(_vlpCat===c.name, `vlpSetCat(${CATEGORIES.indexOf(c)})`, `<span class="vlp-dot" style="background:${c.colorHex}"></span><span class="vlp-lbl">${escHtml(c.name)}</span>`, q ? q2(c) : c.vehicles.length, c.name)).join('')
+      + (archCat ? it(_vlpCat===archCat.name, `vlpSetCat(${CATEGORIES.indexOf(archCat)})`, '<span class="vlp-ico">📦</span><span class="vlp-lbl">Архів</span>', q ? q2(archCat) : archCat.vehicles.length, 'Архів') : '')
+      + '<div class="clp-it vlp-addcat" style="color:#2563eb;margin-top:8px" onclick="toggleNewCatRow()" title="Додати розділ"><span class="vlp-plus">＋</span><span class="vlp-lbl">Розділ</span></div></div>';
   }
   const shown = CATEGORIES.filter(cat => q ? true : (_vlpCat === 'all' ? !isArch(cat) : cat.name === _vlpCat));
   const html = shown.map(cat => {
