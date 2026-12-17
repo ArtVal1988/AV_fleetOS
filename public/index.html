@@ -20588,7 +20588,7 @@ function vfrRender(v){
   const wrows = works.map(w=>{
     const matCost = (w.materials||[]).reduce((a,m)=>a+(m.price||0)*(m.qty||1),0);
     const total = (w.labor||0)+matCost;
-    return '<div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span></div>'+
+    return '<div class="vfr-wr '+E(w.type)+'" onclick="vfrOpenWork('+id+','+w.id+')"><div class="t">'+E(w.name)+(w.status==='done'?'':'<span class="st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>')+'</div>'+
       '<div class="m">📅 '+fD(w.date)+(w.mileage?' · 🚗 '+fK(w.mileage)+' км':'')+(w.garage?' · 🔧 '+E(w.garage):'')+((w.materials||[]).length?' · 🧩 '+w.materials.length:'')+'</div>'+
       (total>0?'<div class="c">'+fM(total)+'</div>':'')+'</div>';
   }).join('');
