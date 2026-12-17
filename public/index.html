@@ -2809,7 +2809,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .vlp-plate b{padding:0 5px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;box-sizing:border-box;white-space:nowrap;width:calc(var(--vlp-pn,8)*(1.12ch + 1px) + 0px)}
 .vlp-logo{flex:none;display:flex}
 .vlp-logo .vfz-logo{width:34px;height:34px;margin:0;border:none;font-size:14px;font-weight:800;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
-.vlp-logo .vfz-logo img{width:70%;height:70%;object-fit:contain}
+.vlp-logo .vfz-logo img{width:84%;height:84%;object-fit:contain}
 .veh-row-actions{display:flex;gap:6px;flex-shrink:0;white-space:nowrap}
 .vlp-btn{font-size:13px;width:32px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600}
 .vlp-btn-ok{border-color:#86efac;color:#166534}
@@ -20278,7 +20278,18 @@ function vfzApply(on){
 // Лого марки: кладіть файли в public/brands/<марка>.svg (або .png), напр. toyota.svg, mercedes-benz.png.
 // Якщо файлу немає — показується кольорове коло з першою літерою марки.
 const _vfzNoLogo = new Set();
-function vfzBrandSlug(b){ return String(b||'').toLowerCase().trim().replace(/[^a-z0-9а-яіїєґ]+/g,'-').replace(/^-+|-+$/g,''); }
+let _vfzBrandFiles = null; // slug -> file name, from /brands/index.json
+const _vfzAlias = {vw:'volkswagen', mercedes:'mercedes-benz', benz:'mercedes-benz', 'range-rover':'land-rover', chevy:'chevrolet', 'rolls-royce':'rolls-royce', ssang:'ssangyong'};
+function vfzBrandSlug(b){
+  let sl = String(b||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-яіїєґ]+/g,'-').replace(/^-+|-+$/g,'');
+  return _vfzAlias[sl] || sl;
+}
+fetch('/brands/index.json').then(r => r.ok ? r.json() : null).then(d => {
+  if(!d || !d.files) return;
+  _vfzBrandFiles = new Map(d.files.map(f => [f.replace(/\.[^.]+$/, ''), f]));
+  try{ if(document.getElementById('vehicles-panel-overlay')?.style.display === 'flex') renderVehiclesPanelList(); }catch(e){}
+  try{ if(typeof vfzUpdateHead === 'function'){ const h = document.getElementById('vfz-head'); if(h) delete h.dataset.brand; vfzUpdateHead(); } }catch(e){}
+}).catch(()=>{});
 function vfzLogoHtml(brand, cls){
   cls = cls || 'vfz-logo';
   const b = String(brand||'').trim();
@@ -20287,6 +20298,11 @@ function vfzLogoHtml(brand, cls){
   let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
   const mono = '<div class="'+cls+'" style="background:hsl('+h+',45%,45%)">'+escHtml(b.charAt(0).toUpperCase())+'</div>';
   if(!slug || _vfzNoLogo.has(slug)) return mono;
+  if(_vfzBrandFiles){
+    const f = _vfzBrandFiles.get(slug);
+    if(!f) return mono;
+    return '<div class="'+cls+'"><img alt="" data-brand="'+escAttr(b)+'" data-png="1" src="/brands/'+encodeURIComponent(f)+'" onerror="vfzLogoFallback(this,\''+slug+'\')"></div>';
+  }
   return '<div class="'+cls+'"><img alt="" data-brand="'+escAttr(b)+'" src="/brands/'+slug+'.svg" '
     + 'onerror="vfzLogoFallback(this,\''+slug+'\')"></div>';
 }
