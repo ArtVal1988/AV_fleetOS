@@ -2748,9 +2748,14 @@ input.dm-pf-val.tel{font-size:14px;}
 
 #vfz-layout{display:none}
 .vfz-tabs{display:none}
-.vfz-sec-h{display:none}
 #vf-docs-sec .docs-modal-body{padding:0}
 #vf-owner-id{margin-bottom:14px}
+.vfz-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border:1px dashed #9db6e8;border-radius:10px;background:#f7faff;font-size:11.5px;color:#475569}
+.vfz-add > b{color:#1e3a8a;margin-right:4px}
+.vfz-chip{border:1px solid #bcd0f5;background:#fff;color:#1d4ed8;border-radius:16px;padding:4px 12px;font:inherit;font-weight:700;font-size:11.5px;cursor:pointer}
+.vfz-chip:hover{background:#eef4ff}
+.vfz-chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+#dm-add-slot{margin-top:10px}
 #vf-trusted-sec .voi-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
 #vf-trusted-sec .voi-del{background:none;border:1px solid #fca5a5;border-radius:4px;padding:3px 10px;font:inherit;font-size:10px;color:#ef4444;cursor:pointer}
 #vf-trusted-sec .voi-del:hover{background:#fee2e2}
@@ -2766,7 +2771,7 @@ input.dm-pf-val.tel{font-size:14px;}
 #vf-owner-id .voi-btns,#vf-trusted-sec .voi-btns{display:flex;gap:8px;margin-bottom:6px}
 #vf-owner-id .voi-btns .extras-toggle:disabled,#vf-trusted-sec .voi-btns .extras-toggle:disabled{opacity:.5;cursor:not-allowed}
 #vf-owner-id .voi-grid,#vf-trusted-sec .voi-grid{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:16px 10px;margin-top:14px}
-@media (max-width:640px){#vf-owner-id .voi-grid,#vf-trusted-sec .voi-grid{grid-template-columns:1fr 1fr}#vf-owner-id .voi-grid[style*="--c:1"],#vf-trusted-sec .voi-grid[style*="--c:1"]{grid-template-columns:1fr}#vf-trusted-sec .voi-grid[style*="--c:12"]{grid-template-columns:1fr}#vf-trusted-sec .voi-grid[style*="--c:12"] > .vfz-f{grid-column:auto!important}}
+@media (max-width:640px){#vf-owner-id .voi-grid,#vf-trusted-sec .voi-grid{grid-template-columns:1fr 1fr}#vf-owner-id .voi-grid[data-c="1"],#vf-trusted-sec .voi-grid[data-c="1"]{grid-template-columns:1fr}#vf-trusted-sec .voi-grid[data-c="12"]{grid-template-columns:1fr}#vf-trusted-sec .voi-grid[data-c="12"] > .vfz-f{grid-column:auto!important}}
 #vf-docs-sec label,#vf-docs-sec .dm-edit-only label{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600}
 #vf-docs-sec .vf-docs-pass label.vf-lbl{font-size:9px!important}
 #vf-docs-sec .dm-edit-only{margin-top:6px}
@@ -2794,14 +2799,21 @@ input.dm-pf-val.tel{font-size:14px;}
   #vehicle-form-overlay.vfz-on .vfz-main{min-height:640px}
   #vehicle-form-overlay.vfz-on .vfz-pane{display:none;flex-direction:column;gap:14px;min-width:0}
   #vehicle-form-overlay.vfz-on .vfz-pane.on{display:flex}
-  #vehicle-form-overlay.vfz-on .vfz-pane{gap:18px}
-  #vehicle-form-overlay.vfz-on .vfz-sec{display:flex;flex-direction:column;gap:12px;padding:10px 12px 14px;border-radius:14px;border:1px solid var(--sc-b);background:var(--sc-bg);position:relative}
-  #vehicle-form-overlay.vfz-on .vfz-sec::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--sc)}
-  #vehicle-form-overlay.vfz-on .vfz-sec-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--sc-t);padding:2px 4px 0 6px}
-  #vehicle-form-overlay.vfz-on .vfz-sec-owner{--sc:#2563eb;--sc-b:#c7d8fb;--sc-bg:#f2f7ff;--sc-t:#1d4ed8}
-  #vehicle-form-overlay.vfz-on .vfz-sec-sts{--sc:#0d9488;--sc-b:#b5e6df;--sc-bg:#f1fbf9;--sc-t:#0f766e}
-  #vehicle-form-overlay.vfz-on .vfz-sec-sts .vfz-h{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
-  #vehicle-form-overlay.vfz-on .vfz-sec-owner .vfz-h{background:#e4edff}
+  #vehicle-form-overlay.vfz-on .vfz-pane{gap:14px}
+  #vehicle-form-overlay.vfz-on .vfz-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #vehicle-form-overlay.vfz-on .vfz-dcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #vehicle-form-overlay.vfz-on .vfz-g-owner .vfz-h{background:#e4edff;color:#1d4ed8;font-size:11px}
+  #vehicle-form-overlay.vfz-on .vfz-g-tr .vfz-h{background:#eaf7ee;color:#166534;border-bottom-color:#d3eedb;font-size:11px}
+  #vehicle-form-overlay.vfz-on .vfz-g-sts .vfz-h{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9;font-size:11px}
+  #vehicle-form-overlay.vfz-on .voi-wrap .voi-title{display:none}
+  #vehicle-form-overlay.vfz-on .voi-grid[data-c="4"],#vehicle-form-overlay.vfz-on .voi-grid[data-c="3"]{grid-template-columns:1fr 1fr!important}
+  #vehicle-form-overlay.vfz-on .voi-grid[data-c="3"] > :nth-child(3){grid-column:1/-1}
+  #vehicle-form-overlay.vfz-on #vf-docs-sec .dm-checklist{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #vehicle-form-overlay.vfz-on .dm-doc-item{min-width:0;overflow:hidden}
+  #vehicle-form-overlay.vfz-on .dm-doc-name{white-space:normal;font-size:11.5px;line-height:1.25}
+  #vehicle-form-overlay.vfz-on #dm-poa-item > div{grid-template-columns:1fr!important}
+  #vehicle-form-overlay.vfz-on #dm-trusted-slot:empty{display:none}
+  #vehicle-form-overlay.vfz-on #dm-add-slot{margin:0}
   #vehicle-form-overlay.vfz-on .vfz-g .vfz-b + .vfz-b1{border-top:none}
   #vehicle-form-overlay.vfz-on .vfz-cols{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
   #vehicle-form-overlay.vfz-on .vfz-side{background:#eaf1ff;border:1px solid #d3e0fa;border-radius:12px;padding:18px 14px}
@@ -3927,15 +3939,16 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="vfz-g" id="vfz-g-photos" style="display:none"><div class="vfz-h">Фото авто на момент передачі компанії</div><div class="vfz-b vfz-b1" id="vfz-b-photos"></div></div>
             </div>
             <div class="vfz-pane" id="vfz-p-docs">
-              <div class="vfz-sec vfz-sec-owner">
-                <div class="vfz-sec-h"><span>👤</span> Власник</div>
-                <div class="vfz-g"><div class="vfz-h">Дані та документи власника</div><div class="vfz-b" id="vfz-b-owner"></div><div class="vfz-b vfz-b1" id="vfz-b-odocs" style="padding-top:0"></div></div>
-                <div class="vfz-g" id="vfz-g-trusted" style="display:none"><div class="vfz-h vfz-h-x"><span>Довірена особа</span><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
+              <div class="vfz-dgrid">
+                <div class="vfz-dcol">
+                  <div class="vfz-g vfz-g-owner"><div class="vfz-h">👤 Власник</div><div class="vfz-b" id="vfz-b-owner"></div><div class="vfz-b vfz-b1" id="vfz-b-odocs" style="padding-top:0"></div></div>
+                </div>
+                <div class="vfz-dcol">
+                  <div class="vfz-g vfz-g-tr" id="vfz-g-trusted" style="display:none"><div class="vfz-h vfz-h-x"><span>🤝 Довірена особа</span><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div><div class="vfz-b vfz-b1" id="vfz-b-trusted"></div></div>
+                  <div class="vfz-g vfz-g-sts"><div class="vfz-h">📋 Техпаспорт</div><div class="vfz-b" id="vfz-b-sts"></div><div class="vfz-b vfz-b1" id="vfz-b-stsdocs" style="padding-top:0"></div></div>
+                </div>
               </div>
-              <div class="vfz-sec vfz-sec-sts">
-                <div class="vfz-sec-h"><span>📋</span> Техпаспорт</div>
-                <div class="vfz-g"><div class="vfz-h">Дані техпаспорта</div><div class="vfz-b" id="vfz-b-sts"></div><div class="vfz-b vfz-b1" id="vfz-b-stsdocs" style="padding-top:0"></div></div>
-              </div>
+              <div id="vfz-b-add"></div>
             </div>
           </div>
         </div>
@@ -4047,13 +4060,16 @@ input.dm-pf-val.tel{font-size:14px;}
 
       <div class="msec-b2" id="vf-trusted-sec" style="display:none">
         <div class="voi-head"><div class="voi-title" style="margin:0">🤝 Довірена особа</div><button type="button" class="vti-x" title="Видалити довірену особу" onclick="vtiRemove()">✕</button></div>
-        <div class="voi-grid" style="--c:12;margin-top:14px">
-          <div class="vfz-f" style="grid-column:span 6"><label class="vf-lbl">ПІБ довіреної особи</label><input id="vti-name" type="text" class="vf-inp" placeholder="Прізвище Ім'я По-батькові"></div>
-          <div class="vfz-f" style="grid-column:span 3"><label class="vf-lbl">Телефон</label><input id="vti-phone" type="text" class="vf-inp" placeholder="+38 067 000 00 00" oninput="onPhoneInput(this)"></div>
-          <div class="vfz-f" style="grid-column:span 3"><label class="vf-lbl">ІПН</label><input id="vti-inn" type="text" class="vf-inp" placeholder="1234567890"></div>
+        <div class="voi-grid" data-c="12" style="--c:12;margin-top:14px">
+          <div class="vfz-f" style="grid-column:span 12"><label class="vf-lbl">ПІБ довіреної особи</label><input id="vti-name" type="text" class="vf-inp" placeholder="Прізвище Ім'я По-батькові"></div>
+          <div class="vfz-f" style="grid-column:span 6"><label class="vf-lbl">Телефон</label><input id="vti-phone" type="text" class="vf-inp" placeholder="+38 067 000 00 00" oninput="onPhoneInput(this)"></div>
+          <div class="vfz-f" style="grid-column:span 6"><label class="vf-lbl">ІПН</label><input id="vti-inn" type="text" class="vf-inp" placeholder="1234567890"></div>
         </div>
         <div class="voi-wrap" id="vf-trusted-id" data-p="vti" style="margin-top:14px"></div>
+        <div id="dm-trusted-slot" class="dm-checklist" style="margin-top:14px;grid-template-columns:1fr"></div>
       </div>
+
+      <div id="dm-add-slot"></div>
 
       <div id="vf-error" style="display:none;color:#dc2626;font-size:11px;padding:9px 12px;background:#fee2e2;border-radius:6px"></div>
     </div>
@@ -14387,15 +14403,19 @@ function renderDocsModalBody(v){
     {key:'handoverPhotos',   label:'Фото авто на момент передачі'},
     {key:'poa_owner',        label:'Довіреність'},
   ];
-  const activationHtml = `<div class="dm-sec dm-edit-only">
-    <div class="dm-sec-head"><span class="dm-sec-icon">⚙️</span><span class="dm-sec-title">Додаткові поля для цього авто</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px">
-      ${OPTIONAL_FIELDS.map(f => `<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;cursor:pointer">
-        <input type="checkbox" ${en[f.key]?'checked':''} onchange="toggleDocEnabled(${v.id},'${f.key}',this.checked)" style="width:15px;height:15px;cursor:pointer">
-        ${f.label}
-      </label>`).join('')}
-    </div>
-  </div>`;
+  const activationHtml = '';
+  const ADD_CHIPS = [
+    {key:'trusted',          label:'Довірена особа'},
+    {key:'trusted_passport', label:'Паспорт довіреної особи'},
+    {key:'agency_contract',  label:'Агентський договір'},
+    {key:'poa_owner',        label:'Довіреність'},
+    {key:'handoverPhotos',   label:'Фото авто при передачі'},
+  ];
+  const _slotA = document.getElementById('dm-add-slot');
+  if(_slotA) _slotA.innerHTML = '<div class="vfz-add"><b>＋ Додатково:</b>' + ADD_CHIPS.map(f => {
+    const on = !!(en[f.key] || (f.key==='trusted' && v.trusted));
+    return '<button type="button" class="vfz-chip'+(on?' on':'')+'" onclick="vfzToggleAdd('+v.id+',\''+f.key+'\')">'+(on?'✓ ':'')+f.label+'</button>';
+  }).join('') + '</div>';
 
   // ── TOP GRID: STS + POA side by side ──────────────────────────
   const d = v.poaExpiry ? daysFromNow(v.poaExpiry) : null;
@@ -14550,6 +14570,12 @@ function renderDocsModalBody(v){
   if(_tp && _slotS) _slotS.appendChild(_tp);
   const _ph = document.querySelector('#dm-body .im-photo-grid')?.closest('.dm-sec');
   if(_ph && _slotP) _slotP.appendChild(_ph);
+  const _slotT = document.getElementById('dm-trusted-slot');
+  if(_slotT){
+    _slotT.innerHTML = '';
+    const _tpp = [...document.querySelectorAll('#dm-body .dm-doc-item')].find(e=>e.querySelector('.dm-doc-name')?.textContent.trim()==='Паспорт довіреної особи');
+    if(_tpp) _slotT.appendChild(_tpp);
+  }
   const _gp = document.getElementById('vfz-g-photos'); if(_gp) _gp.style.display = _ph ? '' : 'none';
   vfzUpdateTabCounts(v);
   applyDocsFieldEditability();
@@ -14656,6 +14682,12 @@ function removeTrustedPerson(vid){
   render();
 }
 
+function vfzToggleAdd(vid, key){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
+  const on = !!((v.docsEnabled||{})[key] || (key==='trusted' && v.trusted));
+  if(key==='trusted' && on && v.trusted){ vtiRemove(); return; }
+  toggleDocEnabled(vid, key, !on);
+}
 function toggleDocEnabled(vid, key, checked){
   const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
   if(!v.docsEnabled) v.docsEnabled = {};
@@ -20321,7 +20353,7 @@ const _vfzPh = {};
 const VFZ_MAP = [
   ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',1],['vf-year','vfz-b-side',1],
   ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-vin','vfz-b-side',2],['vf-category','vfz-b-side',2],
-  ['vf-owner-name','vfz-b-owner',6],['vf-owner-phone','vfz-b-owner',3],['vf-owner-inn','vfz-b-owner',3],
+  ['vf-owner-name','vfz-b-owner',12],['vf-owner-inn','vfz-b-owner',6],['vf-owner-phone','vfz-b-owner',6],
   ['vf-sts-number','vfz-b-sts',6],['vf-sts-date','vfz-b-sts',6],
   ['vf-engine','vfz-b-tech',3],['vf-power','vfz-b-tech',3],['vf-fuel','vfz-b-tech',3],['vf-consumption','vfz-b-tech',3],
   ['vf-transmission','vfz-b-tech',4],['vf-drive','vfz-b-tech',4],['vf-climate','vfz-b-tech',4],
@@ -20329,7 +20361,7 @@ const VFZ_MAP = [
 ];
 const VFZ_SHORT = [];
 // Блоки, що переїжджають цілком (у вкладки: Власник / Техпаспорт / Дані авто)
-const VFZ_RELOC = [['vf-docs-sec','vfz-b-odocs'],['vf-trusted-sec','vfz-b-trusted'],['dm-sts-slot','vfz-b-stsdocs'],['dm-photo-slot','vfz-b-photos']];
+const VFZ_RELOC = [['vf-docs-sec','vfz-b-odocs'],['vf-trusted-sec','vfz-b-trusted'],['dm-add-slot','vfz-b-add'],['dm-sts-slot','vfz-b-stsdocs'],['dm-photo-slot','vfz-b-photos']];
 let _vfzTab = 'data';
 function vfzTab(t){
   _vfzTab = t || 'data';
@@ -20470,11 +20502,11 @@ function voiBuild(p, withTitle){
   const btn = (t,lbl) => '<button type="button" class="extras-toggle" id="'+p+'-'+t+'-btn" onclick="voiToggle(\''+p+'\',\''+t+'\')"><span id="'+p+'-'+t+'-icon">⊕</span><span>'+lbl+'</span><span class="extras-toggle-chevron" id="'+p+'-'+t+'-chev">▾</span></button>';
   return (withTitle ? '<div class="voi-title">Документи власника</div>' : '') +
     '<div class="voi-btns">'+btn('passport','Паспорт')+btn('idcard','ID-картка')+'</div>'+
-    '<div class="voi-grid" id="'+p+'-passport-panel" style="display:none;--c:3">'+
+    '<div class="voi-grid" data-c="3" id="'+p+'-passport-panel" style="display:none;--c:3">'+
       f('passportNum','Серія та номер','АА 123456')+f('passportDate','Дата видачі','',_voiDate)+f('passportIssuer','Ким виданий','Печерським РУ ГУ МВС України')+'</div>'+
-    '<div class="voi-grid" id="'+p+'-idcard-panel" style="display:none;--c:4">'+
+    '<div class="voi-grid" data-c="4" id="'+p+'-idcard-panel" style="display:none;--c:4">'+
       f('idcardNum','Документ №','123456789')+f('idcardRecord','Запис №','12345678-12345')+f('idcardDate','Дата видачі','',_voiDate)+f('idcardIssuer','Орган видачі','4331')+'</div>'+
-    '<div class="voi-grid" style="--c:1">'+f('address','Місце проживання/прописки','м. Київ, вул. ...')+'</div>';
+    '<div class="voi-grid" data-c="1" style="--c:1">'+f('address','Місце проживання/прописки','м. Київ, вул. ...')+'</div>';
 }
 document.getElementById('vf-owner-id').innerHTML = voiBuild('voi', true);
 document.getElementById('vf-trusted-id').innerHTML = voiBuild('vti', false);
@@ -20518,7 +20550,7 @@ document.addEventListener('change', e => { const p = voiPrefixOf(e); if(p) voiLo
 
 // ── Довірена особа: така ж форма, як у власника (ПІБ / телефон / ІПН + паспорт чи ID-картка + адреса) ──
 function vtiVis(v){
-  const show = !!v && (!!v.trusted || !!(v.docsEnabled && v.docsEnabled.trusted));
+  const show = !!v && (!!v.trusted || !!(v.docsEnabled && (v.docsEnabled.trusted || v.docsEnabled.trusted_passport)) || !!(v.docs?.files?.trusted_passport||[]).length);
   const sec = document.getElementById('vf-trusted-sec'), g = document.getElementById('vfz-g-trusted');
   if(sec) sec.style.display = show ? '' : 'none';
   if(g) g.style.display = show ? '' : 'none';
