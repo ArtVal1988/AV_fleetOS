@@ -2749,7 +2749,12 @@ input.dm-pf-val.tel{font-size:14px;}
 #vfz-layout{display:none}
 .vfz-tabs{display:none}
 #vf-docs-sec .docs-modal-body{padding:0}
-#vf-docs-sec .vf-docs-pass{max-width:260px;margin-bottom:18px;padding-top:4px}
+#vf-owner-id{margin-bottom:14px}
+#vf-owner-id .voi-title{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#2563eb;margin:0 0 8px}
+#vf-owner-id .voi-btns{display:flex;gap:8px;margin-bottom:6px}
+#vf-owner-id .voi-btns .extras-toggle:disabled{opacity:.5;cursor:not-allowed}
+#vf-owner-id .voi-grid{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:16px 10px;margin-top:14px}
+@media (max-width:640px){#vf-owner-id .voi-grid{grid-template-columns:1fr 1fr}#vf-owner-id .voi-grid[style*="--c:1"]{grid-template-columns:1fr}}
 #vf-docs-sec label,#vf-docs-sec .dm-edit-only label{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600}
 #vf-docs-sec .vf-docs-pass label.vf-lbl{font-size:9px!important}
 #vf-docs-sec .dm-edit-only{margin-top:6px}
@@ -3906,7 +3911,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="vfz-g"><div class="vfz-h">Власник</div><div class="vfz-b" id="vfz-b-owner"></div><div class="vfz-b vfz-b1" id="vfz-b-odocs" style="padding-top:0"></div></div>
             </div>
             <div class="vfz-pane" id="vfz-p-sts">
-              <div class="vfz-g"><div class="vfz-h">Техпаспорт і VIN</div><div class="vfz-b" id="vfz-b-sts"></div><div class="vfz-b vfz-b1" id="vfz-b-stsdocs" style="padding-top:0"></div></div>
+              <div class="vfz-g"><div class="vfz-h">Техпаспорт</div><div class="vfz-b" id="vfz-b-sts"></div><div class="vfz-b vfz-b1" id="vfz-b-stsdocs" style="padding-top:0"></div></div>
             </div>
           </div>
         </div>
@@ -4010,6 +4015,25 @@ input.dm-pf-val.tel{font-size:14px;}
 
       <div class="msec-b2" id="vf-docs-sec">
       <div class="vf-docs-title" style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">📄 Документи</div>
+      <div id="vf-owner-id">
+        <div class="voi-title">Документи власника</div>
+        <div class="voi-btns">
+          <button type="button" class="extras-toggle" id="voi-passport-btn" onclick="voiToggle('passport')"><span id="voi-passport-icon">⊕</span><span>Паспорт</span><span class="extras-toggle-chevron" id="voi-passport-chev">▾</span></button>
+          <button type="button" class="extras-toggle" id="voi-idcard-btn" onclick="voiToggle('idcard')"><span id="voi-idcard-icon">⊕</span><span>ID-картка</span><span class="extras-toggle-chevron" id="voi-idcard-chev">▾</span></button>
+        </div>
+        <div class="voi-grid" id="voi-passport-panel" style="display:none;--c:3">
+          <div class="vfz-f"><label class="vf-lbl">Серія та номер</label><input id="voi-passportNum" type="text" class="vf-inp" placeholder="АА 123456"></div>
+          <div class="vfz-f"><label class="vf-lbl">Дата видачі</label><input id="voi-passportDate" type="date" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+          <div class="vfz-f"><label class="vf-lbl">Ким виданий</label><input id="voi-passportIssuer" type="text" class="vf-inp" placeholder="Печерським РУ ГУ МВС України"></div>
+        </div>
+        <div class="voi-grid" id="voi-idcard-panel" style="display:none;--c:4">
+          <div class="vfz-f"><label class="vf-lbl">Документ №</label><input id="voi-idcardNum" type="text" class="vf-inp" placeholder="123456789"></div>
+          <div class="vfz-f"><label class="vf-lbl">Запис №</label><input id="voi-idcardRecord" type="text" class="vf-inp" placeholder="12345678-12345"></div>
+          <div class="vfz-f"><label class="vf-lbl">Дата видачі</label><input id="voi-idcardDate" type="date" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+          <div class="vfz-f"><label class="vf-lbl">Орган видачі</label><input id="voi-idcardIssuer" type="text" class="vf-inp" placeholder="4331"></div>
+        </div>
+        <div class="voi-grid" style="--c:1"><div class="vfz-f"><label class="vf-lbl">Місце проживання/прописки</label><input id="voi-address" type="text" class="vf-inp" placeholder="м. Київ, вул. ..."></div></div>
+      </div>
       <div class="docs-modal-body dm-edit-active" id="dm-body"></div>
       <div id="dm-sts-slot" class="dm-checklist" style="margin-top:10px"></div>
       <div id="dm-photo-slot" style="margin-top:10px"></div>
@@ -14408,9 +14432,7 @@ function renderDocsModalBody(v){
   }
 
   // У картці авто ПІБ/телефон/ІПН власника, техпаспорт і VIN вже є у своїх блоках — тут лише паспорт власника.
-  const ownerHtml = `<div class="dm-sec vf-docs-pass">
-      <div class="vfz-f"><label class="vf-lbl">Паспорт власника</label><input type="text" id="dm-owner-passport" class="vf-inp" value="${(v.owner?.passport||'').replace(/"/g,'&quot;')}" placeholder="АА 123456"></div>
-    </div>`;
+  const ownerHtml = '';
 
   // Trusted person — show card with remove btn, or "add" button
   const trustedHtml = !(en.trusted || v.trusted) ? '' : v.trusted
@@ -14658,11 +14680,6 @@ function syncDocsFieldsToVehicle(v){
     v.owner.inn = val('dm-owner-inn') || '';
   }
 
-  const opp = document.getElementById('dm-owner-passport');
-  if(opp){
-    if(!v.owner) v.owner = {};
-    v.owner.passport = opp.value.trim();
-  }
 
   // Довірена особа
   if(v.trusted && document.getElementById('dm-trusted-name')){
@@ -20286,9 +20303,9 @@ const _vfzPh = {};
 // [id поля, контейнер, колонок займає]
 const VFZ_MAP = [
   ['vf-brand','vfz-b-side',1],['vf-model','vfz-b-side',1],['vf-plate','vfz-b-side',1],['vf-year','vfz-b-side',1],
-  ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-category','vfz-b-side',2],
+  ['vf-color','vfz-b-side',1],['vf-bodytype','vfz-b-side',1],['vf-vin','vfz-b-side',2],['vf-category','vfz-b-side',2],
   ['vf-owner-name','vfz-b-owner',6],['vf-owner-phone','vfz-b-owner',3],['vf-owner-inn','vfz-b-owner',3],
-  ['vf-sts-number','vfz-b-sts',6],['vf-sts-date','vfz-b-sts',6],['vf-vin','vfz-b-sts',6],
+  ['vf-sts-number','vfz-b-sts',6],['vf-sts-date','vfz-b-sts',6],
   ['vf-engine','vfz-b-tech',3],['vf-power','vfz-b-tech',3],['vf-fuel','vfz-b-tech',3],['vf-consumption','vfz-b-tech',3],
   ['vf-transmission','vfz-b-tech',4],['vf-drive','vfz-b-tech',4],['vf-climate','vfz-b-tech',4],
   ['vf-pricelink','vfz-b-links',7],['vf-pricelink2','vfz-b-links',5],['vf-tariff-class','vfz-b-links',12]
@@ -20429,6 +20446,45 @@ function vfzSync(){
 document.addEventListener('input', e => { if(_vfzOn && e.target.closest && e.target.closest('#vehicle-form-overlay')) vfzUpdateHead(); });
 if(VFZ_MQ.addEventListener) VFZ_MQ.addEventListener('change', vfzSync);
 
+// ── Документи власника (паспорт / ID-картка / адреса) — як у картці клієнта ──
+const VOI_KEYS = ['passportNum','passportDate','passportIssuer','idcardNum','idcardRecord','idcardDate','idcardIssuer','address'];
+const VOI_GROUPS = {passport:['passportNum','passportDate','passportIssuer'], idcard:['idcardNum','idcardRecord','idcardDate','idcardIssuer']};
+function voiSetOpen(t, open){
+  const panel = document.getElementById('voi-'+t+'-panel'), icon = document.getElementById('voi-'+t+'-icon'), chev = document.getElementById('voi-'+t+'-chev');
+  if(panel) panel.style.display = open ? 'grid' : 'none';
+  if(icon) icon.textContent = open ? '⊖' : '⊕';
+  if(chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+}
+function voiHasData(t){ return VOI_GROUPS[t].some(k => (document.getElementById('voi-'+k)?.value || '').trim()); }
+function voiLock(){
+  const p = document.getElementById('voi-passport-btn'), i = document.getElementById('voi-idcard-btn');
+  const ph = voiHasData('passport'), ih = voiHasData('idcard');
+  if(p){ p.disabled = ih; p.title = ih ? 'Спочатку очистіть поля ID-картки' : ''; }
+  if(i){ i.disabled = ph; i.title = ph ? 'Спочатку очистіть поля паспорта' : ''; }
+}
+function voiToggle(t){
+  const btn = document.getElementById('voi-'+t+'-btn');
+  if(btn?.disabled) return;
+  const panel = document.getElementById('voi-'+t+'-panel');
+  voiSetOpen(t, panel.style.display === 'none');
+}
+function voiFill(o){
+  o = o || {};
+  VOI_KEYS.forEach(k => {
+    const e = document.getElementById('voi-'+k); if(!e) return;
+    e.value = (k === 'passportNum' ? (o.passportNum || o.passport) : o[k]) || '';
+  });
+  voiSetOpen('passport', voiHasData('passport'));
+  voiSetOpen('idcard', voiHasData('idcard'));
+  voiLock();
+}
+function voiRead(){
+  const out = {};
+  VOI_KEYS.forEach(k => { out[k] = (document.getElementById('voi-'+k)?.value || '').trim(); });
+  return out;
+}
+document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#vf-owner-id')) voiLock(); });
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#vf-owner-id')) voiLock(); });
 function openVehicleForm(vehicleId){
   document.getElementById('vf-error').style.display='none';
   document.getElementById('vf-id').value = vehicleId || '';
@@ -20460,6 +20516,7 @@ function openVehicleForm(vehicleId){
   document.getElementById('vf-fuel').value = s.fuel || (v ? '' : 'Бензин А95');
   document.getElementById('vf-consumption').value = s.consumption || '';
   document.getElementById('vf-climate').value = s.climate || '';
+  voiFill(v?.owner);
   document.getElementById('vf-option-input').value = '';
   vfOptions = [...(s.options || [])];
   renderVehicleOptionChips();
@@ -20581,6 +20638,8 @@ function saveVehicleForm(){
     v.owner.name = ownerName;
     v.owner.phone = ownerPhone;
     v.owner.inn = ownerInn;
+    delete v.owner.passport; // старе поле — тепер passportNum
+    Object.assign(v.owner, voiRead());
     if(!v.sts) v.sts = {};
     v.sts.number = stsNumber;
     v.sts.date = stsDate;
@@ -20603,7 +20662,7 @@ function saveVehicleForm(){
       service: {lastKm:0, nextKm:0, lastDate:'', status:'ok'},
       insurance: null, osago: null, kasko: null,
       sts: {number: stsNumber, date: stsDate}, poaExpiry: null,
-      owner: (ownerName || ownerPhone || ownerInn) ? {name: ownerName, phone: ownerPhone, inn: ownerInn} : null, trusted: null,
+      owner: (ownerName || ownerPhone || ownerInn || Object.values(voiRead()).some(Boolean)) ? Object.assign({name: ownerName, phone: ownerPhone, inn: ownerInn}, voiRead()) : null, trusted: null,
       docs: {tech_passport:false, owner_passport:false, trusted_passport:false, poa_owner:false, poa_company:false, agency_contract:false, missingCount:0},
       works: []
     };

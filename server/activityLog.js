@@ -116,6 +116,9 @@ const CLIENT_LABELS = {
 const VEHICLE_LABELS = {
   name: 'Назва', plate: 'Номер', vin: 'VIN', category: 'Категорія', tariffClass: 'Тарифний клас',
   owner: 'Власник', 'owner.name': 'Власник (ПІБ)', 'owner.phone': 'Власник: телефон', 'owner.inn': 'Власник: ІПН',
+  'owner.passportNum': 'Власник: паспорт №', 'owner.passportDate': 'Власник: паспорт, дата видачі', 'owner.passportIssuer': 'Власник: паспорт, ким виданий',
+  'owner.idcardNum': 'Власник: ID-картка №', 'owner.idcardRecord': 'Власник: ID-картка, запис', 'owner.idcardDate': 'Власник: ID-картка, дата видачі',
+  'owner.idcardIssuer': 'Власник: ID-картка, орган', 'owner.address': 'Власник: адреса',
   sts: 'Техпаспорт', 'sts.number': 'Техпаспорт №', 'sts.date': 'Техпаспорт: дата',
   specs: 'Характеристики', 'specs.brand': 'Марка', 'specs.model': 'Модель', 'specs.year': 'Рік', 'specs.color': 'Колір',
   'specs.bodyType': 'Кузов', 'specs.priceLink': 'Посилання на ціни', 'specs.priceLink2': 'Посилання на ціни 2',
