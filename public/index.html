@@ -20618,7 +20618,7 @@ function openVehicleForm(vehicleId){
   document.getElementById('vf-category').innerHTML = '<option value="">—</option>' + CATEGORIES.map(c=>`<option>${c.name}</option>`).join('');
 
   const v = vehicleId ? ALL_VEHICLES.find(x=>x.id===vehicleId) : null;
-  document.getElementById('vf-title').textContent = v ? '✎ Редагувати авто' : '+ Нове авто';
+  document.getElementById('vf-title').textContent = v ? 'Картка авто' : '+ Нове авто';
 
   const s = v?.specs || {};
   document.getElementById('vf-brand').value = s.brand || '';
