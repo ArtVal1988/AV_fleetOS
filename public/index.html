@@ -18667,7 +18667,7 @@ function renderInsuranceOverviewPanel(){
   const dot = c => `<span class="d" style="background:${c}"></span>`;
   const tb = rows.filter(r => pass(r,'term'));
   document.getElementById('ins-term-list').innerHTML = lf(_insTerm==='all', "insSet('term','all')", 'Усі', tb.length)
-    + [['os30','ОСЦПВ закінчується ≤ 30 дн','#f59e0b'],['ka30','КАСКО закінчується ≤ 30 дн','#f59e0b'],['pay30','Платіж КАСКО ≤ 30 дн','#f59e0b'],['over','Прострочено','#ef4444']]
+    + [['os30','ОСЦПВ ≤ 30 дн','#f59e0b'],['ka30','КАСКО ≤ 30 дн','#f59e0b'],['pay30','Платіж КАСКО ≤ 30 дн','#f59e0b'],['over','Прострочено','#ef4444']]
       .map(([k,t,c]) => lf(_insTerm===k, `insSet('term','${k}')`, dot(c)+t, tb.filter(r => inT(r.i,k)).length)).join('');
   const fillSel = (id, cur, opts) => {
     const el = document.getElementById(id);
