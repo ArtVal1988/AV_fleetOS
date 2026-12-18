@@ -20718,10 +20718,10 @@ function vfiRender(v){
     }).join('');
     const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
     kaBody = fld('Страховик',k.insurer||'',6,ek)+fld('Номер договору',k.policyNum||'',6,ek)+
-      fld('Початок',fD(k.start),4,ek)+fld('Закінчення',fD(k.end),4,ek)+
+      fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
       fld('Страхова сума',fM(k.insuredSum),4,ek)+
-      fld('Платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),6,ek)+
-      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),6,ek)+
+      fld('Платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),4,ek)+
+      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),4,ek)+
       (k.notes?fld('Нотатки',k.notes,12,ek):'')+
       (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
       '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
