@@ -1777,6 +1777,83 @@ input[type=number]{-moz-appearance:textfield;}
 .sp-dup-box{border:2px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:8px 10px 2px;margin-bottom:12px}
 .sp-dup-head{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#92400e;font-weight:600;margin-bottom:8px}
 .sp-dup-head button{margin-left:auto;background:#f59e0b;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+
+/* ── Spare parts (new card style) ── */
+#spare-parts-panel-overlay .spz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#spare-parts-panel-overlay .spz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:14px;position:sticky;top:0;background:#fff;z-index:20}
+#spare-parts-panel-overlay .spz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+#spare-parts-panel-overlay .spz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.spz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff}
+.spz-g:not(.spz-vis){overflow:hidden}
+.spz-g.spz-main{overflow:visible}
+.spz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #dfe8f8;background:#e4edff;color:#1d4ed8;border-radius:9px 9px 0 0}
+.spz-h.te{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+.spz-h.pu{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
+.spz-h.or{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bd}
+.spz-pb{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+.spz-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.spz-f{position:relative;min-width:0}
+.spz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0;text-transform:none;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spz-f input,.spz-f select{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff;font-family:inherit;outline:none}
+.spz-f input:focus,.spz-f select:focus{border-color:#2563eb}
+.spz-lf{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;border-bottom:1px solid #f0f3f9;cursor:pointer}
+.spz-lf:last-child{border-bottom:none}
+.spz-lf:hover{background:#f6f9ff}
+.spz-lf.on{background:#eef4ff;font-weight:700;color:#1d4ed8}
+.spz-lf i{font-style:normal;font-size:10.5px;color:#64748b;background:#eef2f7;border-radius:8px;padding:1px 8px}
+.spz-lf.on i{background:#dbe7ff;color:#1d4ed8}
+.spz-vlist{max-height:240px;overflow-y:auto}
+.spz-kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px}
+.spz-kv:last-child{border-bottom:none}
+.spz-kv b{white-space:nowrap}
+.spz-row{display:grid;grid-template-columns:16px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) 80px 66px auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;cursor:pointer}
+.spz-row:hover{background:#f6f9ff}
+.spz-it{border-bottom:1px solid #f0f3f9;border-left:4px solid #22c55e}
+.spz-it.lo{border-left-color:#f59e0b}.spz-it.no{border-left-color:#ef4444}
+.spz-chev{color:#94a3b8;font-size:11px}
+.spz-nm{font-size:13px;font-weight:700;color:#1a1d26;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spz-num{font-family:var(--font-mono);font-size:11px;color:#9ca3af;margin-top:1px}
+.spz-sub{font-size:11px;color:#9ca3af}
+.spz-tg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.spz-tg.u{background:#e4edff;color:#1d4ed8}.spz-tg.s{background:#e3f6f3;color:#0f766e}.spz-tg.p{background:#fdf1dc;color:#92400e}
+.spz-q{font-family:var(--font-mono);font-size:12px;font-weight:700;border-radius:6px;padding:4px 10px;white-space:nowrap;text-align:center}
+.spz-q.ok{color:#166534;background:#f0fdf4}.spz-q.lo{color:#92400e;background:#fef3c7}.spz-q.no{color:#dc2626;background:#fee2e2}
+.spz-ib{width:30px;height:30px;border-radius:6px;border:1px solid #bcd0f5;background:#fff;color:#1d4ed8;cursor:pointer;font-size:12px;font-family:inherit;padding:0}
+.spz-ib:hover{background:#eef4ff}
+.spz-ib.d{border-color:#fbcaca;color:#dc2626}.spz-ib.d:hover{background:#fef2f2}
+.spz-hist{background:#fafbfd;border-top:1px solid #f0f3f9}
+.spz-mv{display:grid;grid-template-columns:96px 112px minmax(0,1fr) 64px 110px 28px;gap:10px;align-items:center;padding:7px 14px 7px 18px;border-top:1px solid #f0f3f9;font-size:11.5px;color:#475569}
+.spz-mv.hd{border-top:none;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#64748b;padding-top:8px;padding-bottom:6px}
+.spz-mv .d{font-family:var(--font-mono);font-size:11px;color:#64748b}
+.spz-mv .r{text-align:right}
+.spz-pl{font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px;color:#374151;white-space:nowrap}
+.spz-x{border:none;background:none;color:#cbd5e1;cursor:pointer;font-size:12px;padding:2px}
+.spz-x:hover{color:#dc2626}
+.spz-act{display:flex;gap:8px;padding:10px 14px 12px 18px;justify-content:flex-end;border-top:1px solid #f0f3f9;background:#fff}
+.spz-bt{font:inherit;font-size:11px;font-weight:700;border:1px solid #bcd0f5;border-radius:6px;padding:6px 12px;color:#1d4ed8;background:#fff;cursor:pointer;white-space:nowrap}
+.spz-bt:hover{background:#eef4ff}
+.spz-bt.g{border-color:#86d9cd;color:#0f766e}.spz-bt.g:hover{background:#effaf8}
+.spz-empty{font-size:12px;color:#9ca3af;font-style:italic;padding:30px 4px;text-align:center}
+.spz-dupnote{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.5;margin:12px 14px}
+.spz-dup{border:2px solid #f59e0b;background:#fffbeb;border-radius:10px;margin:12px 14px;overflow:hidden}
+.spz-dup .sp-dup-head{padding:8px 12px;margin:0}
+.spz-dup .spz-it{background:#fff}
+.spz-save{background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.spz-save.g{background:#0f766e}
+.spz-cancel{background:#fff;border:1px solid #e5e7eb;color:#6b7280;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;cursor:pointer}
+#spare-part-form-overlay .spz-fbox,#sp-move-overlay .spz-fbox{background:#f9fbff;border-radius:14px;width:560px;max-width:calc(100vw - 24px);max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.spz-fhead{padding:14px 20px;background:#fff;border-bottom:1px solid #e5e7eb;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.spz-fbody{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.spz-ffoot{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+@media (max-width:900px){
+  #spare-parts-panel-overlay .spz-body{grid-template-columns:1fr}
+  .spz-row{grid-template-columns:16px minmax(0,1fr) auto;row-gap:6px}
+  .spz-row > :nth-child(3),.spz-row > :nth-child(5){display:none}
+  .spz-row > :nth-child(4),.spz-row > :nth-child(7){grid-column:2 / 4}
+  .spz-row > :nth-child(6){grid-column:3;grid-row:1}
+  .spz-mv{grid-template-columns:80px 1fr 50px 28px}
+  .spz-mv > :nth-child(2){display:none}
+}
 .tech-wrap{padding:6px 2px 4px}
 .tech-sec{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6b7280;margin:14px 0 6px}
 .tech-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-bottom:6px}
@@ -3595,17 +3672,29 @@ input.dm-pf-val.tel{font-size:14px;}
 </div>
 
 <div id="spare-parts-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:760px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div id="sp-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🔩 Запчастини</div>
-      <input id="sp-search" type="text" placeholder="Пошук за назвою, постачальником…" oninput="renderSparePartsList()"
-        style="flex:1;padding:8px 12px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;max-width:280px">
-      <select id="sp-veh-filter" onchange="renderSparePartsList()" style="padding:8px 8px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;max-width:150px;background:#fff"></select>
+  <div class="spz-box">
+    <div class="spz-head" id="sp-panel-header">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex:1">🔩 Запчастини</div>
       <button onclick="openSparePartForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Додати запчастину</button>
       <button onclick="closeSparePartsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
-    <div style="padding:20px 28px">
-      <div id="spare-parts-list"></div>
+    <div class="spz-body">
+      <div class="spz-side">
+        <div class="spz-g spz-vis"><div class="spz-h">🔎 Пошук</div>
+          <div class="spz-pb"><div class="spz-f"><label>Назва, номер, виробник…</label><input id="sp-search" type="text" placeholder="Почніть вводити…" oninput="renderSparePartsList()" autocomplete="off"></div></div>
+        </div>
+        <div class="spz-g"><div class="spz-h pu">🚗 Авто</div>
+          <select id="sp-veh-filter" style="display:none"></select>
+          <div class="spz-vlist" id="sp-veh-list"></div>
+        </div>
+        <div class="spz-g"><div class="spz-h or">📊 Склад</div>
+          <div style="padding:4px 14px 10px" id="sp-sum"></div>
+        </div>
+      </div>
+      <div class="spz-g spz-main">
+        <div class="spz-h te"><span>🔩 Запчастини</span><span id="sp-count"></span></div>
+        <div id="spare-parts-list"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -3792,53 +3881,44 @@ input.dm-pf-val.tel{font-size:14px;}
 </div>
 
 <div id="spare-part-form-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:520;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:14px;width:440px;max-width:calc(100vw - 24px);max-height:92vh;overflow-y:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)">
-    <div style="font-size:15px;font-weight:700;margin-bottom:14px" id="sp-form-title">Нова запчастина</div>
+  <div class="spz-fbox">
+    <div class="spz-fhead"><span id="sp-form-title">Нова запчастина</span><button onclick="closeSparePartForm()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button></div>
     <input type="hidden" id="sp-form-id">
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <div style="flex:1">
-        <label class="vf-lbl">Назва</label>
-        <input id="sp-form-name" type="text" class="vf-inp" placeholder="Гальмівні колодки передні" style="width:100%">
+    <div class="spz-fbody">
+      <div class="spz-g"><div class="spz-h">🔩 Основне</div>
+        <div class="spz-pb">
+          <div class="spz-row2">
+            <div class="spz-f"><label>Назва</label><input id="sp-form-name" type="text" placeholder="Гальмівні колодки передні"></div>
+            <div class="spz-f"><label>Номер запчастини</label><input id="sp-form-partnum" type="text" placeholder="GDB1330" oninput="spFormCheckDup()"></div>
+          </div>
+          <div id="sp-form-dup-hint" style="display:none;padding:7px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;line-height:1.5"></div>
+          <div class="spz-row2">
+            <div class="spz-f"><label>Виробник</label><input id="sp-form-manufacturer" type="text" placeholder="Bosch"></div>
+            <div class="spz-f"><label>Постачальник</label><input id="sp-form-supplier" type="text" placeholder="Назва постачальника"></div>
+          </div>
+        </div>
       </div>
-      <div style="flex:1">
-        <label class="vf-lbl">Номер запчастини</label>
-        <input id="sp-form-partnum" type="text" class="vf-inp" placeholder="GDB1330" style="width:100%" oninput="spFormCheckDup()">
+      <div class="spz-g"><div class="spz-h or">💰 Склад і ціна</div>
+        <div class="spz-pb"><div class="spz-row2">
+          <div class="spz-f"><label>Кількість на складі</label><input id="sp-form-qty" type="number" placeholder="0"></div>
+          <div class="spz-f"><label>Ціна закупівлі ₴</label><input id="sp-form-price" type="number" placeholder="0"></div>
+        </div></div>
+      </div>
+      <div class="spz-g"><div class="spz-h pu">🚗 Підходить до авто</div>
+        <div class="spz-pb" style="gap:8px">
+          <div id="sp-form-veh-sel" class="sp-veh-sel"></div>
+          <div style="display:flex;gap:6px">
+            <div class="spz-f" style="flex:1"><label>Пошук моделі зі списку</label><input id="sp-veh-search" type="text" placeholder="🔍 Toyota…" oninput="renderSpFormVeh()" autocomplete="off"></div>
+            <div class="spz-f" style="flex:1"><label>Вручну: марка модель</label><input id="sp-veh-manual" type="text" placeholder="Marka Model" onkeydown="if(event.key==='Enter'){event.preventDefault();spAddManualVeh();}" autocomplete="off"></div>
+            <button type="button" onclick="spAddManualVeh()" title="Додати авто" style="background:#2563eb;color:#fff;border:none;border-radius:7px;width:36px;font-size:18px;cursor:pointer;line-height:1">+</button>
+          </div>
+          <div id="sp-form-veh" class="sp-veh-chips"></div>
+        </div>
       </div>
     </div>
-    <div id="sp-form-dup-hint" style="display:none;margin:-4px 0 10px;padding:7px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;line-height:1.5"></div>
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <div style="flex:1">
-        <label class="vf-lbl">Виробник</label>
-        <input id="sp-form-manufacturer" type="text" class="vf-inp" placeholder="Bosch" style="width:100%">
-      </div>
-      <div style="flex:1">
-        <label class="vf-lbl">Постачальник</label>
-        <input id="sp-form-supplier" type="text" class="vf-inp" placeholder="Назва постачальника" style="width:100%">
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <div style="flex:1">
-        <label class="vf-lbl">Кількість на складі</label>
-        <input id="sp-form-qty" type="number" class="vf-inp" placeholder="0" style="width:100%">
-      </div>
-      <div style="flex:1">
-        <label class="vf-lbl">Ціна закупівлі ₴</label>
-        <input id="sp-form-price" type="number" class="vf-inp" placeholder="0" style="width:100%">
-      </div>
-    </div>
-    <div style="margin:-6px 0 16px">
-      <label class="vf-lbl">Авто (марка, модель) — до яких підходить</label>
-      <div id="sp-form-veh-sel" class="sp-veh-sel"></div>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <input id="sp-veh-search" type="text" class="vf-inp" placeholder="🔍 Пошук моделі зі списку" oninput="renderSpFormVeh()" style="flex:1;min-width:0" autocomplete="off">
-        <input id="sp-veh-manual" type="text" class="vf-inp" placeholder="Вручну: марка модель" onkeydown="if(event.key==='Enter'){event.preventDefault();spAddManualVeh();}" style="flex:1;min-width:0" autocomplete="off">
-        <button type="button" onclick="spAddManualVeh()" title="Додати авто" style="background:#2563eb;color:#fff;border:none;border-radius:7px;width:34px;font-size:18px;cursor:pointer;line-height:1">+</button>
-      </div>
-      <div id="sp-form-veh" class="sp-veh-chips"></div>
-    </div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button onclick="closeSparePartForm()" style="background:none;border:1px solid #e5e7eb;color:#6b7280;border-radius:7px;padding:8px 16px;font-family:inherit;font-size:12px;cursor:pointer">Скасувати</button>
-      <button onclick="saveSparePartForm()" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Зберегти</button>
+    <div class="spz-ffoot">
+      <button class="spz-cancel" onclick="closeSparePartForm()">Скасувати</button>
+      <button class="spz-save" onclick="saveSparePartForm()">Зберегти</button>
     </div>
   </div>
 </div>
@@ -18568,7 +18648,9 @@ function renderMaintenancePanelList(){
 function openSparePartsPanel(){
   document.getElementById('spare-parts-panel-overlay').style.display='flex';
   document.getElementById('sp-search').value='';
-  loadSparePartsFromServer().then(renderSparePartsList);
+  { const f = document.getElementById('sp-veh-filter'); if(f) f.value=''; }
+  _spOpen = new Set();
+  Promise.all([loadSparePartsFromServer(), loadSpMoves()]).then(renderSparePartsList);
   renderSparePartsList();
 }
 function closeSparePartsPanel(){
@@ -18589,55 +18671,203 @@ function spDupGroups(){
   SPARE_PARTS.forEach(p => { const n = normPartNum(p.part_number); if(!n) return; if(!m.has(n)) m.set(n, []); m.get(n).push(p); });
   return [...m.entries()].filter(([n,g]) => g.length > 1).map(([n,g]) => ({norm:n, items:g}));
 }
+// ── movements: usage derived from vehicle works + manual records (sales / write-offs to a car) ──
+let SP_MOVES = [];
+let _spOpen = new Set();
+let _spInfo = new Map();
+async function loadSpMoves(){
+  const r = await apiFetch('GET', '/spare-parts/moves');
+  if(Array.isArray(r)) SP_MOVES = r;
+}
+function spFindPartForMat(m){
+  return SPARE_PARTS.find(p => p.name.toLowerCase() === String(m.name||'').toLowerCase()) || findSparePartByNumber(m.partNumber);
+}
+function spFmtD(d){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : (d||'—'); }
+function spTodayISO(){ const t = new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
+// partId -> { moves:[...newest first], used, sold, soldSum }
+function spBuildInfo(){
+  const map = new Map();
+  const get = id => { if(!map.has(id)) map.set(id, {moves:[], used:0, sold:0, soldSum:0}); return map.get(id); };
+  ALL_VEHICLES.forEach(v => (v.works||[]).forEach(w => {
+    if(w.type === 'parts_purchase') return;
+    (w.materials||[]).forEach(m => {
+      const part = spFindPartForMat(m);
+      if(!part) return;
+      const qty = Number(m.qty) || 0;
+      const i = get(part.id);
+      i.moves.push({kind:'use', auto:true, date:w.date||'', label:v.plate||'', note:(w.name||'')+(w.status==='planned'?' (заплановано)':''), qty, amount:0});
+      i.used += qty;
+    });
+  }));
+  SP_MOVES.forEach(mv => {
+    const i = get(mv.part_id);
+    if(mv.type === 'sale'){
+      i.moves.push({kind:'sale', auto:false, id:mv.id, date:mv.move_date||'', label:mv.buyer||'', note:mv.comment||'', qty:mv.qty, amount:mv.amount||0});
+      i.sold += mv.qty; i.soldSum += mv.amount||0;
+    } else {
+      i.moves.push({kind:'use', auto:false, id:mv.id, date:mv.move_date||'', label:mv.vehicle_label||'', note:mv.comment||'', qty:mv.qty, amount:0});
+      i.used += mv.qty;
+    }
+  });
+  map.forEach(i => i.moves.sort((a,b) => String(b.date).localeCompare(String(a.date))));
+  _spInfo = map;
+  return map;
+}
+function spToggle(id){ if(_spOpen.has(id)) _spOpen.delete(id); else _spOpen.add(id); renderSparePartsList(); }
+function spSetVeh(m){
+  const sel = document.getElementById('sp-veh-filter');
+  if(sel) sel.value = m;
+  renderSparePartsList();
+}
+function spNum(n){ return (Math.round(Number(n)*100)/100).toLocaleString('uk-UA'); }
+function spMoveRowHtml(m){
+  const isUse = m.kind === 'use';
+  const who = isUse
+    ? (m.label ? `<span class="spz-pl">${escHtml(m.label)}</span>` : '') + escHtml(m.note||'')
+    : escHtml(m.label||'—') + (m.note ? ` <span class="spz-sub">· ${escHtml(m.note)}</span>` : '');
+  return `<div class="spz-mv"><span class="d">${spFmtD(m.date)}</span>
+    <span><span class="spz-tg ${isUse?'u':'s'}">${isUse?'🔧 Використано':'💵 Продано'}</span></span>
+    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${who}</span>
+    <span class="r">${spNum(m.qty)} шт</span>
+    <span class="r">${isUse ? '<span style="color:#cbd5e1">—</span>' : '<b>'+spNum(m.amount)+' ₴</b>'}</span>
+    <span>${m.auto ? '' : `<button class="spz-x" title="Скасувати запис і повернути на склад" onclick="event.stopPropagation();spDeleteMove(${m.id})">✕</button>`}</span></div>`;
+}
 function spCardHtml(p){
-  const low = p.quantity <= 0;
+  const info = _spInfo.get(p.id) || {moves:[], used:0, sold:0, soldSum:0};
+  const open = _spOpen.has(p.id);
+  const cls = p.quantity <= 0 ? 'no' : (p.quantity <= 2 ? 'lo' : '');
+  const qcls = p.quantity <= 0 ? 'no' : (p.quantity <= 2 ? 'lo' : 'ok');
   const veh = spVehList(p);
-  return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(0,0,0,.06);border-radius:8px;margin-bottom:8px;background:${low?'#fef2f2':'#fff'}">
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:600;color:#1a1d26">${escHtml(p.name)}${p.part_number?` <span style="font-weight:400;color:#9ca3af;font-family:var(--font-mono)">· ${escHtml(p.part_number)}</span>`:''}</div>
-        <div style="font-size:11px;color:#6b7280;margin-top:2px">${p.manufacturer?('Виробник: '+escHtml(p.manufacturer)+' · '):''}${p.supplier?('Постачальник: '+escHtml(p.supplier)+' · '):''}${p.price?p.price.toLocaleString('uk-UA')+' ₴/шт':'ціна не вказана'}</div>
-        ${veh.length?`<div>${veh.map(x=>`<span class="sp-veh-tag">🚗 ${escHtml(x)}</span>`).join('')}</div>`:''}
-      </div>
-      <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:${low?'#dc2626':'#166534'};background:${low?'#fee2e2':'#f0fdf4'};border-radius:6px;padding:4px 10px;white-space:nowrap">${p.quantity} шт</span>
-      <button onclick="openSparePartForm(${p.id})" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600">✎</button>
-      <button onclick="deleteSparePart(${p.id})" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #fecaca;background:#fff;color:#dc2626;font-family:inherit;font-weight:600">✕</button>
-    </div>`;
+  const tags = (info.used ? `<span class="spz-tg u">🔧 Використано ${spNum(info.used)} шт</span>` : '')
+    + (info.sold ? `<span class="spz-tg s">💵 Продано ${spNum(info.sold)} шт · ${spNum(info.soldSum)} ₴</span>` : '')
+    + (!info.used && !info.sold ? '<span class="spz-sub">руху ще не було</span>' : '');
+  return `<div class="spz-it ${cls}"><div class="spz-row" onclick="spToggle(${p.id})">
+      <span class="spz-chev">${open?'▾':'▸'}</span>
+      <div style="min-width:0"><div class="spz-nm" title="${escAttr(p.name)}">${escHtml(p.name)}</div><div class="spz-num">${escHtml(p.part_number||'без номера')}</div></div>
+      <div style="font-size:11.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.manufacturer?escHtml(p.manufacturer):'<span class="spz-sub">—</span>'}<div class="spz-sub">${p.supplier?escHtml(p.supplier):''}</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px;align-items:flex-start">${tags}</div>
+      <div style="text-align:right;font-size:12px"><b>${p.price?spNum(p.price)+' ₴':'—'}</b></div>
+      <div><span class="spz-q ${qcls}">${spNum(p.quantity)} шт</span></div>
+      <div style="display:flex;gap:6px"><button class="spz-ib" onclick="event.stopPropagation();openSparePartForm(${p.id})" title="Редагувати">✎</button><button class="spz-ib d" onclick="event.stopPropagation();deleteSparePart(${p.id})" title="Видалити">✕</button></div>
+    </div>${open ? `<div class="spz-hist">
+      ${veh.length?`<div style="padding:8px 14px 2px 18px">${veh.map(x=>`<span class="sp-veh-tag">🚗 ${escHtml(x)}</span>`).join('')}</div>`:''}
+      ${info.moves.length ? `<div class="spz-mv hd"><span>Дата</span><span>Рух</span><span>Авто / покупець</span><span style="text-align:right">К-сть</span><span style="text-align:right">Сума</span><span></span></div>${info.moves.map(spMoveRowHtml).join('')}` : '<div style="padding:12px 18px;font-size:12px;color:#9ca3af;font-style:italic">Запчастину ще не використовували і не продавали.</div>'}
+      <div class="spz-act"><button class="spz-bt" onclick="spMoveDialog('use',${p.id})">🔧 Списати на авто</button><button class="spz-bt g" onclick="spMoveDialog('sale',${p.id})">💵 Продати</button></div>
+    </div>` : ''}</div>`;
 }
 function renderSparePartsList(){
   const list = document.getElementById('spare-parts-list');
   const q = (document.getElementById('sp-search')?.value||'').trim().toLowerCase();
-  // car filter (keeps the chosen value across re-renders)
+  spBuildInfo();
+  // car filter (hidden select keeps the value; the left list drives it)
   const fsel = document.getElementById('sp-veh-filter');
   const used = new Set(); SPARE_PARTS.forEach(p => spVehList(p).forEach(x => used.add(x)));
+  const models = spFleetModels([...used]);
   if(fsel){
     const cur = fsel.value;
-    const models = spFleetModels([...used]);
     fsel.innerHTML = '<option value="">Усі авто</option>' + models.map(m => `<option value="${escAttr(m)}">${escHtml(m)}</option>`).join('');
     if(cur && models.includes(cur)) fsel.value = cur;
   }
   const fveh = fsel ? fsel.value : '';
+  const vl = document.getElementById('sp-veh-list');
+  if(vl){
+    vl.innerHTML = `<div class="spz-lf ${!fveh?'on':''}" onclick="spSetVeh('')"><span>Усі авто</span><i>${SPARE_PARTS.length}</i></div>` +
+      models.map(m => `<div class="spz-lf ${fveh===m?'on':''}" data-m="${escAttr(m)}" onclick="spSetVeh(this.dataset.m)"><span>${escHtml(m)}</span><i>${SPARE_PARTS.filter(p=>spVehList(p).includes(m)).length}</i></div>`).join('');
+  }
+  // warehouse summary (whole catalogue)
+  const sum = document.getElementById('sp-sum');
+  if(sum){
+    let pcs = 0, val = 0, usedT = 0, soldT = 0, soldS = 0;
+    SPARE_PARTS.forEach(p => { const qn = Math.max(0, Number(p.quantity)||0); pcs += qn; val += qn * (Number(p.price)||0); });
+    _spInfo.forEach(i => { usedT += i.used; soldT += i.sold; soldS += i.soldSum; });
+    sum.innerHTML = `<div class="spz-kv"><span>Штук на складі</span><b>${spNum(pcs)}</b></div>
+      <div class="spz-kv"><span>Вартість складу</span><b>${spNum(val)} ₴</b></div>
+      <div class="spz-kv" style="color:#1d4ed8"><span>Використано</span><b>${spNum(usedT)} шт</b></div>
+      <div class="spz-kv" style="color:#0f766e"><span>Продано</span><b>${spNum(soldT)} шт · ${spNum(soldS)} ₴</b></div>`;
+  }
   const matches = p => (!q || p.name.toLowerCase().includes(q) || (p.supplier||'').toLowerCase().includes(q) || (p.part_number||'').toLowerCase().includes(q) || (p.manufacturer||'').toLowerCase().includes(q) || spVehList(p).some(x=>x.toLowerCase().includes(q)))
     && (!fveh || spVehList(p).includes(fveh));
   const groups = spDupGroups();
   let html = '';
   if(groups.length){
     const cards = groups.reduce((n,g)=>n+g.items.length,0);
-    html += `<div style="background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.5;margin-bottom:12px">⚠️ Знайдено дублі за номером запчастини: <b>${groups.length}</b> ${groups.length===1?'група':'груп'} (${cards} карток). Вони підсвічені жовтим нижче — натисніть «Об’єднати», щоб зібрати їх в одну картку.</div>`;
+    html += `<div class="spz-dupnote">⚠️ Знайдено дублі за номером запчастини: <b>${groups.length}</b> ${groups.length===1?'група':'груп'} (${cards} карток). Вони виділені жовтим — натисніть «Об’єднати», щоб зібрати їх в одну картку.</div>`;
   }
   const dupIds = new Set();
   groups.forEach(g => {
     const shown = g.items.filter(matches);
     g.items.forEach(p => dupIds.add(p.id));
     if(!shown.length) return;
-    html += `<div class="sp-dup-box"><div class="sp-dup-head"><span>⚠️ Дубль · номер ${escHtml(g.items[0].part_number)} · ${g.items.length} картки</span><button onclick="spMergeDialog('${escAttr(g.norm)}')">Об’єднати</button></div>${shown.map(spCardHtml).join('')}</div>`;
+    html += `<div class="spz-dup"><div class="sp-dup-head"><span>⚠️ Дубль · номер ${escHtml(g.items[0].part_number)} · ${g.items.length} картки</span><button onclick="spMergeDialog('${escAttr(g.norm)}')">Об’єднати</button></div>${shown.map(spCardHtml).join('')}</div>`;
   });
   const rest = SPARE_PARTS.filter(p => !dupIds.has(p.id) && matches(p));
   html += rest.map(spCardHtml).join('');
-  if(!html){
-    list.innerHTML = '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:20px 4px;text-align:center">'+(SPARE_PARTS.length ? 'Нічого не знайдено.' : 'Немає запчастин. Натисніть "+ Додати запчастину".')+'</div>';
+  const cnt = document.getElementById('sp-count');
+  if(cnt) cnt.textContent = 'Знайдено: ' + SPARE_PARTS.filter(matches).length;
+  if(!SPARE_PARTS.filter(matches).length){
+    list.innerHTML = '<div class="spz-empty">'+(SPARE_PARTS.length ? 'Нічого не знайдено.' : 'Немає запчастин. Натисніть "+ Додати запчастину".')+'</div>';
     return;
   }
   list.innerHTML = html;
+}
+// «Списати на авто» / «Продати» — records the movement and takes the quantity from stock
+function spMoveDialog(kind, id){
+  const p = SPARE_PARTS.find(x => x.id === id); if(!p) return;
+  const sale = kind === 'sale';
+  document.getElementById('sp-move-overlay')?.remove();
+  const ov = document.createElement('div');
+  ov.id = 'sp-move-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:570;display:flex;align-items:center;justify-content:center;font-family:Verdana,sans-serif';
+  const dateInp = `<input type="date" id="spm-date" class="custom-dp-trigger" value="${spTodayISO()}" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">`;
+  const vehOpts = ALL_VEHICLES.map(v => `<option value="${v.id}">${escHtml((v.plate||'')+' · '+stripYear(v.name||''))}</option>`).join('');
+  ov.innerHTML = `<div class="spz-fbox" style="width:480px">
+    <div class="spz-fhead"><span>${sale?'💵 Продаж запчастини':'🔧 Списання на авто'}</span><button data-r="cancel" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button></div>
+    <div class="spz-fbody">
+      <div class="spz-g"><div class="spz-h ${sale?'te':''}">${escHtml(p.name)}${p.part_number?' · '+escHtml(p.part_number):''}<span>на складі: ${spNum(p.quantity)} шт</span></div>
+        <div class="spz-pb">
+          ${sale ? '' : `<div class="spz-f"><label>Авто</label><select id="spm-veh">${vehOpts}</select></div>`}
+          <div class="spz-row2">
+            <div class="spz-f"><label>Кількість</label><input type="number" id="spm-qty" value="1" min="0" step="any"></div>
+            ${sale ? `<div class="spz-f"><label>Сума продажу ₴ (всього)</label><input type="number" id="spm-amount" min="0" step="any" placeholder="${p.price?spNum(p.price):'0'}"></div>` : `<div class="spz-f"><label>Дата</label>${dateInp}</div>`}
+          </div>
+          ${sale ? `<div class="spz-row2"><div class="spz-f"><label>Дата</label>${dateInp}</div><div class="spz-f"><label>Покупець</label><input type="text" id="spm-buyer" placeholder="ПІБ / назва"></div></div>` : ''}
+          <div class="spz-f"><label>Коментар</label><input type="text" id="spm-comment" placeholder="${sale?'необов’язково':'наприклад: заміна за гарантією'}"></div>
+        </div>
+      </div>
+    </div>
+    <div class="spz-ffoot"><button class="spz-cancel" data-r="cancel">Скасувати</button><button class="spz-save ${sale?'g':''}" data-r="ok">${sale?'Підтвердити продаж':'Списати'}</button></div></div>`;
+  ov.addEventListener('click', async e => {
+    const r = e.target.closest('button')?.dataset.r;
+    if(!r) return;
+    if(r === 'cancel'){ ov.remove(); return; }
+    const qty = parseFloat(document.getElementById('spm-qty').value);
+    if(!(qty > 0)){ alert('Вкажіть кількість'); return; }
+    const body = { type: kind, qty, date: document.getElementById('spm-date').value, comment: document.getElementById('spm-comment').value.trim() };
+    if(sale){
+      body.amount = parseFloat(document.getElementById('spm-amount').value) || 0;
+      body.buyer = document.getElementById('spm-buyer').value.trim();
+    } else {
+      const vid = parseInt(document.getElementById('spm-veh').value);
+      const v = ALL_VEHICLES.find(x => x.id === vid);
+      if(!v){ alert('Оберіть авто'); return; }
+      body.vehicleId = vid; body.vehicleLabel = (v.plate||'') + ' ' + stripYear(v.name||'');
+    }
+    if(qty > p.quantity && !confirm(`На складі лише ${spNum(p.quantity)} шт, а ви вказали ${spNum(qty)}. Все одно записати (склад піде в мінус)?`)) return;
+    const res = await apiFetch('POST', '/spare-parts/'+id+'/move', body);
+    if(!res || !res.move){ alert('Не вдалося зберегти запис. Спробуйте ще раз.'); return; }
+    ov.remove();
+    _spOpen.add(id);
+    await Promise.all([loadSparePartsFromServer(), loadSpMoves()]);
+    renderSparePartsList();
+  });
+  document.body.appendChild(ov);
+  setTimeout(() => document.getElementById('spm-qty')?.select(), 30);
+}
+async function spDeleteMove(mid){
+  if(!confirm('Скасувати цей запис? Кількість повернеться на склад.')) return;
+  await apiFetch('DELETE', '/spare-parts/moves/'+mid);
+  await Promise.all([loadSparePartsFromServer(), loadSpMoves()]);
+  renderSparePartsList();
 }
 // «Об’єднати»: one card is kept, quantities are summed, cars are united, empty fields are filled from the others; the other cards are deleted
 function spMergeDialog(norm){
@@ -18678,7 +18908,7 @@ async function spMergeGroup(norm, keepId){
     vehicles,
   });
   if(!res){ alert('Не вдалося зберегти об’єднану картку. Нічого не видалено.'); return; }
-  for(const p of others) await apiFetch('DELETE', '/spare-parts/'+p.id);
+  for(const p of others) await apiFetch('DELETE', '/spare-parts/'+p.id+'?mergeInto='+keepId);
   await loadSparePartsFromServer();
   renderSparePartsList();
 }
@@ -18805,7 +19035,7 @@ async function saveSparePartForm(){
   renderSparePartsList();
 }
 async function deleteSparePart(id){
-  if(!confirm('Видалити цю запчастину зі списку?')) return;
+  if(!confirm('Видалити цю запчастину зі списку? Історія її руху (продажі, списання) теж буде видалена.')) return;
   await apiFetch('DELETE', '/spare-parts/'+id);
   await loadSparePartsFromServer();
   renderSparePartsList();

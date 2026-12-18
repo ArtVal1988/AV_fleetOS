@@ -130,6 +130,23 @@ db.exec(`
     created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
   );
+
+  -- Manual movements of a spare part: 'sale' (sold to someone) and 'use' (written off to a car by hand).
+  -- Usage coming from vehicle works is NOT stored here — it is derived from the works' materials.
+  CREATE TABLE IF NOT EXISTS spare_part_moves (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    part_id       INTEGER NOT NULL,
+    type          TEXT    NOT NULL,
+    qty           REAL    NOT NULL DEFAULT 0,
+    amount        REAL    NOT NULL DEFAULT 0,
+    move_date     TEXT,
+    buyer         TEXT,
+    vehicle_id    INTEGER,
+    vehicle_label TEXT,
+    comment       TEXT,
+    created_by    TEXT,
+    created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+  );
 `);
 
 // ── Migrations for pre-existing tables from earlier schema versions ──────
