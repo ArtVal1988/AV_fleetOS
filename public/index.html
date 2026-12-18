@@ -3193,10 +3193,14 @@ input.dm-pf-val.tel{font-size:14px;}
 #insurance-overview-panel-overlay .inz-lf .d{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 #insurance-overview-panel-overlay .inz-kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px}
 #insurance-overview-panel-overlay .inz-kv:last-child{border-bottom:none}
-#insurance-overview-panel-overlay .inz-sec{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;position:sticky;top:55px;z-index:5}
+#insurance-overview-panel-overlay .inz-sec{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;position:sticky;top:86px;z-index:5}
 #insurance-overview-panel-overlay .inz-sec .cn{background:#fff;border-radius:8px;padding:0 8px;font-size:10px}
-#insurance-overview-panel-overlay .inz-rw{display:grid;grid-template-columns:250px 150px minmax(0,1fr) 34px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #cbd5e1;cursor:pointer}
+#insurance-overview-panel-overlay .inz-rw,#insurance-overview-panel-overlay .inz-colh{display:grid;grid-template-columns:250px 150px minmax(0,1fr) 34px;gap:12px;align-items:stretch;padding:0 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #cbd5e1;cursor:pointer}
 #insurance-overview-panel-overlay .inz-rw.ka{border-left-color:#a78bfa}
+#insurance-overview-panel-overlay .inz-rw > div{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#insurance-overview-panel-overlay .inz-sep{border-left:2px dashed #b3c0dc;padding-left:12px}
+#insurance-overview-panel-overlay .inz-colh{background:#fafbfd;border-bottom:1px solid #e5e7eb;border-left:4px solid transparent;position:sticky;top:55px;z-index:6}
+#insurance-overview-panel-overlay .inz-colh > div{padding-top:7px;padding-bottom:7px;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b}
 #insurance-overview-panel-overlay .inz-rw:hover{background:#f6f9ff}
 #insurance-overview-panel-overlay .inz-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none}
 #insurance-overview-panel-overlay .inz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
@@ -3221,6 +3225,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #insurance-overview-panel-overlay .inz-body{grid-template-columns:1fr}
   #insurance-overview-panel-overlay .inz-rw{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
   #insurance-overview-panel-overlay .inz-rw > :nth-child(2),#insurance-overview-panel-overlay .inz-rw > :nth-child(3){grid-column:1 / 3}
+  #insurance-overview-panel-overlay .inz-colh{display:none}
+  #insurance-overview-panel-overlay .inz-sep{border-left:none;padding-left:0}
 }
 @media (min-width:641px){
   #clients-panel-box{width:1040px!important;display:flex!important;flex-direction:column;overflow:hidden!important}
@@ -18710,11 +18716,11 @@ function renderInsuranceOverviewPanel(){
       const tcol = pct >= 40 ? 'color:#fff;' : `left:calc(${pct}% + 6px);` + (i.os.d < 0 ? 'color:#b91c1c;' : '');
       osHtml = `<div style="width:100%"><b style="font-size:11.5px;color:${c}">${fmt(i.os.end)}</b><div class="inz-bar" style="margin-top:4px" title="Залишок дії поліса (від 365 днів)"><i style="width:${pct}%;background:${c}"></i><span style="${tcol}">${txt}</span></div></div>`;
     }
-    let kaHtml = `<div style="margin-top:4px">${none}</div>`;
+    let kaHtml = `<div>${none}</div>`;
     if(i.k){
       const k = i.k, pays = k.payments||[];
       const closed = pays.some(p => p.noRenewal);
-      kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:2px"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}</div>
+      kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}</div>
         <div style="display:flex;gap:14px;margin-top:3px;white-space:nowrap">
           <span style="font-size:11px"><span class="inz-lab">сума</span> <b>${fmtMon(k.insuredSum)}</b></span>
           <span style="font-size:11px"><span class="inz-lab">${k.tariff?fmt1(k.tariff)+'% · ':''}платіж</span> <b>${fmtMon(k.totalPremium)}</b></span>
@@ -18722,9 +18728,9 @@ function renderInsuranceOverviewPanel(){
         ${pays.length ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${pays.map(p => payChip(k,p,i.nextPay,i.payD)).join('')}</div>` : '<div class="inz-sb" style="font-style:italic">Графік платежів не вказано</div>'}`;
     }
     return `<div class="inz-rw${i.k?' ka':''}" onclick="openVehTab(${v.id},'ins')">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0"><span class="inz-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span><span class="vlp-logo">${vfzLogoHtml(v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="inz-nm">${escHtml(stripYear(v.name))}</div><div class="inz-sb">${escHtml(cat.name)}</div></div></div>
-      <div><div class="inz-lab">ОСЦПВ</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin-top:2px"><span class="inz-nm" style="font-size:12px">${i.os ? escHtml(i.os.ins) : '—'}</span>${osHtml}</div></div>
-      <div><div class="inz-lab">КАСКО</div>${kaHtml}</div>
+      <div style="display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-width:0"><span class="inz-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span><span class="vlp-logo">${vfzLogoHtml(v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="inz-nm">${escHtml(stripYear(v.name))}</div><div class="inz-sb">${escHtml(cat.name)}</div></div></div>
+      <div class="inz-sep"><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span class="inz-nm" style="font-size:12px">${i.os ? escHtml(i.os.ins) : '—'}</span>${osHtml}</div></div>
+      <div class="inz-sep">${kaHtml}</div>
       <div><button class="inz-ib" onclick="event.stopPropagation();openVehTab(${v.id},'ins')" title="Відкрити картку авто">✎</button></div></div>`;
   };
   let html = '';
@@ -18733,7 +18739,7 @@ function renderInsuranceOverviewPanel(){
     if(!items.length) return;
     html += `<div class="inz-sec">${escHtml(cat.name)}<span class="cn">${items.length}</span></div>` + items.map(rowHtml).join('');
   });
-  document.getElementById('ins-ov-list').innerHTML = html || '<div class="inz-empty">Авто не знайдено</div>';
+  document.getElementById('ins-ov-list').innerHTML = html ? '<div class="inz-colh"><div>Автомобіль</div><div class="inz-sep">ОСЦПВ</div><div class="inz-sep">КАСКО</div><div></div></div>' + html : '<div class="inz-empty">Авто не знайдено</div>';
 }
 let _maintStatus = 'all', _maintKm = 'all', _maintKmOpen = true;
 function openMaintenancePanel(){
