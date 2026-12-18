@@ -3143,15 +3143,17 @@ input.dm-pf-val.tel{font-size:14px;}
 #maintenance-panel-overlay .mnz-sec{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;position:sticky;top:55px;z-index:5}
 #maintenance-panel-overlay .mnz-sec .dt{width:10px;height:10px;border-radius:3px}
 #maintenance-panel-overlay .mnz-sec .cn{background:#fff;border-radius:8px;padding:0 8px;font-size:10px;color:#334155}
-#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 135px minmax(0,1.1fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
+#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,1.7fr) 140px 120px minmax(0,1.3fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
 #maintenance-panel-overlay .mnz-rw:hover{background:#f6f9ff}
 #maintenance-panel-overlay .mnz-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none}
 #maintenance-panel-overlay .mnz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
 #maintenance-panel-overlay .mnz-plate b{padding:0 6px;display:flex;align-items:center;font-size:12px;letter-spacing:1px}
 #maintenance-panel-overlay .mnz-nm{font-size:13px;font-weight:700;color:#1a1d26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #maintenance-panel-overlay .mnz-sb{font-size:11px;color:#6b7280;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#maintenance-panel-overlay .mnz-bar{height:8px;border-radius:5px;background:#eef2f7;overflow:hidden}
+#maintenance-panel-overlay .mnz-bar{height:16px;border-radius:5px;background:#eef2f7;overflow:hidden;position:relative}
 #maintenance-panel-overlay .mnz-bar i{display:block;height:100%;border-radius:5px}
+#maintenance-panel-overlay .mnz-bar span{position:absolute;left:6px;top:0;line-height:16px;font-size:10px;font-weight:700;color:#475569}
+#maintenance-panel-overlay .mnz-mut{font-size:10px;font-weight:400;color:#9ca3af}
 #maintenance-panel-overlay .mnz-bt{font:inherit;font-size:11px;font-weight:700;border:1px solid #bcd0f5;border-radius:6px;padding:6px 11px;color:#1d4ed8;background:#fff;cursor:pointer;white-space:nowrap}
 #maintenance-panel-overlay .mnz-bt:hover{background:#eef4ff}
 #maintenance-panel-overlay .mnz-empty{font-size:12px;color:#9ca3af;font-style:italic;padding:30px 4px;text-align:center}
@@ -3811,8 +3813,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="mnz-pb"><div class="mnz-f"><label>Номер, назва…</label><input id="maint-search" type="text" placeholder="Почніть вводити…" oninput="renderMaintenancePanelList()" autocomplete="off"></div></div>
         </div>
         <div class="mnz-g"><div class="mnz-h pu">🚦 Стан ТО</div><div id="maint-st-list"></div></div>
-        <div class="mnz-g"><div class="mnz-h or">🗂 Розділ</div><div id="maint-cat-list"></div></div>
-        <div class="mnz-g"><div class="mnz-h sl">📊 Підсумок</div><div style="padding:4px 14px 10px" id="maint-sum"></div></div>
+        <div class="mnz-g"><div class="mnz-h or" onclick="maintToggleKm()" style="cursor:pointer;user-select:none" title="Згорнути / розгорнути"><span>📏 До наступного ТО</span><span id="maint-km-chev">▾</span></div><div id="maint-km-list"></div></div>
       </div>
       <div class="mnz-g mnz-main"><div class="mnz-h te"><span>⚙ Тех. обслуговування</span><span id="maint-count"></span></div>
         <div id="maint-panel-list"></div>
@@ -18694,26 +18695,26 @@ function renderInsuranceOverviewPanel(){
     ? `<div style="text-align:center;text-transform:none"><div style="font-weight:600;color:var(--text)">${fmtMon(kaskoSumTotal)}</div></div><div style="text-align:center;text-transform:none"><div style="font-weight:600;color:var(--text)">${fmtMon(kaskoPremiumTotal)}</div></div><div></div>`
     : '<div></div><div></div><div></div>');
 }
-let _maintStatus = 'all', _maintCat = 'all';
+let _maintStatus = 'all', _maintKm = 'all', _maintKmOpen = true;
 function openMaintenancePanel(){
   document.getElementById('maintenance-panel-overlay').style.display='flex';
   document.getElementById('maint-search').value='';
-  _maintStatus = 'all'; _maintCat = 'all';
+  _maintStatus = 'all'; _maintKm = 'all';
   renderMaintenancePanelList();
 }
 function closeMaintenancePanel(){
   document.getElementById('maintenance-panel-overlay').style.display='none';
 }
-function maintSet(kind, v){ if(kind === 'status') _maintStatus = v; else _maintCat = v; renderMaintenancePanelList(); }
+function maintSet(kind, v){ if(kind === 'status') _maintStatus = v; else _maintKm = v; renderMaintenancePanelList(); }
+function maintToggleKm(){ _maintKmOpen = !_maintKmOpen; renderMaintenancePanelList(); }
 function renderMaintenancePanelList(){
   const q = (document.getElementById('maint-search')?.value||'').trim().toLowerCase();
   const matches = v => !q || v.plate.toLowerCase().includes(q) || v.name.toLowerCase().includes(q);
   // 'Інше' and 'Партнери' are non-fleet buckets — excluded from the
   // maintenance overview entirely, per request.
-  const maintExcludedCats = ['Інше', 'Партнери'];
+  const maintExcludedCats = ['Інше', 'Партнери', 'Архів'];
   const fleetCats = CATEGORIES.filter(c => !catNameIn(c.name, maintExcludedCats));
   const catOf = new Map(); fleetCats.forEach(c => c.vehicles.forEach(v => catOf.set(v.id, c)));
-  if(_maintCat !== 'all' && !fleetCats.some(c => c.name === _maintCat)) _maintCat = 'all';
 
   const all = ALL_VEHICLES.filter(v => catOf.has(v.id)).filter(matches).map(v => {
     const svc = v.service || {};
@@ -18728,46 +18729,49 @@ function renderMaintenancePanelList(){
     const pct = iv > 0 ? Math.min(100, Math.round(used / iv * 100)) : 0;
     return {v, cat: catOf.get(v.id), cur, next, last, iv, kmLeft, status, used, pct, lastDate: svc.lastDate||''};
   });
-  const byCat = all.filter(r => _maintCat === 'all' || r.cat.name === _maintCat);
-  const rows = byCat.filter(r => _maintStatus === 'all' || r.status === _maintStatus).sort((a,b) => (a.status==='nodata') - (b.status==='nodata') || a.kmLeft - b.kmLeft);
+  // «До наступного ТО» ranges (km)
+  const KM = [
+    {key:'lt2', label:'менше 2 000 км', f:r => r.kmLeft < 2000},
+    {key:'2_4', label:'2 000 – 4 000 км', f:r => r.kmLeft >= 2000 && r.kmLeft < 4000},
+    {key:'4_6', label:'4 000 – 6 000 км', f:r => r.kmLeft >= 4000 && r.kmLeft < 6000},
+    {key:'gt6', label:'понад 6 000 км', f:r => r.kmLeft >= 6000},
+  ];
+  const inKm = r => _maintKm === 'all' || (r.status !== 'nodata' && KM.find(k => k.key === _maintKm).f(r));
+  const inSt = r => _maintStatus === 'all' || r.status === _maintStatus;
+  const rows = all.filter(r => inKm(r) && inSt(r)).sort((a,b) => (a.status==='nodata') - (b.status==='nodata') || a.kmLeft - b.kmLeft);
   const COL = {danger:'#ef4444', warn:'#f59e0b', ok:'#22a06b', nodata:'#94a3b8'};
   const LAB = {danger:'Терміново', warn:'Незабаром', ok:'В нормі', nodata:'Немає даних ТО'};
   const nf = x => Number(x).toLocaleString('uk-UA');
   const dmy = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : '—'; };
 
-  // left cards
+  // left cards (counts follow the other filter)
   const lf = (on, onclick, inner, n) => `<div class="mnz-lf${on?' on':''}" onclick="${onclick}"><span>${inner}</span><i>${n}</i></div>`;
-  const stCount = k => byCat.filter(r => r.status === k).length;
-  document.getElementById('maint-st-list').innerHTML = lf(_maintStatus==='all', "maintSet('status','all')", 'Усі', byCat.length)
-    + ['danger','warn','ok','nodata'].map(k => lf(_maintStatus===k, `maintSet('status','${k}')`, `<span class="d" style="background:${COL[k]}"></span>${LAB[k]}`, stCount(k))).join('');
-  document.getElementById('maint-cat-list').innerHTML = lf(_maintCat==='all', "maintSet('cat','all')", 'Усі', all.length)
-    + fleetCats.map(c => lf(_maintCat===c.name, `maintSet('cat',this.dataset.c)`.replace("this.dataset.c", JSON.stringify(c.name).replace(/"/g,'&quot;')), `<span class="d" style="background:${c.colorHex||'#9ca3af'}"></span>${escHtml(c.name)}`, all.filter(r => r.cat === c).length)).join('');
-  const withData = all.filter(r => r.status !== 'nodata');
-  const nearest = withData.slice().sort((a,b) => a.kmLeft - b.kmLeft)[0];
-  const avgIv = withData.filter(r => r.iv > 0);
-  const now = Date.now();
-  const last30 = withData.filter(r => r.lastDate && (now - new Date(r.lastDate).getTime()) <= 30*86400000).length;
-  document.getElementById('maint-sum').innerHTML = `<div class="mnz-kv"><span>Найближче ТО</span><b>${nearest ? escHtml(nearest.v.plate) : '—'}</b></div>
-    <div class="mnz-kv"><span>Середній інтервал</span><b>${avgIv.length ? nf(Math.round(avgIv.reduce((n,r)=>n+r.iv,0)/avgIv.length)) + ' км' : '—'}</b></div>
-    <div class="mnz-kv"><span>ТО за 30 днів</span><b>${last30}</b></div>`;
+  const stBase = all.filter(inKm);
+  document.getElementById('maint-st-list').innerHTML = lf(_maintStatus==='all', "maintSet('status','all')", 'Усі', stBase.length)
+    + ['danger','warn','ok','nodata'].map(k => lf(_maintStatus===k, `maintSet('status','${k}')`, `<span class="d" style="background:${COL[k]}"></span>${LAB[k]}`, stBase.filter(r => r.status === k).length)).join('');
+  const kmBase = all.filter(inSt);
+  const kmEl = document.getElementById('maint-km-list');
+  kmEl.style.display = _maintKmOpen ? '' : 'none';
+  document.getElementById('maint-km-chev').textContent = _maintKmOpen ? '▾' : '▸';
+  kmEl.innerHTML = lf(_maintKm==='all', "maintSet('km','all')", 'Усі', kmBase.length)
+    + KM.map(k => lf(_maintKm===k.key, `maintSet('km','${k.key}')`, k.label, kmBase.filter(r => r.status !== 'nodata' && k.f(r)).length)).join('');
   const cnt = document.getElementById('maint-count');
   if(cnt) cnt.textContent = 'Авто: ' + rows.length;
 
   const rowHtml = r => {
     const c = COL[r.status];
+    const head = `<div style="display:flex;align-items:center;gap:10px;min-width:0">${plateHtml(r.v)}<span class="vlp-logo">${vfzLogoHtml(r.v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="mnz-nm">${escHtml(stripYear(r.v.name))}</div><div class="mnz-sb">${escHtml(r.cat.name)}</div></div></div>`;
+    const btn = `<div style="text-align:right"><button class="mnz-bt" onclick="event.stopPropagation();openVehTab(${r.v.id},'rep')">🔧 Ремонти</button></div>`;
     if(r.status === 'nodata'){
-      return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0">${plateHtml(r.v)}<span class="vlp-logo">${vfzLogoHtml(r.v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="mnz-nm">${escHtml(stripYear(r.v.name))}</div><div class="mnz-sb">${escHtml(r.cat.name)}</div></div></div>
-        <div style="font-size:11.5px;color:#94a3b8;grid-column:2 / 5">Дані про ТО не внесено — вкажіть останнє ТО та інтервал у картці авто</div>
-        <div style="text-align:right"><button class="mnz-bt" onclick="event.stopPropagation();openVehTab(${r.v.id},'rep')">🔧 Ремонти</button></div></div>`;
+      return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
+        <div style="font-size:11.5px;color:#94a3b8;grid-column:2 / 5">Дані про ТО не внесено — вкажіть останнє ТО та інтервал у картці авто</div>${btn}</div>`;
     }
-    const kmText = r.kmLeft <= 0 ? `прострочено на ${nf(-r.kmLeft)} км` : `ще ${nf(r.kmLeft)} км`;
-    return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0">${plateHtml(r.v)}<span class="vlp-logo">${vfzLogoHtml(r.v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="mnz-nm">${escHtml(stripYear(r.v.name))}</div><div class="mnz-sb">${[r.v.specs?.year, r.cat.name].filter(Boolean).map(escHtml).join(' · ')}</div></div></div>
-      <div><div style="display:flex;justify-content:space-between;font-size:10.5px;color:#64748b;margin-bottom:4px"><span>${nf(r.used)} / ${nf(r.iv)} км</span><b style="color:${c}">${r.pct}%</b></div><div class="mnz-bar"><i style="width:${r.pct}%;background:${c}"></i></div></div>
-      <div style="font-weight:800;font-size:13px;color:${c}">${kmText}</div>
-      <div style="font-size:11.5px"><div>Останнє ТО: <b>${dmy(r.lastDate)}</b></div><div class="mnz-sb">на ${nf(r.last)} км · пробіг зараз ${nf(r.cur)}</div></div>
-      <div style="text-align:right"><button class="mnz-bt" onclick="event.stopPropagation();openVehTab(${r.v.id},'rep')">🔧 Ремонти</button></div></div>`;
+    const kmNum = r.kmLeft <= 0 ? nf(-r.kmLeft) : nf(r.kmLeft);
+    const kmSmall = r.kmLeft <= 0 ? 'прострочено' : 'до ТО';
+    return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
+      <div><div style="font-size:10.5px;color:#64748b;margin-bottom:3px">${nf(r.used)} / ${nf(r.iv)} км</div><div class="mnz-bar"><i style="width:${r.pct}%;background:${c}"></i><span style="${r.pct>=35?'color:#fff;':`left:calc(${r.pct}% + 6px);`}">${r.pct}%</span></div></div>
+      <div style="white-space:nowrap"><b style="font-size:13px;color:${c}">${kmNum} км</b> <span class="mnz-mut">${kmSmall}</span></div>
+      <div style="font-size:11.5px"><div>Останнє ТО: <b>${dmy(r.lastDate)}</b></div><div class="mnz-sb" style="white-space:normal">На ${nf(r.last)} км · зараз ${nf(r.cur)} км</div></div>${btn}</div>`;
   };
   const titles = {danger:'⚠ Терміново', warn:'🔶 Незабаром', ok:'✓ В нормі', nodata:'∅ Немає даних ТО'};
   const html = ['danger','warn','ok','nodata'].map(k => {
