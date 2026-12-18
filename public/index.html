@@ -3179,6 +3179,8 @@ input.dm-pf-val.tel{font-size:14px;}
 #insurance-overview-panel-overlay .inz-pb{padding:16px 14px 14px}
 #insurance-overview-panel-overlay .inz-f{position:relative;min-width:0}
 #insurance-overview-panel-overlay .inz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0}
+#insurance-overview-panel-overlay .inz-f select{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff;font-family:inherit;outline:none}
+#insurance-overview-panel-overlay .inz-f select:focus{border-color:#2563eb}
 #insurance-overview-panel-overlay .inz-f input{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff;font-family:inherit;outline:none}
 #insurance-overview-panel-overlay .inz-f input:focus{border-color:#2563eb}
 #insurance-overview-panel-overlay .inz-lf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-size:12px;border-bottom:1px solid #f0f3f9;cursor:pointer}
@@ -3890,8 +3892,12 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="inz-pb"><div class="inz-f"><label>Номер, назва…</label><input id="ins-ov-search" type="text" placeholder="Почніть вводити…" oninput="renderInsuranceOverviewPanel()" autocomplete="off"></div></div>
         </div>
         <div class="inz-g"><div class="inz-h rd">⏰ Строки</div><div id="ins-term-list"></div></div>
-        <div class="inz-g"><div class="inz-h te">🏢 Страхова ОСЦПВ</div><div id="ins-os-list"></div></div>
-        <div class="inz-g"><div class="inz-h pu">🏢 Страхова КАСКО</div><div id="ins-ka-list"></div></div>
+        <div class="inz-g"><div class="inz-h te">🏢 Страхова</div>
+          <div class="inz-pb" style="gap:14px;display:flex;flex-direction:column">
+            <div class="inz-f"><label>ОСЦПВ</label><select id="ins-os-sel" onchange="insSet('os',this.value)"></select></div>
+            <div class="inz-f"><label>КАСКО</label><select id="ins-ka-sel" onchange="insSet('ka',this.value)"></select></div>
+          </div>
+        </div>
         <div class="inz-g"><div class="inz-h or">📊 КАСКО</div><div style="padding:4px 14px 10px" id="ins-ka-sum"></div></div>
       </div>
       <div class="inz-g inz-main"><div class="inz-h te"><span>🛡 Страхування</span></div>
@@ -18663,17 +18669,16 @@ function renderInsuranceOverviewPanel(){
   document.getElementById('ins-term-list').innerHTML = lf(_insTerm==='all', "insSet('term','all')", 'Усі', tb.length)
     + [['os30','ОСЦПВ закінчується ≤ 30 дн','#f59e0b'],['ka30','КАСКО закінчується ≤ 30 дн','#f59e0b'],['pay30','Платіж КАСКО ≤ 30 дн','#f59e0b'],['over','Прострочено','#ef4444']]
       .map(([k,t,c]) => lf(_insTerm===k, `insSet('term','${k}')`, dot(c)+t, tb.filter(r => inT(r.i,k)).length)).join('');
+  const fillSel = (id, cur, opts) => {
+    const el = document.getElementById(id);
+    el.innerHTML = opts.map(([v,t,n]) => `<option value="${escAttr(v)}"${v===cur?' selected':''}>${escHtml(t)} (${n})</option>`).join('');
+  };
   const ob = rows.filter(r => pass(r,'os'));
   const osIns = [...new Set(rows.filter(r => r.i.os).map(r => r.i.os.ins))].sort((a,b)=>a.localeCompare(b,'uk'));
-  document.getElementById('ins-os-list').innerHTML = lf(_insOs==='all', "insSet('os','all')", 'Усі', ob.length)
-    + osIns.map(n => lfv(_insOs===n,'os',n, escHtml(n), ob.filter(r => r.i.os && r.i.os.ins===n).length)).join('')
-    + lf(_insOs==='none', "insSet('os','none')", 'Немає ОСЦПВ', ob.filter(r => !r.i.os).length);
+  fillSel('ins-os-sel', _insOs, [['all','Усі',ob.length], ...osIns.map(n => [n, n, ob.filter(r => r.i.os && r.i.os.ins===n).length]), ['none','Немає ОСЦПВ',ob.filter(r => !r.i.os).length]]);
   const kb = rows.filter(r => pass(r,'ka'));
   const kaIns = [...new Set(rows.filter(r => r.i.ka).map(r => r.i.ka.ins))].sort((a,b)=>a.localeCompare(b,'uk'));
-  document.getElementById('ins-ka-list').innerHTML = lf(_insKa==='all', "insSet('ka','all')", 'Усі', kb.length)
-    + lf(_insKa==='has', "insSet('ka','has')", 'Є КАСКО', kb.filter(r => r.i.ka).length)
-    + kaIns.map(n => lfv(_insKa===n,'ka',n, escHtml(n), kb.filter(r => r.i.ka && r.i.ka.ins===n).length)).join('')
-    + lf(_insKa==='none', "insSet('ka','none')", 'Немає КАСКО', kb.filter(r => !r.i.ka).length);
+  fillSel('ins-ka-sel', _insKa, [['all','Усі',kb.length], ['has','Є КАСКО',kb.filter(r => r.i.ka).length], ...kaIns.map(n => [n, n, kb.filter(r => r.i.ka && r.i.ka.ins===n).length]), ['none','Немає КАСКО',kb.filter(r => !r.i.ka).length]]);
   const kr = shown.filter(r => r.i.ka);
   const sumIns = kr.reduce((n,r)=>n+(r.i.k.insuredSum||0),0), sumPrem = kr.reduce((n,r)=>n+(r.i.k.totalPremium||0),0);
   const nextDate = kr.filter(r => r.i.nextPay).map(r => r.i.nextPay.date).sort()[0];
