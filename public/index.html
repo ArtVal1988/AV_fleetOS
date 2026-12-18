@@ -813,6 +813,51 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #add-work-modal #aw-mat-list .to-mat-add-row,#add-work-modal .awm-mh{grid-template-columns:1.4fr 1fr 48px 68px 26px}
 }
 
+
+/* ── Звіт з дохідності (стиль картки авто) ── */
+#report-panel-overlay .rpz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#report-panel-overlay .rpz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
+#report-panel-overlay .rpz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}
+#report-panel-overlay .rpz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#report-panel-overlay .rpz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff}
+#report-panel-overlay .rpz-g:not(.rpz-vis){overflow:hidden}
+#report-panel-overlay .rpz-g.rpz-main{overflow:visible}
+#report-panel-overlay .rpz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #dfe8f8;background:#e4edff;color:#1d4ed8;border-radius:9px 9px 0 0}
+#report-panel-overlay .rpz-h.or{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bb}
+#report-panel-overlay .rpz-h.te{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+#report-panel-overlay .rpz-h.sl{background:#eef2f7;color:#334155;border-bottom-color:#dde4ee}
+#report-panel-overlay .rpz-pb{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+#report-panel-overlay .rpz-f{position:relative;min-width:0}
+#report-panel-overlay .rpz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0;text-transform:none}
+#report-panel-overlay .rpz-f input.vf-inp{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 10px;font-size:12.5px;background:#fff}
+#report-panel-overlay .rpz-mn{height:36px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;width:100%}
+#report-panel-overlay .rpz-mn .mn-btn{padding:0 12px;height:100%;color:#2563eb}
+#report-panel-overlay .rpz-mn .mn-label{padding:0 4px;min-width:0;font-size:12.5px;line-height:34px}
+#report-panel-overlay .rpz-go{height:36px;border:none;border-radius:6px;background:#2563eb;color:#fff;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer}
+#report-panel-overlay .rpz-go:hover{background:#1d4ed8}
+#report-panel-overlay .rpz-kv{padding:4px 14px 10px}
+#report-panel-overlay .rpz-kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px}
+#report-panel-overlay .rpz-kv div:last-child{border-bottom:none}
+#report-panel-overlay .rpz-exp{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#report-panel-overlay .rpz-exp button{width:100%;height:36px;border:1px solid #bcd0f5;background:#fff;color:#1d4ed8;border-radius:6px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+#report-panel-overlay .rpz-exp button:hover{background:#eef4ff}
+#report-panel-overlay .rpz-exp button.gr{border-color:#86efac;color:#166534}
+#report-panel-overlay .rpz-exp button.gr:hover{background:#f0fdf4}
+#report-panel-overlay .rpz-tbl{width:100%;border-collapse:collapse;font-size:12px}
+#report-panel-overlay .rpz-tbl th{position:sticky;background:#fafbfd;text-align:left;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#64748b;padding:9px 12px;border-bottom:1px solid #e5e7eb;z-index:3}
+#report-panel-overlay .rpz-tbl th.r,#report-panel-overlay .rpz-tbl td.r{text-align:right}
+#report-panel-overlay .rpz-tbl td{padding:8px 12px;border-bottom:1px solid #f0f3f9}
+#report-panel-overlay .rpz-tbl tr.idle{opacity:.5}
+#report-panel-overlay .rpz-tbl tfoot td{font-weight:800;border-top:2px solid #e5e7eb;border-bottom:none;background:#fafbfd}
+#report-panel-overlay .rpz-tbl .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+#report-panel-overlay .rpz-tbl .pl{font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px}
+#report-panel-overlay .rpz-tbl .bar{display:inline-block;vertical-align:middle;width:110px;height:6px;border-radius:3px;background:#eef2f8;overflow:hidden;margin-right:8px}
+#report-panel-overlay .rpz-tbl .bar i{display:block;height:100%;border-radius:3px}
+#report-panel-overlay .rpz-tbl .pc{font-size:10.5px;color:#64748b}
+#report-panel-overlay .rpz-empty{text-align:center;padding:36px 20px;color:#9ca3af;font-size:12px}
+#report-panel-overlay .rpz-note{font-size:10.5px;color:#94a3b8;padding:8px 14px 12px}
+@media (max-width:860px){#report-panel-overlay .rpz-body{grid-template-columns:1fr}#report-panel-overlay .rpz-tbl{display:block;overflow-x:auto}}
+
 /* INSURANCE MODAL */
 .ins-modal-overlay{position:fixed;inset:0;background:rgba(30,35,50,.5);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .ins-modal-overlay.open{opacity:1;pointer-events:all;}
@@ -3309,22 +3354,23 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- PROFITABILITY REPORT PANEL -->
 <div id="report-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:836px;max-width:calc(100vw - 24px);min-height:360px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
+  <div class="rpz-box">
+    <div class="rpz-head">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">📊 Звіт з дохідності</div>
       <button onclick="closeReportPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
-    <div style="padding:20px 28px">
-      <div style="display:flex;flex-direction:column;gap:10px;background:#f0f7ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px">
-        <div style="display:flex;align-items:end;gap:10px;flex-wrap:wrap">
-          <div style="position:relative">
-            <label class="vf-lbl">Швидкий вибір місяця</label>
-            <div class="month-nav" style="width:fit-content">
-              <button class="mn-btn" onclick="shiftReportMonth(-1)" title="Попередній місяць">‹</button>
-              <div class="mn-label" id="rep-month-label" onclick="toggleRepNavPicker()" title="Оберіть місяць ▾" style="cursor:pointer;user-select:none;padding:0 14px;min-width:130px;text-align:center"></div>
-              <button class="mn-btn" onclick="shiftReportMonth(1)" title="Наступний місяць">›</button>
-            </div>
-            <div class="nav-picker" id="rep-nav-picker" style="display:none;min-width:220px">
+    <div class="rpz-body">
+      <div class="rpz-side">
+        <div class="rpz-g rpz-vis"><div class="rpz-h">📅 Період</div>
+          <div class="rpz-pb">
+            <div class="rpz-f" style="position:relative">
+              <label>Швидкий вибір місяця</label>
+              <div class="month-nav rpz-mn">
+                <button class="mn-btn" onclick="shiftReportMonth(-1)" title="Попередній місяць">‹</button>
+                <div class="mn-label" id="rep-month-label" onclick="toggleRepNavPicker()" title="Оберіть місяць ▾" style="cursor:pointer;user-select:none;flex:1"></div>
+                <button class="mn-btn" onclick="shiftReportMonth(1)" title="Наступний місяць">›</button>
+              </div>
+              <div class="nav-picker" id="rep-nav-picker" style="display:none;min-width:220px">
               <div class="np-section">
                 <div class="np-year-row">
                   <button class="np-yr-btn" onclick="shiftRepPickerYear(-1)">‹</button>
@@ -3335,24 +3381,30 @@ input.dm-pf-val.tel{font-size:14px;}
               </div>
             </div>
           </div>
-          <div>
-            <label class="vf-lbl">Період з</label>
-            <input type="date" id="rep-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+            <div class="rpz-f"><label>Період з</label><input type="date" id="rep-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+            <div class="rpz-f"><label>по</label><input type="date" id="rep-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+            <button class="rpz-go" onclick="generateProfitabilityReport()">Сформувати звіт</button>
           </div>
-          <div>
-            <label class="vf-lbl">по</label>
-            <input type="date" id="rep-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
-          </div>
-          <button onclick="generateProfitabilityReport()" style="flex:1;background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Сформувати звіт</button>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button id="rep-csv-btn" onclick="exportProfitabilityCSV()" style="display:none;background:#fff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">↓ CSV (підсумок)</button>
-          <button id="rep-grid-csv-btn" onclick="exportProfitabilityGridCSV()" style="display:none;background:#fff;border:1px solid #bfdbfe;color:#2563eb;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">📅 CSV (по днях, як графік)</button>
-          <button id="rep-xlsx-btn" onclick="exportProfitabilityStyledXLSX()" style="display:none;background:#fff;border:1px solid #86efac;color:#166534;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">📊 Стилізований Excel</button>
+        <div class="rpz-g"><div class="rpz-h or">💰 Підсумок</div>
+          <div class="rpz-kv">
+            <div><span>Валовий дохід</span><b id="rep-sum-rev">—</b></div>
+            <div><span>Прогноз TR</span><b id="rep-sum-tr">—</b></div>
+            <div><span>Авто в роботі</span><b id="rep-sum-act">—</b></div>
+          </div>
+        </div>
+        <div class="rpz-g" id="rep-exp-card" style="display:none"><div class="rpz-h sl">⬇ Вивантажити</div>
+          <div class="rpz-exp">
+            <button id="rep-csv-btn" onclick="exportProfitabilityCSV()" style="display:none">↓ CSV (підсумок)</button>
+            <button id="rep-grid-csv-btn" onclick="exportProfitabilityGridCSV()" style="display:none">📅 CSV (по днях, як графік)</button>
+            <button id="rep-xlsx-btn" class="gr" onclick="exportProfitabilityStyledXLSX()" style="display:none">📊 Стилізований Excel</button>
+          </div>
         </div>
       </div>
-      <div style="font-size:10px;color:#9ca3af;margin:8px 2px 0">Враховуються замовлення (в оренді, резерв, документи); дохід за бронювання, що частково виходить за межі періоду, пропорційно розподіляється по днях.</div>
-      <div id="rep-results" style="margin-top:18px"></div>
+      <div class="rpz-g rpz-main"><div class="rpz-h te"><span>🚗 Дохідність по авто</span><span id="rep-count"></span></div>
+        <div id="rep-results"></div>
+        <div class="rpz-note">Враховуються замовлення (в оренді, резерв, документи); дохід за бронювання, що частково виходить за межі періоду, пропорційно розподіляється по днях.</div>
+      </div>
     </div>
   </div>
 </div>
@@ -10665,8 +10717,11 @@ function openReportPanel(){
   const toISO = d => d.toISOString().slice(0,10);
   if(!document.getElementById('rep-from').value) document.getElementById('rep-from').value = toISO(monthAgo);
   if(!document.getElementById('rep-to').value) document.getElementById('rep-to').value = toISO(today);
-  document.getElementById('rep-results').innerHTML = '';
+  document.getElementById('rep-results').innerHTML = '<div class="rpz-empty">Оберіть період і натисніть «Сформувати звіт»</div>';
   document.getElementById('rep-csv-btn').style.display = 'none';
+  document.getElementById('rep-exp-card').style.display = 'none';
+  document.getElementById('rep-count').textContent = '';
+  ['rep-sum-rev','rep-sum-tr','rep-sum-act'].forEach(i=>{ document.getElementById(i).textContent = '—'; });
   _repMonthY = today.getFullYear();
   _repMonthM = today.getMonth();
   renderReportMonthLabel();
@@ -10829,72 +10884,81 @@ function fmtRevenue(revenueUSD){
 function renderReportResults(rows){
   const wrap = document.getElementById('rep-results');
   const csvBtn = document.getElementById('rep-csv-btn');
+  const setSum = (rev,tr,act) => { document.getElementById('rep-sum-rev').textContent = rev; document.getElementById('rep-sum-tr').textContent = tr; document.getElementById('rep-sum-act').textContent = act; };
+  const cnt = document.getElementById('rep-count');
   if(!rows.length){
-    wrap.innerHTML = '<div style="text-align:center;padding:30px;color:#9ca3af;font-size:12px">За цей період не знайдено замовлень</div>';
+    wrap.innerHTML = '<div class="rpz-empty">За цей період не знайдено замовлень</div>';
     csvBtn.style.display = 'none';
     document.getElementById('rep-grid-csv-btn').style.display = 'none';
     document.getElementById('rep-xlsx-btn').style.display = 'none';
+    document.getElementById('rep-exp-card').style.display = 'none';
+    if(cnt) cnt.textContent = '';
+    setSum('—','—','—');
     return;
   }
   // Category color per vehicle, matching the calendar's own class coloring
   // (and the same cat.colorHex already used for the styled Excel export).
   const catByVehicleId = new Map();
   CATEGORIES.forEach(cat => cat.vehicles.forEach(v => catByVehicleId.set(v.id, cat)));
+  const trOf = r => { const cat = catByVehicleId.get(r.v.id); const isPartner = (cat?.name||'').toLowerCase() === 'партнери'; return isPartner ? r.trForecastRaw : (0.30 * r.revenueUSD); };
 
   const totalDays = rows.reduce((s,r)=>s+r.days,0);
-  const totalBookings = rows.reduce((s,r)=>s+r.bookingsCount,0);
+  const totalRev = rows.reduce((s,r)=>s+r.revenueUSD,0);
+  const totalTr = rows.reduce((s,r)=>s+trOf(r),0);
+  const maxRev = Math.max(...rows.map(r=>r.revenueUSD), 0);
+  const active = rows.filter(r=>r.days>0 || r.bookingsCount>0).length;
+  setSum(fmtRevenue(totalRev), fmtRevenue(totalTr), active+' з '+rows.length);
+  if(cnt) cnt.textContent = rows.length+' авто';
   wrap.innerHTML = `
-    <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <table class="rpz-tbl">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left">
-          <th class="rep-th" style="padding:8px 6px;color:#6b7280;font-size:10px;letter-spacing:.5px;text-transform:uppercase;width:350px;border-right:1px solid #e2e5eb">Авто</th>
-          <th class="rep-th" style="padding:8px 6px;color:#6b7280;font-size:10px;letter-spacing:.5px;text-transform:uppercase;text-align:center;border-right:1px solid #e2e5eb">Днів в оренді</th>
-          <th class="rep-th" style="padding:8px 6px;color:#6b7280;font-size:10px;letter-spacing:.5px;text-transform:uppercase;text-align:center;border-right:1px solid #e2e5eb">Середня вартість</th>
-          <th class="rep-th" style="padding:8px 6px;color:#6b7280;font-size:10px;letter-spacing:.5px;text-transform:uppercase;text-align:center;border-right:1px solid #e2e5eb">Валовий дохід</th>
-          <th class="rep-th" style="padding:8px 6px;color:#6b7280;font-size:10px;letter-spacing:.5px;text-transform:uppercase;text-align:center">Прогнозований<br>дохід TR (≈ 30%)</th>
+        <tr>
+          <th class="rep-th">Авто</th>
+          <th class="rep-th r">Днів в оренді</th>
+          <th class="rep-th r">Середня вартість</th>
+          <th class="rep-th r">Валовий дохід</th>
+          <th class="rep-th">Частка доходу</th>
+          <th class="rep-th r">Прогноз TR (≈ 30%)</th>
         </tr>
       </thead>
       <tbody>
         ${rows.map(r => {
           const isIdle = r.bookingsCount===0 && !r.statusNote;
-          const rowStyle = isIdle ? 'opacity:.55' : '';
           const cat = catByVehicleId.get(r.v.id);
           const catColor = cat?.colorHex || '#d1d5db';
-          const rowBg = mixWithWhite(catColor, .09);
           const avgDailyRate = r.days>0 ? r.revenueUSD/r.days : 0;
-          const isPartner = (cat?.name||'').toLowerCase() === 'партнери';
-          const trForecast = isPartner ? r.trForecastRaw : (0.30 * r.revenueUSD);
+          const share = totalRev>0 ? r.revenueUSD/totalRev : 0;
+          const barW = maxRev>0 ? Math.round(r.revenueUSD/maxRev*100) : 0;
           return `
-          <tr style="border-bottom:1px solid #f3f4f6;border-left:4px solid ${catColor};background:${rowBg};${rowStyle}">
-            <td style="padding:8px 6px;border-right:1px solid #f0f2f5">
-              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${catColor};margin-right:6px;vertical-align:middle" title="${cat?.name||''}"></span>
-              <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px">${r.v.plate}</span>
-              <span style="color:#6b7280">${r.v.name}</span>
-            </td>
-            <td style="padding:8px 6px;text-align:center;border-right:1px solid #f0f2f5">${Math.round(r.days*100)/100}</td>
-            <td style="padding:8px 6px;text-align:center;border-right:1px solid #f0f2f5">${avgDailyRate ? '$'+avgDailyRate.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—'}</td>
-            <td style="padding:8px 6px;text-align:center;font-weight:700;border-right:1px solid #f0f2f5">${fmtRevenue(r.revenueUSD)}</td>
-            <td style="padding:8px 6px;text-align:center;font-weight:700">${fmtRevenue(trForecast)}</td>
+          <tr class="${isIdle?'idle':''}">
+            <td><span class="dot" style="background:${catColor}" title="${cat?.name||''}"></span><span class="pl">${r.v.plate}</span><span style="color:#6b7280">${r.v.name}</span></td>
+            <td class="r">${Math.round(r.days*100)/100}</td>
+            <td class="r">${avgDailyRate ? '$'+avgDailyRate.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—'}</td>
+            <td class="r"><b>${fmtRevenue(r.revenueUSD)}</b></td>
+            <td><span class="bar"><i style="width:${barW}%;background:${catColor}"></i></span><span class="pc">${Math.round(share*100)}%</span></td>
+            <td class="r"><b>${fmtRevenue(trOf(r))}</b></td>
           </tr>
         `;}).join('')}
       </tbody>
       <tfoot>
-        <tr style="border-top:2px solid #e5e7eb;font-weight:700">
-          <td style="padding:10px 6px;border-right:1px solid #f0f2f5">Разом (${rows.length} авто)</td>
-          <td style="padding:10px 6px;text-align:center;border-right:1px solid #f0f2f5">${rows.length>0 ? Math.round(totalDays/rows.length*100)/100 : 0}</td>
-          <td style="padding:10px 6px;text-align:center;border-right:1px solid #f0f2f5">—</td>
-          <td style="padding:10px 6px;text-align:center;border-right:1px solid #f0f2f5">${fmtRevenue(rows.reduce((s,r)=>s+r.revenueUSD,0))}</td>
-          <td style="padding:10px 6px;text-align:center">${fmtRevenue(rows.reduce((s,r)=>{ const cat = catByVehicleId.get(r.v.id); const isPartner = (cat?.name||'').toLowerCase() === 'партнери'; return s + (isPartner ? r.trForecastRaw : 0.30*r.revenueUSD); },0))}</td>
+        <tr>
+          <td>Разом (${rows.length} авто)</td>
+          <td class="r">${rows.length>0 ? Math.round(totalDays/rows.length*100)/100 : 0}</td>
+          <td class="r">—</td>
+          <td class="r">${fmtRevenue(totalRev)}</td>
+          <td></td>
+          <td class="r">${fmtRevenue(totalTr)}</td>
         </tr>
       </tfoot>
     </table>
   `;
-  csvBtn.style.display = 'inline-block';
-  document.getElementById('rep-grid-csv-btn').style.display = 'inline-block';
-  document.getElementById('rep-xlsx-btn').style.display = 'inline-block';
+  csvBtn.style.display = 'block';
+  document.getElementById('rep-grid-csv-btn').style.display = 'block';
+  document.getElementById('rep-xlsx-btn').style.display = 'block';
+  document.getElementById('rep-exp-card').style.display = '';
   // Table headings stay pinned right under the panel's own sticky title bar while
   // scrolling a long list of cars.
-  const repHead = document.querySelector('#report-panel-overlay > div > div:first-child');
+  const repHead = document.querySelector('#report-panel-overlay .rpz-head');
   const repHeadH = repHead ? repHead.offsetHeight : 0;
   wrap.querySelectorAll('thead th.rep-th').forEach(th => { th.style.top = repHeadH + 'px'; });
 }
