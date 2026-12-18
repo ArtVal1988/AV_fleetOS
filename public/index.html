@@ -947,7 +947,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 #docarchive-panel-overlay .daz-r .r2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 0 32px}
 #docarchive-panel-overlay .daz-r .num{font-family:var(--font-mono);font-weight:700;font-size:11.5px;color:#1e3a8a;margin-right:6px}
 #docarchive-panel-overlay .pl{font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px;color:#374151}
-#docarchive-panel-overlay .daz-ch{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap}
+#docarchive-panel-overlay .daz-ch{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:24px;min-width:24px;padding:0 7px;box-sizing:border-box;border-radius:7px;font-size:12px;font-weight:800;white-space:nowrap}
+#docarchive-panel-overlay .daz-ch small{font-size:10px;font-weight:800}
+#docarchive-panel-overlay .daz-ch.e{background:#fdf1dc;color:#92400e}
+#docarchive-panel-overlay .daz-leg{padding:8px 14px 12px}
+#docarchive-panel-overlay .daz-leg div{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;color:#475569}
 #docarchive-panel-overlay .daz-ch.c{background:#e4edff;color:#1d4ed8}
 #docarchive-panel-overlay .daz-ch.a{background:#efe9fd;color:#5b21b6}
 #docarchive-panel-overlay .daz-det{border-top:1px solid #f0f3f9;background:#fafbfd}
@@ -4235,6 +4239,13 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="daz-kv">
             <div><span>Договорів</span><b id="da-sum-c">0</b></div>
             <div><span>Актів</span><b id="da-sum-a">0</b></div>
+          </div>
+        </div>
+        <div class="daz-g"><div class="daz-h sl">🔖 Позначки</div>
+          <div class="daz-leg">
+            <div><span class="daz-ch c">Д</span> Договір</div>
+            <div><span class="daz-ch a">А</span> Акт повернення</div>
+            <div><span class="daz-ch e">А+<small>1</small></span> Акт продовження (з номером)</div>
           </div>
         </div>
       </div>
@@ -20117,7 +20128,13 @@ function renderDocArchiveList(){
       html += `<div class="daz-mon"><span>${mlabel}</span><span>${monthTotals[mk]}</span></div>`;
     }
     const gid = contract.id, open = _daOpen.has(gid);
-    const chips = `<span class="daz-ch c">📄 Договір</span>` + acts.map(a => `<span class="daz-ch a">📄 Акт${a.period_label?' — '+esc(a.period_label):''}</span>`).join('');
+    const exts = acts.filter(a => a.doc_type==='act_extension').sort((x,y)=>String(x.created_at).localeCompare(String(y.created_at)));
+    const actTitle = a => (a.doc_type==='act_extension' ? 'Акт продовження' : 'Акт') + (a.period_label ? ' — '+a.period_label : '');
+    const badge = a => {
+      if(a.doc_type==='act_extension'){ const n = exts.length>1 ? exts.indexOf(a)+1 : ''; return `<span class="daz-ch e" title="${esc(actTitle(a))}">А+${n?'<small>'+n+'</small>':''}</span>`; }
+      return `<span class="daz-ch a" title="${esc(actTitle(a))}">А</span>`;
+    };
+    const chips = `<span class="daz-ch c" title="Договір">Д</span>` + acts.map(badge).join('');
     html += `<div class="daz-item">
       <div class="daz-r" onclick="daToggleGroup(${gid})">
         <div class="r1">
@@ -20129,10 +20146,10 @@ function renderDocArchiveList(){
         <div class="r2"><span class="num">${esc(contract.contract_number || ('Замовлення №'+contract.booking_id))}</span>${chips}</div>
       </div>
       <div id="dag-${gid}" class="daz-det" style="display:${open?'block':'none'}">
-        <div class="dr"><span class="daz-ch c">📄 Договір</span><span class="dd">${dateStr}${contract.generated_by?' · '+esc(contract.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${contract.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${contract.id})" title="Видалити договір" style="${isAdmin?'':'display:none'}">✕</button></div>
+        <div class="dr"><span class="daz-ch c">Д</span><span class="dd"><b>Договір</b> · ${dateStr}${contract.generated_by?' · '+esc(contract.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${contract.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${contract.id})" title="Видалити договір" style="${isAdmin?'':'display:none'}">✕</button></div>
         ${acts.map(a => {
           const aDateStr = fdt(parseUtcTimestamp(a.created_at));
-          return `<div class="dr"><span class="daz-ch a">📄 Акт${a.period_label?' — '+esc(a.period_label):''}</span><span class="dd">${aDateStr}${a.generated_by?' · '+esc(a.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${a.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${a.id})" title="Видалити акт" style="${isAdmin?'':'display:none'}">✕</button></div>`;
+          return `<div class="dr">${badge(a)}<span class="dd"><b>${esc(actTitle(a))}</b> · ${aDateStr}${a.generated_by?' · '+esc(a.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${a.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${a.id})" title="Видалити акт" style="${isAdmin?'':'display:none'}">✕</button></div>`;
         }).join('')}
         <div class="dr last"><button class="bt" onclick="openBookingModalFromArchive(${contract.booking_id})">Відкрити замовлення</button></div>
       </div>
