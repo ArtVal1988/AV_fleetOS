@@ -890,11 +890,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 #orders-panel-overlay .ordz-lf .d{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
 #orders-panel-overlay .ordz-lf i{font-style:normal;font-size:10.5px;color:#64748b;background:#eef2f8;border-radius:9px;padding:0 7px}
 #orders-panel-overlay .ordz-mon{background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;display:flex;justify-content:space-between;position:sticky;top:55px;z-index:5}
-#orders-panel-overlay .ordz-row{display:grid;grid-template-columns:1.3fr 1.1fr 1fr 150px;gap:2px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
+#orders-panel-overlay .ordz-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr) 150px;gap:2px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
 #orders-panel-overlay .ordz-row:hover{background:#f8fbff}
+#orders-panel-overlay .ordz-row > div{min-width:0}
 #orders-panel-overlay .ordz-row .nm{font-weight:700;font-size:13px;color:#1a1d26;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#orders-panel-overlay .ordz-row .sub{font-size:10.5px;color:#94a3b8;margin-top:1px}
-#orders-panel-overlay .ordz-row .vh{font-size:12px;color:#475569;min-width:0}
+#orders-panel-overlay .ordz-row .sub{font-size:10.5px;color:#94a3b8;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#orders-panel-overlay .ordz-row .vh{font-size:12px;color:#475569;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #orders-panel-overlay .ordz-row .dt{font-family:var(--font-mono);font-size:11.5px;color:#374151}
 #orders-panel-overlay .ordz-row .dt .sub{font-family:Verdana,sans-serif}
 #orders-panel-overlay .ordz-row .pl{font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px;color:#374151}
@@ -20121,7 +20122,7 @@ function renderOrdersList(){
     const meta = [days!=null ? days+' дн' : '', b.rate ? esc(b.rate)+' '+esc(cur)+'/доба' : ''].filter(Boolean).join(' · ');
     const typeLabel = b.clientType && b.clientType !== 'individual' ? (b.clientType === 'fop_no_vat' ? 'ФОП/ТОВ без ПДВ' : 'ФОП/ТОВ з ПДВ') : '';
     html += `<div class="ordz-row" onclick="openBookingFromOrders(${b.id})" style="border-left-color:${st.color}">
-      <div class="cl"><div class="nm">${esc(client)}</div><div class="sub">${esc(c.phone||'')}${typeLabel ? (c.phone?' · ':'')+typeLabel : ''}</div></div>
+      <div class="cl"><div class="nm" title="${esc(client)}">${esc(client)}</div><div class="sub">${esc(c.phone||'')}${typeLabel ? (c.phone?' · ':'')+typeLabel : ''}</div></div>
       <div class="vh">${v ? `<span class="pl">${esc(v.plate)}</span>${esc(stripYear ? stripYear(v.name) : v.name)}` : '—'}</div>
       <div class="dt">${b.start ? fmt(b.start) : '—'} – ${end ? fmt(end) : '—'}<div class="sub">${meta}</div></div>
       <span class="ordz-pill" style="background:${st.color}22;color:${st.color}">${esc(st.label)}</span>
