@@ -3548,6 +3548,100 @@ input.dm-pf-val.tel{font-size:14px;}
   #vlp-side.vlp-collapsed .clp-it:first-of-type{}
 }
 @media (max-width:640px){ .vlp-toggle{display:none} }
+
+/* ===== Old pop-up windows — new skin (dark-blue head, light body, card sections) ===== */
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal,.ins-modal,.to-modal){background:#f9fbff;border:0;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-head,.ins-modal-head,.to-modal-head){background:#1e3a8a;color:#fff;border-bottom:0;padding:14px 20px}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-title,.ins-modal-title,.to-modal-title){color:#fff;font-size:16px;font-weight:700}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-plate,.to-modal-plate,.ins-modal-sub){color:#b6c6f2;letter-spacing:.3px}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-x,.ins-modal-x,.to-modal-x){color:#dbe5ff}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-x,.ins-modal-x,.to-modal-x):hover{color:#fff}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) :is(.docs-modal-head,.ins-modal-head,.to-modal-head) .veh-plate-badge{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:7px;font-family:inherit;font-weight:700;width:auto;padding:5px 10px}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .ins-veh-name{color:#dbe5ff}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .docs-modal-body{background:#f9fbff;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .docs-modal-body :is(input,select,textarea){opacity:1;background:#fff}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .modal-footer{background:#f2f6ff!important;border-top:1px solid #e3e9f6;box-shadow:none!important;padding:12px 18px!important;margin:0}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .btn{border-radius:8px;font-family:inherit;font-weight:700;padding:10px 16px;letter-spacing:.05em}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .btn-ghost{background:#fff;border:1px solid #cbd5e8;color:#334155}
+:is(#cal-osago-modal,#cal-kasko-modal,#cal-case-modal,#ck-req-view-modal,#add-work-modal,#to-modal,#ins-modal) .btn-primary{background:#2563eb;color:#fff}
+/* card sections */
+.nm-card{background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden;flex:none}
+.nm-ch{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:#e4edff;color:#1d4ed8}
+.nm-ch .nm-r{margin-left:auto;font-weight:600;text-transform:none;letter-spacing:0;font-size:11px}
+.nm-card.teal .nm-ch{background:#e3f6f3;color:#0f766e}.nm-card.purple .nm-ch{background:#efe9fd;color:#5b21b6}
+.nm-card.orange .nm-ch{background:#fdf1dc;color:#92400e}.nm-card.red .nm-ch{background:#fde8e8;color:#b91c1c}.nm-card.slate .nm-ch{background:#eef2f7;color:#334155}
+.nm-cb{padding:16px 12px 12px}
+.nm-cb .fgrid{gap:14px 12px!important}
+.nm-cb .fg{position:relative;gap:0}
+.nm-cb .fg:has(>input,>select,>textarea,>div>input)>label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7a99;z-index:2;line-height:12px;font-weight:600;text-transform:none;margin:0;white-space:nowrap}
+.nm-cb .fg:not(:has(>input,>select,>textarea,>div>input))>label{font-size:9.5px;letter-spacing:.06em;color:#6b7a99;font-weight:700;margin-bottom:6px}
+.nm-cb .fg input:not([type=checkbox]):not([type=file]):not([type=radio]),.nm-cb .fg select{height:36px;border:1px solid #a0b4dd;border-radius:7px;padding:0 10px;font-size:13px;font-family:inherit;box-sizing:border-box}
+.nm-cb .fg textarea{border:1px solid #a0b4dd;border-radius:7px;padding:9px 10px;font-size:13px;font-family:inherit;min-height:70px}
+.nm-cb .fg input:focus,.nm-cb .fg select:focus,.nm-cb .fg textarea:focus{border-color:#2563eb}
+.nm-cb .ptb{border-radius:7px;border-color:#cdd8ee;background:#fff}.nm-cb .ptb.active{background:#eef3ff;border-color:#7da0ea;color:#1d4ed8;font-weight:700}
+.nm-cb button[onclick^="copyCkReqField"]{height:36px;width:34px!important;border:1px solid #a0b4dd;border-radius:7px;background:#fff;cursor:pointer}
+#ck-payments-list .im-pay-row{display:flex;align-items:center;gap:6px;padding:6px 8px;box-sizing:border-box;min-width:0;border:1px solid #e3e9f6;border-radius:8px;margin-bottom:8px}
+#ck-payments-list .im-pay-row:last-child{margin-bottom:0}
+#ck-payments-list .im-pay-q{font-weight:800;color:#0f766e;font-size:12px;width:26px}
+#ck-payments-list .im-pay-row input{height:32px!important;font-size:12px!important;font-family:inherit!important;padding:0 8px!important;border:1px solid #a0b4dd!important;border-radius:7px!important;background:#fff;box-sizing:border-box}
+#ck-payments-list .im-pay-row input[type=number]{width:72px!important;flex:none}
+#ck-payments-list .im-pay-row input[type=date]{min-width:0;flex:1!important}
+#ck-payments-list .im-pay-q{flex:none}
+#ck-payments-list .im-pay-status{flex:none}
+#ck-payments-list .im-pay-row.inactive{opacity:.5}
+/* Ремонти (legacy ТО window) */
+#to-modal .to-modal-head{background:#f9fbff;padding:0 20px 0;border-bottom:1px solid #e3e9f6}
+#to-modal .to-modal-top{background:#1e3a8a;margin:0 -20px 14px;padding:14px 20px}
+#to-modal .to-km-bar{background:#fff;border:1px solid #d6e0f5;border-radius:10px}
+#to-modal .to-tabs{border-bottom:1px solid #d6e0f5;margin-top:12px}
+#to-modal .to-tab{font-weight:700;color:#6b7a99;border-bottom-width:3px}
+#to-modal .to-tab.active{color:#1d4ed8;border-bottom-color:#2563eb}
+#to-modal .to-tab-pane{padding:16px 20px;background:#f9fbff}
+#to-modal .to-work-row{background:#fff;border:1px solid #d6e0f5;border-radius:10px;padding:12px 14px}
+#to-modal .to-work-row:hover{border-color:#7da0ea}
+/* Страхування (legacy window) */
+#ins-modal .ins-modal-body{background:#f9fbff;padding:16px 18px}
+#ins-modal .im-section{padding:0 12px 12px;border:1px solid #d6e0f5;border-left:1px solid #d6e0f5;border-radius:10px;box-shadow:none;overflow:hidden;margin-bottom:14px}
+#ins-modal .im-sec-head{height:30px;margin:0 -12px 12px;padding:0 12px;background:#e4edff}
+#ins-modal .im-sec-label{font-size:10.5px;letter-spacing:.07em;font-weight:800;color:#1d4ed8}
+#ins-modal .im-section.kasko .im-sec-head{background:#e3f6f3}
+#ins-modal .im-section.kasko .im-sec-label{color:#0f766e}
+#ins-modal .im-section.cases .im-sec-head{background:#fde8e8}
+#ins-modal .im-section.cases .im-sec-label{color:#b91c1c}
+#ins-modal .im-field,#ins-modal .im-section.osago .im-field,#ins-modal .im-section.kasko .im-field,#ins-modal .im-section.cases .im-field{background:#f1f5fb;border:1px solid #d6e0f5;border-radius:8px}
+#ins-modal .im-section.cases .case-card{border-color:#d6e0f5;background:#fff;border-radius:10px}
+#ins-modal .im-section.cases .case-card:hover{border-color:#7da0ea}
+#ins-modal .im-pay-row{background:#fff;border-color:#e3e9f6;border-radius:8px}
+#ins-modal .im-pay-row.next-pay{background:#eef3ff;border-color:#b9ccf3}
+#ins-modal .im-type-badge{background:#eef2f7;color:#475569;border-radius:999px;padding:2px 9px}
+/* handover-day / booking quick view window */
+.split-modal{background:#f9fbff;border-radius:14px;width:460px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.split-modal-head{background:#1e3a8a;border-bottom:0;padding:14px 20px}
+.split-modal-head div[style*="color:var(--muted)"]{color:#b6c6f2!important}
+.split-modal .bp-close{color:#dbe5ff;font-size:18px}.split-modal .bp-close:hover{color:#fff}
+.split-modal .bp-plate,.split-modal .bp-car-name{color:#fff}
+.split-modal .bp-period,.split-modal .bp-period strong{color:#dbe5ff!important}
+.split-modal .bp-status-badge{margin-bottom:6px}
+.split-modal .bp-body{padding:16px 18px;background:#f9fbff}
+.split-modal .bp-field,.split-modal .bp-cost-row{background:#fff;border:1px solid #d6e0f5;border-radius:8px}
+.split-modal .bps-title{color:#1d4ed8;font-weight:800;letter-spacing:.08em;font-size:10px;border-bottom:1px dashed #c9d5ee}
+.split-modal .bp-total{background:#e3f6f3;border:1px solid #9ad9d0;border-radius:8px}
+.split-modal .bpt-label,.split-modal .bpt-val{color:#0f766e}
+.split-modal .bp-footer{background:#f2f6ff;border-top:1px solid #e3e9f6;padding:12px 18px}
+.split-modal .bp-footer .btn{border-radius:8px;font-family:inherit;font-weight:700;padding:10px 14px;letter-spacing:.05em}
+/* sticker pop-up */
+.sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
+.sticker-popup-head .docs-modal-x{color:#dbe5ff}
+.sticker-popup .nm-body{padding:16px 18px}
+.sticker-popup .nm-cb input,.sticker-popup .nm-cb textarea{border:1px solid #a0b4dd;border-radius:7px;font-family:inherit;font-size:13px;background:#fff;opacity:1}
+.sticker-popup .nm-cb input{height:36px;padding:0 10px;margin-bottom:12px!important}
+.sticker-popup .nm-cb textarea{padding:9px 10px;min-height:80px}
+.sticker-popup .sticker-color-btn{border-radius:7px;height:30px;padding:0}
+.sticker-popup-actions{background:#f2f6ff;border-top:1px solid #e3e9f6;padding:12px 18px;margin:0}
+.sticker-popup .btn{border-radius:8px;font-family:inherit;font-weight:700;padding:10px 16px;letter-spacing:.05em}
+.sticker-popup .btn-ghost{background:#fff;border:1px solid #cbd5e8;color:#334155}
+.sticker-popup .btn-primary{background:#2563eb}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -4651,36 +4745,36 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- ACTIVITY LOG SNAPSHOT VIEWER -->
 <div id="deleted-bookings-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:950;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:14px;width:820px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden">
-    <div style="padding:16px 22px 12px;border-bottom:1px solid #e5e7eb;background:#fef2f2">
-      <div style="font-size:15px;font-weight:700;color:#991b1b">🗑 Видалено замовлення</div>
-      <div id="deleted-bookings-sub" style="font-size:11px;color:#6b7280;margin-top:3px">Менеджер видалив замовлення. Ви можете відновити їх.</div>
+  <div style="background:#fff;border-radius:14px;background:#f9fbff;width:820px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden">
+    <div style="padding:14px 22px;background:#1e3a8a">
+      <div style="font-size:16px;font-weight:700;color:#fff">🗑 Видалено замовлення</div>
+      <div id="deleted-bookings-sub" style="font-size:11px;color:#b6c6f2;margin-top:3px">Менеджер видалив замовлення. Ви можете відновити їх.</div>
     </div>
     <div id="deleted-bookings-list" style="padding:14px 22px;overflow-y:auto;flex:1"></div>
-    <div style="padding:12px 22px;border-top:1px solid #e5e7eb;display:flex;justify-content:flex-end">
-      <button onclick="closeDeletedBookingsPopup()" style="background:#fff;border:1px solid #e5e7eb;color:#374151;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer">Закрити</button>
+    <div style="padding:12px 22px;border-top:1px solid #e3e9f6;background:#f2f6ff;display:flex;justify-content:flex-end">
+      <button onclick="closeDeletedBookingsPopup()" style="background:#fff;border:1px solid #cbd5e8;color:#334155;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Закрити</button>
     </div>
   </div>
 </div>
 <div id="return-reminder-overlay" onmousedown="if(event.target===this)closeReturnReminder()" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:940;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:14px;width:720px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden">
-    <div style="padding:16px 22px 12px;border-bottom:1px solid #e5e7eb;background:#fffbeb">
-      <div style="font-size:15px;font-weight:700;color:#92400e">⏰ Потрібно оновити статус замовлень</div>
-      <div style="font-size:11px;color:#6b7280;margin-top:3px">Оренда за цими замовленнями вже закінчилась, але статус не змінено на «Повернено з оренди». Відкрийте замовлення, внесіть пробіг при поверненні та змініть статус.</div>
+  <div style="background:#fff;border-radius:14px;background:#f9fbff;width:720px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden">
+    <div style="padding:14px 22px;background:#1e3a8a">
+      <div style="font-size:16px;font-weight:700;color:#fff">⏰ Потрібно оновити статус замовлень</div>
+      <div style="font-size:11px;color:#b6c6f2;margin-top:3px">Оренда за цими замовленнями вже закінчилась, але статус не змінено на «Повернено з оренди». Відкрийте замовлення, внесіть пробіг при поверненні та змініть статус.</div>
     </div>
     <div id="return-reminder-list" style="padding:14px 22px;overflow-y:auto;flex:1"></div>
-    <div style="padding:12px 22px;border-top:1px solid #e5e7eb;display:flex;justify-content:flex-end">
-      <button onclick="closeReturnReminder()" style="background:#fff;border:1px solid #e5e7eb;color:#374151;border-radius:7px;padding:9px 18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer">Закрити</button>
+    <div style="padding:12px 22px;border-top:1px solid #e3e9f6;background:#f2f6ff;display:flex;justify-content:flex-end">
+      <button onclick="closeReturnReminder()" style="background:#fff;border:1px solid #cbd5e8;color:#334155;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Закрити</button>
     </div>
   </div>
 </div>
 <div id="al-snapshot-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:620;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 24px);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)">
-    <div style="padding:22px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
-      <div style="font-size:15px;font-weight:700;color:#1a1d26" id="al-snapshot-title">Дані запису</div>
-      <button onclick="closeAlSnapshot()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
+  <div style="background:#f9fbff;border-radius:14px;width:640px;max-width:calc(100vw - 24px);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)">
+    <div style="padding:14px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1e3a8a;z-index:2">
+      <div style="font-size:16px;font-weight:700;color:#fff" id="al-snapshot-title">Дані запису</div>
+      <button onclick="closeAlSnapshot()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#dbe5ff">✕</button>
     </div>
-    <div style="padding:20px 28px">
+    <div style="padding:16px 22px">
       <button onclick="copyAlSnapshot()" style="margin-bottom:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:7px;padding:8px 14px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer">📋 Скопіювати як текст</button>
       <button id="al-snapshot-toggle" onclick="toggleAlSnapshotFull()" style="display:none;margin:0 0 12px 8px;background:#f3f4f6;border:1px solid #e5e7eb;color:#374151;border-radius:7px;padding:8px 14px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer">Показати всі дані ›</button>
       <pre id="al-snapshot-content" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px;font-size:11px;font-family:var(--font-mono);white-space:pre-wrap;word-break:break-word;line-height:1.6"></pre>
@@ -4963,13 +5057,14 @@ input.dm-pf-val.tel{font-size:14px;}
         <span id="sticker-popup-title">Новий стікер</span>
         <button class="docs-modal-x" onclick="closeStickerForm()">✕</button>
       </div>
-      <input type="text" id="sticker-title" class="sticker-author-input" placeholder="Короткий заголовок (видно всім)" maxlength="40" style="margin-bottom:8px;font-weight:700;opacity:1;color:#000">
+      <div class="nm-body"><div class="nm-card purple"><div class="nm-ch">Стікер</div><div class="nm-cb"><input type="text" id="sticker-title" class="sticker-author-input" placeholder="Короткий заголовок (видно всім)" maxlength="40" style="margin-bottom:8px;font-weight:700;opacity:1;color:#000">
       <textarea id="sticker-text" class="sticker-textarea" placeholder="Опис (відкривається по кліку)..." maxlength="1000"></textarea>
       <div class="sticker-color-row">
         <button type="button" class="sticker-color-btn active" id="sc-btn-red" style="background:#fee2e2;border-color:#f87171" onclick="setStickerColor('red')" title="Червоний"></button>
         <button type="button" class="sticker-color-btn" id="sc-btn-blue" style="background:#dbeafe;border-color:#60a5fa" onclick="setStickerColor('blue')" title="Синій"></button>
         <button type="button" class="sticker-color-btn" id="sc-btn-green" style="background:#dcfce7;border-color:#4ade80" onclick="setStickerColor('green')" title="Зелений"></button>
       </div>
+      </div></div></div>
       <div class="sticker-popup-actions">
         <button class="btn btn-ghost" onclick="closeStickerForm()">Скасувати</button>
         <button class="btn btn-primary" id="sticker-save-btn" onclick="saveSticker()">Додати стікер</button>
@@ -23478,9 +23573,8 @@ function startAutoRefresh(){
       <button class="docs-modal-x" onclick="document.getElementById('cal-osago-modal').classList.remove('open')">✕</button>
     </div>
     <div class="docs-modal-body">
-      <div class="msec-title" style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#2563eb;margin-bottom:10px">Деталі полісу ОСЦПВ</div>
-      <datalist id="insurer-datalist"></datalist>
-      <div class="fgrid">
+            <datalist id="insurer-datalist"></datalist>
+      <div class="nm-card"><div class="nm-ch">Деталі полісу ОСЦПВ</div><div class="nm-cb"><div class="fgrid">
         <div class="fg full"><label>Страхова компанія</label><input type="text" id="co-insurer" list="insurer-datalist" placeholder="АХА Страхування"></div>
         <div class="fg"><label>Номер полісу</label><input type="text" id="co-policy" placeholder="АС/12345678"></div>
         <div class="fg"><label>Дата закінчення</label><input type="date" id="co-end" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
@@ -23489,6 +23583,7 @@ function startAutoRefresh(){
           <div id="co-attach-area"></div>
         </div>
         <div class="fg full"><label>Нотатки</label><textarea id="co-notes" style="min-height:56px;width:100%;" placeholder="Додаткова інформація..."></textarea></div>
+      </div></div>
       </div>
     </div>
     <div class="modal-footer" style="padding:0 24px 20px;display:flex;gap:8px;justify-content:flex-end;">
@@ -23500,14 +23595,13 @@ function startAutoRefresh(){
 
 <!-- KASKO EDIT MODAL -->
 <div class="docs-modal-overlay" id="cal-kasko-modal">
-  <div class="docs-modal" style="width:560px">
+  <div class="docs-modal" style="width:620px">
     <div class="docs-modal-head">
       <div><div class="docs-modal-title" id="ckm-title">КАСКО</div></div>
       <button class="docs-modal-x" onclick="document.getElementById('cal-kasko-modal').classList.remove('open')">✕</button>
     </div>
     <div class="docs-modal-body">
-      <div class="msec-title" style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#0891b2;margin-bottom:10px">Деталі полісу КАСКО</div>
-      <div class="fgrid" style="grid-template-columns:1fr 1fr 0.8fr;gap:8px">
+      <div class="nm-card teal"><div class="nm-ch">Деталі полісу КАСКО</div><div class="nm-cb"><div class="fgrid" style="grid-template-columns:1fr 1fr 0.8fr">
         <div class="fg"><label>Страхова компанія</label><input type="text" id="ck-insurer" placeholder="УНІКА"></div>
         <div class="fg"><label>Номер договору</label><input type="text" id="ck-policy" placeholder="КС/98765432" oninput="updateCkReqPurposeAuto()"></div>
         <div class="fg"><label>від</label><input type="date" id="ck-contract-date" class="custom-dp-trigger" onchange="updateCkReqPurposeAuto();blurDateFieldOnDesktop(this)" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}"></div>
@@ -23517,12 +23611,12 @@ function startAutoRefresh(){
         <div class="fg"><label>Дата закінчення</label><input type="date" id="ck-end" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
         <div class="fg"><label>Страхова сума</label><input type="text" inputmode="numeric" id="ck-sum" placeholder="450 000" oninput="formatThousandsInput(this);recalcKaskoTariffPayment();recalcKaskoDeductible()"></div>
       </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <div style="flex:1;display:flex;gap:6px;background:#f0fdfa;border:1px solid #99e6cc;border-radius:8px;padding:8px">
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div style="flex:1;display:flex;gap:12px">
           <div class="fg" style="flex:0.8"><label>Тариф (%)</label><input type="text" inputmode="decimal" id="ck-tariff" placeholder="5,55" style="text-align:center" oninput="recalcKaskoTariffPayment()"></div>
           <div class="fg" style="flex:1"><label>Платіж</label><input type="text" inputmode="numeric" id="ck-total" placeholder="24 000" oninput="formatThousandsInput(this);recalcKaskoBuildPaymentsFromTotal()"></div>
         </div>
-        <div style="flex:1;display:flex;gap:6px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:8px">
+        <div style="flex:1;display:flex;gap:12px">
           <div class="fg" style="flex:1.1"><label style="white-space:nowrap">Франшиза (%)</label><input type="text" inputmode="decimal" id="ck-deductible-pct" placeholder="4" style="text-align:center" oninput="recalcKaskoDeductible()"></div>
           <div class="fg" style="flex:1"><label>Франшиза</label><input type="text" inputmode="numeric" id="ck-deductible" placeholder="18 000" oninput="formatThousandsInput(this)"></div>
         </div>
@@ -23535,8 +23629,8 @@ function startAutoRefresh(){
           </div>
         </div>
       </div>
-      <div style="margin-top:12px">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#0891b2;margin-bottom:8px">Реквізити для оплати</div>
+      </div></div>
+      <div class="nm-card"><div class="nm-ch">Реквізити для оплати</div><div class="nm-cb"><div>
         <div class="fg" style="margin-bottom:8px"><label>Отримувач</label>
           <div style="display:flex;gap:4px">
             <input type="text" id="ck-req-recipient" placeholder="ТОВ Страхова компанія" style="flex:1;min-width:0">
@@ -23564,15 +23658,13 @@ function startAutoRefresh(){
           </div>
         </div>
       </div>
-      <div style="margin-top:12px">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#0891b2;margin-bottom:8px">Графік платежів</div>
-        <div id="ck-payments-list"></div>
-      </div>
-      <div class="fgrid" style="margin-top:10px">
+      </div></div>
+      <div class="nm-card orange"><div class="nm-ch">Графік платежів</div><div class="nm-cb"><div id="ck-payments-list"></div></div></div>
+      <div class="nm-card slate"><div class="nm-ch">Файли та нотатки</div><div class="nm-cb"><div class="fgrid">
         <div class="fg"><label>Договір</label><div id="ck-attach-policy"></div></div>
         <div class="fg"><label>Рахунок для оплати</label><div id="ck-attach-invoice"></div></div>
       </div>
-      <div class="msec-inner-sep" style="margin-top:12px">
+      <div class="msec-inner-sep" style="margin-top:12px;border-top:0;padding-top:0">
         <button type="button" class="extras-toggle" id="ck-notes-toggle-btn" onclick="toggleCkNotesPanel()">
           <span id="ck-notes-toggle-icon">⊕</span>
           <span>Нотатки</span>
@@ -23582,6 +23674,7 @@ function startAutoRefresh(){
           <textarea id="ck-notes" style="min-height:56px;width:100%;margin:12px 0" placeholder="Умови, франшиза..."></textarea>
         </div>
       </div>
+    </div></div>
     </div>
     <div class="modal-footer" style="padding:0 24px 20px;display:flex;gap:8px;justify-content:flex-end;">
       <button class="btn btn-ghost" onclick="document.getElementById('cal-kasko-modal').classList.remove('open')">Скасувати</button>
@@ -23603,13 +23696,13 @@ function startAutoRefresh(){
 
 <!-- INSURANCE CASE MODAL -->
 <div class="docs-modal-overlay" id="cal-case-modal">
-  <div class="docs-modal" style="width:480px">
+  <div class="docs-modal" style="width:540px">
     <div class="docs-modal-head">
       <div><div class="docs-modal-title" id="cm-title">Страховий випадок</div></div>
       <button class="docs-modal-x" onclick="closeCaseModal()">✕</button>
     </div>
     <div class="docs-modal-body">
-      <div class="fgrid">
+      <div class="nm-card red"><div class="nm-ch">Страховий випадок</div><div class="nm-cb"><div class="fgrid">
         <div class="fg"><label>Дата випадку</label><input type="date" id="cm-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
         <div class="fg"><label>Поліс</label>
           <select id="cm-policy"><option value="kasko">КАСКО</option><option value="osago">ОСЦПВ</option></select>
@@ -23618,17 +23711,18 @@ function startAutoRefresh(){
         <div class="fg"><label>Статус</label><select id="cm-status"></select></div>
         <div class="fg full"><label>Короткий заголовок</label><input type="text" id="cm-titlefield" placeholder="Зіткнення на парковці"></div>
         <div class="fg full"><label>Опис</label><textarea id="cm-desc" style="min-height:56px;width:100%" placeholder="Деталі випадку..."></textarea></div>
-      </div>
-      <div style="display:flex;gap:12px;margin-top:10px">
+      </div></div></div>
+      <div class="nm-card orange"><div class="nm-ch">Суми</div><div class="nm-cb"><div style="display:flex;gap:12px">
         <div class="fg" style="flex:1"><label>Сума збитку (₴)</label><input type="number" id="cm-damage" placeholder="0"></div>
         <div class="fg" style="flex:1"><label>Франшиза (₴)</label><input type="number" id="cm-deductible" placeholder="0"></div>
         <div class="fg" style="flex:1"><label>Сума виплати (₴)</label><input type="number" id="cm-payout" placeholder="0"></div>
       </div>
-      <div style="margin-top:12px">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7c3aed;margin-bottom:8px">Файли</div>
+      </div></div>
+      <div class="nm-card slate"><div class="nm-ch">Файли</div><div class="nm-cb"><div>
         <div id="cm-files-list"></div>
         <button class="dm-add-file-btn" onclick="openCaseFileInput()">📎 Додати файл</button>
       </div>
+    </div></div>
     </div>
     <div class="modal-footer" style="padding:0 24px 20px;display:flex;gap:8px;justify-content:flex-end;">
       <button class="btn" id="cm-delete-btn" onclick="deleteCase()" style="color:#f06060;border-color:rgba(240,96,96,.3);display:none">✕ Видалити</button>
