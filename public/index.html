@@ -762,6 +762,57 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .to-af-field input::placeholder,.to-af-field textarea::placeholder,.to-mat-add-row input::placeholder{color:#6b7280;opacity:1;}
 .to-mat-add-row{display:grid;grid-template-columns:1.4fr 1fr 60px 80px 26px;gap:6px;align-items:center;margin-bottom:4px;}
 
+
+/* ── Вікно «Робота» (стиль картки авто) ── */
+#add-work-modal .awm-modal{width:980px;max-width:96vw}
+#add-work-modal .awm-body{background:#f9fbff;padding:14px 16px}
+#add-work-modal .awm-body input,#add-work-modal .awm-body select,#add-work-modal .awm-body textarea{opacity:1!important}
+#add-work-modal .awm-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+#add-work-modal .awm-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+#add-work-modal .awm-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff;overflow:hidden}
+#add-work-modal .awm-g .vfz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#e4edff;color:#1d4ed8;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #dfe8f8}
+#add-work-modal .awm-desc .vfz-h{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
+#add-work-modal .awm-cost .vfz-h{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bb}
+#add-work-modal .awm-mat .vfz-h,#add-work-modal .awm-files .vfz-h{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+#add-work-modal .awm-files .vfz-h{background:#eef2f7;color:#334155;border-bottom-color:#dde4ee}
+#add-work-modal .awm-b{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 10px;padding:16px 14px 14px}
+#add-work-modal .awm-s5{grid-column:span 5}#add-work-modal .awm-s6{grid-column:span 6}#add-work-modal .awm-s7{grid-column:span 7}#add-work-modal .awm-s12{grid-column:span 12}
+#add-work-modal .awm-f{position:relative;min-width:0}
+#add-work-modal .awm-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;z-index:2;line-height:12px;font-weight:600;text-transform:none;margin:0}
+#add-work-modal .awm-f input,#add-work-modal .awm-f select{height:36px;border:1px solid #a0b4dd;border-radius:6px;padding:0 10px;font-size:12.5px;width:100%;box-sizing:border-box;background:#fff!important}
+#add-work-modal .awm-f textarea{border:1px solid #a0b4dd;border-radius:6px;padding:9px 10px;font-size:12.5px;width:100%;box-sizing:border-box;background:#fff!important;min-height:118px;resize:vertical;font-family:inherit}
+#add-work-modal .awm-kv{padding:6px 14px 12px}
+#add-work-modal .awm-kvr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px;color:#334155}
+#add-work-modal .awm-kvr small{color:#94a3b8;font-size:10.5px}
+#add-work-modal .awm-kvi{display:inline-flex;align-items:center;gap:6px}
+#add-work-modal .awm-kvi em{font-style:normal;color:#64748b;font-size:12px}
+#add-work-modal .awm-kvi input{height:32px;width:130px;border:1px solid #a0b4dd;border-radius:6px;padding:0 10px;font-size:12.5px;text-align:right;box-sizing:border-box;background:#fff!important}
+#add-work-modal .awm-kvi input[readonly]{background:#f3f6fb!important;border-color:#d6e0f5;cursor:default}
+#add-work-modal .awm-kvr.awm-tot{margin-top:8px;border:none;background:#e3f6f3;border-radius:8px;padding:9px 12px;color:#0f766e;font-weight:700}
+#add-work-modal .awm-kvr.awm-tot b{font-size:15px}
+#add-work-modal .awm-matbody{padding:10px 14px 14px}
+#add-work-modal .awm-mh,#add-work-modal #aw-mat-list .to-mat-add-row{display:grid;grid-template-columns:1.6fr 1.1fr 54px 80px 26px;gap:6px;align-items:center}
+#add-work-modal .awm-mh{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#64748b;margin-bottom:4px;padding:0 2px}
+#add-work-modal #aw-mat-list .to-mat-add-row{margin-bottom:5px}
+#add-work-modal #aw-mat-list .to-mat-add-row input{height:32px!important;border:1px solid #a0b4dd!important;border-radius:6px!important;padding:0 8px!important;font-size:12px!important;background:#fff!important;width:100%;box-sizing:border-box;min-width:0}
+#add-work-modal #aw-mat-list .to-mat-add-row button{height:32px;width:26px;border-radius:6px!important;border:1px solid #fbcaca!important;color:#dc2626!important;background:#fff!important;padding:0!important;font-size:12px!important;cursor:pointer}
+#add-work-modal #aw-mat-list .to-mat-add-row button:hover{background:#dc2626!important;color:#fff!important}
+#add-work-modal .awm-addmat{width:100%;margin-top:4px;border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:8px;padding:7px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#add-work-modal .awm-addmat:hover{background:#eef4ff}
+#add-work-modal .awm-files{margin-top:12px}
+#add-work-modal .awm-fb{padding:12px 14px}
+#add-work-modal .awm-nofiles{width:100%;border:1px dashed #cbd5e1;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#94a3b8;background:#fafbfd}
+#add-work-modal .awm-foot{padding:12px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #e5e7eb;background:#fff;position:sticky;bottom:0}
+#add-work-modal .awm-totpill{background:#e3f6f3;color:#0f766e;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:600}
+#add-work-modal .awm-totpill b{font-size:14px;margin-left:6px}
+#add-work-modal .awm-btns{display:flex;gap:8px}
+@media (max-width:760px){
+  #add-work-modal .awm-cols{grid-template-columns:1fr}
+  #add-work-modal .awm-foot{flex-wrap:wrap}
+  #add-work-modal .awm-btns{width:100%;justify-content:flex-end}
+  #add-work-modal #aw-mat-list .to-mat-add-row,#add-work-modal .awm-mh{grid-template-columns:1.4fr 1fr 48px 68px 26px}
+}
+
 /* INSURANCE MODAL */
 .ins-modal-overlay{position:fixed;inset:0;background:rgba(30,35,50,.5);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .ins-modal-overlay.open{opacity:1;pointer-events:all;}
@@ -5360,6 +5411,7 @@ function recalcTotalCost(){
   const labor = parseThousands(document.getElementById('aw-labor')?.value)||0;
   const parts = parseThousands(document.getElementById('aw-parts-cost')?.value)||0;
   totalEl.textContent = (labor+parts).toLocaleString('uk-UA');
+  const t2=document.getElementById('aw-total-cost2'); if(t2) t2.textContent = totalEl.textContent;
 }
 
 let stickers=[], nextStickerId=1, stickerColorDraft='red';
@@ -13656,7 +13708,7 @@ function renderWorkFilesList(){
   const wrap = document.getElementById('aw-files-list');
   if(!wrap) return;
   if(!_currentWorkFiles.length){
-    wrap.innerHTML = '<div style="font-size:11px;color:#9ca3af;font-style:italic">Ще немає доданих файлів</div>';
+    wrap.innerHTML = '<div class="awm-nofiles">Ще немає доданих файлів</div>';
     return;
   }
   registerAttachGallery('work-files', _currentWorkFiles.map(d => ({
@@ -22314,53 +22366,68 @@ function startAutoRefresh(){
 
 <!-- ADD WORK MODAL -->
 <div class="docs-modal-overlay" id="add-work-modal">
-  <div class="docs-modal" style="width:540px">
+  <div class="docs-modal awm-modal">
     <div class="docs-modal-head">
       <div><div class="docs-modal-title" id="awm-title">Новий запис ТО</div></div>
       <button class="docs-modal-x" onclick="document.getElementById('add-work-modal').classList.remove('open')">✕</button>
     </div>
-    <div class="docs-modal-body">
-      <div class="to-af-grid">
-        <div class="to-af-field"><label>Тип</label>
-          <select id="aw-type"><option value="" disabled selected>Оберіть тип...</option><option value="planned">Планове ТО</option><option value="unplanned">Позапланове / Ремонт</option><option value="parts_purchase">Закупка запчастин</option></select>
+    <div class="docs-modal-body awm-body">
+      <div class="awm-cols">
+        <div class="awm-col">
+          <div class="vfz-g awm-g awm-main"><div class="vfz-h"><span>🔧 Основне</span></div>
+            <div class="awm-b">
+              <div class="awm-f awm-s6"><label>Тип</label>
+                <select id="aw-type"><option value="" disabled selected>Оберіть тип...</option><option value="planned">Планове ТО</option><option value="unplanned">Позапланове / Ремонт</option><option value="parts_purchase">Закупка запчастин</option></select>
+              </div>
+              <div class="awm-f awm-s6"><label>Дата</label><input type="date" id="aw-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+              <div class="awm-f awm-s12"><label>Коротка назва роботи</label><input type="text" id="aw-name" placeholder="Наприклад: Заміна масла та фільтрів"></div>
+              <div class="awm-f awm-s5"><label>Пробіг (км)</label><input type="text" inputmode="numeric" id="aw-mileage" placeholder="85 000" oninput="formatKmInput(this)"></div>
+              <div class="awm-f awm-s7"><label>СТО / Майстер</label><input type="text" id="aw-garage" placeholder="Назва СТО"></div>
+            </div>
+          </div>
+          <div class="vfz-g awm-g awm-desc"><div class="vfz-h"><span>📝 Опис / причина / коментар</span></div>
+            <div class="awm-b"><div class="awm-f awm-s12"><textarea id="aw-desc" placeholder="Деталі..."></textarea></div></div>
+          </div>
         </div>
-        <div class="to-af-field"><label>Дата</label><input type="date" id="aw-date" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
-        <div class="to-af-field"><label>Коротка назва роботи</label><input type="text" id="aw-name" placeholder="Наприклад: Заміна масла та фільтрів"></div>
-        <div class="to-af-field"><label>Пробіг (км)</label><input type="text" inputmode="numeric" id="aw-mileage" placeholder="85 000" oninput="formatKmInput(this)"></div>
-        <div class="to-af-field full"><label>Опис / причина / коментар</label><textarea id="aw-desc" style="min-height:56px;width:100%" placeholder="Деталі..."></textarea></div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <div class="to-af-field" style="flex:1"><label>Вартість робіт</label><input type="text" inputmode="numeric" id="aw-labor" placeholder="0" oninput="formatThousandsInput(this);recalcTotalCost()"></div>
-        <div class="to-af-field" style="flex:1"><label>Вартість запчастин</label><input type="text" id="aw-parts-cost" placeholder="0" readonly style="cursor:default"></div>
-        <div class="to-af-field" style="flex:1"><label>СТО / Майстер</label><input type="text" id="aw-garage" placeholder="Назва СТО"></div>
-      </div>
-      <div style="margin-top:12px">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#2563eb;margin-bottom:8px">Матеріали та запчастини</div>
-        <datalist id="spare-parts-datalist"></datalist>
-        <datalist id="spare-parts-partnum-datalist"></datalist>
-        <div id="aw-mat-stock-hint" style="font-size:10px;color:#9ca3af;margin-bottom:4px;min-height:13px"></div>
-        <div id="mat-suggest-dropdown" style="display:none;position:fixed;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:2000;max-height:220px;overflow-y:auto"></div>
-        <div id="aw-mat-list">
-          <div class="to-mat-add-row">
+        <div class="awm-col">
+          <div class="vfz-g awm-g awm-cost"><div class="vfz-h"><span>💰 Вартість</span></div>
+            <div class="awm-kv">
+              <div class="awm-kvr"><span>Вартість робіт</span><span class="awm-kvi"><input type="text" inputmode="numeric" id="aw-labor" placeholder="0" oninput="formatThousandsInput(this);recalcTotalCost()"><em>₴</em></span></div>
+              <div class="awm-kvr"><span>Вартість запчастин <small>(з матеріалів)</small></span><span class="awm-kvi"><input type="text" id="aw-parts-cost" placeholder="0" readonly><em>₴</em></span></div>
+              <div class="awm-kvr awm-tot"><span>Загалом</span><b><span id="aw-total-cost2">0</span> ₴</b></div>
+            </div>
+          </div>
+          <div class="vfz-g awm-g awm-mat"><div class="vfz-h"><span>🧩 Матеріали та запчастини</span><button type="button" class="vfi-ib" title="Додати матеріал" onclick="addMatRow()">+</button></div>
+            <div class="awm-matbody">
+              <datalist id="spare-parts-datalist"></datalist>
+              <datalist id="spare-parts-partnum-datalist"></datalist>
+              <div id="aw-mat-stock-hint" style="font-size:10px;color:#9ca3af;margin-bottom:4px;min-height:13px"></div>
+              <div id="mat-suggest-dropdown" style="display:none;position:fixed;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:2000;max-height:220px;overflow-y:auto"></div>
+              <div class="awm-mh"><span>Назва</span><span>Номер</span><span>К-сть</span><span>Ціна ₴</span><span></span></div>
+              <div id="aw-mat-list">
+                <div class="to-mat-add-row">
             <input type="text" placeholder="Назва запчастини" list="spare-parts-datalist" oninput="onMatNameInput(this)" style="font-size:11px">
             <input type="text" placeholder="Номер" list="spare-parts-partnum-datalist" oninput="onMatPartNumInput(this)" style="font-size:11px">
             <input type="number" placeholder="К-сть" style="font-size:11px">
             <input type="number" placeholder="Ціна ₴" style="font-size:11px">
             <button type="button" onclick="this.closest('.to-mat-add-row').remove()" style="background:none;border:1px solid #e5e7eb;border-radius:3px;cursor:pointer;color:#9ca3af;font-size:13px;padding:2px 5px">✕</button>
           </div>
+              </div>
+              <button type="button" class="awm-addmat" onclick="addMatRow()">+ Додати матеріал</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="to-add-btn" style="margin-top:4px" onclick="addMatRow()">+ Додати матеріал</button>
       </div>
-      <div id="aw-files-section" style="display:none;margin-top:16px">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#2563eb;margin-bottom:8px">Фото та документи</div>
-        <div id="aw-files-list" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px"></div>
-        <input type="file" id="aw-file-input" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" multiple style="display:none" onchange="uploadWorkFiles(this.files)">
-        <button type="button" class="to-add-btn" onclick="document.getElementById('aw-file-input').click()">+ Додати фото / PDF</button>
+      <div id="aw-files-section" class="vfz-g awm-g awm-files" style="display:none"><div class="vfz-h"><span>📎 Фото та документи</span><button type="button" class="vfi-ib" title="Додати фото / PDF" onclick="document.getElementById('aw-file-input').click()">+</button></div>
+        <div class="awm-fb">
+          <div id="aw-files-list" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+          <input type="file" id="aw-file-input" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" multiple style="display:none" onchange="uploadWorkFiles(this.files)">
+        </div>
       </div>
     </div>
-    <div class="modal-footer" style="padding:0 24px 20px;display:flex;gap:8px;align-items:center;justify-content:space-between">
-      <div style="font-size:12px;color:#6b7280;font-weight:600">Загальна вартість: <span id="aw-total-cost" style="color:#1a1d26;font-weight:700">0</span> ₴</div>
-      <div style="display:flex;gap:8px">
+    <div class="modal-footer awm-foot">
+      <div class="awm-totpill">Загальна вартість <b><span id="aw-total-cost">0</span> ₴</b></div>
+      <div class="awm-btns">
         <button class="btn" id="aw-delete-btn" onclick="deleteWork()" style="display:none;color:#dc2626;border-color:#fecaca">✕ Видалити</button>
         <button class="btn btn-ghost" onclick="document.getElementById('add-work-modal').classList.remove('open')">Скасувати</button>
         <button class="btn btn-primary" onclick="saveWork()">Зберегти</button>
