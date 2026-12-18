@@ -3107,6 +3107,11 @@ input.dm-pf-val.tel{font-size:14px;}
   #clients-panel-overlay .clz-row{grid-template-columns:38px minmax(0,1fr) 34px;gap:10px;padding:8px 10px}
   #clients-panel-overlay .clz-row > :nth-child(1),#clients-panel-overlay .clz-row > :nth-child(4),#clients-panel-overlay .clz-row > :nth-child(5),#clients-panel-overlay .clz-row > :nth-child(6){display:none}
 }
+/* left filter column stays in view while the list scrolls */
+@media (min-width:901px){
+  #report-panel-overlay .rpz-side,#orders-panel-overlay .ordz-side,#docarchive-panel-overlay .daz-side,#activitylog-panel-overlay .alz-side{position:sticky;top:69px;max-height:calc(90vh - 83px);overflow-y:auto;scrollbar-width:thin}
+  #spare-parts-panel-overlay .spz-side,#clients-panel-overlay #clp-side{position:sticky;top:79px;max-height:calc(90vh - 93px);overflow-y:auto;scrollbar-width:thin}
+}
 @media (min-width:641px){
   #clients-panel-box{width:1040px!important;display:flex!important;flex-direction:column;overflow:hidden!important}
   #clients-panel-header{flex:none}
