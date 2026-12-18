@@ -3211,6 +3211,9 @@ input.dm-pf-val.tel{font-size:14px;}
 #insurance-overview-panel-overlay .inz-q b{font-family:var(--font-mono);font-weight:700}
 #insurance-overview-panel-overlay .inz-q.pd{background:#eef2ff;color:#1d4ed8}#insurance-overview-panel-overlay .inz-q.ok{background:#e8f7ee;color:#166534;border-color:#bfe6cf}#insurance-overview-panel-overlay .inz-q.wn{background:#fef3c7;color:#92400e;border-color:#f6dc99}#insurance-overview-panel-overlay .inz-q.bd{background:#fde8e8;color:#b91c1c;border-color:#f5bcbc}
 #insurance-overview-panel-overlay .inz-q.off{opacity:.45}
+#insurance-overview-panel-overlay .inz-bar{height:16px;border-radius:5px;background:#eef2f7;overflow:hidden;position:relative}
+#insurance-overview-panel-overlay .inz-bar i{display:block;height:100%;border-radius:5px}
+#insurance-overview-panel-overlay .inz-bar span{position:absolute;left:6px;top:0;line-height:16px;font-size:10px;font-weight:700;color:#475569;white-space:nowrap}
 #insurance-overview-panel-overlay .inz-ib{width:30px;height:30px;border-radius:6px;border:1px solid #bcd0f5;background:#fff;color:#1d4ed8;cursor:pointer;font-size:12px;font-family:inherit;padding:0}
 #insurance-overview-panel-overlay .inz-ib:hover{background:#eef4ff}
 #insurance-overview-panel-overlay .inz-empty{font-size:12px;color:#9ca3af;font-style:italic;padding:30px 4px;text-align:center}
@@ -18693,19 +18696,26 @@ function renderInsuranceOverviewPanel(){
   const none = chip('na','не вказано');
   const payChip = (k, p, next, nd) => {
     const label = k.paymentType==='quarterly' ? 'Q'+p.quarter : 'Платіж';
-    if(p.noRenewal) return `<span class="inz-q off">${label} <b>${sd(p.date)}</b> ⛔ без продовження</span>`;
     if(kaskoPayInactive(k,p)) return `<span class="inz-q off">${label} <b>${sd(p.date)}</b></span>`;
-    if(p.paid) return `<span class="inz-q pd">${label} <b>${sd(p.date)}</b> ✓</span>`;
+    if(p.paid) return `<span class="inz-q pd">${label} ✓</span>`;
     if(next && next.date === p.date) return `<span class="inz-q ${stOf(nd)}">${label} <b>${sd(p.date)}</b>${p.amount?' '+Number(p.amount).toLocaleString('uk-UA')+' ₴':''}</span>`;
     return `<span class="inz-q">${label} <b>${sd(p.date)}</b></span>`;
   };
   const rowHtml = ({v, cat, i}) => {
     let osHtml = none;
-    if(i.os) osHtml = chip(stOf(i.os.d), `${fmt(i.os.end)} <small>${i.os.d<0?'прострочено':i.os.d+' дн'}</small>`);
+    if(i.os){
+      const c = {bd:'#ef4444',wn:'#f59e0b',ok:'#22a06b',na:'#94a3b8'}[stOf(i.os.d)];
+      const pct = Math.max(0, Math.min(100, Math.round(i.os.d / 365 * 100)));
+      const txt = i.os.d < 0 ? 'прострочено ' + (-i.os.d) + ' дн' : i.os.d + ' дн';
+      const tcol = pct >= 40 ? 'color:#fff;' : `left:calc(${pct}% + 6px);` + (i.os.d < 0 ? 'color:#b91c1c;' : '');
+      osHtml = `<div style="width:100%"><b style="font-size:11.5px;color:${c}">${fmt(i.os.end)}</b><div class="inz-bar" style="margin-top:4px" title="Залишок дії поліса (від 365 днів)"><i style="width:${pct}%;background:${c}"></i><span style="${tcol}">${txt}</span></div></div>`;
+    }
     let kaHtml = `<div style="margin-top:4px">${none}</div>`;
     if(i.k){
       const k = i.k, pays = k.payments||[];
-      kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:2px"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>
+      const closed = pays.some(p => p.noRenewal);
+      kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:2px"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}</div>
+        <div style="display:flex;gap:14px;margin-top:3px;white-space:nowrap">
           <span style="font-size:11px"><span class="inz-lab">сума</span> <b>${fmtMon(k.insuredSum)}</b></span>
           <span style="font-size:11px"><span class="inz-lab">${k.tariff?fmt1(k.tariff)+'% · ':''}платіж</span> <b>${fmtMon(k.totalPremium)}</b></span>
           <span style="font-size:11px"><span class="inz-lab">франшиза</span> <b>${k.deductiblePct?fmt1(k.deductiblePct)+'% · ':''}${fmtMon(k.deductible)}</b></span></div>
