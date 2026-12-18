@@ -827,9 +827,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 #report-panel-overlay .rpz-h.te{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
 #report-panel-overlay .rpz-h.sl{background:#eef2f7;color:#334155;border-bottom-color:#dde4ee}
 #report-panel-overlay .rpz-pb{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+#report-panel-overlay .rpz-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #report-panel-overlay .rpz-f{position:relative;min-width:0}
 #report-panel-overlay .rpz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0;text-transform:none}
-#report-panel-overlay .rpz-f input.vf-inp{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 10px;font-size:12.5px;background:#fff}
+#report-panel-overlay .rpz-f input.vf-inp{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff}
 #report-panel-overlay .rpz-mn{height:36px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;width:100%}
 #report-panel-overlay .rpz-mn .mn-btn{padding:0 12px;height:100%;color:#2563eb}
 #report-panel-overlay .rpz-mn .mn-label{padding:0 4px;min-width:0;font-size:12.5px;line-height:34px}
@@ -3381,8 +3382,7 @@ input.dm-pf-val.tel{font-size:14px;}
               </div>
             </div>
           </div>
-            <div class="rpz-f"><label>Період з</label><input type="date" id="rep-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
-            <div class="rpz-f"><label>по</label><input type="date" id="rep-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>
+            <div class="rpz-row2"><div class="rpz-f"><label>Період з</label><input type="date" id="rep-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div><div class="rpz-f"><label>по</label><input type="date" id="rep-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div></div>
             <button class="rpz-go" onclick="generateProfitabilityReport()">Сформувати звіт</button>
           </div>
         </div>
