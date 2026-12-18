@@ -973,6 +973,55 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #docarchive-panel-overlay .daz-det .dr{padding-left:18px;flex-wrap:wrap}
 }
 
+
+/* ── Журнал дій (стиль картки авто) ── */
+#activitylog-panel-overlay .alz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#activitylog-panel-overlay .alz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
+#activitylog-panel-overlay .alz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+#activitylog-panel-overlay .alz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#activitylog-panel-overlay .alz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff}
+#activitylog-panel-overlay .alz-g:not(.alz-vis){overflow:hidden}
+#activitylog-panel-overlay .alz-g.alz-main{overflow:visible}
+#activitylog-panel-overlay .alz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #dfe8f8;background:#e4edff;color:#1d4ed8;border-radius:9px 9px 0 0}
+#activitylog-panel-overlay .alz-h.te{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+#activitylog-panel-overlay .alz-h.pu{background:#efe9fd;color:#5b21b6;border-bottom-color:#e0d6f8}
+#activitylog-panel-overlay .alz-h.sl{background:#eef2f7;color:#334155;border-bottom-color:#dde4ee}
+#activitylog-panel-overlay .alz-pb{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+#activitylog-panel-overlay .alz-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#activitylog-panel-overlay .alz-f{position:relative;min-width:0}
+#activitylog-panel-overlay .alz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0;text-transform:none;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#activitylog-panel-overlay .alz-f input,#activitylog-panel-overlay .alz-f select{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff;font-family:inherit;outline:none}
+#activitylog-panel-overlay .alz-f input:focus,#activitylog-panel-overlay .alz-f select:focus{border-color:#2563eb}
+#activitylog-panel-overlay .alz-mn{height:36px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;width:100%}
+#activitylog-panel-overlay .alz-mn .mn-btn{padding:0 12px;height:100%;color:#2563eb}
+#activitylog-panel-overlay .alz-mn .mn-label{padding:0 4px;min-width:0;font-size:12.5px;line-height:34px}
+#activitylog-panel-overlay .alz-allbtn{width:100%;margin-top:8px;border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:6px;padding:6px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+#activitylog-panel-overlay .alz-reset{border:1px solid #fbcaca;background:#fff;color:#dc2626;border-radius:6px;height:30px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+#activitylog-panel-overlay .alz-reset:hover{background:#fef2f2}
+#activitylog-panel-overlay .alz-lf{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;border-bottom:1px solid #f0f3f9;cursor:pointer}
+#activitylog-panel-overlay .alz-lf:last-child{border-bottom:none}
+#activitylog-panel-overlay .alz-lf:hover{background:#f6f9ff}
+#activitylog-panel-overlay .alz-lf.on{background:#eef4ff;font-weight:700;color:#1d4ed8}
+#activitylog-panel-overlay .alz-lf .d{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
+#activitylog-panel-overlay .alz-day{background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;display:flex;justify-content:space-between;position:sticky;top:55px;z-index:5}
+#activitylog-panel-overlay .alz-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af}
+#activitylog-panel-overlay .alz-bdg{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;display:inline-block}
+#activitylog-panel-overlay .alz-title{font-size:13px;font-weight:700;color:#1a1d26;word-break:break-word}
+#activitylog-panel-overlay .alz-en{font-size:10px;font-weight:700;color:#6b7280;background:#f3f4f6;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+#activitylog-panel-overlay .alz-meta{font-size:11px;color:#94a3b8;margin-top:2px}
+#activitylog-panel-overlay .alz-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#activitylog-panel-overlay .alz-bt{font:inherit;font-size:10.5px;font-weight:700;border:1px solid #bcd0f5;border-radius:6px;padding:5px 11px;color:#1d4ed8;background:#fff;cursor:pointer;white-space:nowrap}
+#activitylog-panel-overlay .alz-bt:hover{background:#eef4ff}
+#activitylog-panel-overlay .alz-bt.r{border-color:#fca5a5;color:#991b1b}
+#activitylog-panel-overlay .alz-bt.r:hover{background:#fef2f2}
+#activitylog-panel-overlay .alz-empty{font-size:12px;color:#9ca3af;font-style:italic;padding:30px 4px;text-align:center}
+#activitylog-panel-overlay .alz-more{display:block;width:calc(100% - 28px);margin:12px 14px;border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:8px;padding:9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+@media (max-width:860px){
+  #activitylog-panel-overlay .alz-body{grid-template-columns:1fr}
+  #activitylog-panel-overlay .alz-row{grid-template-columns:1fr}
+  #activitylog-panel-overlay .alz-act{justify-content:flex-start}
+}
+
 /* INSURANCE MODAL */
 .ins-modal-overlay{position:fixed;inset:0;background:rgba(30,35,50,.5);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .ins-modal-overlay.open{opacity:1;pointer-events:all;}
@@ -4258,20 +4307,58 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- ACTIVITY LOG PANEL -->
 <div id="activitylog-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:960px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div id="al-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">📜 Журнал дій</div>
-      <div id="al-panel-filters" style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">
-      <input type="text" id="al-filter-q" placeholder="Пошук…" oninput="alQueryDebounced()" style="padding:8px 8px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;width:96px">
-      <select id="al-filter-action" onchange="loadActivityLog()" style="padding:8px 6px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none">
-        <option value="">Усі дії</option>
-        <option value="create">Створення</option>
-        <option value="update">Редагування</option>
-        <option value="delete">Видалення</option>
-        <option value="auth">Вхід / вихід</option>
-        <option value="undo">Скасування</option>
-      </select>
-      <select id="al-filter-entity" onchange="loadActivityLog()" style="padding:8px 10px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none">
+  <div class="alz-box">
+    <div class="alz-head">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26">📜 Журнал дій</div>
+      <button onclick="closeActivityLogPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
+    </div>
+    <div class="alz-body">
+      <div class="alz-side">
+        <div class="alz-g alz-vis"><div class="alz-h">🔎 Пошук</div>
+          <div class="alz-pb"><div class="alz-f"><label>Опис, клієнт, номер…</label><input type="text" id="al-filter-q" placeholder="Почніть вводити…" oninput="alQueryDebounced()"></div></div>
+        </div>
+        <div class="alz-g alz-vis"><div class="alz-h te">📅 Дата</div>
+          <div class="alz-pb">
+            <div class="alz-f" style="position:relative">
+              <label>Місяць</label>
+              <div class="month-nav alz-mn">
+                <button class="mn-btn" onclick="alShiftMonth(-1)" title="Попередній місяць">‹</button>
+                <div class="mn-label" id="al-month-label" onclick="alToggleNavPicker()" title="Оберіть місяць ▾" style="cursor:pointer;user-select:none;flex:1">Усі дати</div>
+                <button class="mn-btn" onclick="alShiftMonth(1)" title="Наступний місяць">›</button>
+              </div>
+              <div class="nav-picker" id="al-nav-picker" style="display:none;min-width:220px">
+                <div class="np-section">
+                  <div class="np-year-row">
+                    <button class="np-yr-btn" onclick="alShiftPickerYear(-1)">‹</button>
+                    <span class="np-year" id="al-np-year"></span>
+                    <button class="np-yr-btn" onclick="alShiftPickerYear(1)">›</button>
+                  </div>
+                  <div class="np-months" id="al-np-months"></div>
+                  <button type="button" class="alz-allbtn" onclick="alClearDates()">Усі дати</button>
+                </div>
+              </div>
+            </div>
+            <div class="alz-row2">
+              <div class="alz-f"><label>Період з</label><input type="date" id="al-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);alDatesChanged()"></div>
+              <div class="alz-f"><label>по</label><input type="date" id="al-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);alDatesChanged()"></div>
+            </div>
+            <button type="button" class="alz-reset" id="al-reset-dates" onclick="alClearDates()" style="display:none">✕ Скинути дати</button>
+          </div>
+        </div>
+        <div class="alz-g"><div class="alz-h pu">⚡ Дія</div>
+          <div id="al-action-list"></div>
+          <select id="al-filter-action" onchange="loadActivityLog()" style="display:none">
+            <option value="">Усі дії</option>
+            <option value="create">Створення</option>
+            <option value="update">Редагування</option>
+            <option value="delete">Видалення</option>
+            <option value="auth">Вхід / вихід</option>
+            <option value="undo">Скасування</option>
+          </select>
+        </div>
+        <div class="alz-g alz-vis"><div class="alz-h sl">🗂 Розділ і автор</div>
+          <div class="alz-pb">
+            <div class="alz-f"><label>Розділ</label><select id="al-filter-entity" onchange="loadActivityLog()">
         <option value="">Усі розділи</option>
         <option value="booking">Замовлення</option>
         <option value="client">Клієнти</option>
@@ -4289,17 +4376,14 @@ input.dm-pf-val.tel{font-size:14px;}
         <option value="user">Користувачі</option>
         <option value="auth">Входи</option>
         <option value="other">Інше</option>
-      </select>
-      <select id="al-filter-user" onchange="loadActivityLog()" style="padding:8px 10px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;max-width:150px">
-        <option value="">Усі автори</option>
-      </select>
-      <input type="date" id="al-filter-date" class="custom-dp-trigger" onchange="loadActivityLog();blurDateFieldOnDesktop(this)" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" style="padding:8px 10px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none">
-      <button onclick="document.getElementById('al-filter-date').value='';loadActivityLog()" title="Скинути дату" style="background:none;border:1px solid #e5e7eb;border-radius:7px;padding:8px 10px;cursor:pointer;color:#6b7280;font-size:12px;font-family:inherit;white-space:nowrap">Скинути</button>
+      </select></div>
+            <div class="alz-f"><label>Автор</label><select id="al-filter-user" onchange="loadActivityLog()"><option value="">Усі автори</option></select></div>
+          </div>
+        </div>
       </div>
-      <button onclick="closeActivityLogPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af;margin-left:auto">✕</button>
-    </div>
-    <div style="padding:20px 28px">
-      <div id="activitylog-list"></div>
+      <div class="alz-g alz-main"><div class="alz-h te"><span>📜 Записи</span><span id="al-count"></span></div>
+        <div id="activitylog-list"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -20333,6 +20417,7 @@ function openActivityLogPanel(){
   if(!_currentUser || _currentUser.role !== 'admin'){ alert('Доступ лише для адміністраторів.'); return; }
   document.getElementById('activitylog-panel-overlay').style.display='flex';
   const _alUs=document.getElementById('al-filter-user'); if(_alUs) delete _alUs.dataset.loaded;
+  alClearDates(true); alUpdateActionList();
   loadActivityLog();
 }
 function closeActivityLogPanel(){
@@ -20352,7 +20437,8 @@ function alParams(offset){
   if(g('al-filter-action')) params.set('action', g('al-filter-action'));
   if(g('al-filter-entity')) params.set('entityType', g('al-filter-entity'));
   if(g('al-filter-user')) params.set('user', g('al-filter-user'));
-  if(g('al-filter-date')) params.set('date', g('al-filter-date'));
+  if(g('al-from')) params.set('dateFrom', g('al-from'));
+  if(g('al-to')) params.set('dateTo', g('al-to'));
   if(g('al-filter-q').trim()) params.set('q', g('al-filter-q').trim());
   params.set('limit', AL_PAGE);
   params.set('offset', offset || 0);
@@ -20405,45 +20491,114 @@ function toggleAlDetails(i){
   ACTIVITY_LOG[i]._open = !ACTIVITY_LOG[i]._open;
   renderActivityLogList();
 }
+// Left-column filters: action list (drives the hidden select) and the date range.
+const AL_ACTIONS = [['','Усі дії','#94a3b8'],['create','Створення','#22c55e'],['update','Редагування','#f59e0b'],['delete','Видалення','#ef4444'],['undo','Скасування','#3b82f6'],['auth','Вхід / вихід','#14b8a6']];
+function alUpdateActionList(){
+  const cur = document.getElementById('al-filter-action')?.value || '';
+  const el = document.getElementById('al-action-list'); if(!el) return;
+  el.innerHTML = AL_ACTIONS.map(([k,l,c]) => `<div class="alz-lf${cur===k?' on':''}" onclick="alSetAction('${k}')"><span><span class="d" style="background:${c}"></span>${l}</span></div>`).join('');
+}
+function alSetAction(k){ const s = document.getElementById('al-filter-action'); if(s) s.value = k; alUpdateActionList(); loadActivityLog(); }
+let _alMY = null, _alMM = null, _alPickerYear = 0, _alPickerOpen = false;
+const AL_MONTHS_UK = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+function alUpdateDateUi(){
+  const from = document.getElementById('al-from')?.value, to = document.getElementById('al-to')?.value;
+  const lbl = document.getElementById('al-month-label');
+  if(lbl) lbl.textContent = (_alMY!==null) ? AL_MONTHS_UK[_alMM]+' '+_alMY : ((from||to) ? 'Свій період' : 'Усі дати');
+  const rb = document.getElementById('al-reset-dates');
+  if(rb) rb.style.display = (from||to) ? '' : 'none';
+}
+function alSetMonth(y, m){
+  _alMY = y; _alMM = m;
+  const pad = n => String(n).padStart(2,'0');
+  const last = new Date(y, m+1, 0).getDate();
+  document.getElementById('al-from').value = `${y}-${pad(m+1)}-01`;
+  document.getElementById('al-to').value = `${y}-${pad(m+1)}-${pad(last)}`;
+  alUpdateDateUi(); loadActivityLog();
+}
+function alShiftMonth(d){
+  let y = _alMY, m = _alMM;
+  if(y === null){ const t = new Date(); y = t.getFullYear(); m = t.getMonth(); }
+  else { m += d; if(m < 0){ m = 11; y--; } if(m > 11){ m = 0; y++; } }
+  alSetMonth(y, m);
+}
+function alClearDates(silent){
+  _alMY = null; _alMM = null;
+  const f = document.getElementById('al-from'), t = document.getElementById('al-to');
+  if(f) f.value = ''; if(t) t.value = '';
+  alCloseNavPicker(); alUpdateDateUi();
+  if(silent !== true) loadActivityLog();
+}
+function alDatesChanged(){ _alMY = null; _alMM = null; alUpdateDateUi(); loadActivityLog(); }
+function alToggleNavPicker(){
+  _alPickerOpen = !_alPickerOpen;
+  const el = document.getElementById('al-nav-picker');
+  if(_alPickerOpen){ _alPickerYear = _alMY!==null ? _alMY : new Date().getFullYear(); alRenderNavPicker(); el.style.display = 'block'; }
+  else el.style.display = 'none';
+}
+function alCloseNavPicker(){ _alPickerOpen = false; const el = document.getElementById('al-nav-picker'); if(el) el.style.display = 'none'; }
+function alShiftPickerYear(d){ _alPickerYear += d; alRenderNavPicker(); }
+function alRenderNavPicker(){
+  document.getElementById('al-np-year').textContent = _alPickerYear;
+  const SH = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+  const td = new Date();
+  document.getElementById('al-np-months').innerHTML = SH.map((m,i) => {
+    const cur = _alPickerYear === _alMY && i === _alMM;
+    const tdy = _alPickerYear === td.getFullYear() && i === td.getMonth();
+    return `<button class="np-month-btn${cur?' current':tdy?' today-month':''}" onclick="alSetMonth(${_alPickerYear},${i});alCloseNavPicker()">${m}</button>`;
+  }).join('');
+}
 function renderActivityLogList(){
   const list = document.getElementById('activitylog-list');
+  const cnt = document.getElementById('al-count');
+  if(cnt) cnt.textContent = ACTIVITY_LOG.length ? 'Показано: '+ACTIVITY_LOG.length+(alHasMore?'+':'') : '';
   if(!ACTIVITY_LOG.length){
-    list.innerHTML = '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:20px 4px;text-align:center">Записів не знайдено.</div>';
+    list.innerHTML = '<div class="alz-empty">Записів не знайдено.</div>';
     return;
   }
   const actionMeta = {
-    create: {label:'+ Створено', color:'#166534', bg:'#f0fdf4'},
-    update: {label:'✎ Змінено', color:'#92400e', bg:'#fffbeb'},
-    delete: {label:'✕ Видалено', color:'#991b1b', bg:'#fef2f2'},
-    undo: {label:'↩ Скасування', color:'#1d4ed8', bg:'#eff6ff'},
-    login: {label:'→ Вхід', color:'#0f766e', bg:'#f0fdfa'},
-    logout: {label:'← Вихід', color:'#475569', bg:'#f1f5f9'},
-    login_failed: {label:'⚠ Невдалий вхід', color:'#9a3412', bg:'#fff7ed'},
+    create: {label:'+ Створено', color:'#166534', bg:'#f0fdf4', bar:'#22c55e'},
+    update: {label:'✎ Змінено', color:'#92400e', bg:'#fffbeb', bar:'#f59e0b'},
+    delete: {label:'✕ Видалено', color:'#991b1b', bg:'#fef2f2', bar:'#ef4444'},
+    undo: {label:'↩ Скасування', color:'#1d4ed8', bg:'#eff6ff', bar:'#3b82f6'},
+    login: {label:'→ Вхід', color:'#0f766e', bg:'#f0fdfa', bar:'#14b8a6'},
+    logout: {label:'← Вихід', color:'#475569', bg:'#f1f5f9', bar:'#94a3b8'},
+    login_failed: {label:'⚠ Невдалий вхід', color:'#9a3412', bg:'#fff7ed', bar:'#f97316'},
   };
+  const pad = n => String(n).padStart(2,'0');
+  const dayKey = d => isNaN(d) ? '' : d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const now = new Date(); const todayK = dayKey(now); const yd = new Date(now); yd.setDate(yd.getDate()-1); const ydK = dayKey(yd);
+  const dayLabel = (k, d) => { const t = d.toLocaleDateString('uk-UA'); return k===todayK ? 'Сьогодні · '+t : k===ydK ? 'Вчора · '+t : t; };
+  const dayTotals = {};
+  ACTIVITY_LOG.forEach(e => { const k = dayKey(parseUtcTimestamp(e.created_at)); dayTotals[k] = (dayTotals[k]||0) + 1; });
+  let lastDay = null;
   const rowsHtml = ACTIVITY_LOG.map((entry,i) => {
-    const meta = actionMeta[entry.action] || {label:entry.action, color:'#6b7280', bg:'#f9fafb'};
+    const meta = actionMeta[entry.action] || {label:entry.action, color:'#6b7280', bg:'#f9fafb', bar:'#9ca3af'};
     const dt = parseUtcTimestamp(entry.created_at);
-    const dateStr = dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const dk = dayKey(dt);
+    let head = '';
+    if(dk !== lastDay){ lastDay = dk; head = `<div class="alz-day"><span>${dk ? dayLabel(dk, dt) : 'Без дати'}</span><span>${dayTotals[dk]}</span></div>`; }
+    const timeStr = dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     const ent = AL_ENTITY[entry.entity_type] || entry.entity_type;
     const idPart = entry.entity_id != null ? ' №'+entry.entity_id : '';
     const isAuth = entry.entity_type === 'auth';
     const hasData = !!entry.snapshot;
     const canUndo = entry.snapshot && entry.entity_type==='booking' && ['create','update','delete'].includes(entry.action);
-    return `<div class="al-row" style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1px solid rgba(0,0,0,.06);border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,.75)">
-      <span class="al-badge" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:${meta.bg};color:${meta.color};flex-shrink:0;white-space:nowrap;margin-top:1px">${meta.label}</span>
-      <div class="al-body" style="flex:1;min-width:0">
-        <div class="al-title" style="font-size:13px;font-weight:600;color:#1a1d26;word-break:break-word">${isAuth ? '' : `<span style="font-size:10px;font-weight:700;color:#6b7280;background:#f3f4f6;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap">${escHtml(ent)}${idPart}</span>`}${escHtml(entry.summary||'')}</div>
-        <div class="al-meta" style="font-size:11px;color:#6b7280;margin-top:2px">${dateStr}${entry.user_name?' · '+escHtml(entry.user_name):''}${entry.ip?' · IP '+escHtml(entry.ip):''}</div>
+    return head + `<div class="alz-row" style="border-left-color:${meta.bar}">
+      <div><span class="alz-bdg" style="background:${meta.bg};color:${meta.color}">${meta.label}</span></div>
+      <div class="alz-bd">
+        <div class="alz-title">${isAuth ? '' : `<span class="alz-en">${escHtml(ent)}${idPart}</span>`}${escHtml(entry.summary||'')}</div>
+        <div class="alz-meta">${timeStr}${entry.user_name?' · '+escHtml(entry.user_name):''}${entry.ip?' · IP '+escHtml(entry.ip):''}</div>
         ${alDetailsHtml(entry, i)}
       </div>
-      <div class="al-actions" style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-      ${hasData?`<button onclick="viewAlSnapshot(${i})" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600;flex-shrink:0">Переглянути дані</button>`:''}
-      ${entry.undone_at ? `<span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:#fef2f2;color:#991b1b;flex-shrink:0;white-space:nowrap">↩ Скасовано</span>`
-        : (canUndo ? `<button onclick="undoActivityLogEntry(${entry.id})" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #fca5a5;background:#fff;color:#991b1b;font-family:inherit;font-weight:600;flex-shrink:0">↩ Скасувати</button>` : '')}
+      <div class="alz-act">
+      ${hasData?`<button class="alz-bt" onclick="viewAlSnapshot(${i})">Переглянути дані</button>`:''}
+      ${entry.undone_at ? `<span class="alz-bdg" style="background:#fef2f2;color:#991b1b">↩ Скасовано</span>`
+        : (canUndo ? `<button class="alz-bt r" onclick="undoActivityLogEntry(${entry.id})">↩ Скасувати</button>` : '')}
       </div>
     </div>`;
   }).join('');
-  const moreBtn = alHasMore ? `<div style="text-align:center;margin:6px 0 2px"><button onclick="loadActivityLog(true)" style="font-size:12px;padding:8px 18px;border-radius:7px;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#374151;font-family:inherit;font-weight:600">Показати ще</button></div>` : '';
+  const moreBtn = alHasMore ? `<button type="button" class="alz-more" onclick="loadActivityLog(true)">Показати ще</button>` : '';
   list.innerHTML = rowsHtml + moreBtn;
 }
 function formatBookingSnapshot(b){

@@ -3,9 +3,9 @@ const db = require('../db');
 const { auth, adminOnly } = require('./auth');
 
 // GET /api/activity-log — list recent entries (most recent first), optional filters:
-// entityType, entityId, action, date (YYYY-MM-DD, Kyiv time), user (name), q (text search), limit, offset.
+// entityType, entityId, action, date (YYYY-MM-DD, Kyiv time), dateFrom/dateTo (YYYY-MM-DD range, Kyiv time), user (name), q (text search), limit, offset.
 router.get('/', auth, adminOnly, (req, res) => {
-  const { entityType, entityId, action, date, limit, offset, user, q } = req.query;
+  const { entityType, entityId, action, date, dateFrom, dateTo, limit, offset, user, q } = req.query;
   let sql = 'SELECT * FROM activity_log WHERE 1=1';
   const params = [];
   if (entityType === 'repairs') {
@@ -24,6 +24,8 @@ router.get('/', auth, adminOnly, (req, res) => {
   }
   if (user) { sql += ' AND user_name = ?'; params.push(user); }
   if (date) { sql += " AND DATE(created_at, '+3 hours') = ?"; params.push(date); }
+  if (dateFrom) { sql += " AND DATE(created_at, '+3 hours') >= ?"; params.push(dateFrom); }
+  if (dateTo) { sql += " AND DATE(created_at, '+3 hours') <= ?"; params.push(dateTo); }
   const lim = Math.min(Number(limit) || 200, 500), off = Math.max(Number(offset) || 0, 0);
   let rows;
   if (q) {
