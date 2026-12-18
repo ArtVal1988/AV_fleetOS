@@ -20739,7 +20739,7 @@ function vfiRender(v){
       fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
       '<div class="vfi-kv">'+kvr('Страхова сума',fM(k.insuredSum),'','',true)+kvr('Платіж',fM(k.totalPremium),k.tariff?String(k.tariff).replace('.',',')+'%':'','g')+kvr('Франшиза',fM(k.deductible),k.deductiblePct?k.deductiblePct+'%':'','b')+'</div>'+
       (k.notes?fld('Нотатки',k.notes,12,ek):'')+
-      (closedK?'<button type="button" class="vfi-foldbtn" onclick="vfiKaFold()"><span>'+(_vfiKaOpen?'▾':'▸')+'</span> Графік платежів, документи та фото</button>':'')+
+      (closedK?'<button type="button" class="vfi-foldbtn" onclick="vfiKaFold()"><span>'+(_vfiKaOpen?'▾':'▸')+'</span> Графік платежів, документи, фото</button>':'')+
       '<div class="vfi-fold'+(closedK&&!_vfiKaOpen?' shut':'')+'">'+
       '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
       '<div class="vfi-sub">Документи</div><div class="vfi-tiles">'+fileTile('📄','Договір КАСКО','kasko-policy')+fileTile('🧾','Рахунок для оплати','kasko-invoice')+
