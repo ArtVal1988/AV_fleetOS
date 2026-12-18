@@ -2765,6 +2765,13 @@ input.dm-pf-val.tel{font-size:14px;}
 .vfi-ib.del:hover{background:#dc2626;color:#fff;border-color:#dc2626}
 .vfi-hb{display:inline-flex;align-items:center;gap:6px}
 .vfi-cnt{font-size:10px;font-weight:800;border-radius:10px;padding:2px 9px;background:#fff;color:#b91c1c;text-transform:none;letter-spacing:0}
+.vfi-stats{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px}
+.vfi-stat{display:flex;flex-direction:column;gap:5px;border:1px solid #cddcf7;border-radius:8px;padding:8px 10px;background:#f8fbff;min-width:0;cursor:pointer}
+.vfi-stat:hover{background:#eef5ff}
+.vfi-stat .l{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#64748b}
+.vfi-stat .v{font-size:14px;font-weight:800;color:#0f1f4a;white-space:nowrap}
+.vfi-stat .p{font-size:10px;font-weight:800;border-radius:9px;padding:1px 7px;align-self:flex-start}
+.vfi-stat .p.g{background:#dcfce7;color:#166534}.vfi-stat .p.b{background:#e0ecff;color:#1d4ed8}
 .vfi-ro{cursor:pointer;background:#fff!important}
 .vfi-none{grid-column:1/-1;text-align:center;color:#9ca3af;font-size:12px;padding:14px 4px;display:flex;flex-direction:column;gap:10px;align-items:center}
 .vfi-addbtn{border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:8px;padding:7px 16px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
@@ -20717,11 +20724,10 @@ function vfiRender(v){
       return '<div class="vfi-q'+(p.paid?' paid':'')+(isNext?' next':'')+(inactive?' off':'')+(st==='norenew'?' nr':'')+'" onclick="openKaskoPayMenu(event,this,\'view\','+v.id+','+(p.quarter??0)+',\''+st+'\')" title="Змінити статус оплати"><b>'+lbl+'</b><span>'+fDs(p.date)+' · '+fM(p.amount)+'</span><em>'+ic+'</em></div>';
     }).join('');
     const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
-    kaBody = fld('Страховик',k.insurer||'',6,ek)+fld('Номер договору',k.policyNum||'',6,ek)+
+    const stat = (lbl,val,pill,cls) => '<div class="vfi-stat" onclick="'+ek+'" title="Натисніть, щоб редагувати"><span class="l">'+lbl+'</span><span class="v">'+val+'</span>'+(pill?'<span class="p '+cls+'">'+pill+'</span>':'')+'</div>';
+    kaBody = fld('Страховик',k.insurer||'',5,ek)+fld('Номер договору',k.policyNum||'',7,ek)+
       fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
-      fld('Страхова сума',fM(k.insuredSum),4,ek)+
-      fld('Платіж'+(k.tariff?' · '+String(k.tariff).replace('.',',')+'%':''),fM(k.totalPremium),4,ek)+
-      fld('Франшиза'+(k.deductiblePct?' · '+k.deductiblePct+'%':''),fM(k.deductible),4,ek)+
+      '<div class="vfi-stats">'+stat('Страхова сума',fM(k.insuredSum),'','')+stat('Платіж',fM(k.totalPremium),k.tariff?String(k.tariff).replace('.',',')+'%':'','g')+stat('Франшиза',fM(k.deductible),k.deductiblePct?k.deductiblePct+'%':'','b')+'</div>'+
       (k.notes?fld('Нотатки',k.notes,12,ek):'')+
       (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
       '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
