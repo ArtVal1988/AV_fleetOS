@@ -908,6 +908,67 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #orders-panel-overlay .ordz-row .vh,#orders-panel-overlay .ordz-row .dt{grid-column:1/-1}
 }
 
+
+/* ── База договорів (стиль картки авто) ── */
+#docarchive-panel-overlay .daz-box{background:#fff;border-radius:16px;width:1180px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#docarchive-panel-overlay .daz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
+#docarchive-panel-overlay .daz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+#docarchive-panel-overlay .daz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#docarchive-panel-overlay .daz-g{border:1px solid #d6e0f5;border-radius:10px;background:#fff}
+#docarchive-panel-overlay .daz-g:not(.daz-vis){overflow:hidden}
+#docarchive-panel-overlay .daz-g.daz-main{overflow:visible}
+#docarchive-panel-overlay .daz-h{height:30px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #dfe8f8;background:#e4edff;color:#1d4ed8;border-radius:9px 9px 0 0}
+#docarchive-panel-overlay .daz-h.te{background:#e3f6f3;color:#0f766e;border-bottom-color:#cfeee9}
+#docarchive-panel-overlay .daz-h.or{background:#fdf1dc;color:#92400e;border-bottom-color:#f6e2bb}
+#docarchive-panel-overlay .daz-pb{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+#docarchive-panel-overlay .daz-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#docarchive-panel-overlay .daz-f{position:relative;min-width:0}
+#docarchive-panel-overlay .daz-f > label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;letter-spacing:.2px;color:#6b7280;font-weight:600;z-index:2;line-height:12px;margin:0;text-transform:none;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#docarchive-panel-overlay .daz-f input{height:36px;width:100%;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;padding:0 8px;font-size:12.5px;background:#fff;font-family:inherit;outline:none}
+#docarchive-panel-overlay .daz-f input:focus{border-color:#2563eb}
+#docarchive-panel-overlay .daz-mn{height:36px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:6px;background:#fff;width:100%}
+#docarchive-panel-overlay .daz-mn .mn-btn{padding:0 12px;height:100%;color:#2563eb}
+#docarchive-panel-overlay .daz-mn .mn-label{padding:0 4px;min-width:0;font-size:12.5px;line-height:34px}
+#docarchive-panel-overlay .daz-allbtn{width:100%;margin-top:8px;border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:6px;padding:6px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+#docarchive-panel-overlay .daz-reset{border:1px solid #fbcaca;background:#fff;color:#dc2626;border-radius:6px;height:30px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+#docarchive-panel-overlay .daz-reset:hover{background:#fef2f2}
+#docarchive-panel-overlay .daz-kv{padding:4px 14px 10px}
+#docarchive-panel-overlay .daz-kv div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5e7eb;font-size:12.5px}
+#docarchive-panel-overlay .daz-kv div:last-child{border-bottom:none}
+#docarchive-panel-overlay .daz-mon{background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;display:flex;justify-content:space-between;position:sticky;top:55px;z-index:5}
+#docarchive-panel-overlay .daz-item{border-bottom:1px solid #f0f3f9;border-left:4px solid #3b6fe0}
+#docarchive-panel-overlay .daz-r{padding:9px 14px;cursor:pointer}
+#docarchive-panel-overlay .daz-r:hover{background:#f8fbff}
+#docarchive-panel-overlay .daz-r .r1{display:grid;grid-template-columns:18px minmax(0,1.3fr) minmax(0,1fr) 130px;gap:2px 14px;align-items:center}
+#docarchive-panel-overlay .daz-r .car{color:#94a3b8;font-size:11px}
+#docarchive-panel-overlay .daz-r .nm{font-weight:700;font-size:13px;color:#1a1d26;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#docarchive-panel-overlay .daz-r .vh{font-size:12px;color:#475569;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#docarchive-panel-overlay .daz-r .dt{font-family:var(--font-mono);font-size:11.5px;color:#374151;text-align:right}
+#docarchive-panel-overlay .daz-r .r2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 0 32px}
+#docarchive-panel-overlay .daz-r .num{font-family:var(--font-mono);font-weight:700;font-size:11.5px;color:#1e3a8a;margin-right:6px}
+#docarchive-panel-overlay .pl{font-family:var(--font-mono);font-size:11px;font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 6px;margin-right:6px;color:#374151}
+#docarchive-panel-overlay .daz-ch{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap}
+#docarchive-panel-overlay .daz-ch.c{background:#e4edff;color:#1d4ed8}
+#docarchive-panel-overlay .daz-ch.a{background:#efe9fd;color:#5b21b6}
+#docarchive-panel-overlay .daz-det{border-top:1px solid #f0f3f9;background:#fafbfd}
+#docarchive-panel-overlay .daz-det .dr{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 46px;border-top:1px solid #f0f3f9;font-size:11.5px;color:#6b7280}
+#docarchive-panel-overlay .daz-det .dr:first-child{border-top:none}
+#docarchive-panel-overlay .daz-det .dr .dd{flex:1}
+#docarchive-panel-overlay .daz-det .dr.last{justify-content:flex-end;background:#fff}
+#docarchive-panel-overlay .daz-det .ib{width:26px;height:26px;border-radius:6px;border:1px solid #bcd0f5;background:#fff;color:#1d4ed8;font-size:12px;cursor:pointer;padding:0}
+#docarchive-panel-overlay .daz-det .ib:hover{background:#eef4ff}
+#docarchive-panel-overlay .daz-det .ib.d{border-color:#fbcaca;color:#dc2626}
+#docarchive-panel-overlay .daz-det .ib.d:hover{background:#fef2f2}
+#docarchive-panel-overlay .daz-det .bt{font:inherit;font-size:11px;font-weight:700;border:1px solid #bcd0f5;border-radius:6px;padding:5px 12px;color:#1d4ed8;background:#fff;cursor:pointer}
+#docarchive-panel-overlay .daz-empty{font-size:12px;color:#9ca3af;font-style:italic;padding:30px 4px;text-align:center}
+@media (max-width:860px){
+  #docarchive-panel-overlay .daz-body{grid-template-columns:1fr}
+  #docarchive-panel-overlay .daz-r .r1{grid-template-columns:18px 1fr}
+  #docarchive-panel-overlay .daz-r .vh,#docarchive-panel-overlay .daz-r .dt{grid-column:2;text-align:left}
+  #docarchive-panel-overlay .daz-r .r2{margin-left:32px}
+  #docarchive-panel-overlay .daz-det .dr{padding-left:18px;flex-wrap:wrap}
+}
+
 /* INSURANCE MODAL */
 .ins-modal-overlay{position:fixed;inset:0;background:rgba(30,35,50,.5);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .ins-modal-overlay.open{opacity:1;pointer-events:all;}
@@ -4130,15 +4191,56 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <!-- DOCUMENT ARCHIVE PANEL -->
 <div id="docarchive-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:820px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🗂 База договорів</div>
-      <input id="da-search" type="text" placeholder="Пошук за клієнтом, авто, номером знаку…" oninput="renderDocArchiveList()"
-        style="flex:1;padding:8px 12px;border:1px solid #e5e7eb;border-radius:7px;font-family:inherit;font-size:12px;outline:none;max-width:320px">
+  <div class="daz-box">
+    <div class="daz-head">
+      <div style="font-size:16px;font-weight:700;color:#1a1d26">🗂 База договорів</div>
       <button onclick="closeDocArchivePanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
-    <div style="padding:20px 28px">
-      <div id="docarchive-list"></div>
+    <div class="daz-body">
+      <div class="daz-side">
+        <div class="daz-g daz-vis"><div class="daz-h">🔎 Пошук</div>
+          <div class="daz-pb">
+            <div class="daz-f"><label>Клієнт, авто, номер знаку, № договору…</label><input id="da-search" type="text" placeholder="Почніть вводити…" oninput="renderDocArchiveList()"></div>
+          </div>
+        </div>
+        <div class="daz-g daz-vis"><div class="daz-h te">📅 Період створення</div>
+          <div class="daz-pb">
+            <div class="daz-f" style="position:relative">
+              <label>Місяць</label>
+              <div class="month-nav daz-mn">
+                <button class="mn-btn" onclick="daShiftMonth(-1)" title="Попередній місяць">‹</button>
+                <div class="mn-label" id="da-month-label" onclick="daToggleNavPicker()" title="Оберіть місяць ▾" style="cursor:pointer;user-select:none;flex:1">Усі дати</div>
+                <button class="mn-btn" onclick="daShiftMonth(1)" title="Наступний місяць">›</button>
+              </div>
+              <div class="nav-picker" id="da-nav-picker" style="display:none;min-width:220px">
+                <div class="np-section">
+                  <div class="np-year-row">
+                    <button class="np-yr-btn" onclick="daShiftPickerYear(-1)">‹</button>
+                    <span class="np-year" id="da-np-year"></span>
+                    <button class="np-yr-btn" onclick="daShiftPickerYear(1)">›</button>
+                  </div>
+                  <div class="np-months" id="da-np-months"></div>
+                  <button type="button" class="daz-allbtn" onclick="daClearDates()">Усі дати</button>
+                </div>
+              </div>
+            </div>
+            <div class="daz-row2">
+              <div class="daz-f"><label>Період з</label><input type="date" id="da-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);daDatesChanged()"></div>
+              <div class="daz-f"><label>по</label><input type="date" id="da-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this);daDatesChanged()"></div>
+            </div>
+            <button type="button" class="daz-reset" id="da-reset-dates" onclick="daClearDates()" style="display:none">✕ Скинути дати</button>
+          </div>
+        </div>
+        <div class="daz-g"><div class="daz-h or">📊 Підсумок</div>
+          <div class="daz-kv">
+            <div><span>Договорів</span><b id="da-sum-c">0</b></div>
+            <div><span>Актів</span><b id="da-sum-a">0</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="daz-g daz-main"><div class="daz-h te"><span>🗂 Договори</span><span id="da-count"></span></div>
+        <div id="docarchive-list"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -19896,6 +19998,8 @@ let DOC_ARCHIVE = [];
 async function openDocArchivePanel(){
   document.getElementById('docarchive-panel-overlay').style.display='flex';
   document.getElementById('da-search').value='';
+  daClearDates(true);
+  _daOpen = new Set();
   const rows = await apiFetch('GET', '/generate-document/archive/list');
   if(Array.isArray(rows)) DOC_ARCHIVE = rows;
   renderDocArchiveList();
@@ -19903,17 +20007,77 @@ async function openDocArchivePanel(){
 function closeDocArchivePanel(){
   document.getElementById('docarchive-panel-overlay').style.display='none';
 }
+// Date filter by the date the contract was generated: a month or a free from–to range.
+let _daMY = null, _daMM = null, _daPickerYear = 0, _daPickerOpen = false, _daOpen = new Set();
+const DA_MONTHS_UK = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+function daLocalDate(str){
+  const d = parseUtcTimestamp(str); if(isNaN(d)) return '';
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function daUpdateDateUi(){
+  const from = document.getElementById('da-from')?.value, to = document.getElementById('da-to')?.value;
+  const lbl = document.getElementById('da-month-label');
+  if(lbl) lbl.textContent = (_daMY!==null) ? DA_MONTHS_UK[_daMM]+' '+_daMY : ((from||to) ? 'Свій період' : 'Усі дати');
+  const rb = document.getElementById('da-reset-dates');
+  if(rb) rb.style.display = (from||to) ? '' : 'none';
+}
+function daSetMonth(y, m){
+  _daMY = y; _daMM = m;
+  const pad = n => String(n).padStart(2,'0');
+  const last = new Date(y, m+1, 0).getDate();
+  document.getElementById('da-from').value = `${y}-${pad(m+1)}-01`;
+  document.getElementById('da-to').value = `${y}-${pad(m+1)}-${pad(last)}`;
+  daUpdateDateUi(); renderDocArchiveList();
+}
+function daShiftMonth(d){
+  let y = _daMY, m = _daMM;
+  if(y === null){ const t = new Date(); y = t.getFullYear(); m = t.getMonth(); }
+  else { m += d; if(m < 0){ m = 11; y--; } if(m > 11){ m = 0; y++; } }
+  daSetMonth(y, m);
+}
+function daClearDates(silent){
+  _daMY = null; _daMM = null;
+  const f = document.getElementById('da-from'), t = document.getElementById('da-to');
+  if(f) f.value = ''; if(t) t.value = '';
+  daCloseNavPicker(); daUpdateDateUi();
+  if(silent !== true) renderDocArchiveList();
+}
+function daDatesChanged(){ _daMY = null; _daMM = null; daUpdateDateUi(); renderDocArchiveList(); }
+function daToggleNavPicker(){
+  _daPickerOpen = !_daPickerOpen;
+  const el = document.getElementById('da-nav-picker');
+  if(_daPickerOpen){ _daPickerYear = _daMY!==null ? _daMY : new Date().getFullYear(); daRenderNavPicker(); el.style.display = 'block'; }
+  else el.style.display = 'none';
+}
+function daCloseNavPicker(){ _daPickerOpen = false; const el = document.getElementById('da-nav-picker'); if(el) el.style.display = 'none'; }
+function daShiftPickerYear(d){ _daPickerYear += d; daRenderNavPicker(); }
+function daRenderNavPicker(){
+  document.getElementById('da-np-year').textContent = _daPickerYear;
+  const SH = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+  const td = new Date();
+  document.getElementById('da-np-months').innerHTML = SH.map((m,i) => {
+    const cur = _daPickerYear === _daMY && i === _daMM;
+    const tdy = _daPickerYear === td.getFullYear() && i === td.getMonth();
+    return `<button class="np-month-btn${cur?' current':tdy?' today-month':''}" onclick="daSetMonth(${_daPickerYear},${i});daCloseNavPicker()">${m}</button>`;
+  }).join('');
+}
+function daToggleGroup(id){
+  if(_daOpen.has(id)) _daOpen.delete(id); else _daOpen.add(id);
+  const box = document.getElementById('dag-'+id), car = document.getElementById('dac-'+id);
+  if(box) box.style.display = _daOpen.has(id) ? 'block' : 'none';
+  if(car) car.textContent = _daOpen.has(id) ? '▾' : '▸';
+}
 function renderDocArchiveList(){
   const list = document.getElementById('docarchive-list');
   const isAdmin = _currentUser && _currentUser.role === 'admin';
   const q = (document.getElementById('da-search')?.value||'').trim().toLowerCase();
+  const dFrom = document.getElementById('da-from')?.value || '';
+  const dTo = document.getElementById('da-to')?.value || '';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const matches = d => (!q || (d.client_name||'').toLowerCase().includes(q) || (d.vehicle_name||'').toLowerCase().includes(q) || (d.vehicle_plate||'').toLowerCase().includes(q) || (d.contract_number||'').toLowerCase().includes(q))
     && (!IS_ACCOUNTANT_ROLE || (d.clientType && d.clientType!=='individual'));
   const items = DOC_ARCHIVE.filter(matches);
-  if(!items.length){
-    list.innerHTML = '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:20px 4px;text-align:center">Ще немає згенерованих документів.</div>';
-    return;
-  }
   // Group by contract number — every document (contract + every act) generated
   // for the same booking shares one stable number, so they belong together.
   // Documents from before this feature existed have no number: fall back to
@@ -19924,42 +20088,57 @@ function renderDocArchiveList(){
     if(!groups.has(key)) groups.set(key, []);
     groups.get(key).push(d);
   });
-  const sortedGroups = [...groups.values()].sort((a,b) => parseUtcTimestamp(b[0].created_at) - parseUtcTimestamp(a[0].created_at));
-
-  list.innerHTML = sortedGroups.map(group => {
+  let sortedGroups = [...groups.values()].sort((a,b) => parseUtcTimestamp(b[0].created_at) - parseUtcTimestamp(a[0].created_at));
+  sortedGroups = sortedGroups.filter(group => {
+    const c = group.find(d=>d.doc_type==='contract') || group[0];
+    const ld = daLocalDate(c.created_at);
+    return (!dFrom || ld >= dFrom) && (!dTo || ld <= dTo);
+  });
+  const nActs = sortedGroups.reduce((s,g)=>s+g.filter(d=>d.doc_type==='act' || d.doc_type==='act_extension').length, 0);
+  document.getElementById('da-sum-c').textContent = sortedGroups.length;
+  document.getElementById('da-sum-a').textContent = nActs;
+  document.getElementById('da-count').textContent = sortedGroups.length ? `Знайдено: ${sortedGroups.length}` : '';
+  if(!sortedGroups.length){
+    list.innerHTML = '<div class="daz-empty">'+(DOC_ARCHIVE.length ? 'Договорів не знайдено.' : 'Ще немає згенерованих документів.')+'</div>';
+    return;
+  }
+  const fdt = dt => dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  const monthKey = g => { const c = g.find(d=>d.doc_type==='contract') || g[0]; return daLocalDate(c.created_at).slice(0,7); };
+  const monthTotals = {}; sortedGroups.forEach(g => { const k = monthKey(g); monthTotals[k] = (monthTotals[k]||0) + 1; });
+  let html = '', lastMonth = null;
+  sortedGroups.forEach(group => {
     const contract = group.find(d=>d.doc_type==='contract') || group[0];
     const acts = group.filter(d=>d.doc_type==='act' || d.doc_type==='act_extension');
-    const dt = parseUtcTimestamp(contract.created_at);
-    const dateStr = dt.toLocaleDateString('uk-UA') + ' ' + dt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
-    const groupId = 'dag-' + contract.id;
-    return `<div style="border:1px solid rgba(0,0,0,.06);border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,.75);overflow:hidden">
-      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer" onclick="document.getElementById('${groupId}').style.display=document.getElementById('${groupId}').style.display==='none'?'block':'none'">
-        <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:700;color:#1a1d26;font-family:var(--font-mono)">${contract.contract_number || ('Замовлення №'+contract.booking_id)}</div>
-          <div style="font-size:11px;color:#6b7280;margin-top:2px">${contract.client_name||'—'} · ${contract.vehicle_plate||''} ${contract.vehicle_name||''} · ${dateStr}${acts.length?` · ${acts.length} ${acts.length===1?'акт':'акти(-ів)'}`:''}</div>
+    const dateStr = fdt(parseUtcTimestamp(contract.created_at));
+    const mk = monthKey(group);
+    if(mk !== lastMonth){
+      lastMonth = mk;
+      const mlabel = /^\d{4}-\d{2}$/.test(mk) ? DA_MONTHS_UK[parseInt(mk.slice(5),10)-1]+' '+mk.slice(0,4) : 'Без дати';
+      html += `<div class="daz-mon"><span>${mlabel}</span><span>${monthTotals[mk]}</span></div>`;
+    }
+    const gid = contract.id, open = _daOpen.has(gid);
+    const chips = `<span class="daz-ch c">📄 Договір</span>` + acts.map(a => `<span class="daz-ch a">📄 Акт${a.period_label?' — '+esc(a.period_label):''}</span>`).join('');
+    html += `<div class="daz-item">
+      <div class="daz-r" onclick="daToggleGroup(${gid})">
+        <div class="r1">
+          <span class="car" id="dac-${gid}">${open?'▾':'▸'}</span>
+          <div class="nm" title="${esc(contract.client_name||'')}">${esc(contract.client_name||'—')}</div>
+          <div class="vh">${contract.vehicle_plate ? `<span class="pl">${esc(contract.vehicle_plate)}</span>` : ''}${esc(contract.vehicle_name||'')}</div>
+          <div class="dt">${dateStr}</div>
         </div>
-        <button onclick="event.stopPropagation();openBookingModalFromArchive(${contract.booking_id})" style="font-size:10px;padding:6px 12px;border-radius:5px;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#6b7280;font-family:inherit;font-weight:600;flex-shrink:0">Замовлення →</button>
-        <button onclick="event.stopPropagation();deleteArchivedDoc(${contract.id})" title="Видалити договір" style="font-size:10px;padding:6px 8px;border-radius:5px;cursor:pointer;border:1px solid #fecaca;background:#fff;color:#dc2626;font-family:inherit;flex-shrink:0${isAdmin?'':';display:none'}">✕</button>
+        <div class="r2"><span class="num">${esc(contract.contract_number || ('Замовлення №'+contract.booking_id))}</span>${chips}</div>
       </div>
-      <div id="${groupId}" style="display:none;border-top:1px solid rgba(0,0,0,.06);padding:8px 14px 10px 14px;background:#fafafa">
-        <div style="display:flex;align-items:center;gap:10px;padding:7px 0">
-          <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:#1d4ed815;color:#1d4ed8;flex-shrink:0">📄 Договір</span>
-          <div style="flex:1;font-size:11.5px;color:#6b7280">${dateStr}${contract.generated_by?' · '+contract.generated_by:''}</div>
-          <button onclick="downloadArchivedDoc(${contract.id})" style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:600;flex-shrink:0">⬇</button>
-        </div>
+      <div id="dag-${gid}" class="daz-det" style="display:${open?'block':'none'}">
+        <div class="dr"><span class="daz-ch c">📄 Договір</span><span class="dd">${dateStr}${contract.generated_by?' · '+esc(contract.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${contract.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${contract.id})" title="Видалити договір" style="${isAdmin?'':'display:none'}">✕</button></div>
         ${acts.map(a => {
-          const adt = parseUtcTimestamp(a.created_at);
-          const aDateStr = adt.toLocaleDateString('uk-UA') + ' ' + adt.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
-          return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0">
-            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:#7c3aed15;color:#7c3aed;flex-shrink:0;white-space:nowrap">📄 Акт${a.period_label?' — '+a.period_label:''}</span>
-            <div style="flex:1;font-size:11.5px;color:#6b7280">${aDateStr}${a.generated_by?' · '+a.generated_by:''}</div>
-            <button onclick="downloadArchivedDoc(${a.id})" style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #ddd6fe;background:#fff;color:#7c3aed;font-family:inherit;font-weight:600;flex-shrink:0">⬇</button>
-            <button onclick="deleteArchivedDoc(${a.id})" title="Видалити акт" style="font-size:10px;padding:5px 7px;border-radius:5px;cursor:pointer;border:1px solid #fecaca;background:#fff;color:#dc2626;font-family:inherit;flex-shrink:0${isAdmin?'':';display:none'}">✕</button>
-          </div>`;
+          const aDateStr = fdt(parseUtcTimestamp(a.created_at));
+          return `<div class="dr"><span class="daz-ch a">📄 Акт${a.period_label?' — '+esc(a.period_label):''}</span><span class="dd">${aDateStr}${a.generated_by?' · '+esc(a.generated_by):''}</span><button class="ib" onclick="downloadArchivedDoc(${a.id})" title="Завантажити">⬇</button><button class="ib d" onclick="deleteArchivedDoc(${a.id})" title="Видалити акт" style="${isAdmin?'':'display:none'}">✕</button></div>`;
         }).join('')}
+        <div class="dr last"><button class="bt" onclick="openBookingModalFromArchive(${contract.booking_id})">Відкрити замовлення</button></div>
       </div>
     </div>`;
-  }).join('');
+  });
+  list.innerHTML = html;
 }
 async function downloadArchivedDoc(id){
   const res = await fetch(API_BASE + '/generate-document/archive/' + id, { headers: apiHeaders() });
