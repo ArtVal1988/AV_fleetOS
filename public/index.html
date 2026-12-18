@@ -2887,6 +2887,12 @@ input.dm-pf-val.tel{font-size:14px;}
 .vfr-rowt .vv{display:flex;gap:6px;flex-wrap:wrap}
 .vfr-rowt .vv span{background:#f4f7fc;border:1px solid #e1e8f5;border-radius:6px;padding:4px 8px;font-size:11px;color:#0f1f4a}
 .vfr-rowt .vv .vfr-ti{height:30px;border:1px solid #cddcf7;border-radius:6px;padding:0 8px;font:inherit;font-size:11px;flex:1;min-width:70px;box-sizing:border-box}
+#vehicle-form-overlay.vfz-on .vfr-te .vfr-tb{row-gap:8px}
+.vfr-tsec{grid-column:1/-1;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin:6px 0 0}
+.vfr-tg{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vfr-tt{background:#f8faff;border:1px solid #e1e8f5;border-top:3px solid #dbe4f5;border-radius:8px;padding:8px 10px;min-width:0}
+.vfr-tt .tl{font-size:10.5px;color:#64748b}.vfr-tt .tv{font-size:14px;font-weight:800;color:#0f1f4a;margin:2px 0;overflow-wrap:anywhere}.vfr-tt .tm{font-size:10.5px;color:#475569}
+@media (max-width:900px){.vfr-tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .vfr-note{height:60px;width:100%;grid-column:1/-1;padding:8px;border:1px solid #cddcf7;border-radius:6px;font:inherit;font-size:12px;box-sizing:border-box;resize:vertical}
 .vfr-notetx{grid-column:1/-1;font-size:12px;color:#475569;white-space:pre-wrap}
 .vfr-tbtn{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
@@ -20689,12 +20695,14 @@ function vfrRender(v){
       '<div class="vfr-tbtn"><button type="button" class="vfr-no2" onclick="vfrTechToggle(false)">Скасувати</button><button type="button" class="vfr-ok2" onclick="vfrSaveTech('+id+')">Зберегти</button></div>';
   } else {
     let sec = null, secHtml = '', any = false;
-    const flush = () => { if(secHtml){ tbody += '<div class="vfi-sub">'+sec+'</div>'+secHtml; any = true; } secHtml=''; };
+    const SC = {'Рідини':['#1d4ed8','💧'],'Гальма':['#b91c1c','🛑'],'Лампочки — перед':['#92400e','💡'],'Лампочки — зад':['#5b21b6','💡']};
+    const flush = () => { if(secHtml){ const c = SC[sec]||['#334155','']; tbody += '<div class="vfr-tsec" style="color:'+c[0]+'">'+c[1]+' '+E(sec)+'</div><div class="vfr-tg">'+secHtml+'</div>'; any = true; } secHtml=''; };
     TECH_FIELDS.forEach(r=>{
       if(r.sec){ flush(); sec = r.sec; return; }
-      const vals = r.fields.map(f=>[f, (t[r.key]||{})[f[0]]]).filter(x=>x[1]);
+      const vals = r.fields.map(f=>{ const x = (t[r.key]||{})[f[0]]; return x ? (f[0]==='vol' ? x+' л' : x) : null; }).filter(Boolean);
       if(!vals.length) return;
-      secHtml += '<div class="vfr-rowt"><div class="lb">'+r.icon+' '+r.label+'</div><div class="vv">'+vals.map(([f,val])=>'<span title="'+E(f[1])+'">'+E(val)+(f[0]==='vol'?' л':'')+'</span>').join('')+'</div></div>';
+      const c = (SC[sec]||['#334155'])[0];
+      secHtml += '<div class="vfr-tt" style="border-top-color:'+c+'33"><div class="tl">'+E(r.label)+'</div><div class="tv">'+E(vals[0])+'</div><div class="tm">'+(vals.length>1?E(vals.slice(1).join(' · ')):'&nbsp;')+'</div></div>';
     });
     flush();
     if(t.note){ tbody += '<div class="vfi-sub">Примітка</div><div class="vfr-notetx">'+E(t.note)+'</div>'; any = true; }
