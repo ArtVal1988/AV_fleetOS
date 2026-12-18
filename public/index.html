@@ -20726,11 +20726,11 @@ function vfiRender(v){
     }).join('');
     const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
     const kvr = (lbl,val,pill,cls,sum) => '<div'+(sum?' class="s"':'')+' onclick="'+ek+'" title="Натисніть, щоб редагувати"><span>'+lbl+(pill?'<small class="'+cls+'">'+pill+'</small>':'')+'</span><b>'+val+'</b></div>';
-    kaBody = fld('Страховик',k.insurer||'',5,ek)+fld('Номер договору',k.policyNum||'',7,ek)+
+    kaBody = (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
+      fld('Страховик',k.insurer||'',5,ek)+fld('Номер договору',k.policyNum||'',7,ek)+
       fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
       '<div class="vfi-kv">'+kvr('Страхова сума',fM(k.insuredSum),'','',true)+kvr('Платіж',fM(k.totalPremium),k.tariff?String(k.tariff).replace('.',',')+'%':'','g')+kvr('Франшиза',fM(k.deductible),k.deductiblePct?k.deductiblePct+'%':'','b')+'</div>'+
       (k.notes?fld('Нотатки',k.notes,12,ek):'')+
-      (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
       '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
       '<div class="vfi-sub">Документи</div><div class="vfi-tiles">'+fileTile('📄','Договір КАСКО','kasko-policy')+fileTile('🧾','Рахунок для оплати','kasko-invoice')+
       '<div class="dm-doc-item'+(hasReq?' has':'')+' vfi-req" onclick="'+(hasReq?'openKaskoReqView('+v.id+')':ek)+'" style="cursor:pointer"><div class="dm-doc-head-row"><span class="dm-doc-icon">💳</span><span class="dm-doc-name">Реквізити</span></div><div class="vfi-reqt">'+(hasReq?'Переглянути реквізити':'Не заповнено — додайте в редагуванні')+'</div></div></div>'+
