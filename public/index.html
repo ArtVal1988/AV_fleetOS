@@ -6388,9 +6388,9 @@ function buildVehCell(v){
       '</div>'+
       '<div class="veh-actions">'+
         '<button class="veh-act-btn" title="Характеристики" onclick="event.stopPropagation();showVehicleSpecs(event,'+v.id+')" style="color:#9ca3af;border-color:#9ca3af">'+ICON_INFO+'</button>'+
-        '<button class="veh-act-btn" title="Тех. обслуговування" onclick="event.stopPropagation();openToModal('+v.id+')" style="color:'+sc+'">'+ICON_SERVICE+sdot+'</button>'+
-        '<button class="veh-act-btn" title="Страхування (зліва ОСЦПВ, справа КАСКО)" onclick="event.stopPropagation();openInsuranceModal('+v.id+')" style="color:#9ca3af">'+insuranceIcon+'</button>'+
-        '<button class="veh-act-btn" title="Документи" onclick="event.stopPropagation();openDocsModal('+v.id+')" style="color:#9ca3af">'+ICON_DOCS+ddot+'</button>'+
+        '<button class="veh-act-btn" title="Тех. обслуговування" onclick="event.stopPropagation();openVehTab('+v.id+',\'rep\')" style="color:'+sc+'">'+ICON_SERVICE+sdot+'</button>'+
+        '<button class="veh-act-btn" title="Страхування (зліва ОСЦПВ, справа КАСКО)" onclick="event.stopPropagation();openVehTab('+v.id+',\'ins\')" style="color:#9ca3af">'+insuranceIcon+'</button>'+
+        '<button class="veh-act-btn" title="Документи" onclick="event.stopPropagation();openVehTab('+v.id+',\'docs\')" style="color:#9ca3af">'+ICON_DOCS+ddot+'</button>'+
       '</div>'+
     '</div>';
 }
@@ -9594,9 +9594,9 @@ async function showVehicleSpecs(e, vid){
     ${priceSectionHtml}
     ${LS ? '</div>' : ''}
     <div id="specs-quick-actions" style="gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;flex:none">
-      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openToModal(${vid})" style="flex:1;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">🔧 ТО</button>
-      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openInsuranceModal(${vid})" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">🛡 Страх.</button>
-      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openDocsModal(${vid})" style="flex:1;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">📄 Док.</button>
+      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openVehTab(${vid},'rep')" style="flex:1;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">🔧 ТО</button>
+      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openVehTab(${vid},'ins')" style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">🛡 Страх.</button>
+      <button onclick="document.getElementById('vehicle-specs-popup').style.display='none';openVehTab(${vid},'docs')" style="flex:1;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:6px;${quickBtnStyle};font-family:inherit;font-weight:700;cursor:pointer">📄 Док.</button>
     </div>
     ${LS ? '</div>' : ''}
   `;
@@ -14560,6 +14560,14 @@ function toggleDocsEditMode(){
 }
 
 // «Документи» тепер живуть у картці авто (блок «Документи»): іконка відкриває картку і прокручує до нього.
+// Opens the vehicle card on the given tab (desktop); on narrow screens falls back to the legacy modals.
+function openVehTab(vid,tab){
+  if(!VFZ_MQ.matches){ ({rep:openToModal,ins:openInsuranceModal,docs:openDocsModal})[tab](vid); return; }
+  clearTimeout(ttHideTimer); tt.classList.remove('visible'); ttShownBid=null;
+  if(!ALL_VEHICLES.find(x=>x.id===vid)) return;
+  openVehicleForm(vid);
+  setTimeout(()=>{ if(_vfzOn) vfzTab(tab); }, 60);
+}
 function openDocsModal(vid){
   clearTimeout(ttHideTimer); tt.classList.remove('visible'); ttShownBid=null;
   if(!ALL_VEHICLES.find(x=>x.id===vid)) return;
