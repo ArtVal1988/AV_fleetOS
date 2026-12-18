@@ -3815,7 +3815,7 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="mnz-g"><div class="mnz-h pu">🚦 Стан ТО</div><div id="maint-st-list"></div></div>
         <div class="mnz-g"><div class="mnz-h or" onclick="maintToggleKm()" style="cursor:pointer;user-select:none" title="Згорнути / розгорнути"><span>📏 До наступного ТО</span><span id="maint-km-chev">▾</span></div><div id="maint-km-list"></div></div>
       </div>
-      <div class="mnz-g mnz-main"><div class="mnz-h te"><span>⚙ Тех. обслуговування</span><span id="maint-count"></span></div>
+      <div class="mnz-g mnz-main"><div class="mnz-h te"><span>⚙ Тех. обслуговування</span></div>
         <div id="maint-panel-list"></div>
       </div>
     </div>
@@ -18755,8 +18755,6 @@ function renderMaintenancePanelList(){
   document.getElementById('maint-km-chev').textContent = _maintKmOpen ? '▾' : '▸';
   kmEl.innerHTML = lf(_maintKm==='all', "maintSet('km','all')", 'Усі', kmBase.length)
     + KM.map(k => lf(_maintKm===k.key, `maintSet('km','${k.key}')`, k.label, kmBase.filter(r => r.status !== 'nodata' && k.f(r)).length)).join('');
-  const cnt = document.getElementById('maint-count');
-  if(cnt) cnt.textContent = 'Авто: ' + rows.length;
 
   const rowHtml = r => {
     const c = COL[r.status];
