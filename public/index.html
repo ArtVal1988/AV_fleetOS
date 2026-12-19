@@ -16837,7 +16837,9 @@ function erSvcRefundOf(entry, sum){
 // ДП is switched on only on the test site (port 3003) for now. The code is the
 // same everywhere; on production it stays dormant, so it can be tested without
 // affecting daily work — remove this one condition to launch it for everyone.
-function earlyReturnEnabled(){ return location.port === '3003'; }
+// test site = port 3003 (by IP) or the test.av-fcs.com subdomain
+function isTestSite(){ return location.port === '3003' || location.hostname === 'test.av-fcs.com'; }
+function earlyReturnEnabled(){ return isTestSite(); }
 // «Достроково» does not know about extensions yet (it works on the main period only) → locked while the order has any
 function erBlockedByExt(){
   return !isEarlyReturnActive() && ((currentExtHistory && currentExtHistory.length > 0) || !!document.getElementById('bm-ext-active')?.checked);
@@ -23964,11 +23966,11 @@ function startAutoRefresh(){
 // ── TEST-SITE MARKER ────────────────────────────────────────────
 // The SAME index.html is deployed to the test site (port 3003) and to
 // production, so the marker is decided at run time from the address:
-// it only appears when the page is opened on port 3003. On the real site it
+// it only appears on port 3003 or on test.av-fcs.com. On the real site it
 // does nothing, which means nothing has to be removed when a change is
 // promoted from the test site to production.
 (function(){
-  if(location.port !== '3003') return;
+  if(!(location.port === '3003' || location.hostname === 'test.av-fcs.com')) return;
   document.title = '🧪 ТЕСТ · ' + document.title;
   // Striped frame around the whole window: four fixed edges.
   const stripes = 'background:repeating-linear-gradient(135deg,#f59e0b 0 12px,#1f2937 12px 24px);position:fixed;z-index:100000;pointer-events:none;';
