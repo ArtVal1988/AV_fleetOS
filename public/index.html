@@ -3666,9 +3666,27 @@ input.dm-pf-val.tel{font-size:14px;}
 #vfr-edit-modal .vfr-em-row .fg{flex:1}
 #vfr-edit-modal .vfr-em-hint{font-size:11px;color:#64748b;margin-top:12px;line-height:1.5}
 #vfr-edit-modal .vfr-em-hint b{color:#1e3a8a}
-@media (min-width:901px){
-  #vfr-root .vfi-kpis{grid-template-columns:max-content max-content minmax(0,1fr)}
-  #vfr-root .vfi-kpi:not(:nth-child(3)){white-space:nowrap;min-width:150px}
+.vfr-strip{border:1px solid #d6e0f5;border-radius:10px;background:#fff;overflow:hidden;margin-bottom:14px}
+.vfr-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vfr-c{position:relative;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.vfr-c+.vfr-c{border-left:1px solid #e3e9f6}
+.vfr-c .l{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#64748b}
+.vfr-c .v{font-size:24px;font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap}
+.vfr-c .d{font-size:11.5px;color:#475569}
+.vfr-scale{background:#f2f6ff;border-top:1px solid #e3e9f6;padding:12px 16px 12px}
+.vfr-scale .vfr-bar{height:18px;border-radius:9px;background:#e2e8f0;margin-top:0}
+.vfr-scale .vfr-bar i{border-radius:9px}
+.vfr-scale .vfr-bar span{left:10px;line-height:18px;font-size:10.5px;font-weight:800}
+.vfr-sl{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:8px;align-items:start}
+.vfr-sl .a{display:flex;flex-direction:column;gap:1px}
+.vfr-sl .a b{font-size:15px;font-weight:800;color:#334155;line-height:1.2;white-space:nowrap}
+.vfr-sl .a span{font-size:10.5px;color:#64748b}
+.vfr-sl .m{align-items:center;text-align:center}
+.vfr-sl .r{align-items:flex-end;text-align:right}
+@media (max-width:900px){
+  .vfr-cols{grid-template-columns:1fr}
+  .vfr-c+.vfr-c{border-left:0;border-top:1px solid #e3e9f6}
+  .vfr-sl .a b{font-size:13px}
 }
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -21752,13 +21770,12 @@ function vfrEdit(k){
       '<div class="vfr-em-hint">Наступне ТО = пробіг останнього ТО + інтервал'+(svc.lastKm?' ('+fK(svc.lastKm)+' + інтервал).':'.')+'</div>';
     save = 'vfrSaveInterval('+v.id+')';
   } else {
-    title = '🔧 Останнє ТО · '+E(v.plate||''); head = 'Останнє ТО та інтервал';
+    title = '🔧 Останнє ТО · '+E(v.plate||''); head = 'Останнє ТО';
     const d = svc.lastDate || new Date().toISOString().split('T')[0];
     const enter = 'onkeydown="if(event.key===\'Enter\')vfrSaveLast('+v.id+')"';
     body = '<div class="vfr-em-row"><div class="fg"><label>Дата останнього ТО</label><input id="vfr-in-ld" type="date" class="custom-dp-trigger" value="'+E(d)+'" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>'+
-      kmInp('vfr-in-lk','Пробіг на момент ТО, км',svc.lastKm?fK(svc.lastKm):'','placeholder="км" '+enter)+
-      kmInp('vfr-in-int','Інтервал ТО, км',fK(si),enter)+'</div>'+
-      '<div class="vfr-em-hint">Наступне ТО = пробіг останнього ТО + інтервал. Після збереження воно перерахується.</div>';
+      kmInp('vfr-in-lk','Пробіг на момент ТО, км',svc.lastKm?fK(svc.lastKm):'','placeholder="км" '+enter)+'</div>'+
+      '<div class="vfr-em-hint">Наступне ТО = пробіг останнього ТО + інтервал ('+fK(si)+' км). Після збереження воно перерахується.</div>';
     save = 'vfrSaveLast('+v.id+')';
   }
   document.getElementById('vfr-em-title').innerHTML = title;
@@ -21790,12 +21807,9 @@ function vfrSaveInterval(vid){
 function vfrSaveLast(vid){
   const v = ALL_VEHICLES.find(x=>x.id===vid); if(!v) return;
   const d = document.getElementById('vfr-in-ld').value, km = document.getElementById('vfr-in-lk').value;
-  const intVal = document.getElementById('vfr-in-int').value;
   if(!(parseThousands(km)>0)){ alert('Введіть пробіг останнього ТО'); return; }
-  if(!(parseThousands(intVal)>0)){ alert('Введіть коректний інтервал ТО'); return; }
   _vfrEdit = null; vfrEditClose();
   toVehicleId = vid;
-  setServiceInterval(vid, intVal);
   setLastServiceKm(vid, km, d);
   vfrRefresh(v);
 }
@@ -21842,14 +21856,20 @@ function vfrRender(v){
   const pct = next>0 ? Math.min(100,Math.max(0,Math.round(cur/next*100))) : 0;
   const usedKm = Math.max(0, cur - (svc.lastKm||0));
   const upct = si>0 ? Math.min(100,Math.round(usedKm/si*100)) : 0;
-  const kKm = '<div class="vfi-kpi vfr-k" style="border-color:#e3d9fb">'+eb('km','Скоригувати пробіг')+'<div class="l">🚗 Пробіг</div>'+
-    (_vfrEdit==='km' ? edRow('<input id="vfr-in-km" class="vf-inp" inputmode="numeric" value="'+fK(cur)+'" oninput="formatKmInput(this)"><span class="u">км</span>','vfrSaveKm('+id+')')
-     : '<div class="v" style="color:#4c00ce">'+fK(cur)+' км</div><div class="d">'+(v.currentKmDate?'оновлено '+fD(v.currentKmDate):'дата не вказана')+'</div>')+'</div>';
-  const kNext = '<div class="vfi-kpi vfr-k" style="border-color:'+bdr+';background:'+bg+'"><div class="l">'+(kmLeft<=0&&next>0?'⚠ ТО прострочено':'⏱ До наступного ТО')+'</div>'+
-    (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км</div><div class="vfr-bar"><i style="width:'+upct+'%;background:'+barCol+'"></i><span style="'+(upct>=35?'color:#fff;':'left:calc('+upct+'% + 6px);')+'">'+upct+'%</span></div>'
-        : '<div class="v" style="color:#9ca3af">Не задано</div><div class="d">вкажіть останнє ТО</div>')+'</div>';
-  const kLast = '<div class="vfi-kpi vfr-k">'+eb('last','Змінити останнє ТО та інтервал')+'<div class="l">🔧 Останнє ТО</div>'+
-    '<div class="v" style="color:#0f766e">'+(svc.lastDate?fD(svc.lastDate):'—')+'</div><div class="d">'+(svc.lastKm?fK(svc.lastKm)+' км':'пробіг не вказано')+'</div><div class="d">інтервал ТО: <b>'+fK(si)+' км</b></div></div>';
+  const over = next>0 && kmLeft<=0;
+  const kKm = '<div class="vfr-c vfr-k">'+eb('km','Скоригувати пробіг')+'<div class="l">🚗 Пробіг</div>'+
+    '<div class="v" style="color:#4c00ce">'+fK(cur)+' км</div><div class="d">'+(v.currentKmDate?'оновлено '+fD(v.currentKmDate):'дата не вказана')+'</div></div>';
+  const kLast = '<div class="vfr-c vfr-k">'+eb('last','Змінити останнє ТО')+'<div class="l">🔧 Останнє ТО</div>'+
+    (svc.lastKm ? '<div class="v" style="color:#0f766e">'+fK(svc.lastKm)+' км</div><div class="d">'+(svc.lastDate?fD(svc.lastDate):'дата не вказана')+'</div>'
+                : '<div class="v" style="color:#9ca3af">—</div><div class="d">пробіг не вказано</div>')+'</div>';
+  const kInt = '<div class="vfr-c vfr-k">'+eb('int','Змінити інтервал ТО')+'<div class="l">⏱ Інтервал ТО</div>'+
+    '<div class="v" style="color:#1e3a8a">'+fK(si)+' км</div><div class="d">'+(next>0?'наступне ТО на '+fK(next)+' км':'наступне ТО не розраховано')+'</div></div>';
+  const kScale = next>0
+    ? '<div class="vfr-scale"><div class="vfr-bar"><i style="width:'+upct+'%;background:'+barCol+'"></i><span style="color:#fff">'+upct+'%</span></div>'+
+      '<div class="vfr-sl"><div class="a"><b>'+(svc.lastKm?fK(svc.lastKm)+' км':'—')+'</b><span>Попереднє ТО</span></div>'+
+      '<div class="a m"><b style="color:'+(over?'#ef4444':col)+'">'+(over?'+':'')+fK(Math.abs(kmLeft))+' км</b><span>'+(over?'ТО прострочено':'до наступного ТО')+'</span></div>'+
+      '<div class="a r"><b>'+fK(next)+' км</b><span>Наступне ТО</span></div></div></div>'
+    : '<div class="vfr-scale"><div class="d">Вкажіть останнє ТО — тоді з’явиться шкала до наступного.</div></div>';
 
   // ── Роботи ──
   const works = (v.works||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
@@ -21896,7 +21916,7 @@ function vfrRender(v){
   }
   const teCard = '<div class="vfz-g vfr-te"><div class="vfz-h"><span>🛢 Технічні рідини та запчастини</span>'+(_vfrTech?'':'<button type="button" class="vfi-ib" title="Редагувати" onclick="vfrTechToggle(true)">✎</button>')+'</div><div class="vfz-b vfr-tb">'+tbody+'</div></div>';
 
-  root.innerHTML = '<div class="vfi-kpis">'+kKm+kLast+kNext+'</div>'+wkCard+teCard;
+  root.innerHTML = '<div class="vfr-strip"><div class="vfr-cols">'+kKm+kLast+kInt+'</div>'+kScale+'</div>'+wkCard+teCard;
 }
 
 /* ── Вкладка «Страхування» в картці авто ── */
