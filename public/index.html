@@ -1003,8 +1003,15 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 #activitylog-panel-overlay .alz-lf:hover{background:#f6f9ff}
 #activitylog-panel-overlay .alz-lf.on{background:#eef4ff;font-weight:700;color:#1d4ed8}
 #activitylog-panel-overlay .alz-lf .d{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
-#activitylog-panel-overlay .alz-day{background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;display:flex;justify-content:space-between;position:sticky;top:55px;z-index:5}
-#activitylog-panel-overlay .alz-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af}
+#activitylog-panel-overlay .alz-day{background:#fff;color:#1e3a8a;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:10px 14px 6px;display:flex;justify-content:space-between;position:sticky;top:55px;z-index:5}
+#activitylog-panel-overlay .alz-row{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);gap:0;padding:5px 14px 5px 6px}
+#activitylog-panel-overlay .alz-row::before{content:'';position:absolute;top:0;bottom:0;left:64px;border-left:2px solid #dbe5f7}
+#activitylog-panel-overlay .alz-tm{position:relative;padding:14px 22px 0 0;text-align:right;font-size:11.5px;font-weight:700;color:#64748b}
+#activitylog-panel-overlay .alz-tm i{position:absolute;right:5px;top:15px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1px #cfd9ee}
+#activitylog-panel-overlay .alz-card{border:1px solid #d6e0f5;border-radius:10px;background:#fff;padding:10px 14px;margin-left:8px;min-width:0}
+#activitylog-panel-overlay .alz-top{display:flex;align-items:center;gap:10px}
+#activitylog-panel-overlay .alz-top .alz-title{flex:1;min-width:0}
+#activitylog-panel-overlay .alz-card .al-details{background:#f4f7fc!important}
 #activitylog-panel-overlay .alz-bdg{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;display:inline-block}
 #activitylog-panel-overlay .alz-title{font-size:13px;font-weight:700;color:#1a1d26;word-break:break-word}
 #activitylog-panel-overlay .alz-en{font-size:10px;font-weight:700;color:#6b7280;background:#f3f4f6;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
@@ -1018,7 +1025,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 #activitylog-panel-overlay .alz-more{display:block;width:calc(100% - 28px);margin:12px 14px;border:1px dashed #9db6e8;background:#f7faff;color:#1d4ed8;border-radius:8px;padding:9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 @media (max-width:860px){
   #activitylog-panel-overlay .alz-body{grid-template-columns:1fr}
-  #activitylog-panel-overlay .alz-row{grid-template-columns:1fr}
+  #activitylog-panel-overlay .alz-row{grid-template-columns:52px minmax(0,1fr)}
+  #activitylog-panel-overlay .alz-row::before{left:46px}
+  #activitylog-panel-overlay .alz-tm{padding-right:16px;font-size:10.5px}
+  #activitylog-panel-overlay .alz-top{flex-wrap:wrap}
   #activitylog-panel-overlay .alz-act{justify-content:flex-start}
 }
 
@@ -21013,9 +21023,9 @@ function alDetailsHtml(entry, i){
   const line = c => {
     const label = `<span style="color:#6b7280">${escHtml(c.label)}:</span> `;
     if(Array.isArray(c.added) || Array.isArray(c.removed)){
-      const rem = (c.removed||[]).map(x=>`<div style="color:#991b1b">− ${escHtml(x)}</div>`).join('');
-      const add = (c.added||[]).map(x=>`<div style="color:#166534">+ ${escHtml(x)}</div>`).join('');
-      return `<div>${label}</div><div style="margin-left:12px">${rem}${add}</div>`;
+      const rem = (c.removed||[]).map(x=>`<span style="color:#991b1b;font-weight:600;margin-right:10px;white-space:normal">− ${escHtml(x)}</span>`).join('');
+      const add = (c.added||[]).map(x=>`<span style="color:#166534;font-weight:600;margin-right:10px;white-space:normal">+ ${escHtml(x)}</span>`).join('');
+      return `<div>${label}${rem}${add}</div>`;
     }
     if(c.from != null) return `<div>${label}<span style="color:#991b1b">${escHtml(c.from)}</span> → <span style="color:#166534;font-weight:600">${escHtml(c.to)}</span></div>`;
     return `<div>${label}<span style="color:#374151">${escHtml(c.to)}</span></div>`;
@@ -21124,17 +21134,21 @@ function renderActivityLogList(){
     const isAuth = entry.entity_type === 'auth';
     const hasData = !!entry.snapshot;
     const canUndo = entry.snapshot && entry.entity_type==='booking' && ['create','update','delete'].includes(entry.action);
-    return head + `<div class="alz-row" style="border-left-color:${meta.bar}">
-      <div><span class="alz-bdg" style="background:${meta.bg};color:${meta.color}">${meta.label}</span></div>
-      <div class="alz-bd">
-        <div class="alz-title">${isAuth ? '' : `<span class="alz-en">${escHtml(ent)}${idPart}</span>`}${escHtml(entry.summary||'')}</div>
-        <div class="alz-meta">${timeStr}${entry.user_name?' · '+escHtml(entry.user_name):''}${entry.ip?' · IP '+escHtml(entry.ip):''}</div>
+    const hm = pad(dt.getHours())+':'+pad(dt.getMinutes());
+    return head + `<div class="alz-row">
+      <div class="alz-tm" title="${escAttr(dt.toLocaleString('uk-UA'))}">${hm}<i style="background:${meta.bar}"></i></div>
+      <div class="alz-card">
+        <div class="alz-top">
+          <span class="alz-bdg" style="background:${meta.bg};color:${meta.color}">${meta.label}</span>
+          <div class="alz-title">${isAuth ? '' : `<span class="alz-en">${escHtml(ent)}${idPart}</span>`}${escHtml(entry.summary||'')}</div>
+          <div class="alz-act">
+          ${hasData?`<button class="alz-bt" onclick="viewAlSnapshot(${i})">Переглянути дані</button>`:''}
+          ${entry.undone_at ? `<span class="alz-bdg" style="background:#fef2f2;color:#991b1b">↩ Скасовано</span>`
+            : (canUndo ? `<button class="alz-bt r" onclick="undoActivityLogEntry(${entry.id})">↩ Скасувати</button>` : '')}
+          </div>
+        </div>
+        <div class="alz-meta">${entry.user_name?escHtml(entry.user_name):'—'}${entry.ip?' · IP '+escHtml(entry.ip):''}</div>
         ${alDetailsHtml(entry, i)}
-      </div>
-      <div class="alz-act">
-      ${hasData?`<button class="alz-bt" onclick="viewAlSnapshot(${i})">Переглянути дані</button>`:''}
-      ${entry.undone_at ? `<span class="alz-bdg" style="background:#fef2f2;color:#991b1b">↩ Скасовано</span>`
-        : (canUndo ? `<button class="alz-bt r" onclick="undoActivityLogEntry(${entry.id})">↩ Скасувати</button>` : '')}
       </div>
     </div>`;
   }).join('');
