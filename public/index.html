@@ -7436,8 +7436,7 @@ function renderStickers(){
       <div class="stk-sh-sp"></div>
       <button class="stk-new" onclick="openStickerForm()">${STK_I.plus}Нове нагадування</button>
       <button class="stk-fold" onclick="toggleStickerStrip()" title="${stkMin?'Розгорнути':'Згорнути'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button></div>
-      <div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'У цьому розділі активних нагадувань немає':'Нагадувань поки немає — натисніть «Нове нагадування»')+'</div>'}</div>
-        ${stickers.length ? `<button class="stk-all" onclick="toggleStickerDrawer(true)"><span>Усі</span><b style="font-size:16px">${stickers.length}</b></button>` : ''}</div>`;
+      <div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'У цьому розділі активних нагадувань немає':'Нагадувань поки немає — натисніть «Нове нагадування»')+'</div>'}</div></div>`;
   }
   // drawer
   const list = stkSorted(stkFilterList(stickers, me));
