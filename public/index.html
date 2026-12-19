@@ -21147,7 +21147,7 @@ function renderActivityLogList(){
             : (canUndo ? `<button class="alz-bt r" onclick="undoActivityLogEntry(${entry.id})">↩ Скасувати</button>` : '')}
           </div>
         </div>
-        <div class="alz-meta">${entry.user_name?escHtml(entry.user_name):'—'}${entry.ip?' · IP '+escHtml(entry.ip):''}</div>
+        <div class="alz-meta">${entry.user_name?escHtml(entry.user_name):'—'}${entry.ip?' · IP '+escHtml(String(entry.ip).replace(/^::ffff:/,'')):''}</div>
         ${alDetailsHtml(entry, i)}
       </div>
     </div>`;
