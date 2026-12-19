@@ -2624,8 +2624,31 @@ input.dm-pf-val.tel{font-size:14px;}
 /* logo */
 .logo{transition:all .3s;flex-direction:row;align-items:center;justify-content:space-between;}
 .logo-wordmark{overflow:hidden;white-space:nowrap;transition:opacity .2s,max-width .3s;max-width:200px;min-width:0;flex-shrink:1;}
-.app.sb-collapsed .logo img{opacity:0;max-width:0;pointer-events:none;}
+.app.sb-collapsed .logo img.logo-full{opacity:0;max-width:0;pointer-events:none;}
 .app.sb-collapsed .logo{justify-content:center;padding:0;}
+/* collapsed menu: square white mark on a dark-blue block (joins the dark-blue top bar) */
+.logo .logo-sq{display:none;}
+.app.sb-collapsed .logo{background:#1e3a8a;border-bottom:none;}
+.app.sb-collapsed .logo .logo-sq{display:block;width:34px;height:34px;max-height:none;object-fit:contain;object-position:center;}
+.app.sb-collapsed .logo img.logo-full{display:none;}
+
+/* DARK-BLUE TOP BAR */
+.topbar{background:#1e3a8a;box-shadow:inset 0 -3px 0 #3b82f6;}
+.topbar .btn{border-radius:8px;}
+.topbar>div:first-child>.btn-primary{background:#3b82f6;color:#fff;}
+.topbar .btn-primary:hover{box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.topbar .month-nav{background:#16307a;border:1px solid #3857b5;border-radius:8px;}
+.topbar .mn-btn,.topbar .mn-label{color:#fff;}
+.topbar .mn-label{border-color:#3857b5;}
+.topbar .mn-btn:hover{background:#25459e;color:#fff;}
+.topbar #new-booking-btn{background:#fff;color:#1d4ed8;font-weight:800;}
+.topbar #new-booking-btn:hover{background:#eef4ff;}
+.topbar-right>div[style*="border-radius:20px"]{background:#16307a!important;border:1px solid #3857b5;}
+.topbar-right>div[style*="border-radius:20px"] #topbar-username{color:#fff!important;}
+.topbar-right>div[style*="border-radius:20px"] #topbar-user-initials{background:#60a5fa!important;color:#0b1f5c!important;}
+.topbar-right>div[style*="width:1px"]{background:#3857b5!important;}
+.topbar .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);}
+.topbar .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff;}
 
 /* nav */
 .nav-item{white-space:nowrap;transition:padding .3s,justify-content .3s;}
@@ -5062,7 +5085,8 @@ input.dm-pf-val.tel{font-size:14px;}
 <button class="mobile-menu-fab" onclick="toggleSidebar()" title="Відкрити меню">☰</button>
 <aside class="sidebar">
   <div class="logo" onclick="location.reload()" style="cursor:pointer" title="Оновити сторінку">
-    <img src="/logo.png" alt="AV-FCS" style="width:100%;height:auto;display:block">
+    <img class="logo-full" src="/logo.png" alt="AV-FCS" style="width:100%;height:auto;display:block">
+    <img class="logo-sq" src="/logo-sq-white.png" alt="AV-FCS">
   </div>
   <div class="sidebar-scroll">
   <nav>
