@@ -3493,7 +3493,7 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-sts-mini .sm-r span{color:#64748b;font-size:11px}
   .vfz-sts-mini .sm-r b{color:#1e293b;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.4px}
   .vfz-sts-mini .sm-r b.e{color:#94a3b8;font-weight:600;font-family:inherit;letter-spacing:0}
-  .vfz-sts-mini .sm-2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed #e3e9f6}
+  .vfz-sts-mini .sm-2{display:grid;grid-template-columns:1fr 1fr}
   .vfz-sts-mini .sm-c{display:flex;flex-direction:column;gap:2px;padding:8px 12px;min-width:0}
   .vfz-sts-mini .sm-c+.sm-c{border-left:1px dashed #e3e9f6}
   .vfz-sts-mini .sm-c span{color:#64748b;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
@@ -22158,32 +22158,16 @@ function vfzUpdateHead(){
   try{ vfzStsMini(); }catch(e){}
 }
 // Компактна копія «Техпаспорт» у лівій колонці: читає ті самі поля, що й вкладка «Документи»
-function vfzStsFiles(){
-  const vid = parseInt(document.getElementById('vf-id')?.value);
-  const v = ALL_VEHICLES.find(x=>x.id===vid);
-  return {v, files:(v?.docs?.files?.tech_passport)||[]};
-}
 function vfzStsMini(){
   const el = document.getElementById('vfz-sts-mini');
   if(!el || !_vfzOn) return;
   const num = (document.getElementById('vf-sts-number')?.value||'').trim();
   const dt = document.getElementById('vf-sts-date')?.value||'';
-  const {files} = vfzStsFiles();
   const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : ''; };
-  const first = files[0];
-  const thumb = first && (first.type?.startsWith('image/') || first.thumbUrl) ? '<img class="sm-th" src="'+escAttr(first.thumbUrl||first.url)+'" alt="">' : '';
   el.innerHTML =
     '<div class="sm-h"><span>📋 Техпаспорт</span><u>Відкрити ›</u></div>'+
     '<div class="sm-2"><div class="sm-c"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
-    '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div>'+
-    '<div class="sm-r"><span>Скан</span>'+(files.length
-      ? '<span class="sm-ok" onclick="event.stopPropagation();vfzStsOpen()" style="display:flex;align-items:center;gap:6px;color:#166534;font-size:12px;cursor:pointer">'+thumb+'✓ є'+(files.length>1?' ('+files.length+')':'')+'</span>'
-      : '<b class="e">не додано</b>')+'</div>';
-}
-function vfzStsOpen(){
-  const {v, files} = vfzStsFiles(); const f = files[0]; if(!v || !f) return;
-  if(f.type?.startsWith('image/') || f.thumbUrl) viewAttachmentGallery('docs-'+v.id+'-tech_passport', 0);
-  else viewAttachment(f.url, f.name, f.type);
+    '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div>';
 }
 function vfzSync(){
   vfzApply(VFZ_MQ.matches);
