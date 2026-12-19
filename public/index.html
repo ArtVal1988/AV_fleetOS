@@ -3485,8 +3485,7 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;width:16px;padding-bottom:2px}
   .vfz-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;min-width:60px;justify-content:center}
   .vfz-sts-mini{margin-top:16px;display:flex;flex-direction:column;gap:12px}
-  .vfz-sts-mini .sm-card{background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden;cursor:pointer}
-  .vfz-sts-mini .sm-card:hover{border-color:#a0b4dd}
+  .vfz-sts-mini .sm-card{background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden}
   .vfz-sts-mini .sm-h{display:flex;align-items:center;height:30px;padding:0 12px;background:#e3f6f3;color:#0f766e;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
   .vfz-sts-mini .sm-h.blue{background:#e4edff;color:#1d4ed8}
   .vfz-sts-mini .sm-1{border-bottom:1px dashed #e3e9f6}
@@ -3498,9 +3497,9 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-sts-mini .sm-2{display:grid;grid-template-columns:1fr 1fr}
   .vfz-sts-mini .sm-c{display:flex;flex-direction:column;gap:2px;padding:8px 12px;min-width:0}
   .vfz-sts-mini .sm-c+.sm-c{border-left:1px dashed #e3e9f6}
-  .vfz-sts-mini .sm-c span{color:#64748b;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
-  .vfz-sts-mini .sm-c b{color:#1e293b;font-family:var(--font-mono);font-size:13px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .vfz-sts-mini .sm-c b.n{font-family:inherit;font-size:13.5px;letter-spacing:0;white-space:normal;overflow:visible}
+  .vfz-sts-mini .sm-c span{color:#64748b;font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  .vfz-sts-mini .sm-c b{color:#1e293b;font-family:var(--font-mono);font-size:12px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vfz-sts-mini .sm-c b.n{font-family:inherit;font-size:12px;letter-spacing:0;white-space:normal;overflow:visible}
   .vfz-sts-mini .sm-c b.e{color:#94a3b8;font-weight:600;font-family:inherit;letter-spacing:0;font-size:12px}
   .vfz-sts-mini .sm-th{width:34px;height:34px;border-radius:6px;border:1px solid #d6e0f5;object-fit:cover;background:#f2f6ff}
   .vfz-sts-mini .sm-ok{color:#166534;font-weight:700}
@@ -22170,10 +22169,10 @@ function vfzStsMini(){
   const nm = (document.getElementById('vf-owner-name')?.value||'').trim();
   const inn = (document.getElementById('vf-owner-inn')?.value||'').trim();
   el.innerHTML =
-    '<div class="sm-card" onclick="vfzTab(\'docs\')"><div class="sm-h blue">👤 Власник</div>'+
+    '<div class="sm-card"><div class="sm-h blue">👤 Власник</div>'+
       '<div class="sm-1"><div class="sm-c"><span>ПІБ</span>'+(nm?'<b class="n">'+escHtml(nm)+'</b>':'<b class="e">не вказано</b>')+'</div></div>'+
       '<div class="sm-1" style="border-bottom:0"><div class="sm-c"><span>ІПН</span>'+(inn?'<b>'+escHtml(inn)+'</b>':'<b class="e">не вказано</b>')+'</div></div></div>'+
-    '<div class="sm-card" onclick="vfzTab(\'docs\')"><div class="sm-h">📋 Техпаспорт</div>'+
+    '<div class="sm-card"><div class="sm-h">📋 Техпаспорт</div>'+
       '<div class="sm-2"><div class="sm-c"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
       '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div></div>';
 }
