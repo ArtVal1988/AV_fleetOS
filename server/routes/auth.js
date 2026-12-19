@@ -116,8 +116,9 @@ function notifySecurity(text) {
 const clip = (v, n = 40) => String(v || '').replace(/[\r\n]+/g, ' ').slice(0, n);
 function registerFail(ip, username, what) {
   const f = guard.fail(ip, username);
-  if (f.locked) notifySecurity(`🚫 AV_fleetOS: вхід заблоковано на 15 хв\n\nIP: ${ip}\nЛогін: «${clip(username)}»\nПричина: забагато невдалих спроб (${what}).`);
-  else if (f.ipCount === 3) notifySecurity(`⚠️ AV_fleetOS: 3 невдалі спроби входу поспіль\n\nIP: ${ip}\nЛогін: «${clip(username)}»\n(${what})`);
+  const c = guard.cfg();
+  if (f.locked) { if (c.alertLock) notifySecurity(`🚫 AV_fleetOS: вхід заблоковано на ${c.lockMin} хв\n\nIP: ${ip}\nЛогін: «${clip(username)}»\nПричина: забагато невдалих спроб (${what}).`); }
+  else if (f.ipCount === 3 && c.alertFailed) notifySecurity(`⚠️ AV_fleetOS: 3 невдалі спроби входу поспіль\n\nIP: ${ip}\nЛогін: «${clip(username)}»\n(${what})`);
   return f;
 }
 // Successful login: remember the IP; if it is a new IP for a user who has logged in before - tell the owner.
@@ -129,7 +130,7 @@ function onLoginSuccess(user, ip) {
     if (known) { db.prepare("UPDATE login_ips SET last_seen = datetime('now') WHERE user_id = ? AND ip = ?").run(user.id, ip); return; }
     const had = db.prepare('SELECT 1 FROM login_ips WHERE user_id = ? LIMIT 1').get(user.id);
     db.prepare('INSERT INTO login_ips (user_id, ip) VALUES (?, ?)').run(user.id, ip);
-    if (had) notifySecurity(`🔔 AV_fleetOS: вхід з нового IP\n\nКористувач: ${user.name} (@${user.username})\nIP: ${ip}\nЯкщо це не він — скиньте пароль або натисніть «Вийти зі всіх» у розділі «Користувачі».`);
+    if (had && guard.cfg().alertNewIp) notifySecurity(`🔔 AV_fleetOS: вхід з нового IP\n\nКористувач: ${user.name} (@${user.username})\nIP: ${ip}\nЯкщо це не він — скиньте пароль або натисніть «Вийти зі всіх» у розділі «Користувачі».`);
   } catch (e) { console.error('[auth] onLoginSuccess failed:', e.message); }
 }
 
@@ -146,7 +147,7 @@ router.post('/login', async (req, res) => {
   if (!user || !bcrypt.compareSync(password, user.password)) {
     logActivity({ action: 'login_failed', entityType: 'auth', summary: `Невдала спроба входу: «${String(username).slice(0, 60)}»`, ip });
     const f = registerFail(ip, username, 'невірний пароль');
-    if (f.locked) return res.status(429).json({ error: guard.waitText(15 * 60 * 1000) });
+    if (f.locked) return res.status(429).json({ error: guard.waitText(guard.lockMs()) });
     return res.status(401).json({ error: 'Невірний логін або пароль' });
   }
 
@@ -205,7 +206,7 @@ router.post('/login/verify', (req, res) => {
   if (!ok) {
     const cu = db.prepare('SELECT username FROM users WHERE id = ?').get(c.userId);
     const f = registerFail(ip, cu && cu.username, 'невірний код підтвердження');
-    if (f.locked) { challenges.delete(challengeId); return res.status(429).json({ error: guard.waitText(15 * 60 * 1000), expired: true }); }
+    if (f.locked) { challenges.delete(challengeId); return res.status(429).json({ error: guard.waitText(guard.lockMs()), expired: true }); }
     if (c.attempts >= MAX_ATTEMPTS) {
       challenges.delete(challengeId);
       return res.status(401).json({ error: 'Забагато невірних спроб. Увійдіть заново.', expired: true });
@@ -237,7 +238,7 @@ router.post('/logout-all', auth, adminOnly, (req, res) => {
   logReq(req, { action: 'logout', entityType: 'auth', summary: 'Адміністратор завершив усі сесії («Вийти зі всіх»)' });
   const me = db.prepare('SELECT * FROM users WHERE id = ? AND active = 1').get(req.user.id);
   const token = jwt.sign({ id: me.id, username: me.username, name: me.name, role: me.role, iat: t }, SECRET, { expiresIn: EXPIRES });
-  notifySecurity(`🔒 AV_fleetOS: адміністратор ${me.name} (@${me.username}) завершив усі сесії («Вийти зі всіх»).`);
+  if (guard.cfg().alertLogoutAll) notifySecurity(`🔒 AV_fleetOS: адміністратор ${me.name} (@${me.username}) завершив усі сесії («Вийти зі всіх»).`);
   res.json({ ok: true, token });
 });
 

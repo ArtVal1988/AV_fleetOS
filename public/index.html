@@ -3701,6 +3701,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .lg-left{background:linear-gradient(160deg,#1e3a8a,#172e6e);color:#fff;padding:56px 60px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .lg-logo{background:#fff;border-radius:14px;padding:16px 22px;width:330px;max-width:100%}
 .lg-logo img{width:100%;display:block}
+.lg-co{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#b6c6f2;margin-bottom:12px}
 .lg-tag{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px}
 .lg-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .lg-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
@@ -3727,6 +3728,65 @@ input.dm-pf-val.tel{font-size:14px;}
   .lg-right{align-items:flex-start;padding:48px 24px 24px}
   .lg-mlogo{display:block}
 }
+/* ===== Settings (Налаштування) ===== */
+.stg-ov{position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:200;align-items:center;justify-content:center;font-family:inherit}
+.stg-win{background:#f9fbff;border-radius:14px;width:min(1120px,calc(100vw - 32px));height:min(780px,calc(100vh - 32px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.stg-hd{background:#1e3a8a;color:#fff;padding:14px 22px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.stg-x{background:none;border:0;color:#dbe5ff;font-size:18px;cursor:pointer;padding:0 2px}.stg-x:hover{color:#fff}
+.stg-body{flex:1;min-height:0;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.stg-menu{background:#fff;border-right:1px solid #e3e9f6;padding:6px 12px 16px;overflow-y:auto}
+.stg-mg{font-size:10px;font-weight:800;letter-spacing:.8px;color:#94a3b8;margin:14px 12px 6px;text-transform:uppercase}
+.stg-mi{display:flex;gap:9px;align-items:center;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#475569;cursor:pointer;border:0;background:none;width:100%;text-align:left;font-family:inherit}
+.stg-mi:hover{background:#f2f6ff}
+.stg-mi.on{background:#e4edff;color:#1d4ed8;font-weight:700}
+.stg-mi .ic{width:20px;text-align:center;flex:none}
+.stg-mi .ex{margin-left:auto;color:#94a3b8;font-size:11px}
+.stg-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stg-scroll{flex:1;min-height:0;overflow-y:auto;padding:20px 24px}
+.stg-t{font-size:20px;font-weight:800;color:#0f1f4a}
+.stg-d{font-size:12.5px;color:#64748b;margin:4px 0 18px;line-height:1.45}
+.stg-card{background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.stg-ch{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.stg-ch.blue{background:#e4edff;color:#1d4ed8}.stg-ch.teal{background:#e3f6f3;color:#0f766e}.stg-ch.purple{background:#efe9fd;color:#5b21b6}.stg-ch.orange{background:#fdf1dc;color:#92400e}.stg-ch.red{background:#fde8e8;color:#b91c1c}.stg-ch.slate{background:#eef2f7;color:#334155}
+.stg-cb{padding:16px 14px 4px}
+.stg-r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stg-r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.stg-fg{position:relative;margin-bottom:14px;min-width:0}
+.stg-fg>label{position:absolute;top:-6px;left:9px;background:#fff;padding:0 4px;font-size:9px;font-weight:700;color:#64748b;letter-spacing:.4px;text-transform:uppercase;z-index:1;max-width:calc(100% - 18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg-in{display:flex;align-items:center;height:38px;border:1px solid #a0b4dd;border-radius:7px;padding:0 12px;background:#fff;gap:8px}
+.stg-in:focus-within{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.stg-in input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:13px;font-weight:600;color:#1e293b;padding:0}
+.stg-in u{text-decoration:none;color:#94a3b8;font-weight:600;font-size:12px;flex:none}
+.stg-fg.bad .stg-in{border-color:#ef4444}
+.stg-hint{font-size:11px;color:#64748b;line-height:1.5;margin:-4px 2px 14px}
+.stg-bar{height:20px;border-radius:10px;overflow:hidden;display:flex;background:#e2e8f0}
+.stg-barl{display:flex;font-size:10.5px;color:#64748b;margin-top:5px}
+.stg-sw{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;font-size:13px;font-weight:600;color:#1e293b;text-transform:none;letter-spacing:0}
+.stg-sw input{position:absolute;opacity:0;pointer-events:none}
+.stg-sw i{width:36px;height:20px;border-radius:10px;background:#cbd5e1;position:relative;flex:none;transition:background .15s}
+.stg-sw i::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.stg-sw input:checked+i{background:#2563eb}.stg-sw input:checked+i::after{left:18px}
+.stg-sw small{display:block;color:#64748b;font-size:11px;font-weight:500}
+.stg-foot{flex:none;background:#f2f6ff;border-top:1px solid #e3e9f6;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stg-msg{font-size:12px;font-weight:700}
+.stg-msg.dirty{color:#92400e}.stg-msg.ok{color:#166534}.stg-msg.err{color:#b91c1c}
+.stg-acts{display:flex;align-items:center;gap:10px}
+.stg-reset{background:none;border:0;color:#64748b;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;margin-right:6px}
+.stg-b1{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 20px;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.stg-b1:hover{background:#1d4ed8}.stg-b1:disabled{background:#94a3b8;cursor:default}
+.stg-b2{background:#fff;border:1px solid #cbd5e1;color:#475569;border-radius:8px;padding:10px 16px;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.stg-b3{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+.stg-trow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 34px;gap:12px;align-items:start}
+.stg-del{width:34px;height:38px;background:#fff;border:1px solid #fca5a5;color:#dc2626;border-radius:7px;cursor:pointer;font-size:13px}
+.stg-wrow{display:grid;grid-template-columns:130px 120px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.stg-chip{display:inline-flex;align-items:center;gap:6px;background:#f2f6ff;border:1px solid #d6e0f5;border-radius:16px;padding:4px 11px;font-size:12px;color:#334155;margin:0 6px 6px 0}
+.stg-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (max-width:860px){
+  .stg-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .stg-menu{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid #e3e9f6;padding:8px}
+  .stg-mg{display:none}.stg-mi{width:auto;white-space:nowrap;flex:none}.stg-mi .ex{display:none}
+  .stg-r2,.stg-r3,.stg-trow,.stg-wrow{grid-template-columns:1fr}
+  .stg-foot{flex-wrap:wrap}
+}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
@@ -3751,10 +3811,11 @@ input.dm-pf-val.tel{font-size:14px;}
     <div class="lg-left">
       <div class="lg-logo"><img src="/logo.png" alt="AV-FCS"></div>
       <div>
+        <div class="lg-co" id="lg-company">AV Fleet Control System</div>
         <div class="lg-tag">Автопарк під контролем.<br>Оренда, ТО, документи — в одному місці.</div>
         <div class="lg-chips"><span>🚗 Fleet</span><span>📍 Control</span><span>📊 System</span></div>
       </div>
-      <div class="lg-sup">Підтримка: <b>+38 098 333 66 99</b> · Artem Valentinovich</div>
+      <div class="lg-sup">Підтримка: <b id="lg-sup-phone">+38 098 333 66 99</b> · <span id="lg-sup-name">Artem Valentinovich</span></div>
     </div>
     <div class="lg-right">
      <div class="lg-form">
@@ -4114,57 +4175,21 @@ input.dm-pf-val.tel{font-size:14px;}
   </div>
 </div>
 
-<div id="settings-hub-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:200;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:640px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">⚙️ Налаштування</div>
-      <button onclick="closeSettingsHubPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
-    </div>
-    <div style="padding:20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div onclick="openTariffsPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">📐</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Тарифи</div>
-        <div style="font-size:10.5px;color:#9ca3af">Класи перепробігу, ставки та ліміти</div>
-      </div>
-      <div onclick="openWorkingHoursPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">🕐</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Робочі години</div>
-        <div style="font-size:10.5px;color:#9ca3af">Час роботи офісу по днях тижня</div>
-      </div>
-      <div onclick="openUsersPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">👥</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Користувачі</div>
-        <div style="font-size:10.5px;color:#9ca3af">Доступ, ролі, паролі</div>
-      </div>
-      <div onclick="openStatusesPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">🏷️</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Статуси</div>
-        <div style="font-size:10.5px;color:#9ca3af">Кольори, назви, рівні статусів</div>
-      </div>
-      <div onclick="openClientTiersPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">🎖️</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Статуси клієнтів</div>
-        <div style="font-size:10.5px;color:#9ca3af">Новий, постійний тощо — кольори, іконки</div>
-      </div>
-      <div onclick="openMileageSettingsPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px">
-        <div style="font-size:22px">📏</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Актуалізація пробігу</div>
-        <div style="font-size:10.5px;color:#9ca3af">Період нагадування на дашборді</div>
-      </div>
-      <div onclick="openRepresentativesPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;grid-column:span 2">
-        <div style="font-size:22px">🖋</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Дані ФОП та шаблони договорів/актів</div>
-        <div style="font-size:10.5px;color:#9ca3af">Для фізосіб, ФОП/ТОВ без та з ПДВ — окремо</div>
-      </div>
-      <div onclick="openEquipPresetsPanel()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;grid-column:span 2">
-        <div style="font-size:22px">🧰</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Обладнання та доплати</div>
-        <div style="font-size:10.5px;color:#9ca3af">Швидкі пункти для «+» в замовленні: дитяче крісло, тримач, зарядка… — назви та іконки</div>
-      </div>
-      <div onclick="exportVehiclesListXLSX()" style="cursor:pointer;background:#f7f8fb;border:1px solid #003cb3;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;grid-column:span 2">
-        <div style="font-size:22px">📋</div>
-        <div style="font-size:13px;font-weight:700;color:var(--text)">Перелік авто</div>
-        <div style="font-size:10.5px;color:#9ca3af">Сформувати Excel-документ з повним списком авто по класах</div>
+<div id="settings-hub-panel-overlay" class="stg-ov" style="display:none">
+  <div class="stg-win">
+    <div class="stg-hd"><span>⚙️ Налаштування</span><button type="button" class="stg-x" onclick="closeSettingsHubPanel()" title="Закрити">✕</button></div>
+    <div class="stg-body">
+      <nav class="stg-menu" id="stg-menu"></nav>
+      <div class="stg-main">
+        <div class="stg-scroll" id="stg-content"></div>
+        <div class="stg-foot" id="stg-foot">
+          <span class="stg-msg" id="stg-msg"></span>
+          <span class="stg-acts">
+            <button type="button" class="stg-reset" id="stg-reset" onclick="stgResetDefaults()">Скинути до стандартних</button>
+            <button type="button" class="stg-b2" id="stg-cancel" onclick="stgCancel()">Скасувати</button>
+            <button type="button" class="stg-b1" id="stg-save" onclick="stgSave()">Зберегти</button>
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -6069,6 +6094,26 @@ let TARIFF_CLASSES = [
 // per-booking, set once here in Тарифи settings instead.
 let DEFAULT_VAT_RATE = 20;
 let MILEAGE_STALE_DAYS = 7;
+// ── App-wide variables editable in Налаштування (server settings: appService / appCompany / appBehavior / security) ──
+const STG_DEFAULTS = {
+  service:  {warnKm:3000, dangerKm:1000, interval:15000, insWarnDays:30, insDangerDays:5, docWarnDays:30, docDangerDays:7},
+  company:  {name:'AV Fleet Control System', officeAddress:'Офіс, вул. Антоновича, 112', supportPhone:'+38 098 333 66 99', supportName:'Artem Valentinovich'},
+  behavior: {returnReminderDays:60, autoRefreshSec:180},
+  security: {ipAttempts:5, userAttempts:10, lockMin:15, codesPerHour:6, alertFailed:true, alertLock:true, alertNewIp:true, alertLogoutAll:true},
+};
+const STG_KEYS = {service:'appService', company:'appCompany', behavior:'appBehavior', security:'security'};
+let APP_CFG = JSON.parse(JSON.stringify(STG_DEFAULTS));
+function applyAppSettings(s){
+  Object.keys(STG_KEYS).forEach(k=>{
+    const v = s && s[STG_KEYS[k]];
+    if(v && typeof v === 'object' && !Array.isArray(v)){
+      Object.keys(STG_DEFAULTS[k]).forEach(f=>{
+        if(typeof v[f] === typeof STG_DEFAULTS[k][f] && (typeof v[f] !== 'number' || isFinite(v[f]))) APP_CFG[k][f] = v[f];
+      });
+    }
+  });
+  if(typeof BM_DEFAULT_ADDRESS !== 'undefined') BM_DEFAULT_ADDRESS = APP_CFG.company.officeAddress || STG_DEFAULTS.company.officeAddress;
+}
 const STATUSES=[
   {key:'rented',    label:'В оренді',             color:'#f06060', isBooking:true},
   {key:'extension', label:'Пролонгація без $',    color:'#9090a8', isBooking:true},
@@ -7099,7 +7144,7 @@ function getInsuranceDueStatus(v){
     const end = new Date(endStr); end.setHours(0,0,0,0);
     const daysLeft = Math.round((end-today)/86400000);
     if(daysLeft<0) return 'danger';
-    if(daysLeft<=30) return 'warn';
+    if(daysLeft<=APP_CFG.service.insWarnDays) return 'warn';
     return null;
   };
   const statuses = [check(v.osago?.end), isKaskoClosed(v) ? null : check(v.kasko?.end)].filter(Boolean);
@@ -7115,8 +7160,8 @@ function daysLeftStatus(endStr){
   const today = new Date(); today.setHours(0,0,0,0);
   const end = new Date(endStr); end.setHours(0,0,0,0);
   const daysLeft = Math.round((end-today)/86400000);
-  if(daysLeft<=5) return 'danger';
-  if(daysLeft<=30) return 'warn';
+  if(daysLeft<=APP_CFG.service.insDangerDays) return 'danger';
+  if(daysLeft<=APP_CFG.service.insWarnDays) return 'warn';
   return 'ok';
 }
 // Fixed absolute-km thresholds (not percentage-of-interval), matching
@@ -7127,8 +7172,8 @@ function computeServiceStatus(v){
   const cur  = v.currentKm  ?? svc.lastKm  ?? 0;
   const next = v.nextServiceKm ?? svc.nextKm  ?? 0;
   const kmLeft = next - cur;
-  if(kmLeft <= 1000) return 'danger';
-  if(kmLeft <= 3000) return 'warn';
+  if(kmLeft <= APP_CFG.service.dangerKm) return 'danger';
+  if(kmLeft <= APP_CFG.service.warnKm) return 'warn';
   return 'ok';
 }
 function getOsagoDotStatus(v){
@@ -14178,7 +14223,7 @@ function closeToModal(){ document.getElementById('to-modal').classList.remove('o
 function recalcNextService(v){
   const svc = v.service || (v.service={});
   const lastKm = svc.lastKm || 0;
-  const si = v.serviceInterval ?? svc.interval ?? 15000;
+  const si = v.serviceInterval ?? svc.interval ?? APP_CFG.service.interval;
   v.nextServiceKm = lastKm + si;
   svc.nextKm = v.nextServiceKm;
   svc.status = computeServiceStatus(v);
@@ -14233,13 +14278,13 @@ function renderToKmBar(v){
   const svc = v.service || {};
   const cur  = v.currentKm  ?? svc.lastKm  ?? 0;
   const next = v.nextServiceKm ?? svc.nextKm  ?? 0;
-  const si   = v.serviceInterval ?? svc.interval ?? 15000;
+  const si   = v.serviceInterval ?? svc.interval ?? APP_CFG.service.interval;
   const lastDate = svc.lastDate || '';
   const kmLeft = next - cur;
   let col, bg, bdr;
-  if(kmLeft <= 1000){
+  if(kmLeft <= APP_CFG.service.dangerKm){
     col = '#ef4444'; bg = '#fee2e2'; bdr = '#fca5a5'; // червоний — ≤1000 км до ТО (або прострочено)
-  } else if(kmLeft <= 3000){
+  } else if(kmLeft <= APP_CFG.service.warnKm){
     col = '#f97316'; bg = '#ffedd5'; bdr = '#fdba74'; // помаранчевий — ≤3000 км до ТО
   } else {
     col = '#164226'; bg = '#f0fdf4'; bdr = '#86efac'; // зелений — більше 3000 км
@@ -14606,7 +14651,7 @@ function renderInsuranceModal(v){
     const endMs = new Date(v.osago.end).getTime();
     const pct = Math.min(100,Math.max(0,Math.round((Date.now()-startMs)/(endMs-startMs)*100)));
     const banner = d<0?'<div class="im-expired-banner">⚠ Поліс прострочено — необхідне поновлення</div>':
-                   d<=5?'<div class="im-warn-banner">⚠ Закінчується через '+d+' дн. — '+fmtD(v.osago.end)+'</div>':'';
+                   d<=APP_CFG.service.insDangerDays?'<div class="im-warn-banner">⚠ Закінчується через '+d+' дн. — '+fmtD(v.osago.end)+'</div>':'';
     osagoHtml = banner +
       '<div class="im-progress"><div class="im-progress-fill" style="width:'+pct+'%;background:'+col+'"></div></div>' +
       '<div class="im-fields-3 osago-top-fields">' +
@@ -15322,8 +15367,8 @@ function calKaskoInfo(v){
 }
 function insColor(d){
   if(d===null) return '#9ca3af';
-  if(d<0||d<=5) return '#ef4444';
-  if(d<=30) return '#f59e0b';
+  if(d<0||d<=APP_CFG.service.insDangerDays) return '#ef4444';
+  if(d<=APP_CFG.service.insWarnDays) return '#f59e0b';
   return '#2F6364';
 }
 function fmtMon(n,c){return n?Number(n).toLocaleString('uk-UA')+' '+(c||'₴'):'—';}
@@ -15431,9 +15476,9 @@ function renderDocsModalBody(v){
 
   // ── TOP GRID: STS + POA side by side ──────────────────────────
   const d = v.poaExpiry ? daysFromNow(v.poaExpiry) : null;
-  const pCol = d===null?'#9ca3af':d<0||d<=7?'#ef4444':d<=30?'#f59e0b':'#2F6364';
-  const pBg  = d===null?'#f7f8fb':d<0||d<=7?'#fee2e2':d<=30?'#fff8e6':'#f0fdf4';
-  const pBdr = d===null?'#e5e7eb':d<0||d<=7?'#fca5a5':d<=30?'#f0d060':'#86efac';
+  const pCol = d===null?'#9ca3af':d<0||d<=APP_CFG.service.docDangerDays?'#ef4444':d<=APP_CFG.service.docWarnDays?'#f59e0b':'#2F6364';
+  const pBg  = d===null?'#f7f8fb':d<0||d<=APP_CFG.service.docDangerDays?'#fee2e2':d<=APP_CFG.service.docWarnDays?'#fff8e6':'#f0fdf4';
+  const pBdr = d===null?'#e5e7eb':d<0||d<=APP_CFG.service.docDangerDays?'#fca5a5':d<=APP_CFG.service.docWarnDays?'#f0d060':'#86efac';
   const pLabel = d===null?'—':d<0?'прострочено '+Math.abs(d)+' дн.':d===0?'сьогодні':d+' дн.';
 
   const topGrid = `<div class="dm-top-grid">
@@ -15599,9 +15644,9 @@ function poaExpiryView(exp){
   const dd = exp ? daysFromNow(exp) : null;
   return {
     dd,
-    pc:  dd===null?'#9ca3af':dd<0||dd<=7?'#ef4444':dd<=30?'#f59e0b':'#2F6364',
-    pb:  dd===null?'#f7f8fb':dd<0||dd<=7?'#fee2e2':dd<=30?'#fff8e6':'#f0fdf4',
-    pbd: dd===null?'#e5e7eb':dd<0||dd<=7?'#fca5a5':dd<=30?'#f0d060':'#86efac',
+    pc:  dd===null?'#9ca3af':dd<0||dd<=APP_CFG.service.docDangerDays?'#ef4444':dd<=APP_CFG.service.docWarnDays?'#f59e0b':'#2F6364',
+    pb:  dd===null?'#f7f8fb':dd<0||dd<=APP_CFG.service.docDangerDays?'#fee2e2':dd<=APP_CFG.service.docWarnDays?'#fff8e6':'#f0fdf4',
+    pbd: dd===null?'#e5e7eb':dd<0||dd<=APP_CFG.service.docDangerDays?'#fca5a5':dd<=APP_CFG.service.docWarnDays?'#f0d060':'#86efac',
     pl:  dd===null?'—':dd<0?'прострочено '+Math.abs(dd)+' дн.':dd===0?'сьогодні закінчується':'залишилось '+dd+' дн.'
   };
 }
@@ -18054,7 +18099,7 @@ function toggleNotesPanel(){
   btn.classList.toggle('open', open);
 }
 
-const BM_DEFAULT_ADDRESS = 'Офіс, вул. Антоновича, 112';
+let BM_DEFAULT_ADDRESS = 'Офіс, вул. Антоновича, 112'; // overwritten from Налаштування → Компанія (applyAppSettings)
 function setExtraActive(key, active){
   if(extrasActive[key] === active) return;
   extrasActive[key] = active;
@@ -18735,13 +18780,318 @@ async function loadSparePartsFromServer(){
   if(Array.isArray(r)) SPARE_PARTS = r;
 }
 let _insOs = 'all', _insKa = 'all', _insTerm = 'all';
+// ═══ Налаштування: ліве меню розділів + форма справа ═══
+const STG_MENU = [
+  {g:'Бізнес', items:[
+    {id:'tariffs', ic:'📐', t:'Тарифи і ПДВ'},
+    {id:'hours',   ic:'🕐', t:'Робочі години'},
+    {id:'statuses',ic:'🏷️', t:'Статуси замовлень', ext:true},
+    {id:'tiers',   ic:'🎖️', t:'Статуси клієнтів', ext:true},
+    {id:'equip',   ic:'🧰', t:'Обладнання та доплати', ext:true},
+    {id:'docs',    ic:'🖋', t:'Договори та представники', ext:true},
+  ]},
+  {g:'Автопарк', items:[
+    {id:'service', ic:'🔧', t:'ТО і страхування'},
+    {id:'mileage', ic:'📏', t:'Нагадування про пробіг'},
+    {id:'fleetlist', ic:'📋', t:'Перелік авто', ext:true},
+  ]},
+  {g:'Компанія', items:[ {id:'company', ic:'🏢', t:'Компанія і контакти'} ]},
+  {g:'Система', items:[
+    {id:'behavior', ic:'⚙️', t:'Поведінка системи'},
+    {id:'security', ic:'🔐', t:'Безпека'},
+    {id:'users',    ic:'👥', t:'Користувачі', ext:true},
+  ]},
+];
+let _stgId = 'tariffs', _stgDirty = false, _stgWork = null, _stgMsgTimer = null;
+const stgItem = id => STG_MENU.flatMap(g=>g.items).find(i=>i.id===id);
+const stgFK = n => Number(n||0).toLocaleString('uk-UA');
+const stgNum = id => parseThousands(document.getElementById(id)?.value);
+const stgEl = id => document.getElementById(id);
+function stgField(label, id, val, unit, opt){
+  opt = opt || {};
+  return '<div class="stg-fg" id="'+id+'-w"><label for="'+id+'">'+label+'</label><div class="stg-in"><input id="'+id+'" type="text" inputmode="'+(opt.mode||'numeric')+'" value="'+escAttr(val)+'"'+
+    (opt.km?' oninput="formatKmInput(this)"':'')+(opt.max?' maxlength="'+opt.max+'"':'')+(opt.ph?' placeholder="'+escAttr(opt.ph)+'"':'')+'>'+(unit?'<u>'+unit+'</u>':'')+'</div></div>';
+}
+function stgSwitch(id, checked, title, sub){
+  return '<label class="stg-sw"><input type="checkbox" id="'+id+'"'+(checked?' checked':'')+'><i></i><span>'+title+(sub?'<small>'+sub+'</small>':'')+'</span></label>';
+}
+function stgCard(color, title, body, right){ return '<div class="stg-card"><div class="stg-ch '+color+'"><span>'+title+'</span>'+(right||'')+'</div><div class="stg-cb">'+body+'</div></div>'; }
+
+function stgMsg(kind, text){
+  const el = stgEl('stg-msg'); if(!el) return;
+  clearTimeout(_stgMsgTimer);
+  el.className = 'stg-msg' + (kind ? ' '+kind : ''); el.textContent = text || '';
+  if(kind==='ok') _stgMsgTimer = setTimeout(()=>{ if(!_stgDirty) stgMsg('', ''); }, 3000);
+}
+function stgMarkDirty(){ const el = stgEl('stg-msg'); if(_stgDirty && !(el && el.classList.contains('err'))) return; _stgDirty = true; stgMsg('dirty', '● Є незбережені зміни'); }
+function stgClearBad(){ document.querySelectorAll('#stg-content .stg-fg.bad').forEach(e=>e.classList.remove('bad')); }
+function stgBad(id, msg){ const w = stgEl(id+'-w'); if(w) w.classList.add('bad'); stgMsg('err', msg); const i = stgEl(id); if(i){ i.focus(); i.scrollIntoView({block:'center'}); } return false; }
+
 function openSettingsHubPanel(){
   if(!_currentUser || _currentUser.role !== 'admin'){ alert('Доступ лише для адміністраторів.'); return; }
-  document.getElementById('settings-hub-panel-overlay').style.display='flex';
+  stgEl('settings-hub-panel-overlay').style.display = 'flex';
+  stgRenderMenu();
+  stgOpen(_stgId, true);
 }
-function closeSettingsHubPanel(){
-  document.getElementById('settings-hub-panel-overlay').style.display='none';
+function closeSettingsHubPanel(force){
+  if(force !== true && _stgDirty && !confirm('Є незбережені зміни. Закрити без збереження?')) return;
+  _stgDirty = false;
+  stgEl('settings-hub-panel-overlay').style.display = 'none';
 }
+function stgRenderMenu(){
+  stgEl('stg-menu').innerHTML = STG_MENU.map(g =>
+    '<div class="stg-mg">'+g.g+'</div>'+g.items.map(i =>
+      '<button type="button" class="stg-mi'+(i.id===_stgId?' on':'')+'" onclick="stgOpen(\''+i.id+'\')"><span class="ic">'+i.ic+'</span>'+i.t+(i.ext?'<span class="ex">›</span>':'')+'</button>').join('')).join('');
+}
+function stgOpen(id, silent){
+  if(!silent && _stgDirty && id !== _stgId && !confirm('Є незбережені зміни. Перейти без збереження?')) return;
+  _stgId = id; _stgDirty = false; _stgWork = null; stgMsg('', '');
+  stgRenderMenu();
+  const it = stgItem(id), sec = STG_SECTIONS[id];
+  const hasForm = !it.ext;
+  stgEl('stg-foot').style.display = hasForm ? '' : 'none';
+  stgEl('stg-reset').style.display = (hasForm && STG_RESETTABLE.includes(id)) ? '' : 'none';
+  stgEl('stg-content').innerHTML = '<div class="stg-t">'+it.t+'</div><div class="stg-d">'+sec.desc+'</div><div id="stg-form">'+sec.render()+'</div>';
+  stgEl('stg-content').scrollTop = 0;
+  if(sec.after) sec.after();
+}
+function stgCancel(){ stgOpen(_stgId, true); }
+function stgResetDefaults(){
+  const map = {service:'service', behavior:'behavior', security:'security', company:'company'};
+  const k = map[_stgId]; if(!k) return;
+  if(!confirm('Повернути стандартні значення цього розділу? Зміни ще треба буде зберегти.')) return;
+  const keep = APP_CFG[k]; APP_CFG[k] = JSON.parse(JSON.stringify(STG_DEFAULTS[k]));
+  stgOpen(_stgId, true); APP_CFG[k] = keep; stgMarkDirty();
+}
+async function stgSave(){
+  const sec = STG_SECTIONS[_stgId]; if(!sec || !sec.save) return;
+  stgClearBad();
+  const btn = stgEl('stg-save'); btn.disabled = true;
+  try{
+    const ok = await sec.save();
+    if(ok === false) return;
+    _stgDirty = false; stgMsg('ok', '✓ Збережено');
+  } catch(e){ console.error(e); stgMsg('err', 'Не вдалося зберегти: '+(e.message||'помилка')); }
+  finally{ btn.disabled = false; }
+}
+async function stgPut(key, value){
+  const r = await apiFetch('PUT', '/settings/'+key, {value});
+  if(!r) throw new Error('сервер не прийняв зміни');
+}
+function stgRefreshApp(){ try{ render(); }catch(e){} try{ renderDashboard(); }catch(e){} }
+
+// Section registry: desc, render(), save(), after()
+const STG_RESETTABLE = ['service','behavior','security','company'];
+const STG_SECTIONS = {
+  tariffs: {
+    desc: 'Дозволений пробіг = дні оренди × ліміт на добу для класу, призначеного авто (у формі «Автомобілі»). Перевищення автоматично рахується як «Перепробіг» в утриманнях після повернення.',
+    render(){
+      _stgWork = {cls: TARIFF_CLASSES.map(c=>({...c}))};
+      return '<div id="stg-tcls"></div>'+
+        stgCard('teal', '🧾 ПДВ', '<div class="stg-r3">'+stgField('Ставка ПДВ за замовчуванням','stg-vat',DEFAULT_VAT_RATE,'%',{max:3})+'</div><div class="stg-hint">Єдине значення для всіх замовлень типу «ФОП з ПДВ» — у самому замовленні воно не редагується.</div>');
+    },
+    after(){ stgTariffRows(); },
+    async save(){
+      stgTariffCollect();
+      const cls = _stgWork.cls;
+      for(let i=0;i<cls.length;i++){
+        if(!cls[i].label) return stgBad('stg-tl-'+i, 'Вкажіть назву класу');
+        if(!(cls[i].rate>=0)) return stgBad('stg-tr-'+i, 'Тариф має бути числом від 0');
+        if(!(cls[i].kmPerDay>=0)) return stgBad('stg-tk-'+i, 'Ліміт має бути числом від 0');
+      }
+      const vat = parseFloat(String(stgEl('stg-vat').value).replace(',','.'));
+      if(!(vat>=0 && vat<=100)) return stgBad('stg-vat', 'ПДВ має бути від 0 до 100%');
+      TARIFF_CLASSES = cls.map(c=>({key:c.key, label:c.label, rate:c.rate, kmPerDay:c.kmPerDay}));
+      DEFAULT_VAT_RATE = vat;
+      await stgPut('tariffClasses', TARIFF_CLASSES);
+      await stgPut('defaultVatRate', DEFAULT_VAT_RATE);
+      stgRefreshApp();
+    },
+  },
+  hours: {
+    desc: 'Робочий час офісу по днях тижня. Від нього залежить, чи отримання і повернення авто вважаються позаробочими.',
+    render(){
+      return stgCard('teal','🕐 Графік роботи офісу',
+        WORK_DAYS.map(d=>{
+          const wh = WORKING_HOURS[d.key] || {closed:false, from:'09:00', to:'19:00'};
+          return '<div class="stg-wrow"><b style="font-size:13px;color:#1e293b">'+d.label+'</b>'+
+            stgSwitch('stg-wc-'+d.key, !!wh.closed, 'Вихідний')+
+            '<div class="stg-fg" style="margin:0"><label>Від</label><div class="stg-in"><input id="stg-wf-'+d.key+'" type="time" value="'+escAttr(wh.from)+'"></div></div>'+
+            '<div class="stg-fg" style="margin:0"><label>До</label><div class="stg-in"><input id="stg-wt-'+d.key+'" type="time" value="'+escAttr(wh.to)+'"></div></div></div>';
+        }).join('') + '<div style="margin:2px 0 12px"><button type="button" class="stg-b3" onclick="stgHoursCopyMon()">Однаково як у понеділок для всіх будніх (вт–пт)</button></div>');
+    },
+    after(){
+      WORK_DAYS.forEach(d=>{ const c = stgEl('stg-wc-'+d.key); const f = () => { ['stg-wf-','stg-wt-'].forEach(p=>{ const i=stgEl(p+d.key); if(i){ i.disabled = c.checked; i.closest('.stg-in').style.opacity = c.checked ? .5 : 1; } }); }; c.addEventListener('change', f); f(); });
+    },
+    async save(){
+      const out = {};
+      for(const d of WORK_DAYS){
+        const closed = stgEl('stg-wc-'+d.key).checked, from = stgEl('stg-wf-'+d.key).value, to = stgEl('stg-wt-'+d.key).value;
+        if(!closed){
+          if(!from) return stgBad('stg-wf-'+d.key, 'Вкажіть час початку: '+d.label);
+          if(!to) return stgBad('stg-wt-'+d.key, 'Вкажіть час закінчення: '+d.label);
+          if(from >= to) return stgBad('stg-wt-'+d.key, 'Кінець має бути пізніше за початок: '+d.label);
+        }
+        out[d.key] = {closed, from: from || '09:00', to: to || '19:00'};
+      }
+      Object.assign(WORKING_HOURS, out);
+      await stgPut('workingHours', WORKING_HOURS);
+      stgRefreshApp();
+    },
+  },
+  service: {
+    desc: 'Коли шкали й позначки в картці авто та на графіку стають жовтими та червоними.',
+    render(){
+      const c = APP_CFG.service;
+      return stgCard('orange','🔧 Шкала «До наступного ТО»',
+        '<div class="stg-r3">'+stgField('Жовтий, коли лишилось менше','stg-sk-warn',stgFK(c.warnKm),'км',{km:1})+stgField('Червоний, коли лишилось менше','stg-sk-danger',stgFK(c.dangerKm),'км',{km:1})+stgField('Інтервал ТО за замовчуванням','stg-sk-int',stgFK(c.interval),'км',{km:1})+'</div>'+
+        '<div id="stg-svc-prev" style="margin:-2px 0 6px"></div><div class="stg-hint">Так шкала виглядатиме для авто з інтервалом за замовчуванням. Для кожного авто інтервал можна змінити окремо в його картці.</div>')+
+      '<div class="stg-r2">'+
+        stgCard('teal','🛡 Страхування (ОСЦПВ, КАСКО)', stgField('Попереджати (жовтий) за','stg-si-warn',c.insWarnDays,'днів до кінця',{max:3})+stgField('Вважати терміновим (червоний) за','stg-si-danger',c.insDangerDays,'днів до кінця',{max:3}))+
+        stgCard('purple','📄 Документи авто (довіреність)', stgField('Попереджати (жовтий) за','stg-sd-warn',c.docWarnDays,'днів до кінця',{max:3})+stgField('Вважати терміновим (червоний) за','stg-sd-danger',c.docDangerDays,'днів до кінця',{max:3}))+
+      '</div>';
+    },
+    after(){ stgSvcPreview(); ['stg-sk-warn','stg-sk-danger','stg-sk-int'].forEach(id=>stgEl(id).addEventListener('input', stgSvcPreview)); },
+    async save(){
+      const v = {warnKm:stgNum('stg-sk-warn'), dangerKm:stgNum('stg-sk-danger'), interval:stgNum('stg-sk-int'),
+        insWarnDays:stgNum('stg-si-warn'), insDangerDays:stgNum('stg-si-danger'), docWarnDays:stgNum('stg-sd-warn'), docDangerDays:stgNum('stg-sd-danger')};
+      if(!(v.dangerKm>0)) return stgBad('stg-sk-danger','Червоний поріг має бути більше 0');
+      if(!(v.warnKm>v.dangerKm)) return stgBad('stg-sk-warn','Жовтий поріг має бути більшим за червоний');
+      if(!(v.interval>=1000)) return stgBad('stg-sk-int','Інтервал ТО — не менше 1 000 км');
+      if(!(v.insDangerDays>=0)) return stgBad('stg-si-danger','Вкажіть кількість днів (0 або більше)');
+      if(!(v.insWarnDays>v.insDangerDays)) return stgBad('stg-si-warn','Жовтий поріг має бути більшим за червоний');
+      if(!(v.docDangerDays>=0)) return stgBad('stg-sd-danger','Вкажіть кількість днів (0 або більше)');
+      if(!(v.docWarnDays>v.docDangerDays)) return stgBad('stg-sd-warn','Жовтий поріг має бути більшим за червоний');
+      Object.keys(v).forEach(k=>v[k]=Math.round(v[k]));
+      await stgPut(STG_KEYS.service, v);
+      APP_CFG.service = v; stgRefreshApp();
+    },
+  },
+  mileage: {
+    desc: 'Як часто на дашборді нагадувати про оновлення пробігу авто.',
+    render(){ return stgCard('blue','📏 Актуалізація пробігу','<div class="stg-r3">'+stgField('Нагадувати, якщо пробіг не оновлювали','stg-ms-days',MILEAGE_STALE_DAYS,'днів',{max:3})+'</div>'); },
+    async save(){
+      const n = Math.round(stgNum('stg-ms-days'));
+      if(!(n>=1 && n<=365)) return stgBad('stg-ms-days','Вкажіть від 1 до 365 днів');
+      MILEAGE_STALE_DAYS = n; await stgPut('mileageStaleDays', n); stgRefreshApp();
+    },
+  },
+  company: {
+    desc: 'Дані, які підставляються в замовлення та показуються на екрані входу.',
+    render(){
+      const c = APP_CFG.company;
+      return stgCard('purple','🏢 Компанія', '<div class="stg-r2">'+stgField('Назва компанії','stg-c-name',c.name,'',{mode:'text',max:80})+stgField('Адреса офісу за замовчуванням (отримання і повернення)','stg-c-addr',c.officeAddress,'',{mode:'text',max:120})+'</div>'+
+        '<div class="stg-hint">Адреса підставляється у нові замовлення. Вже створені замовлення зберігають ту адресу, що була в них раніше.</div>')+
+        stgCard('teal','☎️ Підтримка на екрані входу', '<div class="stg-r2">'+stgField('Телефон','stg-c-phone',c.supportPhone,'',{mode:'tel',max:30})+stgField('Контактна особа','stg-c-pname',c.supportName,'',{mode:'text',max:60})+'</div>');
+    },
+    async save(){
+      const v = {name:stgEl('stg-c-name').value.trim(), officeAddress:stgEl('stg-c-addr').value.trim(), supportPhone:stgEl('stg-c-phone').value.trim(), supportName:stgEl('stg-c-pname').value.trim()};
+      if(!v.name) return stgBad('stg-c-name','Вкажіть назву компанії');
+      if(!v.officeAddress) return stgBad('stg-c-addr','Вкажіть адресу офісу');
+      await stgPut(STG_KEYS.company, v);
+      APP_CFG.company = v; BM_DEFAULT_ADDRESS = v.officeAddress; try{ stgApplyLoginTexts(v); }catch(e){}
+    },
+  },
+  behavior: {
+    desc: 'Як поводиться система під час роботи.',
+    render(){
+      const c = APP_CFG.behavior;
+      return stgCard('slate','⚙️ Нагадування й оновлення','<div class="stg-r2">'+stgField('Нагадувати про повернення авто за останні','stg-b-ret',c.returnReminderDays,'днів',{max:3})+stgField('Автооновлення даних кожні','stg-b-auto',c.autoRefreshSec,'секунд',{max:4})+'</div>'+
+        '<div class="stg-hint">Нагадування про повернення не показується для замовлень, старших за вказану кількість днів (історичні дані). Автооновлення підтягує зміни від інших користувачів; не менше 30 секунд.</div>');
+    },
+    async save(){
+      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto'))};
+      if(!(v.returnReminderDays>=1 && v.returnReminderDays<=3650)) return stgBad('stg-b-ret','Вкажіть від 1 до 3650 днів');
+      if(!(v.autoRefreshSec>=30 && v.autoRefreshSec<=3600)) return stgBad('stg-b-auto','Вкажіть від 30 до 3600 секунд');
+      await stgPut(STG_KEYS.behavior, v);
+      APP_CFG.behavior = v; try{ startAutoRefresh(); }catch(e){}
+    },
+  },
+  security: {
+    desc: 'Захист входу від підбору пароля та сповіщення адміністратору в Telegram.',
+    render(){
+      const c = APP_CFG.security;
+      return stgCard('red','🛡 Захист від підбору пароля','<div class="stg-r2">'+stgField('Блокувати IP після','stg-x-ip',c.ipAttempts,'невдалих спроб',{max:2})+stgField('Блокувати логін після','stg-x-user',c.userAttempts,'невдалих спроб',{max:3})+stgField('Тривалість блокування','stg-x-lock',c.lockMin,'хвилин',{max:4})+stgField('Кодів Telegram на годину (на користувача)','stg-x-codes',c.codesPerHour,'кодів',{max:2})+'</div>'+
+        '<div class="stg-hint">Спроби рахуються за 15 хвилин. Налаштування діють одразу, без перезапуску сервера.</div>')+
+      stgCard('blue','🔔 Сповіщення в Telegram',
+        stgSwitch('stg-a-failed', c.alertFailed, '3 невдалі спроби входу поспіль')+
+        stgSwitch('stg-a-lock', c.alertLock, 'Вхід заблоковано')+
+        stgSwitch('stg-a-ip', c.alertNewIp, 'Вхід з нового IP-адреси', 'Не для першого входу користувача')+
+        stgSwitch('stg-a-all', c.alertLogoutAll, 'Адміністратор натиснув «Вийти зі всіх»')+
+        '<div class="stg-hint">Сповіщення отримує власник (якщо задано), інакше — усі адміністратори з прив\'язаним Telegram. Вхід діє 7 днів.</div>');
+    },
+    async save(){
+      const v = {ipAttempts:Math.round(stgNum('stg-x-ip')), userAttempts:Math.round(stgNum('stg-x-user')), lockMin:Math.round(stgNum('stg-x-lock')), codesPerHour:Math.round(stgNum('stg-x-codes')),
+        alertFailed:stgEl('stg-a-failed').checked, alertLock:stgEl('stg-a-lock').checked, alertNewIp:stgEl('stg-a-ip').checked, alertLogoutAll:stgEl('stg-a-all').checked};
+      if(!(v.ipAttempts>=3 && v.ipAttempts<=50)) return stgBad('stg-x-ip','Від 3 до 50 спроб');
+      if(!(v.userAttempts>=3 && v.userAttempts<=100)) return stgBad('stg-x-user','Від 3 до 100 спроб');
+      if(!(v.lockMin>=1 && v.lockMin<=1440)) return stgBad('stg-x-lock','Від 1 до 1440 хвилин');
+      if(!(v.codesPerHour>=1 && v.codesPerHour<=60)) return stgBad('stg-x-codes','Від 1 до 60 кодів');
+      await stgPut(STG_KEYS.security, v);
+      APP_CFG.security = v;
+    },
+  },
+};
+// Розділи, що відкривають наявні редактори (вони ще в старому вигляді — переробимо наступним етапом)
+const STG_EXT = {
+  statuses:  {desc:'Кольори, назви та рівні статусів бронювань на графіку.', btn:'Редагувати статуси', fn:()=>openStatusesPanel(), chips:()=>STATUSES.map(x=>'<span class="stg-chip"><i style="background:'+escAttr(x.color)+'"></i>'+escHtml(x.label)+'</span>').join('')},
+  tiers:     {desc:'Рівні клієнтів (новий, постійний тощо) — кольори та іконки.', btn:'Редагувати статуси клієнтів', fn:()=>openClientTiersPanel(), chips:()=>CLIENT_TIERS.map(x=>'<span class="stg-chip"><i style="background:'+escAttr(x.color)+'"></i>'+escHtml((x.icon||'')+' '+x.label)+'</span>').join('')},
+  equip:     {desc:'Швидкі пункти для «+» в замовленні: дитяче крісло, тримач, зарядка… — назви та іконки.', btn:'Редагувати обладнання', fn:()=>openEquipPresetsPanel(), chips:()=>EQUIP_PRESETS.map(x=>'<span class="stg-chip">'+escHtml((x.icon||'')+' '+x.label)+'</span>').join('')},
+  docs:      {desc:'Дані ФОП та шаблони договорів/актів — окремо для фізосіб, нерезидентів, ФОП/ТОВ без та з ПДВ.', btn:'Відкрити дані ФОП і шаблони', fn:()=>openRepresentativesPanel(), chips:()=>REP_SLOTS.map(x=>'<span class="stg-chip">'+escHtml(x.label)+'</span>').join('')},
+  fleetlist: {desc:'Сформувати Excel-документ із повним списком авто по класах.', btn:'Сформувати Excel', fn:()=>exportVehiclesListXLSX(), chips:()=>''},
+  users:     {desc:'Доступ, ролі та паролі користувачів системи. Тут же кнопка «Вийти зі всіх».', btn:'Керувати користувачами', fn:()=>openUsersPanel(), chips:()=>''},
+};
+Object.keys(STG_EXT).forEach(id=>{
+  const e = STG_EXT[id];
+  STG_SECTIONS[id] = {desc:e.desc, render(){
+    const ch = e.chips();
+    return stgCard('slate','Поточні значення', (ch ? '<div style="padding-bottom:10px">'+ch+'</div>' : '<div class="stg-hint" style="margin:0 0 12px">Відкриється окреме вікно.</div>')+
+      '<div style="margin:0 0 14px"><button type="button" class="stg-b1" onclick="STG_EXT[\''+id+'\'].fn()">'+e.btn+'</button></div>');
+  }};
+});
+function stgTariffCollect(){
+  if(!_stgWork) return;
+  _stgWork.cls.forEach((c,i)=>{
+    const l = stgEl('stg-tl-'+i), r = stgEl('stg-tr-'+i), k = stgEl('stg-tk-'+i);
+    if(l) c.label = l.value.trim();
+    if(r) c.rate = parseFloat(String(r.value).replace(',','.'));
+    if(k) c.kmPerDay = parseFloat(String(k.value).replace(',','.'));
+  });
+}
+function stgTariffRows(){
+  const wrap = stgEl('stg-tcls'); if(!wrap) return;
+  wrap.innerHTML = stgCard('blue','📐 Класи перепробігу',
+    _stgWork.cls.map((c,i)=>'<div class="stg-trow">'+stgField('Клас','stg-tl-'+i,c.label,'',{mode:'text',max:80})+stgField('Тариф за 1 км','stg-tr-'+i,isNaN(c.rate)?'':c.rate,'',{mode:'decimal'})+stgField('Ліміт','stg-tk-'+i,isNaN(c.kmPerDay)?'':c.kmPerDay,'км/добу',{mode:'numeric'})+
+      '<button type="button" class="stg-del" title="Видалити клас" onclick="stgTariffDel('+i+')">🗑</button></div>').join('')+
+    '<div style="margin:2px 0 14px"><button type="button" class="stg-b3" onclick="stgTariffAdd()">+ Додати клас</button></div>');
+}
+function stgTariffAdd(){ stgTariffCollect(); _stgWork.cls.push({key:'custom_'+Date.now(), label:'', rate:0, kmPerDay:350}); stgTariffRows(); stgMarkDirty(); const i = stgEl('stg-tl-'+(_stgWork.cls.length-1)); if(i) i.focus(); }
+function stgTariffDel(i){
+  stgTariffCollect();
+  if(!confirm('Видалити клас «'+(_stgWork.cls[i].label||'без назви')+'»? Зміна набуде чинності після збереження.')) return;
+  _stgWork.cls.splice(i,1); stgTariffRows(); stgMarkDirty();
+}
+function stgHoursCopyMon(){
+  const m = {c:stgEl('stg-wc-mon').checked, f:stgEl('stg-wf-mon').value, t:stgEl('stg-wt-mon').value};
+  ['tue','wed','thu','fri'].forEach(d=>{ const c = stgEl('stg-wc-'+d); c.checked = m.c; stgEl('stg-wf-'+d).value = m.f; stgEl('stg-wt-'+d).value = m.t; c.dispatchEvent(new Event('change')); });
+  stgMarkDirty();
+}
+function stgSvcPreview(){
+  const el = stgEl('stg-svc-prev'); if(!el) return;
+  const warn = stgNum('stg-sk-warn'), danger = stgNum('stg-sk-danger'), it = stgNum('stg-sk-int') || 1;
+  const red = Math.min(danger, it), orange = Math.max(0, Math.min(warn, it) - red), green = Math.max(0, it - red - orange);
+  el.innerHTML = '<div class="stg-bar"><i style="flex:'+green+';background:#22c55e"></i><i style="flex:'+orange+';background:#f59e0b"></i><i style="flex:'+red+';background:#ef4444"></i></div>'+
+    '<div class="stg-barl"><span style="flex:'+green+'">🟢 норма</span><span style="flex:'+orange+'">🟠 від '+stgFK(warn)+' км</span><span style="flex:'+red+'">🔴 від '+stgFK(danger)+'</span></div>';
+}
+document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#stg-form')){ stgClearBad(); stgMarkDirty(); } });
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#stg-form')){ stgMarkDirty(); } });
+
+// Texts on the login screen come from Налаштування → Компанія (public endpoint, no login needed)
+function stgApplyLoginTexts(c){
+  const set = (id, v) => { const e = document.getElementById(id); if(e && v) e.textContent = v; };
+  set('lg-sup-phone', c.supportPhone); set('lg-sup-name', c.supportName); set('lg-company', c.name);
+}
+(async function(){ try{ const r = await fetch(API_BASE+'/public-settings'); if(r.ok) stgApplyLoginTexts(await r.json()); }catch(e){} })();
 
 const WORK_DAYS = [
   {key:'mon', label:'Понеділок'}, {key:'tue', label:'Вівторок'}, {key:'wed', label:'Середа'},
@@ -21284,7 +21634,7 @@ async function undoActivityLogEntry(id){
 // ── Нагадування: оренда закінчилась, а статус не змінено на «Повернено з оренди» ──
 // Показується всім користувачам (крім бухгалтера) при вході/оновленні сторінки,
 // починаючи з наступного дня після закінчення оренди — доки статус не змінять.
-const RETURN_REMINDER_MAX_AGE_DAYS = 60; // старіші записи (історичні дані) не нагадуємо
+// старіші за APP_CFG.behavior.returnReminderDays записи (історичні дані) не нагадуємо
 let _retRemindShownFor = null; // дата (YYYY-MM-DD), за яку вікно вже показали в цьому завантаженні
 function _retLocalYmd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function _retRentalEnd(b){
@@ -21304,7 +21654,7 @@ function _retCarInRepairNow(b, todayYmd){
 }
 function getReturnReminderBookings(){
   const todayYmd = _retLocalYmd(new Date());
-  const minD = new Date(); minD.setDate(minD.getDate() - RETURN_REMINDER_MAX_AGE_DAYS);
+  const minD = new Date(); minD.setDate(minD.getDate() - APP_CFG.behavior.returnReminderDays);
   const minYmd = _retLocalYmd(minD);
   return bookings
     .filter(b => (b.status === 'rented' || b.status === 'extension'))
@@ -21813,7 +22163,7 @@ function vfrEdit(k){
   const v = ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value)); if(!v) return;
   const svc = v.service || {};
   const cur = v.currentKm ?? svc.lastKm ?? 0;
-  const si = v.serviceInterval ?? svc.interval ?? 15000;
+  const si = v.serviceInterval ?? svc.interval ?? APP_CFG.service.interval;
   const fK = n => Number(n||0).toLocaleString('uk-UA');
   const E = escAttr;
   const kmInp = (id,label,val,extra) => '<div class="fg"><label>'+label+'</label><input id="'+id+'" inputmode="numeric" value="'+E(val)+'" oninput="formatKmInput(this)" '+(extra||'')+'></div>';
@@ -21898,7 +22248,7 @@ function vfrRender(v){
   const svc = v.service || {};
   const cur = v.currentKm ?? svc.lastKm ?? 0;
   const next = v.nextServiceKm ?? svc.nextKm ?? 0;
-  const si = v.serviceInterval ?? svc.interval ?? 15000;
+  const si = v.serviceInterval ?? svc.interval ?? APP_CFG.service.interval;
   const kmLeft = next - cur;
   const fD = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
   const fM = n => n ? Number(n).toLocaleString('uk-UA')+'\u00a0₴' : '—';
@@ -21908,10 +22258,10 @@ function vfrRender(v){
 
   // ── KPI ──
   let col, bg, bdr;
-  if(kmLeft <= 1000){ col='#ef4444'; bg='#fef2f2'; bdr='#fecaca'; }
-  else if(kmLeft <= 3000){ col='#c2410c'; bg='#fffaf3'; bdr='#fdd9b0'; }
+  if(kmLeft <= APP_CFG.service.dangerKm){ col='#ef4444'; bg='#fef2f2'; bdr='#fecaca'; }
+  else if(kmLeft <= APP_CFG.service.warnKm){ col='#c2410c'; bg='#fffaf3'; bdr='#fdd9b0'; }
   else { col='#166534'; bg='#fff'; bdr='#d6e0f5'; }
-  const barCol = kmLeft<=1000 ? '#ef4444' : (kmLeft<=3000 ? '#f97316' : '#22c55e');
+  const barCol = kmLeft<=APP_CFG.service.dangerKm ? '#ef4444' : (kmLeft<=APP_CFG.service.warnKm ? '#f97316' : '#22c55e');
   const pct = next>0 ? Math.min(100,Math.max(0,Math.round(cur/next*100))) : 0;
   const usedKm = Math.max(0, cur - (svc.lastKm||0));
   const upct = si>0 ? Math.min(100,Math.round(usedKm/si*100)) : 0;
@@ -22013,7 +22363,7 @@ function vfiRender(v){
     const d = daysFromNow(o.end), col = insColor(d);
     const big = d<0 ? 'Прострочено' : (d===0 ? 'Сьогодні' : d+' '+dword(d));
     const pct = d<0 ? 100 : Math.max(0,Math.min(100,Math.round((365-d)/365*100)));
-    const bg = d<=30 ? (d<=5?'#fef2f2;border-color:#fecaca':'#fffaf3;border-color:#fdd9b0') : '#fff';
+    const bg = d<=APP_CFG.service.insWarnDays ? (d<=APP_CFG.service.insDangerDays?'#fef2f2;border-color:#fecaca':'#fffaf3;border-color:#fdd9b0') : '#fff';
     kOs = '<div class="vfi-kpi" style="background:'+bg+'"><div class="l">🛡 ОСЦПВ</div><div class="v" style="color:'+col+'">'+big+'</div><div class="d">'+(d<0?'закінчився ':'діє до ')+fD(o.end)+(o.insurer?' · '+E(o.insurer):'')+'</div>'+prog(pct,col)+'</div>';
   }
   let kKa;
@@ -22030,7 +22380,7 @@ function vfiRender(v){
       const pay = kaskoActiveUnpaid(k).sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
       det = 'наступний платіж '+(k.paymentType==='quarterly'?info.label+' · ':'')+fDs(info.date)+(pay&&pay.amount?' · '+fM(pay.amount):'');
     } else det = 'діє до '+fD(k.end)+(k.insurer?' · '+E(k.insurer):'');
-    const pcol = (info && !info.isEnd && info.days!==null && info.days<=5) ? '#ef4444' : '#22c55e';
+    const pcol = (info && !info.isEnd && info.days!==null && info.days<=APP_CFG.service.insDangerDays) ? '#ef4444' : '#22c55e';
     kKa = '<div class="vfi-kpi"><div class="l">🛡 КАСКО</div><div class="v" style="color:'+(expired?'#ef4444':'#166534')+'">'+(expired?'закінчився':'діє')+'</div><div class="d">'+det+'</div>'+prog(pct,pcol)+'</div>';
   }
   const paidSum = cases.filter(c=>c.status==='paid').reduce((a,c)=>a+(Number(c.payoutAmount)||0),0);
@@ -22932,6 +23282,7 @@ async function syncFromServer(){
     apiFetch('GET','/clients'),
   ]);
   if(Array.isArray(sParts)) SPARE_PARTS = sParts;
+  try{ applyAppSettings(sSettings); }catch(e){ console.error(e); }
   if(Array.isArray(sClients)) CLIENTS = sClients;
   if(sBookings){ bookings.length=0; sBookings.forEach(b=>bookings.push(b)); nextBid=bookings.length?Math.max(...bookings.map(b=>b.id))+1:1; }
   if(sVehicles){
@@ -23629,7 +23980,7 @@ function startAutoRefresh(){
     if(!_token || isAnyModalOpen()) return;
     syncFromServer();
     checkAppVersion();
-  }, 180000); // every 180s
+  }, Math.max(30, APP_CFG.behavior.autoRefreshSec) * 1000);
 }
 
 </script>

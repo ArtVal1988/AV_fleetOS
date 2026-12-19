@@ -21,6 +21,17 @@ app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders: (res) => res.set('Cache-Control', 'no-store'),
 }));
 
+// Public, non-sensitive bits shown on the login screen (company name, support contact) — editable in Налаштування → Компанія.
+app.get('/api/public-settings', (req, res) => {
+  const d = { name: 'AV Fleet Control System', supportPhone: '+38 098 333 66 99', supportName: 'Artem Valentinovich' };
+  try {
+    const r = require('./db').prepare("SELECT value FROM settings WHERE key = 'appCompany'").get();
+    const o = r ? JSON.parse(r.value) : {};
+    ['name', 'supportPhone', 'supportName'].forEach(k => { if (typeof o[k] === 'string') d[k] = o[k].slice(0, 120); });
+  } catch (e) { /* defaults */ }
+  res.set('Cache-Control', 'no-store').json(d);
+});
+
 // API responses carry per-user, frequently-changing data behind auth tokens —
 // never let the browser cache or conditionally-revalidate (ETag/304) them.
 app.use('/api', (req, res, next) => {
