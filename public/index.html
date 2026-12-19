@@ -3926,7 +3926,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-sc-x{font-size:12px;color:#475569;margin:4px 0 0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 .stk-sc:hover .stk-acts{opacity:1;}
 .stk-sc .stk-acts{top:6px;right:7px;}
-.stk-all{flex:none;width:120px;margin-bottom:6px;border:1.5px dashed #c7d7fb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#2563eb;font-weight:700;font-size:12px;cursor:pointer;background:#fff;font-family:inherit;}
+.stk-all{flex:none;width:68px;flex-direction:column;gap:2px;line-height:1.1;margin-bottom:6px;border:1.5px dashed #c7d7fb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#2563eb;font-weight:700;font-size:12px;cursor:pointer;background:#fff;font-family:inherit;}
 .stk-all:hover{background:#eef4ff;}
 .stk-empty-row{font-size:12.5px;color:#94a3b8;padding:12px 4px 2px;}
 #stk-drawer{position:fixed;right:0;top:0;bottom:0;width:min(360px,100vw);background:#f9fbff;box-shadow:-12px 0 40px rgba(15,23,42,.25);z-index:240;display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;}
@@ -7437,7 +7437,7 @@ function renderStickers(){
       <button class="stk-new" onclick="openStickerForm()">${STK_I.plus}Нове нагадування</button>
       <button class="stk-fold" onclick="toggleStickerStrip()" title="${stkMin?'Розгорнути':'Згорнути'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'У цьому розділі активних нагадувань немає':'Нагадувань поки немає — натисніть «Нове нагадування»')+'</div>'}</div>
-        ${stickers.length ? `<button class="stk-all" onclick="toggleStickerDrawer(true)">Усі (${stickers.length}) →</button>` : ''}</div>`;
+        ${stickers.length ? `<button class="stk-all" onclick="toggleStickerDrawer(true)"><span>Усі</span><b style="font-size:16px">${stickers.length}</b></button>` : ''}</div>`;
   }
   // drawer
   const list = stkSorted(stkFilterList(stickers, me));
