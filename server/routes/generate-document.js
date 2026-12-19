@@ -691,9 +691,12 @@ router.get('/mapping', auth, adminOnly, async (req, res) => {
       const file = templateFileName(t.key, repKey);
       const removedForFile = resolveRemovedForFile(file);
       const customForFile = customRaw[file] || [];
-      const placeholders = (await scanTemplatePlaceholders(path.join(TEMPLATES_DIR, file))).filter(ph => !removedForFile.includes(ph));
+      const allPlaceholders = await scanTemplatePlaceholders(path.join(TEMPLATES_DIR, file));
+      const placeholders = allPlaceholders.filter(ph => !removedForFile.includes(ph));
       const info = getTemplateInfo(file, t.key, repKey);
-      templates[t.key] = { label: t.label, file, placeholders, info, mapping: getMappingForFile(file), removed: removedForFile, custom: customForFile };
+      const exists = fs.existsSync(path.join(TEMPLATES_DIR, file));
+      const own = file === `${t.key}_${repKey}.docx`; // true — файл саме цієї форми; false — спільний (типовий) шаблон
+      templates[t.key] = { label: t.label, file, exists, own, allPlaceholders, placeholders, info, mapping: getMappingForFile(file), removed: removedForFile, custom: customForFile };
     }
     slots[repKey] = templates;
   }
@@ -884,6 +887,44 @@ router.delete('/template/:type', auth, adminOnly, (req, res) => {
   db.prepare('DELETE FROM settings WHERE key = ?').run(infoKey);
   logReq(req, { action: 'delete', entityType: 'template', entityId: null, summary: `Шаблон «${type}» (${repKey}) видалено, повернуто типовий` });
   res.json({ ok: true });
+});
+
+// Preview: what each #placeholder of a template would be filled with for a real booking —
+// without generating/archiving anything and without persisting a contract number.
+// Body: {bookingId, type, repKey, mapping?, rep?}; `mapping` (unsaved edits) and `rep`
+// (unsaved ФОП data) override the stored ones, so the admin can check before saving.
+router.post('/preview', auth, adminOnly, async (req, res) => {
+  try {
+    const { bookingId, type, repKey } = req.body || {};
+    if (!ALL_DOC_TYPE_KEYS.includes(type) || !DOCUMENT_TYPES[repKey]) return res.status(400).json({ error: 'Невідомий тип шаблону' });
+    const ctx = getBookingContext(bookingId);
+    if (!ctx) return res.status(404).json({ error: 'Замовлення не знайдено' });
+    const file = templateFileName(type, repKey);
+    const filePath = path.join(TEMPLATES_DIR, file);
+    if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'Шаблон не завантажено' });
+    const reps = getRepresentatives();
+    ctx.rep = (req.body.rep && typeof req.body.rep === 'object') ? req.body.rep : (reps[repKey] || null);
+    ctx.repSlot = repKey;
+    if (!ctx.booking.contractNumber) {
+      const initials = (ctx.rep?.initials || 'XXX').trim() || 'XXX';
+      const platePart = (ctx.vehicle?.plate || '').trim().replace(/\s+/g, '') || 'XX';
+      const { dd, mm, yyyy, hh, min } = getKyivDateParts(new Date());
+      ctx.booking.contractNumber = `${initials}-${platePart}-${dd}${mm}${yyyy}-${hh}${min}`;
+    }
+    const mapping = (req.body.mapping && typeof req.body.mapping === 'object') ? { ...getMappingForFile(file), ...req.body.mapping } : getMappingForFile(file);
+    const generalVars = getGeneralVariables();
+    const placeholders = await scanTemplatePlaceholders(filePath);
+    const values = {};
+    placeholders.forEach(ph => {
+      let key = mapping[ph];
+      if (!key && Object.prototype.hasOwnProperty.call(generalVars, ph) && generalVars[ph]) key = 'general:' + ph;
+      values[ph] = key ? getFieldValue(key, ctx) : '';
+    });
+    res.json({ ok: true, values });
+  } catch (e) {
+    console.error('preview error', e);
+    res.status(500).json({ error: 'Не вдалося перевірити' });
+  }
 });
 
 // GET /api/generate-document/:bookingId/:type  (type = contract | act)
