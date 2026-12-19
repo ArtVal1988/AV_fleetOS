@@ -233,10 +233,6 @@ Object.assign(VEHICLE_LABELS, {
   serviceInterval: 'Інтервал ТО, км', 'service.interval': 'Інтервал ТО, км',
   insuranceCases: 'Страхові випадки', 'trusted.passport': 'Довірена особа: паспорт', 'trusted.inn': 'Довірена особа: ІПН',
   mileageNote: 'Примітка до пробігу',
-  docsEnabled: 'Документи: активні поля',
-  'docsEnabled.trusted': 'Документи: довірена особа', 'docsEnabled.trusted_passport': 'Документи: паспорт довіреної особи',
-  'docsEnabled.agency_contract': 'Документи: агентський договір', 'docsEnabled.handoverPhotos': 'Документи: фото авто при передачі',
-  'docsEnabled.poa_owner': 'Документи: довіреність',
 });
 
 // Arrays whose items have an `id`: compared item by item instead of as a blob.
@@ -261,7 +257,7 @@ const BY_ID = {
 };
 // Derived / cosmetic fields that change automatically or are not a user's real edit.
 const SKIP_PATHS = new Set(['nextServiceKm', 'service.nextKm', 'service.status', 'currentKmDate', 'sortOrder',
-  'categoryOrder', 'categoryColor', 'docs.activeFile', 'docs.missingCount']);
+  'categoryOrder', 'categoryColor', 'docs.activeFile', 'docs.missingCount', 'docsEnabled']);
 
 const SKIP_KEYS = new Set(['id', '_createdAt', '_updatedAt', '_createdBy', 'createdAt', 'updatedAt', 'author', 'createdBy', 'edited', 'editedBy', 'editedAt', 'uiCollapsed']);
 
