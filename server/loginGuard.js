@@ -22,7 +22,10 @@ setInterval(() => {
 function clientIp(req) {
   let remote = String(req.socket?.remoteAddress || '').replace(/^::ffff:/, '');
   if (remote === '127.0.0.1' || remote === '::1') {
-    const x = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim().replace(/^::ffff:/, '');
+    // nginx sets X-Real-IP itself (a client cannot fake it); in X-Forwarded-For only the LAST entry (added by the proxy) is trustworthy.
+    const real = String(req.headers['x-real-ip'] || '').trim();
+    const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(v => v.trim()).filter(Boolean);
+    const x = (real || xff[xff.length - 1] || '').replace(/^::ffff:/, '');
     if (x) return x;
   }
   return remote || 'unknown';
