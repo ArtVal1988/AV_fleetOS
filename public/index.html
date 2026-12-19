@@ -3924,7 +3924,6 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-sc.pinned .stk-sc-t::before{content:"📌 ";font-size:11px;}
 .stk-sc-x{font-size:12px;color:#475569;margin:4px 0 8px;line-height:1.35;height:32px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 .stk-sc-f{display:flex;align-items:center;gap:5px;min-height:22px;}
-.stk-av{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#2563eb;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
 .stk-sc:hover .stk-acts{opacity:1;}
 .stk-sc .stk-acts{top:6px;right:7px;}
 .stk-all{flex:none;width:120px;border:1.5px dashed #c7d7fb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#2563eb;font-weight:700;font-size:12px;cursor:pointer;background:#fff;font-family:inherit;}
@@ -3942,6 +3941,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-flt button{border:none;padding:5px 11px;border-radius:99px;font-family:inherit;font-size:11.5px;font-weight:700;background:#eef2f7;color:#475569;cursor:pointer;}
 .stk-flt button.on{background:#1e3a8a;color:#fff;}
 .stk-list{flex:1;min-height:0;overflow-y:auto;padding:8px 14px 16px;display:flex;flex-direction:column;gap:9px;}
+.stk-by{font-size:10.5px;color:#94a3b8;margin-top:6px;}
 .stk-empty{margin:30px 10px;text-align:center;color:#94a3b8;font-size:12.5px;line-height:1.5;}
 .stk-card{position:relative;display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #d6e0f5;border-left:5px solid #94a3b8;border-radius:10px;padding:9px 11px;flex:none;}
 .stk-card.c-red{border-left-color:#ef4444;}.stk-card.c-blue{border-left-color:#3b82f6;}.stk-card.c-green{border-left-color:#22c55e;}
@@ -7374,6 +7374,7 @@ function stkCardHtml(s){
       <div class="stk-t">${escHtml(s.title||s.author||'')}</div>
       <div class="stk-x">${escHtml(s.text||'')}</div>
       ${meta ? `<div class="stk-meta">${meta}</div>` : ''}
+      ${s.author ? `<div class="stk-by">Додав(ла): ${escHtml(s.author)}</div>` : ''}
     </div>
     <div class="stk-acts">
       <button class="${s.pinned?'on':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}">${STK_I.pin}</button>
@@ -7392,13 +7393,12 @@ function stkStripCard(s){
   const info = stkDueInfo(s);
   const late = info && info.cls==='late';
   const meta = stkMetaChips(s);
-  const ini = String(s.author||'?').trim().charAt(0).toUpperCase();
   return `<div class="stk-sc c-${s.color||'red'}${late?' late':''}${s.pinned?' pinned':''} stk-open" onclick="stkCardClick(event,${s.id})" title="Відкрити текст і коментарі">
     <div class="stk-sc-bar"></div>
     <div class="stk-sc-b">
       <div class="stk-sc-top"><button class="stk-chk" onclick="toggleStickerDone(${s.id})" title="Позначити виконаним"></button><b class="stk-sc-t">${escHtml(s.title||s.author||'')}</b></div>
       <div class="stk-sc-x">${escHtml(s.text||'')}</div>
-      <div class="stk-sc-f">${meta}<span class="stk-av" title="${escHtml(s.author||'')}">${escHtml(ini)}</span></div>
+      <div class="stk-sc-f">${meta}</div>
     </div>
     <div class="stk-acts">
       <button class="${s.pinned?'on':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}">${STK_I.pin}</button>
