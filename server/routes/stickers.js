@@ -27,9 +27,18 @@ function stampUpdate(body, before, user, now) {
   data.author = before.author || user;
   data.createdAt = before.createdAt || now;
   if (before.createdBy !== undefined) data.createdBy = before.createdBy;
-  const changed = ['title', 'text', 'color'].some(k => (body[k] ?? '') !== (before[k] ?? ''));
+  const changed = ['title', 'text', 'color', 'due', 'vehicleId'].some(k => (body[k] ?? '') !== (before[k] ?? ''));
   data.editedBy = changed ? user : before.editedBy;
   data.editedAt = changed ? now : before.editedAt;
+
+  // «Done» mark: who and when is stamped here, not taken from the client.
+  if (body.done) {
+    data.done = true;
+    data.doneBy = before.done ? before.doneBy : user;
+    data.doneAt = before.done ? before.doneAt : now;
+  } else {
+    delete data.done; delete data.doneBy; delete data.doneAt;
+  }
 
   const old = new Map((before.comments || []).map(c => [c.date, c]));
   data.comments = (Array.isArray(body.comments) ? body.comments : []).map(c => {

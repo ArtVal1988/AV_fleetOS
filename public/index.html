@@ -3894,6 +3894,56 @@ input.dm-pf-val.tel{font-size:14px;}
   .stg-r2,.stg-r3,.stg-trow,.stg-wrow{grid-template-columns:1fr}
   .stg-foot{flex-wrap:wrap}
 }
+
+/* REMINDERS (stickers): collapsible right-side drawer + edge tab */
+.stickers-bar{display:none!important;}
+#stk-tab{position:fixed;right:0;top:210px;width:40px;padding:12px 0 14px;background:#1e3a8a;color:#fff;border:none;border-radius:12px 0 0 12px;box-shadow:-6px 0 24px rgba(15,23,42,.22);z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;font-family:inherit;transition:background .15s,width .15s;}
+#stk-tab:hover{background:#2548b8;width:44px;}
+#stk-tab .stk-badge{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#ef4444;color:#fff;border:2px solid #fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-2px;}
+#stk-tab .stk-vt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;}
+#stk-tab .stk-dots{display:flex;flex-direction:column;gap:5px;margin-top:2px;}
+#stk-tab .stk-dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;display:block;}
+#stk-drawer{position:fixed;right:0;top:0;bottom:0;width:min(360px,100vw);background:#f9fbff;box-shadow:-12px 0 40px rgba(15,23,42,.25);z-index:240;display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;}
+#stk-drawer.open{transform:none;visibility:visible;}
+.stk-hd{background:#1e3a8a;color:#fff;height:58px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;box-shadow:inset 0 -3px 0 #3b82f6;box-sizing:border-box;}
+.stk-hd b{font-size:16px;font-weight:800;flex:1;}
+.stk-new{display:flex;align-items:center;gap:5px;background:#fff;color:#1d4ed8;border:none;border-radius:8px;padding:7px 11px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
+.stk-new:hover{background:#eef4ff;}
+.stk-x-btn{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.stk-x-btn:hover{background:rgba(255,255,255,.26);}
+.stk-flt{display:flex;gap:6px;padding:10px 14px 4px;flex:none;}
+.stk-flt button{border:none;padding:5px 11px;border-radius:99px;font-family:inherit;font-size:11.5px;font-weight:700;background:#eef2f7;color:#475569;cursor:pointer;}
+.stk-flt button.on{background:#1e3a8a;color:#fff;}
+.stk-list{flex:1;min-height:0;overflow-y:auto;padding:8px 14px 16px;display:flex;flex-direction:column;gap:9px;}
+.stk-empty{margin:30px 10px;text-align:center;color:#94a3b8;font-size:12.5px;line-height:1.5;}
+.stk-card{position:relative;display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #d6e0f5;border-left:5px solid #94a3b8;border-radius:10px;padding:9px 11px;flex:none;}
+.stk-card.c-red{border-left-color:#ef4444;}.stk-card.c-blue{border-left-color:#3b82f6;}.stk-card.c-green{border-left-color:#22c55e;}
+.stk-card.done{opacity:.6;}
+.stk-card.done .stk-t{text-decoration:line-through;}
+.stk-chk{width:20px;height:20px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0;margin-top:0;}
+.stk-chk:hover{border-color:#22c55e;}
+.stk-chk.on{background:#22c55e;border-color:#22c55e;}
+.stk-main{flex:1;min-width:0;cursor:pointer;}
+.stk-t{font-size:13px;font-weight:800;color:#0f172a;padding-right:54px;word-break:break-word;}
+.stk-card.pinned .stk-t::before{content:"📌 ";font-size:11px;}
+.stk-x{font-size:12px;color:#475569;margin:3px 0 7px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.stk-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.stk-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;background:#fff;border:1px solid #cbd5e1;color:#475569;}
+.stk-chip.late{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;}
+.stk-chip.today{background:#fef3c7;border-color:#fcd34d;color:#92400e;}
+.stk-chip.done{background:#dcfce7;border-color:#86efac;color:#15803d;}
+.stk-chip.car{border-radius:6px;background:#eef4ff;border-color:#c7d7fb;color:#1e3a8a;}
+.stk-acts{position:absolute;top:5px;right:6px;display:flex;gap:1px;opacity:0;transition:opacity .15s;}
+.stk-card:hover .stk-acts{opacity:1;}
+.stk-acts button{width:22px;height:22px;border:none;background:none;border-radius:5px;color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-size:12px;}
+.stk-acts button:hover{background:#eef2f7;color:#1e3a8a;}
+.stk-acts button.on{color:#2563eb;}
+.stk-frow{display:flex;gap:10px;}
+.stk-frow>div{flex:1;min-width:0;}
+.stk-frow label,.stk-lbl{display:block;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px;}
+.sticker-popup .nm-cb select{width:100%;height:36px;padding:0 8px;border:1px solid #a0b4dd;border-radius:7px;font-family:inherit;font-size:13px;background:#fff;margin-bottom:12px;box-sizing:border-box;}
+@media (max-width:640px){#stk-tab{top:150px;width:34px;padding:10px 0;}#stk-tab .stk-vt{font-size:10px;}.stk-acts{opacity:1;}}
+
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
@@ -5124,6 +5174,8 @@ input.dm-pf-val.tel{font-size:14px;}
   </div>
 </aside>
 
+<button type="button" id="stk-tab" onclick="toggleStickerDrawer()" title="Нагадування"></button>
+<aside id="stk-drawer" aria-label="Нагадування"></aside>
 <main class="main">
   <div class="topbar">
     <div style="position:relative;display:flex;align-items:center;gap:8px">
@@ -5177,6 +5229,8 @@ input.dm-pf-val.tel{font-size:14px;}
       </div>
       <div class="nm-body"><div class="nm-card purple"><div class="nm-ch">Стікер</div><div class="nm-cb"><input type="text" id="sticker-title" class="sticker-author-input" placeholder="Короткий заголовок (видно всім)" maxlength="40" style="margin-bottom:8px;font-weight:700;opacity:1;color:#000">
       <textarea id="sticker-text" class="sticker-textarea" placeholder="Опис (відкривається по кліку)..." maxlength="1000"></textarea>
+      <div class="stk-frow"><div><label>Термін</label><input type="date" id="sticker-due" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div><div><label>Час (необов'язково)</label><input type="time" id="sticker-time"></div></div>
+      <label class="stk-lbl">Авто (необов'язково)</label><select id="sticker-veh"></select>
       <div class="sticker-color-row">
         <button type="button" class="sticker-color-btn active" id="sc-btn-red" style="background:#fee2e2;border-color:#f87171" onclick="setStickerColor('red')" title="Червоний"></button>
         <button type="button" class="sticker-color-btn" id="sc-btn-blue" style="background:#dbeafe;border-color:#60a5fa" onclick="setStickerColor('blue')" title="Синій"></button>
@@ -7232,22 +7286,130 @@ function buildVehCell(v){
 
 const STICKER_LABELS = {red:'Терміново', blue:'Контроль', green:'Інформація'};
 
-function renderStickers(){
-  const row = document.getElementById('stickers-row');
-  if(!row) return;
-  if(!stickers.length){ row.innerHTML = '<div style="font-size:11px;color:#9ca3af;align-self:center;padding:0 6px">Немає стікерів — додайте нагадування праворуч →</div>'; return; }
-  const ordered = [...stickers].sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0));
-  row.innerHTML = ordered.map(s => `
-    <div class="sticker-card c-${s.color}${s.pinned?' pinned':''}">
-      <div class="sticker-actions">
-        <button class="sticker-pin${s.pinned?' active':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}"><span style="pointer-events:none">${s.pinned?'📌':'📍'}</span></button>
-        <button class="sticker-edit" onclick="openStickerForm(${s.id})" title="Редагувати"><span style="pointer-events:none">✎</span></button>
-        <button class="sticker-del" onclick="removeSticker(${s.id})" title="Видалити"><span style="pointer-events:none">✕</span></button>
-      </div>
-      ${(s.title || s.author) ? `<div class="sticker-label">${s.title || s.author}</div>` : ''}
-      <div class="sticker-text" onclick="showStickerFullText(event,${s.id})" title="${(s.text||'').replace(/"/g,'&quot;')}">${s.text}</div>
+/* ── Reminders drawer ── */
+let stkOpen=false, stkFilter='all';
+try{ stkOpen = localStorage.getItem('fleet_stk_open')==='1'; }catch(e){}
+const STK_I = {
+  bell:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  plus:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  check:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  clock:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  car:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
+  pin:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+  edit:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  del:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+};
+const STK_DOT = {red:'#ef4444', blue:'#3b82f6', green:'#22c55e'};
+// whole days from today to the due date (negative = overdue), null when no due date
+function stkDays(s){
+  if(!s.due) return null;
+  const [y,m,d] = String(s.due).slice(0,10).split('-').map(Number);
+  if(!y) return null;
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((new Date(y,m-1,d) - t) / 86400000);
+}
+function stkDueInfo(s){
+  if(!s.due) return null;
+  const days = stkDays(s);
+  if(days===null) return null;
+  const time = String(s.due).length>10 ? String(s.due).slice(11,16) : '';
+  const [y,m,d] = String(s.due).slice(0,10).split('-');
+  const p2 = n => String(n).padStart(2,'0');
+  if(s.done) return {cls:'done', text:'Виконано'};
+  if(days<0)  return {cls:'late', text:'Прострочено '+(-days)+' дн.'};
+  if(days===0){
+    let late = false;
+    if(time){ const n=new Date(); late = (n.getHours()*60+n.getMinutes()) > (parseInt(time.slice(0,2))*60+parseInt(time.slice(3,5))); }
+    return {cls: late?'late':'today', text:'Сьогодні'+(time?' '+time:'')};
+  }
+  if(days===1) return {cls:'', text:'Завтра'+(time?' '+time:'')};
+  const yr = (+y===new Date().getFullYear()) ? '' : '.'+y;
+  return {cls:'', text:d+'.'+m+yr+(time?' '+time:'')};
+}
+function stkSorted(list){
+  return [...list].sort((a,b)=>{
+    if(!!a.done !== !!b.done) return a.done ? 1 : -1;
+    if(!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+    const da=stkDays(a), db=stkDays(b);
+    if(da!==db){ if(da===null) return 1; if(db===null) return -1; return da-db; }
+    return 0;
+  });
+}
+function stkMetaChips(s){
+  const info = stkDueInfo(s);
+  const v = s.vehicleId ? getVehicle(s.vehicleId) : null;
+  return (info ? `<span class="stk-chip ${info.cls}">${STK_I.clock}${escHtml(info.text)}</span>` : '')
+       + (v ? `<span class="stk-chip car">${STK_I.car}${escHtml(v.plate)}</span>` : '');
+}
+function stkCardHtml(s){
+  const meta = stkMetaChips(s);
+  return `<div class="stk-card c-${s.color||'red'}${s.done?' done':''}${s.pinned?' pinned':''}">
+    <button class="stk-chk${s.done?' on':''}" onclick="toggleStickerDone(${s.id})" title="${s.done?'Повернути в роботу':'Позначити виконаним'}">${s.done?STK_I.check:''}</button>
+    <div class="stk-main stk-open" onclick="stkOpenFull(event,${s.id})" title="Відкрити текст і коментарі">
+      <div class="stk-t">${escHtml(s.title||s.author||'')}</div>
+      <div class="stk-x">${escHtml(s.text||'')}</div>
+      ${meta ? `<div class="stk-meta">${meta}</div>` : ''}
     </div>
-  `).join('');
+    <div class="stk-acts">
+      <button class="${s.pinned?'on':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}">${STK_I.pin}</button>
+      <button onclick="openStickerForm(${s.id})" title="Редагувати">${STK_I.edit}</button>
+      <button onclick="removeSticker(${s.id})" title="Видалити">${STK_I.del}</button>
+    </div>
+  </div>`;
+}
+function renderStickers(){
+  const tab = document.getElementById('stk-tab'), dr = document.getElementById('stk-drawer');
+  if(!tab || !dr) return;
+  let me = ''; try{ me = _currentUser?.name || ''; }catch(e){}  // _currentUser is declared further down; first render happens before that
+  const active = stickers.filter(s=>!s.done);
+  const cntAll = active.length;
+  const cntMine = active.filter(s=>s.author===me).length;
+  const cntToday = active.filter(s=>{const d=stkDays(s); return d!==null && d<=0;}).length;
+  // edge tab
+  tab.style.display = stkOpen ? 'none' : 'flex';
+  tab.innerHTML = STK_I.bell
+    + (cntAll ? `<span class="stk-badge">${cntAll}</span>` : '')
+    + '<span class="stk-vt">Нагадування</span>'
+    + (cntAll ? `<span class="stk-dots">${stkSorted(active).slice(0,6).map(s=>`<i style="background:${STK_DOT[s.color]||'#94a3b8'}"></i>`).join('')}</span>` : '');
+  // drawer
+  let list = stickers;
+  if(stkFilter==='mine') list = stickers.filter(s=>s.author===me);
+  else if(stkFilter==='today') list = stickers.filter(s=>{const d=stkDays(s); return !s.done && d!==null && d<=0;});
+  list = stkSorted(list);
+  const flt = (k,t,n) => `<button class="${stkFilter===k?'on':''}" onclick="setStickerFilter('${k}')">${t}${n!==''?' '+n:''}</button>`;
+  dr.classList.toggle('open', stkOpen);
+  dr.innerHTML = `<div class="stk-hd"><b>Нагадування</b><button class="stk-new" onclick="openStickerForm()">${STK_I.plus}Нове</button><button class="stk-x-btn" onclick="toggleStickerDrawer()" title="Згорнути">${STK_I.chev}</button></div>
+    <div class="stk-flt">${flt('all','Усі',cntAll)}${flt('mine','Мої',cntMine)}${flt('today','Сьогодні',cntToday)}</div>
+    <div class="stk-list">${list.length ? list.map(stkCardHtml).join('') : '<div class="stk-empty">'+(stickers.length?'У цьому розділі нічого немає':'Нагадувань поки немає.<br>Натисніть «Нове», щоб додати.')+'</div>'}</div>`;
+  // keep the legacy (hidden) strip container empty so nothing stale lingers
+  const row = document.getElementById('stickers-row'); if(row) row.innerHTML='';
+}
+function toggleStickerDrawer(force){
+  stkOpen = (typeof force==='boolean') ? force : !stkOpen;
+  try{ localStorage.setItem('fleet_stk_open', stkOpen?'1':'0'); }catch(e){}
+  const pop = document.getElementById('sticker-fulltext-popup'); if(pop && !stkOpen) pop.style.display='none';
+  renderStickers();
+}
+function setStickerFilter(f){ stkFilter=f; renderStickers(); }
+function toggleStickerDone(id){
+  const s = stickers.find(x=>x.id===id); if(!s) return;
+  s.done = !s.done;
+  if(s.done){ s.doneBy = _currentUser?.name || ''; s.doneAt = new Date().toISOString(); }
+  else { delete s.doneBy; delete s.doneAt; }
+  renderStickers();
+  if(_token) apiFetch('PUT','/stickers/'+id, stickerPayload(s));
+}
+// opens the existing full-text + comments popup, placed to the left of the drawer
+function stkOpenFull(e,id){
+  showStickerFullText(e,id);
+  const p = document.getElementById('sticker-fulltext-popup');
+  if(!p || p.style.display!=='block') return;
+  const dr = document.getElementById('stk-drawer').getBoundingClientRect();
+  const r = e.currentTarget.getBoundingClientRect();
+  const left = Math.max(8, dr.left - p.offsetWidth - 10);
+  const top = Math.max(8, Math.min(r.top, window.innerHeight - p.offsetHeight - 8));
+  p.style.left = left+'px'; p.style.top = top+'px';
 }
 function togglePinSticker(id){
   const s = stickers.find(x=>x.id===id);
@@ -7265,6 +7427,12 @@ function openStickerForm(editId){
   titleEl.style.color = titleEl.value.trim() ? '#000' : '';
   document.getElementById('sticker-text').value = s ? s.text : '';
   setStickerColor(s ? s.color : 'red');
+  const due = s && s.due ? String(s.due) : '';
+  document.getElementById('sticker-due').value = due.slice(0,10);
+  document.getElementById('sticker-time').value = due.length>10 ? due.slice(11,16) : '';
+  const vsel = document.getElementById('sticker-veh');
+  vsel.innerHTML = '<option value="">Без прив\'язки до авто</option>' + ALL_VEHICLES.map(v=>`<option value="${v.id}">${escHtml(v.plate)} · ${escHtml(stripYear(v.name))}</option>`).join('');
+  vsel.value = s && s.vehicleId ? String(s.vehicleId) : '';
   document.getElementById('sticker-popup-title').textContent = s ? '✎ Редагувати стікер' : '+ Новий стікер';
   document.getElementById('sticker-save-btn').textContent = s ? 'Зберегти' : 'Додати';
   document.getElementById('sticker-popup-overlay').classList.add('open');
@@ -7279,6 +7447,14 @@ function setStickerColor(color){
   ['red','blue','green'].forEach(c => {
     document.getElementById('sc-btn-'+c).classList.toggle('active', c===color);
   });
+}
+// due date / time / vehicle from the form; null (after an alert) when the combination is invalid
+function stkFormExtra(){
+  const d = document.getElementById('sticker-due').value;
+  const t = document.getElementById('sticker-time').value;
+  if(t && !d){ alert('Щоб вказати час, оберіть дату терміну'); return null; }
+  const vid = parseInt(document.getElementById('sticker-veh').value);
+  return {due: d ? (t ? d+'T'+t : d) : '', vehicleId: vid || null};
 }
 function saveSticker(){
   const title = document.getElementById('sticker-title').value.trim();
@@ -10672,7 +10848,7 @@ document.addEventListener('click', (e) => {
     popup.style.display='none';
   }
   const stickerPopup = document.getElementById('sticker-fulltext-popup');
-  if(stickerPopup && stickerPopup.style.display==='block' && !stickerPopup.contains(e.target) && !e.target.closest('.sticker-text')){
+  if(stickerPopup && stickerPopup.style.display==='block' && !stickerPopup.contains(e.target) && !e.target.closest('.sticker-text, .stk-open')){
     stickerPopup.style.display='none';
   }
 });
@@ -10735,6 +10911,7 @@ function renderStickerFullTextContent(s){
       <button onclick="document.getElementById('sticker-fulltext-popup').style.display='none'" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:14px;padding:0 2px">✕</button>
     </div>
     <div style="white-space:pre-wrap;word-break:break-word;color:#1a1d26;margin-bottom:6px">${(s.text||'').replace(/</g,'&lt;')}</div>
+    ${stkMetaChips(s) ? `<div class="stk-meta" style="margin-bottom:8px">${stkMetaChips(s)}</div>` : ''}
     <div style="text-align:right;font-size:11px;color:#6b7280;font-style:italic;margin-bottom:4px">— ${escHtml(s.author||'Анонім')}${s.createdAt?' · '+fmtDateTime(s.createdAt):''}${s.editedBy?`<br><span style="font-size:10px">змінено: ${escHtml(s.editedBy)}${s.editedAt?' · '+fmtDateTime(s.editedAt):''}</span>`:''}</div>
     <div id="sticker-comments-list">${commentsHtml}</div>
     <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb">
@@ -23829,6 +24006,7 @@ window.saveSticker = async function(){
   const title = document.getElementById('sticker-title').value.trim();
   const text = document.getElementById('sticker-text').value.trim();
   if(!title || !text) { _origSaveSticker(); return; } // let it show its own validation alert
+  const ex = stkFormExtra(); if(!ex) return;
   const color = stickerColorDraft;
   const editId = stickerEditId;
   closeStickerForm();
@@ -23838,17 +24016,17 @@ window.saveSticker = async function(){
     const s = stickers.find(x=>x.id===editId);
     if(s){
       if(s.title!==title || s.text!==text || s.color!==color){ s.editedBy = me; s.editedAt = new Date().toISOString(); }
-      s.title = title; s.text = text; s.color = color;
+      s.title = title; s.text = text; s.color = color; s.due = ex.due; s.vehicleId = ex.vehicleId;
       if(_token) apiFetch('PUT','/stickers/'+editId, stickerPayload(s));
     }
   } else if(_token){
     // The server stamps the author (logged-in user) and the time itself.
-    const r = await apiFetch('POST','/stickers', {title, text, color, comments:[]});
-    const base = {title, text, color, author: r?.author || me, createdAt: r?.createdAt || new Date().toISOString(), comments:[]};
+    const r = await apiFetch('POST','/stickers', {title, text, color, due:ex.due, vehicleId:ex.vehicleId, comments:[]});
+    const base = {title, text, color, due:ex.due, vehicleId:ex.vehicleId, author: r?.author || me, createdAt: r?.createdAt || new Date().toISOString(), comments:[]};
     addSticker(r?.id ? {...base, id:r.id} : base);
     if(r?.id) nextStickerId = Math.max(nextStickerId, r.id+1);
   } else {
-    addSticker({title, text, color, author: me, createdAt: new Date().toISOString(), comments:[]});
+    addSticker({title, text, color, due:ex.due, vehicleId:ex.vehicleId, author: me, createdAt: new Date().toISOString(), comments:[]});
   }
   renderStickers();
 };
