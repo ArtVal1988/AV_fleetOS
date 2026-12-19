@@ -3647,7 +3647,7 @@ input.dm-pf-val.tel{font-size:14px;}
 #vfr-edit-modal .vfr-em-hint b{color:#1e3a8a}
 @media (min-width:901px){
   #vfr-root .vfi-kpis{grid-template-columns:max-content max-content minmax(0,1fr)}
-  #vfr-root .vfi-kpi:not(:nth-child(3)){padding-right:40px;white-space:nowrap}
+  #vfr-root .vfi-kpi:not(:nth-child(3)){white-space:nowrap;min-width:150px}
 }
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -21819,7 +21819,7 @@ function vfrRender(v){
     (_vfrEdit==='km' ? edRow('<input id="vfr-in-km" class="vf-inp" inputmode="numeric" value="'+fK(cur)+'" oninput="formatKmInput(this)"><span class="u">км</span>','vfrSaveKm('+id+')')
      : '<div class="v" style="color:#4c00ce">'+fK(cur)+' км</div><div class="d">'+(v.currentKmDate?'оновлено '+fD(v.currentKmDate):'дата не вказана')+'</div>')+'</div>';
   const kNext = '<div class="vfi-kpi vfr-k" style="border-color:'+bdr+';background:'+bg+'"><div class="l">'+(kmLeft<=0&&next>0?'⚠ ТО прострочено':'⏱ До наступного ТО')+'</div>'+
-    (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км</div><div class="vfr-bar"><i style="width:'+upct+'%;background:'+barCol+'"></i><span style="'+(upct>=35?'color:#fff;':'left:calc('+upct+'% + 6px);')+'">'+upct+'%</span></div><div class="d" style="margin-top:3px">проїхано '+fK(usedKm)+' з '+fK(si)+' км</div>'
+    (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км</div><div class="vfr-bar"><i style="width:'+upct+'%;background:'+barCol+'"></i><span style="'+(upct>=35?'color:#fff;':'left:calc('+upct+'% + 6px);')+'">'+upct+'%</span></div>'
         : '<div class="v" style="color:#9ca3af">Не задано</div><div class="d">вкажіть останнє ТО</div>')+'</div>';
   const kLast = '<div class="vfi-kpi vfr-k">'+eb('last','Змінити останнє ТО та інтервал')+'<div class="l">🔧 Останнє ТО</div>'+
     '<div class="v" style="color:#0f766e">'+(svc.lastDate?fD(svc.lastDate):'—')+'</div><div class="d">'+(svc.lastKm?fK(svc.lastKm)+' км':'пробіг не вказано')+'</div><div class="d">інтервал ТО: <b>'+fK(si)+' км</b></div></div>';
