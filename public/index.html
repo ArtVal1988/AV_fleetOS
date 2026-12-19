@@ -3493,6 +3493,12 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-sts-mini .sm-r span{color:#64748b;font-size:11px}
   .vfz-sts-mini .sm-r b{color:#1e293b;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.4px}
   .vfz-sts-mini .sm-r b.e{color:#94a3b8;font-weight:600;font-family:inherit;letter-spacing:0}
+  .vfz-sts-mini .sm-2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed #e3e9f6}
+  .vfz-sts-mini .sm-c{display:flex;flex-direction:column;gap:2px;padding:8px 12px;min-width:0}
+  .vfz-sts-mini .sm-c+.sm-c{border-left:1px dashed #e3e9f6}
+  .vfz-sts-mini .sm-c span{color:#64748b;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  .vfz-sts-mini .sm-c b{color:#1e293b;font-family:var(--font-mono);font-size:13px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vfz-sts-mini .sm-c b.e{color:#94a3b8;font-weight:600;font-family:inherit;letter-spacing:0;font-size:12px}
   .vfz-sts-mini .sm-th{width:34px;height:34px;border-radius:6px;border:1px solid #d6e0f5;object-fit:cover;background:#f2f6ff}
   .vfz-sts-mini .sm-ok{color:#166534;font-weight:700}
   .vfz-plate.empty{border-color:#cbd5e1;color:#cbd5e1}
@@ -22168,8 +22174,8 @@ function vfzStsMini(){
   const thumb = first && (first.type?.startsWith('image/') || first.thumbUrl) ? '<img class="sm-th" src="'+escAttr(first.thumbUrl||first.url)+'" alt="">' : '';
   el.innerHTML =
     '<div class="sm-h"><span>📋 Техпаспорт</span><u>Відкрити ›</u></div>'+
-    '<div class="sm-r"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
-    '<div class="sm-r"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
+    '<div class="sm-2"><div class="sm-c"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
+    '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div>'+
     '<div class="sm-r"><span>Скан</span>'+(files.length
       ? '<span class="sm-ok" onclick="event.stopPropagation();vfzStsOpen()" style="display:flex;align-items:center;gap:6px;color:#166534;font-size:12px;cursor:pointer">'+thumb+'✓ є'+(files.length>1?' ('+files.length+')':'')+'</span>'
       : '<b class="e">не додано</b>')+'</div>';
