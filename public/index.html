@@ -3696,6 +3696,37 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfr-c+.vfr-c{border-left:0;border-top:1px solid #e3e9f6}
   .vfr-sl .a b{font-size:13px}
 }
+/* ===== login screen (split layout) ===== */
+.lg-grid{display:grid;grid-template-columns:1.05fr 1fr;height:100%}
+.lg-left{background:linear-gradient(160deg,#1e3a8a,#172e6e);color:#fff;padding:56px 60px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.lg-logo{background:#fff;border-radius:14px;padding:16px 22px;width:330px;max-width:100%}
+.lg-logo img{width:100%;display:block}
+.lg-tag{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:14px}
+.lg-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.lg-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.lg-sup{font-size:12px;color:#b6c6f2}.lg-sup b{color:#fff}
+.lg-right{background:#f9fbff;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.lg-form{width:360px;max-width:100%}
+.lg-mlogo{display:none;width:240px;max-width:80%;margin:0 auto 28px}
+.lg-h{font-weight:800;font-size:22px;color:#0f1f4a;margin-bottom:6px}
+.lg-s{font-size:12.5px;color:#64748b;margin-bottom:28px;line-height:1.4}
+.lg-fg{position:relative;margin-bottom:16px}
+.lg-fg label{position:absolute;top:-6px;left:10px;background:#f9fbff;padding:0 4px;font-size:9px;font-weight:700;color:#64748b;letter-spacing:.5px;text-transform:uppercase;z-index:1}
+.lg-fg input{width:100%;height:42px;border:1px solid #a0b4dd;border-radius:8px;padding:0 40px 0 12px;font-size:13px;font-family:inherit;outline:none;background:#fff;box-sizing:border-box}
+.lg-fg input:focus,.lg-code:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.lg-eye{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;color:#94a3b8;font-size:15px;cursor:pointer;border-radius:6px}
+.lg-eye:hover{color:#2563eb;background:#eef3ff}
+.lg-btn{width:100%;height:42px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:13px;font-weight:700;font-family:inherit;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;margin-top:6px}
+.lg-btn:hover{background:#1d4ed8}
+.lg-err{color:#b91c1c;font-size:11.5px;margin-bottom:12px;padding:8px 10px;background:#fde8e8;border-radius:6px}
+.lg-code{width:100%;height:56px;border:1px solid #a0b4dd;border-radius:8px;background:#fff;font-family:var(--font-mono,monospace);font-size:26px;letter-spacing:10px;text-align:center;box-sizing:border-box;outline:none;margin-bottom:14px}
+.lg-back{width:100%;background:none;color:#64748b;border:0;padding:12px;font-family:inherit;font-size:12px;cursor:pointer;margin-top:4px}
+@media (max-width:860px){
+  .lg-grid{grid-template-columns:1fr}
+  .lg-left{display:none}
+  .lg-right{align-items:flex-start;padding:48px 24px 24px}
+  .lg-mlogo{display:block}
+}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
@@ -3714,36 +3745,39 @@ input.dm-pf-val.tel{font-size:14px;}
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <body>
-<div id="login-overlay" style="position:fixed;inset:0;background:#dde1e8;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div id="login-form-box" style="display:none;background:#fff;border-radius:16px;padding:40px 44px;width:340px;box-shadow:0 20px 60px rgba(0,0,0,.15)">
-    <img src="/logo.png" alt="AV-FCS" style="width:100%;height:auto;display:block;margin-bottom:6px">
-    <div style="text-align:center;margin:16px 0 28px;padding:10px 8px;background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #dbeafe;border-radius:10px">
-      <div style="font-weight:800;color:#2563eb;font-size:15px;letter-spacing:.3px">+38 098 333 66 99</div>
-      <div style="color:#6b7280;font-size:11px;margin-top:2px">Artem Valentinovich</div>
+<div id="login-overlay" style="position:fixed;inset:0;background:#f9fbff;z-index:9999;display:flex;align-items:stretch;justify-content:stretch">
+  <div id="login-form-box" style="display:none;width:100%;height:100%">
+   <div class="lg-grid">
+    <div class="lg-left">
+      <div class="lg-logo"><img src="/logo.png" alt="AV-FCS"></div>
+      <div>
+        <div class="lg-tag">Автопарк під контролем.<br>Оренда, ТО, документи — в одному місці.</div>
+        <div class="lg-chips"><span>🚗 Fleet</span><span>📍 Control</span><span>📊 System</span></div>
+      </div>
+      <div class="lg-sup">Підтримка: <b>+38 098 333 66 99</b> · Artem Valentinovich</div>
     </div>
-    <div id="login-step1">
-    <div style="margin-bottom:14px">
-      <label style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600">Логін</label>
-      <input id="login-username" type="text" autocomplete="username" placeholder="Введіть логін"
-        style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font-family:inherit;font-size:13px;box-sizing:border-box;outline:none">
+    <div class="lg-right">
+     <div class="lg-form">
+      <img class="lg-mlogo" src="/logo.png" alt="AV-FCS">
+      <div id="login-step1">
+        <div class="lg-h">Вхід у систему</div>
+        <div class="lg-s">Введіть логін і пароль, щоб продовжити</div>
+        <div class="lg-fg"><label for="login-username">Логін</label><input id="login-username" type="text" autocomplete="username" placeholder="Введіть логін"></div>
+        <div class="lg-fg"><label for="login-password">Пароль</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Введіть пароль"><button type="button" class="lg-eye" tabindex="-1" title="Показати пароль" onclick="loginTogglePass()">👁</button></div>
+        <div id="login-error" class="lg-err" style="display:none"></div>
+        <button class="lg-btn" onclick="doLogin()">Увійти</button>
+      </div>
+      <div id="login-step2" style="display:none">
+        <div class="lg-h">📲 Підтвердження входу</div>
+        <div class="lg-s">Ми надіслали 6-значний код у Telegram. Введіть його нижче.</div>
+        <input id="login-code" class="lg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+        <div id="login-code-error" class="lg-err" style="display:none"></div>
+        <button class="lg-btn" onclick="submitLoginCode()">Підтвердити</button>
+        <button class="lg-back" onclick="cancelLoginCode()">← Назад</button>
+      </div>
+     </div>
     </div>
-    <div style="margin-bottom:20px">
-      <label style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600">Пароль</label>
-      <input id="login-password" type="password" autocomplete="current-password" placeholder="Введіть пароль"
-        style="width:100%;margin-top:4px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font-family:inherit;font-size:13px;box-sizing:border-box;outline:none">
-    </div>
-    <div id="login-error" style="display:none;color:#dc2626;font-size:11px;margin-bottom:12px;padding:8px 10px;background:#fee2e2;border-radius:6px"></div>
-    <button onclick="doLogin()" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.5px">Увійти</button>
-    </div>
-    <div id="login-step2" style="display:none">
-      <div style="text-align:center;font-size:13px;color:#1a1d26;font-weight:700;margin-bottom:6px">📲 Підтвердження входу</div>
-      <div style="text-align:center;font-size:12px;color:#6b7280;margin-bottom:16px;line-height:1.4">Ми надіслали 6-значний код у ваш Telegram. Введіть його нижче.</div>
-      <input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
-        style="width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:8px;font-family:var(--font-mono,monospace);font-size:24px;letter-spacing:8px;text-align:center;box-sizing:border-box;outline:none;margin-bottom:12px">
-      <div id="login-code-error" style="display:none;color:#dc2626;font-size:11px;margin-bottom:12px;padding:8px 10px;background:#fee2e2;border-radius:6px"></div>
-      <button onclick="submitLoginCode()" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.5px">Підтвердити</button>
-      <button onclick="cancelLoginCode()" style="width:100%;background:none;color:#6b7280;border:none;padding:10px;font-family:inherit;font-size:12px;cursor:pointer;margin-top:4px">← Назад</button>
-    </div>
+   </div>
   </div>
 </div>
 <!-- Mandatory Telegram linking (shown while the logged-in user has no Telegram linked) -->
@@ -3762,7 +3796,10 @@ input.dm-pf-val.tel{font-size:14px;}
   <div style="background:#fff;border-radius:16px;width:560px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">👥 Користувачі</div>
-      <button onclick="closeUsersPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button id="users-logout-all" onclick="logoutAllSessions()" title="Завершити сесії всіх користувачів на всіх пристроях (ви залишитесь у системі)" style="background:#fff;border:1px solid #fca5a5;color:#b91c1c;border-radius:8px;padding:6px 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">🔒 Вийти зі всіх</button>
+        <button onclick="closeUsersPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
+      </div>
     </div>
     <div style="padding:20px 28px">
       <!-- Add user form -->
@@ -18489,6 +18526,7 @@ async function finishLogin(data){
   await syncFromServer();
   startDeletedBookingsWatch();
 }
+function loginTogglePass(){ const i=document.getElementById('login-password'); if(i) i.type = i.type==='password' ? 'text' : 'password'; }
 async function doLogin(){
   const username = document.getElementById('login-username').value.trim();
   const password = document.getElementById('login-password').value;
@@ -18590,6 +18628,17 @@ function doLogout(){
 async function openUsersPanel(){
   document.getElementById('users-panel-overlay').style.display='flex';
   await loadUsersList();
+}
+async function logoutAllSessions(){
+  if(!_currentUser || _currentUser.role!=='admin') return;
+  if(!confirm('Завершити сесії ВСІХ користувачів на всіх пристроях?\n\nУсім, крім вас, доведеться увійти заново. Ви залишитесь у системі.')) return;
+  try{
+    const res = await fetch(API_BASE+'/auth/logout-all',{method:'POST',headers:apiHeaders()});
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || !data.token){ alert(data.error || 'Не вдалося завершити сесії'); return; }
+    _token = data.token; localStorage.setItem('av_fleet_token', _token);
+    alert('Готово: усі інші сесії завершено.');
+  }catch(e){ alert('Сервер недоступний'); }
 }
 function closeUsersPanel(){
   document.getElementById('users-panel-overlay').style.display='none';

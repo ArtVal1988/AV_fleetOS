@@ -32,7 +32,7 @@ function reqUserName(req) {
 }
 function reqIp(req) {
   try {
-    return (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').toString().split(',')[0].trim() || null;
+    return require('./loginGuard').clientIp(req) || null;
   } catch (e) { return null; }
 }
 

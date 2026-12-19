@@ -6,7 +6,28 @@ const db = require('../db');
 const { logReq, logActivity, reqIp } = require('../activityLog');
 const telegram = require('../telegram');
 
-const SECRET = process.env.JWT_SECRET || 'av_fleetos_2026_08_17_force_relogin';
+const fs = require('fs');
+const path = require('path');
+const guard = require('../loginGuard');
+
+// Session-signing key. Taken from JWT_SECRET in .env when that is a real secret; otherwise (missing, the old
+// hard-coded default, a placeholder or shorter than 32 chars) a random key is generated once and kept in a
+// file next to the database, so no one can forge a login using the key that used to be visible in the code.
+function loadSecret() {
+  const env = (process.env.JWT_SECRET || '').trim();
+  const weak = !env || env.length < 32 || env === 'av_fleetos_2026_08_17_force_relogin' || /change|your_|secret_here|example/i.test(env);
+  if (!weak) return env;
+  const file = path.join(path.dirname(path.resolve(process.env.DB_PATH || './AV_fleetOS.db')), '.jwt_secret');
+  try {
+    const cur = fs.readFileSync(file, 'utf8').trim();
+    if (cur.length >= 64) return cur;
+  } catch (e) { /* not created yet */ }
+  const fresh = crypto.randomBytes(48).toString('hex');
+  try { fs.writeFileSync(file, fresh, { mode: 0o600 }); console.warn('[auth] JWT_SECRET is not set (or weak) - generated a random key in ' + file); }
+  catch (e) { console.error('[auth] cannot save the session key file:', e.message); }
+  return fresh;
+}
+const SECRET = loadSecret();
 const EXPIRES = process.env.JWT_EXPIRES_IN || '7d';
 
 // ── Middleware: verify token ─────────────────────────────────────
@@ -20,8 +41,9 @@ function auth(req, res, next) {
     // happens to the account afterward — re-check the DB on every request
     // so a deactivated user is immediately kicked out, not just blocked
     // from a fresh login while their existing session keeps working.
-    const row = db.prepare('SELECT active FROM users WHERE id = ?').get(req.user.id);
+    const row = db.prepare('SELECT active, tokens_valid_after FROM users WHERE id = ?').get(req.user.id);
     if (!row || !row.active) return res.status(401).json({ error: 'Обліковий запис деактивовано' });
+    if ((req.user.iat || 0) < (row.tokens_valid_after || 0)) return res.status(401).json({ error: 'Сесію завершено. Увійдіть заново.' });
     next();
   } catch {
     res.status(401).json({ error: 'Токен недійсний або прострочений' });
@@ -79,15 +101,52 @@ setInterval(() => {
   for (const [id, c] of challenges) if (c.expires < now) challenges.delete(id);
 }, 60 * 1000).unref();
 
+// ── Security alerts to Telegram ─────────────────────────────────
+// Recipient: the owner (owner mode) or, without it, every active admin who has Telegram linked.
+function alertChats() {
+  if (!telegram.enabled()) return [];
+  if (ownerLogin()) { const o = ownerRow(); return o && o.tg_chat_id ? [o.tg_chat_id] : []; }
+  return db.prepare("SELECT tg_chat_id FROM users WHERE role = 'admin' AND active = 1 AND tg_chat_id IS NOT NULL AND tg_chat_id != ''").all().map(r => r.tg_chat_id);
+}
+function notifySecurity(text) {
+  try {
+    for (const chat of alertChats()) telegram.sendMessage(chat, text).catch(e => console.error('[auth] alert send failed:', e.message));
+  } catch (e) { console.error('[auth] alert failed:', e.message); }
+}
+const clip = (v, n = 40) => String(v || '').replace(/[\r\n]+/g, ' ').slice(0, n);
+function registerFail(ip, username, what) {
+  const f = guard.fail(ip, username);
+  if (f.locked) notifySecurity(`🚫 AV_fleetOS: вхід заблоковано на 15 хв\n\nIP: ${ip}\nЛогін: «${clip(username)}»\nПричина: забагато невдалих спроб (${what}).`);
+  else if (f.ipCount === 3) notifySecurity(`⚠️ AV_fleetOS: 3 невдалі спроби входу поспіль\n\nIP: ${ip}\nЛогін: «${clip(username)}»\n(${what})`);
+  return f;
+}
+// Successful login: remember the IP; if it is a new IP for a user who has logged in before - tell the owner.
+function onLoginSuccess(user, ip) {
+  try {
+    guard.success(user.username);
+    if (!ip || ip === 'unknown') return;
+    const known = db.prepare('SELECT 1 FROM login_ips WHERE user_id = ? AND ip = ?').get(user.id, ip);
+    if (known) { db.prepare("UPDATE login_ips SET last_seen = datetime('now') WHERE user_id = ? AND ip = ?").run(user.id, ip); return; }
+    const had = db.prepare('SELECT 1 FROM login_ips WHERE user_id = ? LIMIT 1').get(user.id);
+    db.prepare('INSERT INTO login_ips (user_id, ip) VALUES (?, ?)').run(user.id, ip);
+    if (had) notifySecurity(`🔔 AV_fleetOS: вхід з нового IP\n\nКористувач: ${user.name} (@${user.username})\nIP: ${ip}\nЯкщо це не він — скиньте пароль або натисніть «Вийти зі всіх» у розділі «Користувачі».`);
+  } catch (e) { console.error('[auth] onLoginSuccess failed:', e.message); }
+}
+
 // POST /api/auth/login
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
   if (!username || !password)
     return res.status(400).json({ error: 'Введіть логін та пароль' });
+  const ip = guard.clientIp(req);
+  const wait = guard.check(ip, username);
+  if (wait) return res.status(429).json({ error: guard.waitText(wait) });
 
   const user = db.prepare('SELECT * FROM users WHERE username = ? AND active = 1').get(username);
   if (!user || !bcrypt.compareSync(password, user.password)) {
-    logActivity({ action: 'login_failed', entityType: 'auth', summary: `Невдала спроба входу: «${String(username).slice(0, 60)}»`, ip: reqIp(req) });
+    logActivity({ action: 'login_failed', entityType: 'auth', summary: `Невдала спроба входу: «${String(username).slice(0, 60)}»`, ip });
+    const f = registerFail(ip, username, 'невірний пароль');
+    if (f.locked) return res.status(429).json({ error: guard.waitText(15 * 60 * 1000) });
     return res.status(401).json({ error: 'Невірний логін або пароль' });
   }
 
@@ -108,9 +167,10 @@ router.post('/login', async (req, res) => {
   }
 
   if (recipientChat) {
+    if (!guard.codeAllowed(user.id)) return res.status(429).json({ error: 'Забагато запитів коду підтвердження. Спробуйте через годину.' });
+    guard.codeSent(user.id);
     const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
     const challengeId = crypto.randomBytes(24).toString('hex');
-    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
     const text = ownerMode
       ? `🔐 AV_fleetOS: запит на вхід\n\nКод: ${code}\n\nКористувач: ${user.name} (@${user.username})${ip ? '\nIP: ' + ip : ''}\n\nДійсний 5 хвилин. Передайте код лише цій людині, якщо ви очікуєте її вхід.`
       : `🔐 AV_fleetOS: код входу ${code}\n\nДійсний 5 хвилин. Вхід для «${user.name}»${ip ? ' з IP ' + ip : ''}.\nЯкщо це не ви — нікому не повідомляйте код і змініть пароль.`;
@@ -124,13 +184,17 @@ router.post('/login', async (req, res) => {
     return res.json({ needs2fa: true, challengeId });
   }
 
-  logActivity({ action: 'login', entityType: 'auth', summary: 'Вхід у систему', userName: user.name || user.username, ip: reqIp(req) });
+  logActivity({ action: 'login', entityType: 'auth', summary: 'Вхід у систему', userName: user.name || user.username, ip });
+  onLoginSuccess(user, ip);
   res.json({ token: issueToken(user), user: publicUser(user) });
 });
 
 // POST /api/auth/login/verify — second step: the code from Telegram
 router.post('/login/verify', (req, res) => {
   const { challengeId, code } = req.body || {};
+  const ip = guard.clientIp(req);
+  const wait = guard.check(ip);
+  if (wait) return res.status(429).json({ error: guard.waitText(wait) });
   const c = challenges.get(String(challengeId || ''));
   if (!c || c.expires < Date.now()) {
     if (c) challenges.delete(challengeId);
@@ -139,17 +203,21 @@ router.post('/login/verify', (req, res) => {
   c.attempts += 1;
   const ok = crypto.timingSafeEqual(sha(String(code || '').trim()), c.codeHash);
   if (!ok) {
+    const cu = db.prepare('SELECT username FROM users WHERE id = ?').get(c.userId);
+    const f = registerFail(ip, cu && cu.username, 'невірний код підтвердження');
+    if (f.locked) { challenges.delete(challengeId); return res.status(429).json({ error: guard.waitText(15 * 60 * 1000), expired: true }); }
     if (c.attempts >= MAX_ATTEMPTS) {
       challenges.delete(challengeId);
       return res.status(401).json({ error: 'Забагато невірних спроб. Увійдіть заново.', expired: true });
     }
-    logActivity({ action: 'login_failed', entityType: 'auth', summary: 'Невірний код підтвердження', userName: (db.prepare('SELECT name FROM users WHERE id = ?').get(c.userId) || {}).name, ip: reqIp(req) });
+    logActivity({ action: 'login_failed', entityType: 'auth', summary: 'Невірний код підтвердження', userName: (db.prepare('SELECT name FROM users WHERE id = ?').get(c.userId) || {}).name, ip });
     return res.status(401).json({ error: `Невірний код (залишилось спроб: ${MAX_ATTEMPTS - c.attempts})` });
   }
   challenges.delete(challengeId);
   const user = db.prepare('SELECT * FROM users WHERE id = ? AND active = 1').get(c.userId);
   if (!user) return res.status(401).json({ error: 'Обліковий запис недоступний' });
-  logActivity({ action: 'login', entityType: 'auth', summary: 'Вхід у систему (підтверджено через Telegram)', userName: user.name || user.username, ip: reqIp(req) });
+  logActivity({ action: 'login', entityType: 'auth', summary: 'Вхід у систему (підтверджено через Telegram)', userName: user.name || user.username, ip });
+  onLoginSuccess(user, ip);
   res.json({ token: issueToken(user), user: publicUser(user) });
 });
 
@@ -158,6 +226,19 @@ router.post('/login/verify', (req, res) => {
 router.post('/logout', auth, (req, res) => {
   logReq(req, { action: 'logout', entityType: 'auth', summary: 'Вихід із системи' });
   res.json({ ok: true });
+});
+
+// POST /api/auth/logout-all — admin only: every session of every user (all devices) is ended.
+// The calling admin gets a fresh token and stays logged in. A token is accepted only if it was issued
+// at/after `tokens_valid_after`; we set it 1 s ahead and give the admin's new token that same iat.
+router.post('/logout-all', auth, adminOnly, (req, res) => {
+  const t = Math.floor(Date.now() / 1000) + 1;
+  db.prepare('UPDATE users SET tokens_valid_after = ?').run(t);
+  logReq(req, { action: 'logout', entityType: 'auth', summary: 'Адміністратор завершив усі сесії («Вийти зі всіх»)' });
+  const me = db.prepare('SELECT * FROM users WHERE id = ? AND active = 1').get(req.user.id);
+  const token = jwt.sign({ id: me.id, username: me.username, name: me.name, role: me.role, iat: t }, SECRET, { expiresIn: EXPIRES });
+  notifySecurity(`🔒 AV_fleetOS: адміністратор ${me.name} (@${me.username}) завершив усі сесії («Вийти зі всіх»).`);
+  res.json({ ok: true, token });
 });
 
 // POST /api/auth/check-password — verifies the current user's own password

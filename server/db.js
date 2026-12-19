@@ -161,6 +161,11 @@ function ensureColumn(table, column, definition) {
 }
 ensureColumn('users', 'tg_chat_id', 'TEXT');
 ensureColumn('users', 'tg_username', 'TEXT');
+ensureColumn('users', 'tokens_valid_after', 'INTEGER NOT NULL DEFAULT 0'); // «вийти зі всіх»: tokens issued before this (unix sec) are rejected
+db.exec(`CREATE TABLE IF NOT EXISTS login_ips (
+  user_id INTEGER NOT NULL, ip TEXT NOT NULL, first_seen TEXT NOT NULL DEFAULT (datetime('now')), last_seen TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, ip)
+)`);
 ensureColumn('documents', 'uploaded_by', 'INTEGER');
 ensureColumn('documents', 'created_at', 'TEXT');
 ensureColumn('documents', 'thumb_filename', 'TEXT');
