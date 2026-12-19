@@ -3484,10 +3484,12 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-plate{display:inline-flex;align-items:stretch;border:2px solid #111;border-radius:6px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:34px;margin-top:10px}
   .vfz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;width:16px;padding-bottom:2px}
   .vfz-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;min-width:60px;justify-content:center}
-  .vfz-sts-mini{margin-top:16px;background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden;cursor:pointer}
-  .vfz-sts-mini:hover{border-color:#a0b4dd}
-  .vfz-sts-mini .sm-h{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 12px;background:#e3f6f3;color:#0f766e;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
-  .vfz-sts-mini .sm-h u{text-decoration:none;font-weight:700;letter-spacing:0;text-transform:none;font-size:10.5px;color:#1d4ed8}
+  .vfz-sts-mini{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+  .vfz-sts-mini .sm-card{background:#fff;border:1px solid #d6e0f5;border-radius:10px;overflow:hidden;cursor:pointer}
+  .vfz-sts-mini .sm-card:hover{border-color:#a0b4dd}
+  .vfz-sts-mini .sm-h{display:flex;align-items:center;height:30px;padding:0 12px;background:#e3f6f3;color:#0f766e;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+  .vfz-sts-mini .sm-h.blue{background:#e4edff;color:#1d4ed8}
+  .vfz-sts-mini .sm-1{border-bottom:1px dashed #e3e9f6}
   .vfz-sts-mini .sm-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px dashed #e3e9f6}
   .vfz-sts-mini .sm-r:last-child{border-bottom:none}
   .vfz-sts-mini .sm-r span{color:#64748b;font-size:11px}
@@ -3498,6 +3500,7 @@ input.dm-pf-val.tel{font-size:14px;}
   .vfz-sts-mini .sm-c+.sm-c{border-left:1px dashed #e3e9f6}
   .vfz-sts-mini .sm-c span{color:#64748b;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
   .vfz-sts-mini .sm-c b{color:#1e293b;font-family:var(--font-mono);font-size:13px;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vfz-sts-mini .sm-c b.n{font-family:inherit;font-size:13.5px;letter-spacing:0;white-space:normal;overflow:visible}
   .vfz-sts-mini .sm-c b.e{color:#94a3b8;font-weight:600;font-family:inherit;letter-spacing:0;font-size:12px}
   .vfz-sts-mini .sm-th{width:34px;height:34px;border-radius:6px;border:1px solid #d6e0f5;object-fit:cover;background:#f2f6ff}
   .vfz-sts-mini .sm-ok{color:#166534;font-weight:700}
@@ -4862,7 +4865,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <aside class="vfz-side">
             <div id="vfz-head"></div>
             <div class="vfz-side-grid" id="vfz-b-side"></div>
-            <div class="vfz-sts-mini" id="vfz-sts-mini" onclick="vfzTab('docs')" title="Редагується у вкладці «Документи»"></div>
+            <div class="vfz-sts-mini" id="vfz-sts-mini"></div>
           </aside>
           <div class="vfz-main">
             <div class="vfz-tabs" id="vfz-tabs">
@@ -22164,10 +22167,15 @@ function vfzStsMini(){
   const num = (document.getElementById('vf-sts-number')?.value||'').trim();
   const dt = document.getElementById('vf-sts-date')?.value||'';
   const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : ''; };
+  const nm = (document.getElementById('vf-owner-name')?.value||'').trim();
+  const inn = (document.getElementById('vf-owner-inn')?.value||'').trim();
   el.innerHTML =
-    '<div class="sm-h"><span>📋 Техпаспорт</span><u>Відкрити ›</u></div>'+
-    '<div class="sm-2"><div class="sm-c"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
-    '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div>';
+    '<div class="sm-card" onclick="vfzTab(\'docs\')"><div class="sm-h blue">👤 Власник</div>'+
+      '<div class="sm-1"><div class="sm-c"><span>ПІБ</span>'+(nm?'<b class="n">'+escHtml(nm)+'</b>':'<b class="e">не вказано</b>')+'</div></div>'+
+      '<div class="sm-1" style="border-bottom:0"><div class="sm-c"><span>ІПН</span>'+(inn?'<b>'+escHtml(inn)+'</b>':'<b class="e">не вказано</b>')+'</div></div></div>'+
+    '<div class="sm-card" onclick="vfzTab(\'docs\')"><div class="sm-h">📋 Техпаспорт</div>'+
+      '<div class="sm-2"><div class="sm-c"><span>Номер</span>'+(num?'<b>'+escHtml(num)+'</b>':'<b class="e">не вказано</b>')+'</div>'+
+      '<div class="sm-c"><span>Дата видачі</span>'+(dt?'<b>'+fmt(dt)+'</b>':'<b class="e">не вказано</b>')+'</div></div></div>';
 }
 function vfzSync(){
   vfzApply(VFZ_MQ.matches);
@@ -22175,7 +22183,7 @@ function vfzSync(){
   vfzUpdateHead();
 }
 document.addEventListener('input', e => { if(_vfzOn && e.target.closest && e.target.closest('#vehicle-form-overlay')) vfzUpdateHead(); });
-document.addEventListener('change', e => { if(_vfzOn && e.target.id==='vf-sts-date') vfzStsMini(); });
+document.addEventListener('change', e => { if(_vfzOn && (e.target.id==='vf-sts-date' || e.target.id==='vf-owner-name' || e.target.id==='vf-owner-inn')) vfzStsMini(); });
 if(VFZ_MQ.addEventListener) VFZ_MQ.addEventListener('change', vfzSync);
 
 // ── Документи власника (паспорт / ID-картка / адреса) — як у картці клієнта ──
