@@ -3645,7 +3645,10 @@ input.dm-pf-val.tel{font-size:14px;}
 #vfr-edit-modal .vfr-em-row .fg{flex:1}
 #vfr-edit-modal .vfr-em-hint{font-size:11px;color:#64748b;margin-top:12px;line-height:1.5}
 #vfr-edit-modal .vfr-em-hint b{color:#1e3a8a}
-.vfi-kpi.vfr-k.vfr-hl{border-color:#2563eb!important;box-shadow:0 0 0 2px #bcd0f5}
+@media (min-width:901px){
+  #vfr-root .vfi-kpis{grid-template-columns:max-content max-content minmax(0,1fr)}
+  #vfr-root .vfi-kpi:not(:nth-child(3)){padding-right:40px;white-space:nowrap}
+}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
