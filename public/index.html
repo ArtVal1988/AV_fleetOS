@@ -3636,6 +3636,9 @@ input.dm-pf-val.tel{font-size:14px;}
 :is(#report-panel-overlay .rpz-head,#orders-panel-overlay .ordz-head,#docarchive-panel-overlay .daz-head,#activitylog-panel-overlay .alz-head,#spare-parts-panel-overlay .spz-head,#clients-panel-overlay .clz-head,#maintenance-panel-overlay .mnz-head,#insurance-overview-panel-overlay .inz-head,#veh-panel-header,#vehicle-form-box > div:first-child,#client-form-overlay > div > div:first-child,.spz-fhead) button[style*="color:#9ca3af"]:hover{color:#fff!important}
 :is(#report-panel-overlay .rpz-head,#orders-panel-overlay .ordz-head,#docarchive-panel-overlay .daz-head,#activitylog-panel-overlay .alz-head,#spare-parts-panel-overlay .spz-head,#clients-panel-overlay .clz-head,#maintenance-panel-overlay .mnz-head,#insurance-overview-panel-overlay .inz-head,#veh-panel-header,#vehicle-form-box > div:first-child,#client-form-overlay > div > div:first-child,.spz-fhead) button[style*="background:#2563eb"]:not(.cf-individual-only){background:#fff!important;color:#1e3a8a!important}
 :is(#report-panel-overlay .rpz-head,#orders-panel-overlay .ordz-head,#docarchive-panel-overlay .daz-head,#activitylog-panel-overlay .alz-head,#spare-parts-panel-overlay .spz-head,#clients-panel-overlay .clz-head,#maintenance-panel-overlay .mnz-head,#insurance-overview-panel-overlay .inz-head,#veh-panel-header,#vehicle-form-box > div:first-child,#client-form-overlay > div > div:first-child,.spz-fhead) .clp-count{background:rgba(255,255,255,.18);color:#fff}
+.vfr-bar{height:16px;border-radius:5px;background:#eef2f7;overflow:hidden;position:relative;margin-top:6px}
+.vfr-bar i{display:block;height:100%;border-radius:5px}
+.vfr-bar span{position:absolute;left:6px;top:0;line-height:16px;font-size:10px;font-weight:700;color:#475569}
 #vfr-edit-modal{z-index:650}
 #vfr-edit-modal .docs-modal{width:640px}
 #vfr-edit-modal .vfr-em-row{display:flex;gap:12px}
@@ -21807,11 +21810,13 @@ function vfrRender(v){
   else { col='#166534'; bg='#fff'; bdr='#d6e0f5'; }
   const barCol = kmLeft<=1000 ? '#ef4444' : (kmLeft<=3000 ? '#f97316' : '#22c55e');
   const pct = next>0 ? Math.min(100,Math.max(0,Math.round(cur/next*100))) : 0;
+  const usedKm = Math.max(0, cur - (svc.lastKm||0));
+  const upct = si>0 ? Math.min(100,Math.round(usedKm/si*100)) : 0;
   const kKm = '<div class="vfi-kpi vfr-k" style="border-color:#e3d9fb">'+eb('km','Скоригувати пробіг')+'<div class="l">🚗 Пробіг</div>'+
     (_vfrEdit==='km' ? edRow('<input id="vfr-in-km" class="vf-inp" inputmode="numeric" value="'+fK(cur)+'" oninput="formatKmInput(this)"><span class="u">км</span>','vfrSaveKm('+id+')')
      : '<div class="v" style="color:#4c00ce">'+fK(cur)+' км</div><div class="d">'+(v.currentKmDate?'оновлено '+fD(v.currentKmDate):'дата не вказана')+'</div>')+'</div>';
   const kNext = '<div class="vfi-kpi vfr-k" style="border-color:'+bdr+';background:'+bg+'"><div class="l">'+(kmLeft<=0&&next>0?'⚠ ТО прострочено':'⏱ До наступного ТО')+'</div>'+
-    (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км</div><div class="vfi-prog"><i style="width:'+pct+'%;background:'+barCol+'"></i></div>'
+    (next>0 ? '<div class="v" style="color:'+col+'">'+fK(Math.abs(kmLeft))+' км</div><div class="d">наступне ТО на '+fK(next)+' км</div><div class="vfr-bar"><i style="width:'+upct+'%;background:'+barCol+'"></i><span style="'+(upct>=35?'color:#fff;':'left:calc('+upct+'% + 6px);')+'">'+upct+'%</span></div><div class="d" style="margin-top:3px">проїхано '+fK(usedKm)+' з '+fK(si)+' км</div>'
         : '<div class="v" style="color:#9ca3af">Не задано</div><div class="d">вкажіть останнє ТО</div>')+'</div>';
   const kLast = '<div class="vfi-kpi vfr-k">'+eb('last','Змінити останнє ТО та інтервал')+'<div class="l">🔧 Останнє ТО</div>'+
     '<div class="v" style="color:#0f766e">'+(svc.lastDate?fD(svc.lastDate):'—')+'</div><div class="d">'+(svc.lastKm?fK(svc.lastKm)+' км':'пробіг не вказано')+'</div><div class="d">інтервал ТО: <b>'+fK(si)+' км</b></div></div>';
