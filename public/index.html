@@ -3780,6 +3780,38 @@ input.dm-pf-val.tel{font-size:14px;}
 .stg-wrow{display:grid;grid-template-columns:130px 120px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
 .stg-chip{display:inline-flex;align-items:center;gap:6px;background:#f2f6ff;border:1px solid #d6e0f5;border-radius:16px;padding:4px 11px;font-size:12px;color:#334155;margin:0 6px 6px 0}
 .stg-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* settings: inline tables */
+.stg-tbl{background:#fff}
+.stg-trh,.stg-trw{display:grid;grid-template-columns:var(--c);gap:10px;align-items:center;padding:7px 12px}
+.stg-trh{background:#f7f9fe;border-bottom:1px solid #e3e9f6;font-size:9.5px;font-weight:800;letter-spacing:.6px;color:#64748b;text-transform:uppercase;padding-top:6px;padding-bottom:6px}
+.stg-trw{border-bottom:1px solid #eef2fa;min-height:40px}
+.stg-trw:last-child,.stg-urow:last-child .stg-trw{border-bottom:0}
+.stg-trw:hover{background:#fafcff}
+.stg-ti{height:30px;border:1px solid #cdd8f0;border-radius:6px;padding:0 9px;font-family:inherit;font-size:12.5px;font-weight:600;color:#1e293b;background:#fff;width:100%;box-sizing:border-box;min-width:0}
+.stg-ti:focus{border-color:#2563eb;outline:0;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.stg-cell{position:relative;min-width:0}.stg-cell.bad .stg-ti{border-color:#ef4444;background:#fff5f5}
+.stg-clr{width:36px;height:30px;border:1px solid #cdd8f0;border-radius:6px;padding:2px;cursor:pointer;background:#fff}
+.stg-ar{display:flex;flex-direction:column;gap:1px;align-items:center}
+.stg-ib{width:28px;height:28px;background:#fff;border:1px solid #d6e0f5;border-radius:6px;color:#64748b;cursor:pointer;font-size:12px;line-height:1;padding:0;font-family:inherit}
+.stg-ar .stg-ib{width:26px;height:15px;font-size:8px;border-radius:4px}
+.stg-ib:hover:not(:disabled){border-color:#2563eb;color:#1d4ed8}.stg-ib:disabled{opacity:.35;cursor:default}
+.stg-ib.dng{border-color:#fca5a5;color:#dc2626}.stg-ib.dng:hover{background:#fef2f2;color:#b91c1c;border-color:#ef4444}
+.stg-ib.on{background:#e4edff;border-color:#2563eb;color:#1d4ed8}
+.stg-pill{border:1px solid #d1d5db;background:#f3f4f6;color:#6b7280;border-radius:14px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.stg-pill.on{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+.stg-pill.off{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.stg-code{font-size:10.5px;color:#94a3b8;font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stg-tfoot{padding:10px 12px;border-top:1px solid #e3e9f6;background:#fafcff}
+.stg-hbtn{background:#fff;border:1px solid #fca5a5;color:#b91c1c;border-radius:7px;padding:3px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0}
+.stg-nu{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:12px;align-items:start}
+.stg-in select{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:13px;font-weight:600;color:#1e293b;padding:0}
+.stg-err{color:#b91c1c;font-size:12px;font-weight:600;background:#fee2e2;border-radius:6px;padding:7px 10px;margin:0 0 14px}
+.stg-ok{font-size:11.5px;font-weight:600;color:#166534}.stg-wr{font-size:11.5px;font-weight:600;color:#b45309}
+.stg-me{font-size:9.5px;font-weight:700;color:#1d4ed8;background:#e4edff;border-radius:8px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.stg-ur2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-width:640px}
+.stg-urow.off{background:#fafafa}
+.stg-ue{padding:14px 14px 4px;background:#f9fbff;border-top:1px dashed #d6e0f5;border-bottom:1px solid #eef2fa}
+@media (max-width:900px){.stg-nu{grid-template-columns:1fr 1fr}.stg-trh{display:none}.stg-trw{grid-template-columns:1fr 1fr;row-gap:8px}}
 /* settings → contracts & ФОП */
 .sdc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .sdc-tab{background:#fff;border:1px solid #d6e0f5;border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -3905,53 +3937,6 @@ input.dm-pf-val.tel{font-size:14px;}
 <div id="user-badge" style="display:none"></div>
 
 <!-- USERS MANAGEMENT PANEL -->
-<div id="users-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:560px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">👥 Користувачі</div>
-      <div style="display:flex;align-items:center;gap:12px">
-        <button id="users-logout-all" onclick="logoutAllSessions()" title="Завершити сесії всіх користувачів на всіх пристроях (ви залишитесь у системі)" style="background:#fff;border:1px solid #fca5a5;color:#b91c1c;border-radius:8px;padding:6px 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">🔒 Вийти зі всіх</button>
-        <button onclick="closeUsersPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
-      </div>
-    </div>
-    <div style="padding:20px 28px">
-      <!-- Add user form -->
-      <div style="background:#f0f7ff;border:1px solid #bfdbfe;border-radius:10px;padding:18px 20px;margin-bottom:20px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#1d4ed8;margin-bottom:14px">+ Новий користувач</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-          <div>
-            <label style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:600">Імʼя</label>
-            <input id="nu-name" type="text" placeholder="Імʼя та прізвище"
-              style="width:100%;margin-top:3px;padding:8px 10px;border:1px solid #dbeafe;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-          </div>
-          <div>
-            <label style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:600">Логін</label>
-            <input id="nu-username" type="text" placeholder="username"
-              style="width:100%;margin-top:3px;padding:8px 10px;border:1px solid #dbeafe;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-          </div>
-          <div>
-            <label style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:600">Пароль</label>
-            <input id="nu-password" type="password" placeholder="Мінімум 6 символів"
-              style="width:100%;margin-top:3px;padding:8px 10px;border:1px solid #dbeafe;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-          </div>
-          <div>
-            <label style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:600">Роль</label>
-            <select id="nu-role" style="width:100%;margin-top:3px;padding:8px 10px;border:1px solid #dbeafe;border-radius:6px;font-family:inherit;font-size:12px;box-sizing:border-box;background:#fff;outline:none">
-              <option value="manager">👤 Менеджер</option>
-              <option value="accountant">🧾 Бухгалтер</option>
-              <option value="admin">👑 Адмін</option>
-            </select>
-          </div>
-        </div>
-        <div id="nu-error" style="display:none;color:#dc2626;font-size:11px;margin-bottom:10px;padding:7px 10px;background:#fee2e2;border-radius:5px"></div>
-        <button onclick="addNewUser()" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 20px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Додати користувача</button>
-      </div>
-      <!-- Users list -->
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;margin-bottom:10px">Список користувачів</div>
-      <div id="users-list"></div>
-    </div>
-  </div>
-</div>
 
 <!-- CHANGE PASSWORD MODAL -->
 <div id="chpwd-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:9998;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
@@ -3982,70 +3967,10 @@ input.dm-pf-val.tel{font-size:14px;}
 </div>
 
 <!-- EDIT USER MODAL (name / login / password, admin-side) -->
-<div id="edituser-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:9998;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:14px;padding:32px 36px;width:320px;box-shadow:0 16px 48px rgba(0,0,0,.2)">
-    <div style="font-size:15px;font-weight:700;color:#1a1d26;margin-bottom:20px">✎ Редагувати користувача</div>
-    <input type="hidden" id="eu-id">
-    <div style="margin-bottom:12px">
-      <label style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600">Ім'я</label>
-      <input id="eu-name" type="text" placeholder="Ім'я та прізвище"
-        style="width:100%;margin-top:4px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-    </div>
-    <div style="margin-bottom:12px">
-      <label style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600">Логін</label>
-      <input id="eu-username" type="text" placeholder="username"
-        style="width:100%;margin-top:4px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-    </div>
-    <div style="margin-bottom:20px">
-      <label style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600">Новий пароль</label>
-      <input id="eu-password" type="password" placeholder="Залишити порожнім — без змін"
-        style="width:100%;margin-top:4px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;font-family:inherit;font-size:12px;box-sizing:border-box;outline:none">
-    </div>
-    <div id="eu-error" style="display:none;color:#dc2626;font-size:11px;margin-bottom:12px;padding:8px 10px;background:#fee2e2;border-radius:6px"></div>
-    <div style="display:flex;gap:8px">
-      <button onclick="closeEditUser()" style="flex:1;background:#f3f4f6;color:#374151;border:none;border-radius:8px;padding:10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer">Скасувати</button>
-      <button onclick="saveEditUser()" style="flex:2;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">Зберегти</button>
-    </div>
-  </div>
-</div>
 
 <!-- STATUSES ADMIN PANEL -->
-<div id="statuses-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:560px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">🏷️ Статуси</div>
-      <button onclick="closeStatusesPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
-    </div>
-    <div style="padding:20px 28px">
-      <!-- Statuses list -->
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;margin-bottom:10px">Список статусів</div>
-      <div id="statuses-list"></div>
-      <button onclick="addNewStatus()" style="width:100%;margin-top:8px;padding:10px;border:1px dashed #d1d5db;border-radius:8px;background:none;font-family:inherit;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer">+ Додати статус</button>
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;margin:22px 0 10px">Колір у графіку</div>
-      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;background:#fff">
-        <input type="color" id="rented-company-color-input" value="#9d0100" oninput="setRentedCompanyColor(this.value)" style="width:32px;height:32px;border:1px solid #e5e7eb;border-radius:6px;padding:2px;cursor:pointer;flex-shrink:0">
-        <div style="flex:1;min-width:0;font-size:12px;font-weight:600;color:#1a1d26">Колір «В оренді» для ЮР осіб <span style="font-weight:400;color:#9ca3af">(ТОВ, ФОП)</span><div style="font-size:10px;font-weight:400;color:#9ca3af;margin-top:2px">Лише в графіку зайнятості. Для фіз осіб колір береться зі статусу «В оренді» вище.</div></div>
-        <span id="rented-company-color-hex" style="font-size:10px;color:#9ca3af;font-family:var(--font-mono);flex-shrink:0"></span>
-        <button onclick="resetRentedCompanyColor()" title="Повернути #9d0100" style="flex-shrink:0;padding:6px 10px;border-radius:6px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;background:#f3f4f6;border:1px solid #d1d5db;color:#6b7280">Скинути</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- CLIENT TIERS PANEL -->
-<div id="client-tiers-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:560px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">🏷️ Статуси клієнтів</div>
-      <button onclick="closeClientTiersPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
-    </div>
-    <div style="padding:20px 28px">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;margin-bottom:10px">Список статусів</div>
-      <div id="client-tiers-list"></div>
-      <button onclick="addNewClientTier()" style="width:100%;margin-top:8px;padding:10px;border:1px dashed #d1d5db;border-radius:8px;background:none;font-family:inherit;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer">+ Додати статус</button>
-    </div>
-  </div>
-</div>
 
 <!-- VEHICLES LIST PANEL -->
 <!-- DASHBOARD PANEL -->
@@ -4263,19 +4188,6 @@ input.dm-pf-val.tel{font-size:14px;}
   </div>
 </div>
 
-<div id="equip-presets-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:520px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">🧰 Обладнання та доплати</div>
-      <button onclick="closeEquipPresetsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
-    </div>
-    <div style="padding:20px 28px">
-      <div style="font-size:11.5px;color:#6b7280;line-height:1.5;margin-bottom:12px">Ці пункти з’являються в замовленні по кнопці «+» біля рядка отримання чи повернення. Ціну менеджер вписує сам для кожного замовлення. Іконка — будь-який emoji.</div>
-      <div id="equip-presets-list"></div>
-      <button onclick="addEquipPreset()" style="width:100%;margin-top:8px;padding:10px;border:1px dashed #d1d5db;border-radius:8px;background:none;font-family:inherit;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer">+ Додати пункт</button>
-    </div>
-  </div>
-</div>
 
 <div id="working-hours-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:250;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div style="background:#fff;border-radius:16px;width:420px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
@@ -17881,18 +17793,6 @@ function openEquipPresetsPanel(){
   renderEquipPresetsList();
 }
 function closeEquipPresetsPanel(){ document.getElementById('equip-presets-panel-overlay').style.display = 'none'; }
-function renderEquipPresetsList(){
-  const list = document.getElementById('equip-presets-list'); if(!list) return;
-  const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  list.innerHTML = EQUIP_PRESETS.length ? EQUIP_PRESETS.map((t,i) => `
-    <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff">
-      <input type="text" value="${esc(t.icon)}" maxlength="4" onchange="updateEquipPreset(${i},'icon',this.value)" style="width:44px;height:32px;border:1px solid #e5e7eb;border-radius:6px;text-align:center;font-size:17px;flex-shrink:0" title="Іконка (emoji)">
-      <input type="text" value="${esc(t.label)}" onchange="updateEquipPreset(${i},'label',this.value)" placeholder="Назва" style="flex:1;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;outline:none">
-      <button onclick="moveEquipPreset(${i},-1)" title="Вгору" ${i===0?'disabled':''} style="background:none;border:1px solid #e5e7eb;border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:11px;color:#6b7280;flex-shrink:0">↑</button>
-      <button onclick="moveEquipPreset(${i},1)" title="Вниз" ${i===EQUIP_PRESETS.length-1?'disabled':''} style="background:none;border:1px solid #e5e7eb;border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:11px;color:#6b7280;flex-shrink:0">↓</button>
-      <button onclick="deleteEquipPreset(${i})" title="Видалити" style="background:none;border:1px solid #fecaca;color:#dc2626;border-radius:5px;width:26px;height:26px;flex-shrink:0;cursor:pointer;font-size:12px">✕</button>
-    </div>`).join('') : '<div style="font-size:12px;color:#9ca3af;font-style:italic;padding:8px 2px">Пунктів немає — у «+» лишиться тільки «Інше…».</div>';
-}
 function addEquipPreset(){
   let n = 1; while(EQUIP_PRESETS.some(x => x.key === 'custom'+n)) n++;
   EQUIP_PRESETS.push({key:'custom'+n, label:'Новий пункт', icon:'🧰'});
@@ -18837,9 +18737,9 @@ const STG_MENU = [
   {g:'Бізнес', items:[
     {id:'tariffs', ic:'📐', t:'Тарифи і ПДВ'},
     {id:'hours',   ic:'🕐', t:'Робочі години'},
-    {id:'statuses',ic:'🏷️', t:'Статуси замовлень', ext:true},
-    {id:'tiers',   ic:'🎖️', t:'Статуси клієнтів', ext:true},
-    {id:'equip',   ic:'🧰', t:'Обладнання та доплати', ext:true},
+    {id:'statuses',ic:'🏷️', t:'Статуси замовлень', live:true},
+    {id:'tiers',   ic:'🎖️', t:'Статуси клієнтів', live:true},
+    {id:'equip',   ic:'🧰', t:'Обладнання та доплати', live:true},
     {id:'docs',    ic:'🖋', t:'Договори та представники'},
   ]},
   {g:'Автопарк', items:[
@@ -18851,7 +18751,7 @@ const STG_MENU = [
   {g:'Система', items:[
     {id:'behavior', ic:'⚙️', t:'Поведінка системи'},
     {id:'security', ic:'🔐', t:'Безпека'},
-    {id:'users',    ic:'👥', t:'Користувачі', ext:true},
+    {id:'users',    ic:'👥', t:'Користувачі', live:true},
   ]},
 ];
 let _stgId = 'tariffs', _stgDirty = false, _stgWork = null, _stgMsgTimer = null;
@@ -18876,7 +18776,7 @@ function stgMsg(kind, text){
   if(kind==='ok') _stgMsgTimer = setTimeout(()=>{ if(!_stgDirty) stgMsg('', ''); }, 3000);
 }
 function stgMarkDirty(){ const el = stgEl('stg-msg'); if(_stgDirty && !(el && el.classList.contains('err'))) return; _stgDirty = true; stgMsg('dirty', '● Є незбережені зміни'); }
-function stgClearBad(){ document.querySelectorAll('#stg-content .stg-fg.bad').forEach(e=>e.classList.remove('bad')); }
+function stgClearBad(){ document.querySelectorAll('#stg-content .stg-fg.bad, #stg-content .stg-cell.bad').forEach(e=>e.classList.remove('bad')); }
 function stgBad(id, msg){ const w = stgEl(id+'-w'); if(w) w.classList.add('bad'); stgMsg('err', msg); const i = stgEl(id); if(i){ i.focus(); i.scrollIntoView({block:'center'}); } return false; }
 
 function openSettingsHubPanel(){
@@ -18900,10 +18800,10 @@ function stgOpen(id, silent){
   _stgId = id; _stgDirty = false; _stgWork = null; stgMsg('', '');
   stgRenderMenu();
   const it = stgItem(id), sec = STG_SECTIONS[id];
-  const hasForm = !it.ext;
+  const hasForm = !(it.ext || it.live);
   stgEl('stg-foot').style.display = hasForm ? '' : 'none';
   stgEl('stg-reset').style.display = (hasForm && STG_RESETTABLE.includes(id)) ? '' : 'none';
-  stgEl('stg-content').innerHTML = '<div class="stg-t">'+it.t+'</div><div class="stg-d">'+sec.desc+'</div><div id="stg-form">'+sec.render()+'</div>';
+  stgEl('stg-content').innerHTML = '<div class="stg-t">'+it.t+'</div><div class="stg-d">'+sec.desc+'</div><div id="stg-form" class="'+(it.live?'stg-live':'')+'">'+sec.render()+'</div>';
   stgEl('stg-content').scrollTop = 0;
   if(sec.after) sec.after();
 }
@@ -19086,11 +18986,7 @@ const STG_SECTIONS = {
 };
 // Розділи, що відкривають наявні редактори (вони ще в старому вигляді — переробимо наступним етапом)
 const STG_EXT = {
-  statuses:  {desc:'Кольори, назви та рівні статусів бронювань на графіку.', btn:'Редагувати статуси', fn:()=>openStatusesPanel(), chips:()=>STATUSES.map(x=>'<span class="stg-chip"><i style="background:'+escAttr(x.color)+'"></i>'+escHtml(x.label)+'</span>').join('')},
-  tiers:     {desc:'Рівні клієнтів (новий, постійний тощо) — кольори та іконки.', btn:'Редагувати статуси клієнтів', fn:()=>openClientTiersPanel(), chips:()=>CLIENT_TIERS.map(x=>'<span class="stg-chip"><i style="background:'+escAttr(x.color)+'"></i>'+escHtml((x.icon||'')+' '+x.label)+'</span>').join('')},
-  equip:     {desc:'Швидкі пункти для «+» в замовленні: дитяче крісло, тримач, зарядка… — назви та іконки.', btn:'Редагувати обладнання', fn:()=>openEquipPresetsPanel(), chips:()=>EQUIP_PRESETS.map(x=>'<span class="stg-chip">'+escHtml((x.icon||'')+' '+x.label)+'</span>').join('')},
   fleetlist: {desc:'Сформувати Excel-документ із повним списком авто по класах.', btn:'Сформувати Excel', fn:()=>exportVehiclesListXLSX(), chips:()=>''},
-  users:     {desc:'Доступ, ролі та паролі користувачів системи. Тут же кнопка «Вийти зі всіх».', btn:'Керувати користувачами', fn:()=>openUsersPanel(), chips:()=>''},
 };
 Object.keys(STG_EXT).forEach(id=>{
   const e = STG_EXT[id];
@@ -19100,6 +18996,171 @@ Object.keys(STG_EXT).forEach(id=>{
       '<div style="margin:0 0 14px"><button type="button" class="stg-b1" onclick="STG_EXT[\''+id+'\'].fn()">'+e.btn+'</button></div>');
   }};
 });
+// ═══ Налаштування: таблиці без окремих вікон (зміни зберігаються одразу) ═══
+function stgTblCard(color, title, inner, right){ return '<div class="stg-card"><div class="stg-ch '+color+'"><span>'+title+'</span>'+(right||'')+'</div><div class="stg-tbl">'+inner+'</div></div>'; }
+function stgLiveHint(){ return '<div class="stg-hint" style="margin:-6px 2px 12px">✓ Зміни в цьому розділі зберігаються одразу — кнопка «Зберегти» не потрібна.</div>'; }
+const stgIb = (cls, title, onclick, txt, dis) => '<button type="button" class="stg-ib '+(cls||'')+'" title="'+title+'" onclick="'+onclick+'"'+(dis?' disabled':'')+'>'+txt+'</button>';
+function stgIsOpen(id){ const o = stgEl('settings-hub-panel-overlay'); return !!o && o.style.display==='flex' && _stgId===id; }
+
+STG_SECTIONS.statuses = {
+  desc: 'Назви, кольори та рівні статусів замовлень на графіку. Порядок тут — це порядок у легенді та у списку вибору статусу.',
+  render(){ return stgLiveHint()+
+    stgTblCard('blue','🏷️ Статуси замовлень','<div id="stg-st-body"></div><div class="stg-tfoot"><button type="button" class="stg-b3" onclick="addNewStatus()">+ Додати статус</button></div>')+
+    stgTblCard('orange','🎨 Колір у графіку',
+      '<div class="stg-trw" style="--c:46px minmax(0,1fr) 90px 80px"><input type="color" id="stg-rc-input" class="stg-clr" oninput="setRentedCompanyColor(this.value)"><div style="font-size:12.5px;font-weight:700;color:#1e293b">Колір «В оренді» для ЮР осіб <span style="font-weight:500;color:#94a3b8">(ТОВ, ФОП)</span><div style="font-size:11px;font-weight:500;color:#64748b;margin-top:2px">Лише в графіку зайнятості. Для фізосіб колір береться зі статусу «В оренді».</div></div><span id="stg-rc-hex" style="font-size:11px;color:#94a3b8;font-family:var(--font-mono)"></span><button type="button" class="stg-b2" style="padding:6px 10px;font-size:11px" onclick="resetRentedCompanyColor()">Скинути</button></div>'); },
+  after(){ renderStatusesPanelList(); renderRentedCompanyColorUI(); },
+};
+STG_SECTIONS.tiers = {
+  desc: 'Рівні клієнтів (новий, постійний тощо): іконка, колір і назва. Показуються в картках та списку клієнтів.',
+  render(){ return stgLiveHint()+stgTblCard('purple','🎖️ Статуси клієнтів','<div id="stg-ti-body"></div><div class="stg-tfoot"><button type="button" class="stg-b3" onclick="addNewClientTier()">+ Додати статус</button></div>'); },
+  after(){ renderClientTiersPanelList(); },
+};
+STG_SECTIONS.equip = {
+  desc: 'Швидкі пункти для кнопки «+» біля отримання чи повернення в замовленні. Ціну менеджер вписує сам для кожного замовлення.',
+  render(){ return stgLiveHint()+stgTblCard('teal','🧰 Обладнання та доплати','<div id="stg-eq-body"></div><div class="stg-tfoot"><button type="button" class="stg-b3" onclick="addEquipPreset()">+ Додати пункт</button></div>'); },
+  after(){ renderEquipPresetsList(); },
+};
+STG_SECTIONS.users = {
+  desc: 'Доступ, ролі та паролі користувачів системи. Усе редагується прямо тут, зміни зберігаються одразу.',
+  render(){ return stgLiveHint()+
+    stgCard('blue','➕ Новий користувач',
+      '<div class="stg-nu"><div class="stg-fg"><label for="stg-nu-name">Імʼя</label><div class="stg-in"><input id="stg-nu-name" type="text" data-nodirty="1" placeholder="Імʼя та прізвище"></div></div>'+
+      '<div class="stg-fg"><label for="stg-nu-username">Логін</label><div class="stg-in"><input id="stg-nu-username" type="text" data-nodirty="1" placeholder="username" autocomplete="off"></div></div>'+
+      '<div class="stg-fg"><label for="stg-nu-password">Пароль</label><div class="stg-in"><input id="stg-nu-password" type="password" data-nodirty="1" placeholder="Мінімум 6 символів" autocomplete="new-password"></div></div>'+
+      '<div class="stg-fg"><label for="stg-nu-role">Роль</label><div class="stg-in"><select id="stg-nu-role" data-nodirty="1"><option value="manager">👤 Менеджер</option><option value="accountant">🧾 Бухгалтер</option><option value="admin">👑 Адмін</option></select></div></div>'+
+      '<div class="stg-fg"><button type="button" class="stg-b1" style="height:38px;padding:0 18px" onclick="addNewUser()">Додати</button></div></div>'+
+      '<div id="stg-nu-err" class="stg-err" style="display:none"></div>')+
+    stgTblCard('slate','👥 Користувачі','<div id="stg-us-body"><div class="stg-trw" style="color:#94a3b8;font-size:12px">Завантаження…</div></div>',
+      '<button type="button" class="stg-hbtn" onclick="logoutAllSessions()" title="Завершити сесії всіх користувачів на всіх пристроях (ви залишитесь у системі)">🔒 Вийти зі всіх</button>'); },
+  after(){ _stgUserEdit = null; loadUsersList(); },
+};
+// ── Статуси замовлень ──
+function renderStatusesPanelList(){
+  const body = stgEl('stg-st-body'); if(!body) return;
+  const lock = k => k==='extension'||k==='substitute'||k==='returned';
+  body.innerHTML = '<div class="stg-trh" style="--c:56px 46px minmax(0,1.6fr) 150px 110px 34px"><span>Порядок</span><span>Колір</span><span>Назва</span><span>Рівень</span><span>Код</span><span></span></div>'+
+    STATUSES.map((s, si) => '<div class="stg-trw" style="--c:56px 46px minmax(0,1.6fr) 150px 110px 34px">'+
+      '<span class="stg-ar">'+stgIb('', 'Вгору', "moveStatus('"+s.key+"',-1)", '▲', si===0)+stgIb('', 'Вниз', "moveStatus('"+s.key+"',1)", '▼', si===STATUSES.length-1)+'</span>'+
+      '<input type="color" class="stg-clr" value="'+s.color+'" oninput="statusColorLive(\''+s.key+'\',this)" onchange="statusColorLive(\''+s.key+'\',this)">'+
+      '<input type="text" class="stg-ti" value="'+escAttr(s.label)+'" onchange="updateStatusLabel(\''+s.key+'\',this.value)" style="color:'+s.color+'">'+
+      '<button type="button" class="stg-pill '+(s.isBooking!==false?'on':'')+'" onclick="toggleStatusLevel(\''+s.key+'\')" title="Клікніть, щоб перемкнути">'+(s.isBooking!==false?'📋 Замовлення':'🏷️ Лише статус')+'</button>'+
+      '<span class="stg-code">'+s.key+'</span>'+
+      (lock(s.key) ? '<span title="Системний статус — не можна видалити" style="text-align:center;color:#94a3b8">🔒</span>' : stgIb('dng','Видалити статус',"deleteStatus('"+s.key+"')",'✕'))+'</div>').join('');
+}
+// ── Статуси клієнтів ──
+function renderClientTiersPanelList(){
+  const body = stgEl('stg-ti-body'); if(!body) return;
+  const c = '--c:56px 46px minmax(0,1.6fr) 110px 34px';
+  body.innerHTML = '<div class="stg-trh" style="'+c+'"><span>Іконка</span><span>Колір</span><span>Назва</span><span>Код</span><span></span></div>'+
+    CLIENT_TIERS.map(t => '<div class="stg-trw" style="'+c+'">'+
+      '<input type="text" class="stg-ti" value="'+escAttr(t.icon)+'" maxlength="4" onchange="updateClientTierIcon(\''+t.key+'\',this.value)" title="Іконка (emoji)" style="text-align:center;font-size:16px;padding:0">'+
+      '<input type="color" class="stg-clr" value="'+t.color+'" oninput="clientTierColorLive(\''+t.key+'\',this)" onchange="clientTierColorLive(\''+t.key+'\',this)">'+
+      '<input type="text" class="stg-ti" value="'+escAttr(t.label)+'" onchange="updateClientTierLabel(\''+t.key+'\',this.value)" style="color:'+t.color+'">'+
+      '<span class="stg-code">'+t.key+'</span>'+stgIb('dng','Видалити статус',"deleteClientTier('"+t.key+"')",'✕')+'</div>').join('');
+}
+// ── Обладнання та доплати ──
+function renderEquipPresetsList(){
+  const body = stgEl('stg-eq-body'); if(!body) return;
+  const c = '--c:56px minmax(0,1fr) 62px 34px';
+  body.innerHTML = EQUIP_PRESETS.length ? '<div class="stg-trh" style="'+c+'"><span>Іконка</span><span>Назва</span><span>Порядок</span><span></span></div>'+
+    EQUIP_PRESETS.map((t,i) => '<div class="stg-trw" style="'+c+'">'+
+      '<input type="text" class="stg-ti" value="'+escAttr(t.icon)+'" maxlength="4" onchange="updateEquipPreset('+i+',\'icon\',this.value)" title="Іконка (emoji)" style="text-align:center;font-size:16px;padding:0">'+
+      '<input type="text" class="stg-ti" value="'+escAttr(t.label)+'" placeholder="Назва" onchange="updateEquipPreset('+i+',\'label\',this.value)">'+
+      '<span class="stg-ar" style="flex-direction:row;gap:4px">'+stgIb('','Вгору','moveEquipPreset('+i+',-1)','↑',i===0)+stgIb('','Вниз','moveEquipPreset('+i+',1)','↓',i===EQUIP_PRESETS.length-1)+'</span>'+
+      stgIb('dng','Видалити','deleteEquipPreset('+i+')','✕')+'</div>').join('')
+    : '<div class="stg-trw" style="color:#94a3b8;font-size:12.5px">Пунктів немає — у «+» лишиться тільки «Інше…».</div>';
+}
+// ── Користувачі ──
+let _stgUsers = [], _stgUserEdit = null;
+async function loadUsersList(){
+  const users = await apiFetch('GET','/auth/users');
+  if(!users) return;
+  _stgUsers = users; renderUsersList();
+}
+function renderUsersList(){
+  const body = stgEl('stg-us-body'); if(!body) return;
+  const c = '--c:minmax(0,1.5fr) 150px minmax(0,1fr) 112px 110px';
+  const roleName = r => r==='admin'?'👑 Адмін':r==='accountant'?'🧾 Бухгалтер':'👤 Менеджер';
+  body.innerHTML = '<div class="stg-trh" style="'+c+'"><span>Користувач</span><span>Роль</span><span>Telegram</span><span>Доступ</span><span style="text-align:right">Дії</span></div>'+
+    _stgUsers.map(u => {
+      const me = u.id === _currentUser?.id, ed = _stgUserEdit === u.id;
+      const tg = u.tgRole==='owner' ? (u.tgLinked?'<span class="stg-ok">📲 отримує коди входу</span>':'<span class="stg-wr">📲 не прив’язано</span>')
+        : u.tgRole==='self' ? (u.tgLinked?'<span class="stg-ok">📲 прив’язано</span>':'<span class="stg-wr">📲 не прив’язано</span>') : '<span style="color:#cbd5e1">—</span>';
+      const role = me ? '<span style="font-size:12.5px;font-weight:600;color:#475569">'+roleName(u.role)+'</span>'
+        : '<select class="stg-ti" onchange="stgUserRole('+u.id+',this.value)"><option value="manager"'+(u.role==='manager'?' selected':'')+'>👤 Менеджер</option><option value="accountant"'+(u.role==='accountant'?' selected':'')+'>🧾 Бухгалтер</option><option value="admin"'+(u.role==='admin'?' selected':'')+'>👑 Адмін</option></select>';
+      const acc = me ? '<span class="stg-ok">активний</span>' : '<button type="button" class="stg-pill '+(u.active?'on':'off')+'" onclick="toggleUserActive('+u.id+','+(u.active?1:0)+')" title="Клікніть, щоб перемкнути">'+(u.active?'● Активний':'○ Вимкнений')+'</button>';
+      const acts = '<span style="display:flex;gap:5px;justify-content:flex-end">'+stgIb(ed?'on':'','Редагувати','openEditUser('+u.id+')','✎')+
+        ((u.tgLinked && u.tgRole==='self' && !me)?stgIb('','Скинути прив’язку Telegram','resetUserTelegram('+u.id+')','📲'):'')+
+        (me?'':stgIb('dng','Видалити користувача','deleteUserAccount('+u.id+')','🗑'))+'</span>';
+      const f = (id, label, type, val, ph, ac) => '<div class="stg-fg"><label for="'+id+'">'+label+'</label><div class="stg-in"><input id="'+id+'" type="'+type+'" data-nodirty="1"'+(val!==undefined?' value="'+escAttr(val)+'"':'')+(ph?' placeholder="'+ph+'"':'')+(ac?' autocomplete="'+ac+'"':'')+'></div></div>';
+      const edit = !ed ? '' : '<div class="stg-ue"><div class="stg-ur2">'+
+        f('stg-eu-name','Імʼя','text',u.name)+
+        (me ? f('stg-eu-old','Поточний пароль','password',undefined,'лише для зміни пароля','current-password') : '')+
+        f('stg-eu-pass', me?'Новий пароль':'Новий пароль (необов’язково)','password',undefined,'Мінімум 6 символів','new-password')+
+        (me ? f('stg-eu-conf','Повторіть пароль','password',undefined,'','new-password') : '')+
+        '</div><div style="font-size:11px;color:#64748b;margin:-4px 0 10px">Логін: <b>@'+escHtml(u.username)+'</b> (змінити не можна).</div>'+
+        '<div id="stg-eu-err" class="stg-err" style="display:none"></div>'+
+        '<div style="display:flex;gap:8px;margin-bottom:12px"><button type="button" class="stg-b1" style="padding:8px 16px" onclick="saveEditUser('+u.id+')">Зберегти</button><button type="button" class="stg-b2" style="padding:8px 14px" onclick="openEditUser('+u.id+')">Скасувати</button></div></div>';
+      return '<div class="stg-urow'+(u.active?'':' off')+'"><div class="stg-trw" style="'+c+'"><div style="min-width:0"><div style="font-size:13px;font-weight:700;color:'+(u.active?'#0f1f4a':'#94a3b8')+'">'+escHtml(u.name)+(me?' <span class="stg-me">це ви</span>':'')+'</div><div style="font-size:11px;color:#94a3b8">@'+escHtml(u.username)+'</div></div>'+role+'<div>'+tg+'</div><div>'+acc+'</div>'+acts+'</div>'+edit+'</div>';
+    }).join('');
+}
+function stgUserErr(id, msg){ const e = stgEl(id); if(!e) return; e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
+async function addNewUser(){
+  const name = stgEl('stg-nu-name').value.trim(), username = stgEl('stg-nu-username').value.trim(), password = stgEl('stg-nu-password').value, role = stgEl('stg-nu-role').value;
+  stgUserErr('stg-nu-err', '');
+  if(!name||!username||!password){ stgUserErr('stg-nu-err', 'Заповніть усі поля'); return; }
+  if(password.length<6){ stgUserErr('stg-nu-err', 'Пароль — мінімум 6 символів'); return; }
+  const res = await apiFetch('POST','/auth/users',{name,username,password,role});
+  if(res?.id){ ['stg-nu-name','stg-nu-username','stg-nu-password'].forEach(i => stgEl(i).value=''); await loadUsersList(); stgMsg('ok','✓ Користувача додано'); }
+  else stgUserErr('stg-nu-err', 'Логін уже зайнятий або помилка сервера');
+}
+async function resetUserTelegram(id){
+  const u = _stgUsers.find(x=>x.id===id); if(!u) return;
+  if(!confirm('Скинути прив’язку Telegram для «'+u.name+'»? Користувач зможе прив’язати Telegram заново при наступному вході.')) return;
+  await apiFetch('PUT','/auth/users/'+id, {tgReset: true});
+  await loadUsersList();
+}
+async function toggleUserActive(id, isActive){
+  await apiFetch('PUT','/auth/users/'+id, {active: !isActive});
+  await loadUsersList();
+}
+async function stgUserRole(id, role){
+  const u = _stgUsers.find(x=>x.id===id); if(!u) return;
+  if(!confirm('Змінити роль «'+u.name+'» на «'+({admin:'Адмін',accountant:'Бухгалтер',manager:'Менеджер'}[role])+'»?')){ renderUsersList(); return; }
+  const r = await apiFetch('PUT','/auth/users/'+id, {role});
+  if(!r) alert('Не вдалося змінити роль');
+  await loadUsersList();
+}
+async function deleteUserAccount(id){
+  const u = _stgUsers.find(x=>x.id===id); if(!u) return;
+  if(!confirm('Видалити користувача «'+u.name+'»? Цю дію не можна скасувати — обліковий запис буде видалено повністю (не лише деактивовано).')) return;
+  await apiFetch('DELETE','/auth/users/'+id);
+  await loadUsersList();
+}
+function openEditUser(id){ _stgUserEdit = (_stgUserEdit === id) ? null : id; renderUsersList(); if(_stgUserEdit){ const i = stgEl('stg-eu-name'); if(i) i.focus(); } }
+async function saveEditUser(id){
+  const u = _stgUsers.find(x=>x.id===id); if(!u) return;
+  const me = u.id === _currentUser?.id;
+  const name = stgEl('stg-eu-name').value.trim(), password = stgEl('stg-eu-pass').value;
+  stgUserErr('stg-eu-err', '');
+  if(!name){ stgUserErr('stg-eu-err', 'Вкажіть імʼя'); return; }
+  if(password && password.length < 6){ stgUserErr('stg-eu-err', 'Пароль — мінімум 6 символів'); return; }
+  if(me && password){
+    const old = stgEl('stg-eu-old').value, conf = stgEl('stg-eu-conf').value;
+    if(!old){ stgUserErr('stg-eu-err', 'Введіть поточний пароль'); return; }
+    if(password !== conf){ stgUserErr('stg-eu-err', 'Паролі не збігаються'); return; }
+    try{
+      const check = await fetch(API_BASE+'/auth/check-password',{method:'POST',headers:apiHeaders(),body:JSON.stringify({password:old})});
+      if(!check.ok){ stgUserErr('stg-eu-err', 'Поточний пароль невірний'); return; }
+    }catch(e){ stgUserErr('stg-eu-err', 'Помилка зʼєднання'); return; }
+  }
+  const payload = {name}; if(password) payload.password = password;
+  const res = await apiFetch('PUT','/auth/users/'+id, payload);
+  if(!res?.ok){ stgUserErr('stg-eu-err', 'Не вдалося зберегти (помилка сервера)'); return; }
+  if(me){ _currentUser.name = name; try{ showSidebarUser(_currentUser); }catch(e){} }
+  _stgUserEdit = null; await loadUsersList(); stgMsg('ok', password ? '✓ Збережено, пароль змінено' : '✓ Збережено');
+}
+
 // ═══ Налаштування → Договори та представники (дані ФОП + шаблони + змінні) ═══
 const SDC_REP_MAP = {rep_status_type:'statusType', rep_name:'name', rep_registry_number:'registryNumber', rep_edrpou:'edrpou', rep_position:'position', rep_representative_details:'representativeDetails', rep_legal_basis:'legalBasis', rep_address:'address', rep_tax_form:'taxForm', rep_ipn:'ipn', rep_iban:'iban', rep_bank_name:'bankName', rep_phone:'phone', rep_email:'email', rep_initials:'initials'};
 const SDC_FIELD_HINT = {initials:'Для номера договору. До 6 літер, напр. СНК', iban:'UA + 27 цифр', edrpou:'8 цифр (ЄДРПОУ) або 10 (ІПН)', ipn:'10–12 цифр', phone:'+380…', email:'name@example.com'};
@@ -19454,10 +19515,15 @@ function stgTariffCollect(){
 }
 function stgTariffRows(){
   const wrap = stgEl('stg-tcls'); if(!wrap) return;
-  wrap.innerHTML = stgCard('blue','📐 Класи перепробігу',
-    _stgWork.cls.map((c,i)=>'<div class="stg-trow">'+stgField('Клас','stg-tl-'+i,c.label,'',{mode:'text',max:80})+stgField('Тариф за 1 км','stg-tr-'+i,isNaN(c.rate)?'':c.rate,'',{mode:'decimal'})+stgField('Ліміт','stg-tk-'+i,isNaN(c.kmPerDay)?'':c.kmPerDay,'км/добу',{mode:'numeric'})+
-      '<button type="button" class="stg-del" title="Видалити клас" onclick="stgTariffDel('+i+')">🗑</button></div>').join('')+
-    '<div style="margin:2px 0 14px"><button type="button" class="stg-b3" onclick="stgTariffAdd()">+ Додати клас</button></div>');
+  const c = '--c:minmax(0,2fr) 150px 170px 34px';
+  wrap.innerHTML = stgTblCard('blue','📐 Класи перепробігу',
+    '<div class="stg-trh" style="'+c+'"><span>Клас</span><span>Тариф за 1 км</span><span>Ліміт, км/добу</span><span></span></div>'+
+    _stgWork.cls.map((x,i)=>'<div class="stg-trw" style="'+c+'">'+
+      '<div class="stg-cell" id="stg-tl-'+i+'-w"><input class="stg-ti" id="stg-tl-'+i+'" type="text" maxlength="80" placeholder="Клас" value="'+escAttr(x.label)+'"></div>'+
+      '<div class="stg-cell" id="stg-tr-'+i+'-w"><input class="stg-ti" id="stg-tr-'+i+'" type="text" inputmode="decimal" placeholder="Тариф" value="'+escAttr(isNaN(x.rate)?'':x.rate)+'"></div>'+
+      '<div class="stg-cell" id="stg-tk-'+i+'-w"><input class="stg-ti" id="stg-tk-'+i+'" type="text" inputmode="numeric" placeholder="Ліміт" value="'+escAttr(isNaN(x.kmPerDay)?'':x.kmPerDay)+'"></div>'+
+      stgIb('dng','Видалити клас','stgTariffDel('+i+')','✕')+'</div>').join('')+
+    '<div class="stg-tfoot"><button type="button" class="stg-b3" onclick="stgTariffAdd()">+ Додати клас</button></div>');
 }
 function stgTariffAdd(){ stgTariffCollect(); _stgWork.cls.push({key:'custom_'+Date.now(), label:'', rate:0, kmPerDay:350}); stgTariffRows(); stgMarkDirty(); const i = stgEl('stg-tl-'+(_stgWork.cls.length-1)); if(i) i.focus(); }
 function stgTariffDel(i){
@@ -19477,8 +19543,8 @@ function stgSvcPreview(){
   el.innerHTML = '<div class="stg-bar"><i style="flex:'+green+';background:#22c55e"></i><i style="flex:'+orange+';background:#f59e0b"></i><i style="flex:'+red+';background:#ef4444"></i></div>'+
     '<div class="stg-barl"><span style="flex:'+green+'">🟢 норма</span><span style="flex:'+orange+'">🟠 від '+stgFK(warn)+' км</span><span style="flex:'+red+'">🔴 від '+stgFK(danger)+'</span></div>';
 }
-document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#stg-form') && !(e.target.dataset && e.target.dataset.nodirty)){ stgClearBad(); stgMarkDirty(); } });
-document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#stg-form') && !(e.target.dataset && e.target.dataset.nodirty)){ stgMarkDirty(); } });
+document.addEventListener('input', e => { if(e.target.closest && e.target.closest('#stg-form') && !e.target.closest('.stg-live') && !(e.target.dataset && e.target.dataset.nodirty)){ stgClearBad(); stgMarkDirty(); } });
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('#stg-form') && !e.target.closest('.stg-live') && !(e.target.dataset && e.target.dataset.nodirty)){ stgMarkDirty(); } });
 
 // Texts on the login screen come from Налаштування → Компанія (public endpoint, no login needed)
 function stgApplyLoginTexts(c){
@@ -23268,8 +23334,8 @@ function openStatusesPanel(){
   renderRentedCompanyColorUI();
 }
 function renderRentedCompanyColorUI(){
-  const inp = document.getElementById('rented-company-color-input');
-  const hex = document.getElementById('rented-company-color-hex');
+  const inp = document.getElementById('stg-rc-input');
+  const hex = document.getElementById('stg-rc-hex');
   if(inp) inp.value = RENTED_COMPANY_COLOR;
   if(hex) hex.textContent = RENTED_COMPANY_COLOR;
 }
@@ -23288,33 +23354,6 @@ function resetRentedCompanyColor(){
 }
 function closeStatusesPanel(){
   document.getElementById('statuses-panel-overlay').style.display='none';
-}
-function renderStatusesPanelList(){
-  const list = document.getElementById('statuses-list');
-  list.innerHTML = STATUSES.map((s, si) => `
-    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff">
-      <div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0">
-        <button type="button" onclick="moveStatus('${s.key}',-1)" ${si===0?'disabled':''} title="Перемістити вгору"
-          style="background:none;border:none;padding:0 2px;margin:0;line-height:1;font-size:13px;color:${si===0?'#d1d5db':'#6b7280'};cursor:${si===0?'default':'pointer'}">▲</button>
-        <button type="button" onclick="moveStatus('${s.key}',1)" ${si===STATUSES.length-1?'disabled':''} title="Перемістити вниз"
-          style="background:none;border:none;padding:0 2px;margin:0;line-height:1;font-size:13px;color:${si===STATUSES.length-1?'#d1d5db':'#6b7280'};cursor:${si===STATUSES.length-1?'default':'pointer'}">▼</button>
-      </div>
-      <input type="color" value="${s.color}" oninput="statusColorLive('${s.key}',this)" onchange="statusColorLive('${s.key}',this)"
-        style="width:32px;height:32px;border:1px solid #e5e7eb;border-radius:6px;padding:2px;cursor:pointer;flex-shrink:0">
-      <input type="text" value="${s.label}" onchange="updateStatusLabel('${s.key}',this.value)"
-        style="flex:1;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;color:${s.color};outline:none">
-      <button onclick="toggleStatusLevel('${s.key}')" title="Клікніть, щоб перемкнути"
-        style="flex-shrink:0;padding:6px 10px;border-radius:6px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;${
-          s.isBooking!==false
-            ? 'background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8'
-            : 'background:#f3f4f6;border:1px solid #d1d5db;color:#6b7280'
-        }">${s.isBooking!==false ? '📋 Замовлення' : '🏷️ Лише статус'}</button>
-      <span style="font-size:10px;color:#9ca3af;font-family:var(--font-mono);flex-shrink:0">${s.key}</span>
-      ${(s.key==='extension'||s.key==='substitute'||s.key==='returned')
-        ? '<span title="Системний статус — не можна видалити" style="font-size:10px;color:#9ca3af;flex-shrink:0;padding:0 4px">🔒</span>'
-        : '<button onclick="deleteStatus(\''+s.key+'\')" title="Видалити статус" style="background:none;border:1px solid #fecaca;color:#dc2626;border-radius:5px;width:26px;height:26px;flex-shrink:0;cursor:pointer;font-size:12px">✕</button>'}
-    </div>
-  `).join('');
 }
 // Admin: change the order of statuses (list in this panel, legend, status dropdown).
 function moveStatus(key, dir){
@@ -23395,7 +23434,7 @@ function statusColorLive(key, el){
   const s = SM[key];
   if(!s) return;
   s.color = el.value;
-  const t = el.nextElementSibling; if(t && t.tagName === 'INPUT') t.style.color = el.value;
+  const t = el.closest('.stg-trw')?.querySelector('.stg-ti'); if(t) t.style.color = el.value;
   clearTimeout(_stColTimer);
   _stColTimer = setTimeout(()=>{ saveStatusesToStorage(); renderLegend(); render(); }, 1000);
 }
@@ -23415,21 +23454,6 @@ function openClientTiersPanel(){
 }
 function closeClientTiersPanel(){
   document.getElementById('client-tiers-panel-overlay').style.display='none';
-}
-function renderClientTiersPanelList(){
-  const list = document.getElementById('client-tiers-list');
-  list.innerHTML = CLIENT_TIERS.map(t => `
-    <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff">
-      <input type="text" value="${t.icon}" maxlength="4" onchange="updateClientTierIcon('${t.key}',this.value)"
-        style="width:40px;height:32px;border:1px solid #e5e7eb;border-radius:6px;text-align:center;font-size:16px;flex-shrink:0" title="Іконка (emoji)">
-      <input type="color" value="${t.color}" oninput="clientTierColorLive('${t.key}',this)" onchange="clientTierColorLive('${t.key}',this)"
-        style="width:32px;height:32px;border:1px solid #e5e7eb;border-radius:6px;padding:2px;cursor:pointer;flex-shrink:0">
-      <input type="text" value="${t.label}" onchange="updateClientTierLabel('${t.key}',this.value)"
-        style="flex:1;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;color:${t.color};outline:none">
-      <span style="font-size:10px;color:#9ca3af;font-family:var(--font-mono);flex-shrink:0">${t.key}</span>
-      <button onclick="deleteClientTier('${t.key}')" title="Видалити статус" style="background:none;border:1px solid #fecaca;color:#dc2626;border-radius:5px;width:26px;height:26px;flex-shrink:0;cursor:pointer;font-size:12px">✕</button>
-    </div>
-  `).join('');
 }
 function addNewClientTier(){
   let n = 1;
@@ -23469,7 +23493,7 @@ function clientTierColorLive(key, el){
   const t = CTM[key];
   if(!t) return;
   t.color = el.value;
-  const lbl = el.nextElementSibling; if(lbl && lbl.tagName === 'INPUT') lbl.style.color = el.value;
+  const lbl = el.closest('.stg-trw')?.querySelector('.stg-ti:not([maxlength])'); if(lbl) lbl.style.color = el.value;
   clearTimeout(_tierColTimer);
   _tierColTimer = setTimeout(()=>{ saveClientTiersToStorage(); renderClientsPanelList(); }, 1000);
 }
@@ -23489,132 +23513,6 @@ function updateClientTierIcon(key, value){
   saveClientTiersToStorage();
   renderClientTiersPanelList();
   renderClientsPanelList();
-}
-
-async function loadUsersList(){
-  const users = await apiFetch('GET','/auth/users');
-  if(!users) return;
-  const list = document.getElementById('users-list');
-  list.innerHTML = users.map(u => `
-    <div style="display:flex;flex-direction:column;gap:8px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:${u.active?'#fff':'#f9fafb'}">
-      <div style="font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span style="font-weight:600;color:${u.active?'#1a1d26':'#9ca3af'}">${u.name}</span>
-        <span style="color:#9ca3af;font-size:11px">@${u.username} · ${u.role==='admin'?'👑 Адмін':u.role==='accountant'?'🧾 Бухгалтер':'👤 Менеджер'}</span>
-        ${u.tgRole==='owner' ? `<span style="font-size:10px;font-weight:600;color:${u.tgLinked?'#166534':'#b45309'}">${u.tgLinked?'📲 Отримує коди входу':'📲 Telegram не прив\'язано'}</span>`
-          : u.tgRole==='self' ? `<span style="font-size:10px;font-weight:600;color:${u.tgLinked?'#166534':'#b45309'}">${u.tgLinked?'📲 Telegram ✓':'📲 не прив\'язано'}</span>` : ''}
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">
-      ${u.id !== _currentUser?.id ? `
-        <button onclick="openEditUser(${u.id}, '${u.name.replace(/'/g,"\\'")}', '${u.username.replace(/'/g,"\\'")}')"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #86efac;background:#f0fdf4;color:#166534;font-family:inherit;font-weight:600">
-          ✎ Редагувати
-        </button>
-        <button onclick="toggleUserActive(${u.id}, ${u.active})"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid ${u.active?'#fca5a5':'#86efac'};background:${u.active?'#fee2e2':'#dcfce7'};color:${u.active?'#991b1b':'#166534'};font-family:inherit;font-weight:600">
-          ${u.active?'Деактивувати':'Активувати'}
-        </button>
-        ${(u.tgLinked && u.tgRole==='self') ? `<button onclick="resetUserTelegram(${u.id}, '${u.name.replace(/'/g,"\\'")}')"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #fde68a;background:#fffbeb;color:#92400e;font-family:inherit;font-weight:600">
-          📲 Скинути Telegram
-        </button>` : ''}
-        <button onclick="resetUserPassword(${u.id}, '${u.name}')"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-weight:600">
-          🔑 Змінити пароль
-        </button>
-        <button onclick="deleteUserAccount(${u.id}, '${u.name.replace(/'/g,"\\'")}')"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;font-family:inherit;font-weight:600">
-          🗑 Видалити
-        </button>
-      ` : `
-        <span style="font-size:10px;color:#9ca3af;font-style:italic;align-self:center">Це ви</span>
-        <button onclick="openEditUser(${u.id}, '${u.name.replace(/'/g,"\\'")}', '${u.username.replace(/'/g,"\\'")}')"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #86efac;background:#f0fdf4;color:#166534;font-family:inherit;font-weight:600">
-          ✎ Редагувати
-        </button>
-        <button onclick="openChangePassword()"
-          style="font-size:10px;padding:5px 10px;border-radius:5px;cursor:pointer;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-weight:600">
-          🔑 Змінити пароль
-        </button>
-      `}
-      </div>
-    </div>
-  `).join('');
-}
-
-async function addNewUser(){
-  const name = document.getElementById('nu-name').value.trim();
-  const username = document.getElementById('nu-username').value.trim();
-  const password = document.getElementById('nu-password').value;
-  const role = document.getElementById('nu-role').value;
-  const errEl = document.getElementById('nu-error');
-  errEl.style.display='none';
-
-  if(!name||!username||!password){ errEl.textContent='Заповніть всі поля'; errEl.style.display='block'; return; }
-  if(password.length<6){ errEl.textContent='Пароль — мінімум 6 символів'; errEl.style.display='block'; return; }
-
-  const res = await apiFetch('POST','/auth/users',{name,username,password,role});
-  if(res?.id){
-    document.getElementById('nu-name').value='';
-    document.getElementById('nu-username').value='';
-    document.getElementById('nu-password').value='';
-    await loadUsersList();
-  } else {
-    errEl.textContent='Логін вже зайнятий або помилка сервера'; errEl.style.display='block';
-  }
-}
-
-async function resetUserTelegram(id, name){
-  if(!confirm(`Скинути прив'язку Telegram для "${name}"? Користувач зможе прив'язати Telegram заново при наступному вході.`)) return;
-  await apiFetch('PUT','/auth/users/'+id, {tgReset: true});
-  await loadUsersList();
-}
-async function toggleUserActive(id, isActive){
-  await apiFetch('PUT','/auth/users/'+id, {active: !isActive});
-  await loadUsersList();
-}
-async function deleteUserAccount(id, name){
-  if(!confirm(`Видалити користувача "${name}"? Цю дію не можна скасувати — обліковий запис буде видалено повністю (не лише деактивовано).`)) return;
-  await apiFetch('DELETE','/auth/users/'+id);
-  await loadUsersList();
-}
-
-function openEditUser(id, name, username){
-  document.getElementById('eu-id').value = id;
-  document.getElementById('eu-name').value = name;
-  document.getElementById('eu-username').value = username;
-  document.getElementById('eu-password').value = '';
-  document.getElementById('eu-error').style.display = 'none';
-  document.getElementById('edituser-overlay').style.display = 'flex';
-}
-function closeEditUser(){
-  document.getElementById('edituser-overlay').style.display = 'none';
-}
-async function saveEditUser(){
-  const id = document.getElementById('eu-id').value;
-  const name = document.getElementById('eu-name').value.trim();
-  const username = document.getElementById('eu-username').value.trim();
-  const password = document.getElementById('eu-password').value;
-  const errEl = document.getElementById('eu-error');
-  errEl.style.display = 'none';
-
-  if(!name || !username){ errEl.textContent = 'Заповніть ім\'я та логін'; errEl.style.display = 'block'; return; }
-  if(password && password.length < 6){ errEl.textContent = 'Пароль — мінімум 6 символів'; errEl.style.display = 'block'; return; }
-
-  const payload = {name, username};
-  if(password) payload.password = password;
-
-  const res = await apiFetch('PUT','/auth/users/'+id, payload);
-  if(res?.ok){
-    if(_currentUser && String(_currentUser.id)===String(id)){
-      _currentUser.name = name;
-      _currentUser.username = username;
-      showSidebarUser(_currentUser);
-    }
-    closeEditUser();
-    await loadUsersList();
-  } else {
-    errEl.textContent = 'Логін вже зайнятий або помилка сервера'; errEl.style.display = 'block';
-  }
 }
 
 async function resetUserPassword(id, name){
@@ -23826,7 +23724,7 @@ async function syncFromServer(){
     // Keep the local cache in sync too, so the app still has something
     // sensible to show offline / before the next server round-trip.
     try{ localStorage.setItem('av_fleetos_statuses', JSON.stringify(STATUSES)); }catch(e){}
-    if(document.getElementById('statuses-panel-overlay')?.style.display==='flex') renderStatusesPanelList();
+    if(stgIsOpen('statuses')) renderStatusesPanelList();
   } else if(sSettings && !sSettings.statuses){
     // Server has no shared statuses yet — this is the first login after the
     // upgrade. Seed the server with whatever this browser currently has
@@ -23837,7 +23735,7 @@ async function syncFromServer(){
   if(sSettings && Array.isArray(sSettings['equipment-presets'])){
     EQUIP_PRESETS = sSettings['equipment-presets'].filter(t => t && t.label);
     renderSvcStrips();
-    if(document.getElementById('equip-presets-panel-overlay')?.style.display==='flex') renderEquipPresetsList();
+    if(stgIsOpen('equip')) renderEquipPresetsList();
   }
   if(sSettings && Array.isArray(sSettings['client-tiers']) && sSettings['client-tiers'].length){
     CLIENT_TIERS.length = 0;
@@ -23845,7 +23743,7 @@ async function syncFromServer(){
     Object.keys(CTM).forEach(k=>delete CTM[k]);
     CLIENT_TIERS.forEach(t=>CTM[t.key]=t);
     try{ localStorage.setItem('av_fleetos_client_tiers', JSON.stringify(CLIENT_TIERS)); }catch(e){}
-    if(document.getElementById('client-tiers-panel-overlay')?.style.display==='flex') renderClientTiersPanelList();
+    if(stgIsOpen('tiers')) renderClientTiersPanelList();
   }
   ALL_VEHICLES.forEach(v => { if(v.service) v.service.status = computeServiceStatus(v); });
   renderStickers(); render();
