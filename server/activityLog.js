@@ -202,7 +202,7 @@ const VEHICLE_LABELS = {
   'tech.bulbFogR.maker': 'Лампа: туманка зад: виробник',
   'tech.bulbFogR.type': 'Лампа: туманка зад: тип',
   'tech.bulbFogR.num': 'Лампа: туманка зад: артикул',
-  currentKm: 'Пробіг', works: 'Роботи / ремонти', insurance: 'Страховка', osago: 'ОСЦПВ', kasko: 'КАСКО',
+  currentKm: 'Пробіг', works: 'Роботи / ремонти', damages: 'Пошкодження авто', insurance: 'Страховка', osago: 'ОСЦПВ', kasko: 'КАСКО',
   poaExpiry: 'Довіреність: діє до', trusted: 'Довірена особа', 'trusted.name': 'Довірена особа (ПІБ)',
   'trusted.phone': 'Довірена особа: телефон', docs: 'Документи (чекліст)',
 };
@@ -247,6 +247,11 @@ const BY_ID = {
       return parts.filter(Boolean).join(' · ');
     },
     valueMaps: { 'Тип': v => WORK_TYPE_LABELS[v] || v, 'Статус': v => WORK_STATUS_LABELS[v] || v },
+  },
+  damages: {
+    noun: 'Пошкодження', itemLabels: { desc: 'Опис', amount: 'Утримано з клієнта', currency: 'Валюта', date: 'Дата', workId: 'Ремонт', bookingId: 'Замовлення' }, skip: ['src', 'clientName'],
+    title: d => d.desc || 'без опису',
+    describe: d => [d.desc, d.date, d.amount ? `утримано: ${d.amount} ${d.currency || ''}` : null, d.src && d.src.bookingId ? `замовлення №${d.src.bookingId}` : null].filter(Boolean).join(' · '),
   },
   insuranceCases: {
     noun: 'Страховий випадок', itemLabels: CASE_LABELS, skip: ['files'],

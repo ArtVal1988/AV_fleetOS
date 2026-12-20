@@ -4097,6 +4097,37 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-block-4 .km-lv,#bm-block-4 .km-res-h b{color:#334155!important;}
 #bm-block-4 .km-res-bar{background:#fff!important;border:1px solid #b6c2d1;}
 #bm-block-4 .km-res-bar i{background:#64748b!important;}
+/* Вкладка «Пошкодження» (картка авто) */
+.vfd-strip{display:flex;gap:10px;padding:12px 14px;}
+.vfd-kpi{flex:1;border:1px solid #d6e0f5;background:#fff;border-radius:10px;padding:8px 12px;min-width:0;}
+.vfd-kpi.red{border-color:#fecaca;background:#fff5f5;}
+.vfd-kpi small{display:block;font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;font-weight:800;}
+.vfd-kpi.red small{color:#b91c1c;}
+.vfd-kpi b{font-size:18px;color:#1e3a8a;}
+.vfd-kpi.red b{color:#991b1b;}
+#vehicle-form-overlay.vfz-on .vfd-wk .vfz-h{background:#fee2e2;color:#b91c1c;border-bottom-color:#fecaca;}
+.vfd-list{padding:6px 14px 10px;display:block;}
+.vfd-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.vfd-tbl th{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;text-align:left;padding:6px 8px;border-bottom:1px solid #e5e7eb;}
+.vfd-tbl td{padding:8px;border-bottom:1px solid #f3f4f6;vertical-align:top;}
+.vfd-tbl .r{text-align:right;white-space:nowrap;}
+.vfd-tbl td.n{font-weight:700;color:#1f2937;}
+.vfd-tbl td.n small{display:block;font-weight:400;font-size:10.5px;color:#6b7280;margin-top:2px;}
+.vfd-sum{font-weight:800;color:#166534;}
+.vfd-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.vfd-chip.no{background:#fff7ed;color:#c2410c;border:1px solid #fdba74;}
+.vfd-chip.wip{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.vfd-chip.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.vfd-btn{background:#fff;border:1px solid #fca5a5;color:#b91c1c;border-radius:7px;padding:4px 10px;font:700 11px inherit;cursor:pointer;white-space:nowrap;}
+.vfd-btn:hover{background:#fef2f2;}
+.vfd-btn.gray{border-color:#d1d5db;color:#4b5563;}
+.vfd-btn.gray:hover{background:#f3f4f6;}
+#vehicle-form-overlay.vfz-on .vfz-tabs{gap:5px;flex-wrap:nowrap}
+#vehicle-form-overlay.vfz-on .vfz-tabs button{padding:9px 12px;white-space:nowrap;gap:6px;flex:0 1 auto}
+#vehicle-form-overlay.vfz-on .vfz-g.vfd-wk > .vfd-list{display:block;padding:6px 14px 10px;overflow-x:auto}
+#vfd-root{display:flex;flex-direction:column;gap:14px}
+.vfd-tbl{table-layout:auto}
+@media (max-width:640px){.vfd-strip{flex-wrap:wrap;}.vfd-kpi{flex:1 1 45%;}.vfd-tbl{display:block;overflow-x:auto;}}
 /* Нотатки — fifth section tile + card (cyan) */
 #bm-sec-btn-notes{background:#ecfeff;border-color:#a5e1ec;color:#0e7490}
 #bm-sec-btn-notes .bm-sec-badge{background:#0891b2;}
@@ -5174,6 +5205,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <button type="button" data-t="docs" onclick="vfzTab('docs')">📄 Документи</button>
               <button type="button" data-t="ins" onclick="vfzTab('ins')">🛡 Страхування</button>
               <button type="button" data-t="rep" onclick="vfzTab('rep')">🔧 Ремонти</button>
+              <button type="button" data-t="dmg" onclick="vfzTab('dmg')">🚨 Пошкодження <em id="vfz-dmg-em" style="display:none"></em></button>
             </div>
             <div class="vfz-pane on" id="vfz-p-data">
               <div class="vfz-g2">
@@ -5185,6 +5217,7 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
             <div class="vfz-pane" id="vfz-p-ins"><div id="vfi-root"></div></div>
             <div class="vfz-pane" id="vfz-p-rep"><div id="vfr-root"></div></div>
+            <div class="vfz-pane" id="vfz-p-dmg"><div id="vfd-root"></div></div>
             <div class="vfz-pane" id="vfz-p-docs">
               <div class="vfz-dgrid">
                 <div class="vfz-dcol">
@@ -23204,10 +23237,106 @@ let _vfzTab = 'data';
 function vfzTab(t){
   _vfzTab = t || 'data';
   document.querySelectorAll('#vfz-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===_vfzTab));
-  ['data','docs','ins','rep'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
+  ['data','docs','ins','rep','dmg'].forEach(k=>document.getElementById('vfz-p-'+k)?.classList.toggle('on', k===_vfzTab));
+  try{ vfdBadge(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value))); }catch(e){}
+  if(_vfzTab==='dmg') vfdRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value)));
   if(_vfzTab==='ins'){ _vfiKaOpen = false; }
   if(_vfzTab==='ins') vfiRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value)));
   if(_vfzTab==='rep'){ _vfrEdit = null; _vfrTech = false; vfrRender(ALL_VEHICLES.find(x=>x.id===parseInt(document.getElementById('vf-id').value))); }
+}
+
+/* ── Вкладка «Пошкодження» в картці авто ──
+   Пошкодження з замовлення (Утримання → Пошкодження) дублюються сюди автоматично (v.damages, src.bookingId).
+   Статус виводиться з пов'язаного запису в «Ремонтах» (d.workId). */
+function vfdStatus(v, d){
+  const w = d.workId && (v.works||[]).find(x=>x.id===d.workId);
+  if(!w) return 'need';
+  return w.status === 'done' ? 'fixed' : 'progress';
+}
+function vfdBadge(v){
+  const em = document.getElementById('vfz-dmg-em'); if(!em) return;
+  const n = v ? (v.damages||[]).filter(d => vfdStatus(v,d) !== 'fixed').length : 0;
+  em.style.display = n ? '' : 'none';
+  em.textContent = n || '';
+  em.style.cssText = n ? 'background:#dc2626;color:#fff;border-color:#dc2626' : 'display:none';
+}
+function vfdRender(v){
+  const root = document.getElementById('vfd-root'); if(!root) return;
+  if(!v){ root.innerHTML = '<div class="vfz-g"><div class="vfi-empty">Пошкодження з’являться після збереження авто — відкрийте картку авто ще раз.</div></div>'; return; }
+  const E = escAttr;
+  const fD = d => d ? new Date(d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
+  const list = (v.damages||[]).slice().sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const sums = {};
+  list.forEach(d => { if(d.amount>0){ const c = d.currency || '₴'; sums[c] = (sums[c]||0) + Number(d.amount); } });
+  const sumTxt = Object.keys(sums).length ? Object.entries(sums).map(([c,a]) => a.toLocaleString('uk-UA') + '\u00a0' + c).join(' + ') : '—';
+  const open = list.filter(d => vfdStatus(v,d) !== 'fixed').length;
+  const kpi = (l, val, red) => '<div class="vfd-kpi'+(red?' red':'')+'"><small>'+l+'</small><b>'+val+'</b></div>';
+  let h = '<div class="vfz-g"><div class="vfd-strip">'+kpi('Всього пошкоджень', list.length)+kpi('Не відремонтовано', open, open>0)+kpi('Утримано з клієнтів', sumTxt)+'</div></div>';
+  let body;
+  if(!list.length){
+    body = '<div class="vfi-empty">Пошкоджень ще не зафіксовано. Вони з’являються тут автоматично, коли в замовленні (розділ «Утримання») позначено «Пошкодження».</div>';
+  } else {
+    body = '<table class="vfd-tbl"><tbody><tr><th>Пошкодження</th><th>Дата</th><th style="text-align:right">Утримано з клієнта</th><th>Статус</th><th></th></tr>' +
+      list.map(d => {
+        const st = vfdStatus(v,d);
+        const chip = st==='fixed' ? '<span class="vfd-chip ok">✔ Відремонтовано</span>' : (st==='progress' ? '<span class="vfd-chip wip">🔧 В ремонті</span>' : '<span class="vfd-chip no">⚠ Потрібен ремонт</span>');
+        const act = st==='need' ? '<button type="button" class="vfd-btn" onclick="vfdToRepair('+v.id+',\''+E(d.id)+'\')">→ В ремонт</button>'
+                                : '<button type="button" class="vfd-btn gray" onclick="vfdOpenRepair('+v.id+',\''+E(d.id)+'\')">Ремонт ›</button>';
+        const src = d.src && d.src.bookingId ? '<small>📋 Із замовлення №'+d.src.bookingId+(d.clientName?' · '+E(d.clientName):'')+'</small>' : '';
+        return '<tr><td class="n">'+E(d.desc||'Пошкодження')+src+'</td><td>'+fD(d.date)+'</td><td class="r">'+(d.amount>0?'<span class="vfd-sum">'+Number(d.amount).toLocaleString('uk-UA')+'\u00a0'+(d.currency||'₴')+'</span>':'—')+'</td><td>'+chip+'</td><td class="r">'+act+'</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+  h += '<div class="vfz-g vfd-wk"><div class="vfz-h"><span>🚨 Журнал пошкоджень</span></div><div class="vfz-b vfd-list">'+body+'</div></div>';
+  root.innerHTML = h;
+}
+// «→ В ремонт»: creates a linked entry in the «Ремонти» list and opens it so the cost / service can be filled in
+function vfdToRepair(vid, did){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); const d = v && (v.damages||[]).find(x=>x.id===did); if(!d) return;
+  if(!v.works) v.works = [];
+  const wid = getNextWorkId();
+  v.works.push({ id:wid, type:'unplanned', status:'planned', name:'Ремонт: '+(d.desc||'пошкодження'), date:new Date().toISOString().slice(0,10),
+    desc:'Усунення пошкодження'+(d.src&&d.src.bookingId?' із замовлення №'+d.src.bookingId:'')+'. Додано із вкладки «Пошкодження».',
+    mileage:0, labor:0, garage:'', materials:[], src:{ kind:'damageRepair', damageId:d.id } });
+  d.workId = wid;
+  persistVehicle(v); vfdRender(v); vfdBadge(v);
+  try{ vfrRefresh(v); }catch(e){}
+  vfrOpenWork(vid, wid);
+}
+function vfdOpenRepair(vid, did){
+  const v = ALL_VEHICLES.find(x=>x.id===vid); const d = v && (v.damages||[]).find(x=>x.id===did); if(!d || !d.workId) return;
+  vfrOpenWork(vid, d.workId);
+}
+// Mirrors the damages of a booking (deductions → Пошкодження) into the car's «Пошкодження» list:
+// created / updated in place (status and the linked repair are kept) / removed together with the booking item, or when the car changes.
+function syncDamages(b){
+  if(!b || !b.id) return;
+  const isMine = d => d && d.src && d.src.kind === 'bookingDamage' && d.src.bookingId === b.id;
+  const items = (b.deductions && Array.isArray(b.deductions.damage) ? b.deductions.damage : []).filter(x => x && (x.part || x.amount > 0));
+  const target = items.length && b.vehicleId ? ALL_VEHICLES.find(v => v.id === b.vehicleId) : null;
+  const changed = new Set();
+  ALL_VEHICLES.forEach(v => {
+    if(v === target) return;
+    const n = (v.damages || []).length;
+    if(n){ v.damages = v.damages.filter(d => !isMine(d)); if(v.damages.length !== n) changed.add(v); }
+  });
+  if(target){
+    if(!target.damages) target.damages = [];
+    let pool = target.damages.filter(isMine);
+    const name = b.customer && (b.customer.company || b.customer.name) || '';
+    const date = b.end || new Date().toISOString().slice(0,10);
+    const keep = [];
+    items.forEach((it, i) => {
+      const desc = it.part || 'Пошкодження';
+      let ex = pool.find(e => e.desc === desc) || pool[0];
+      if(ex) pool = pool.filter(e => e !== ex);
+      const data = { desc, amount: Number(it.amount)||0, currency: it.currency || '₴', date, clientName: name, src: { kind:'bookingDamage', bookingId: b.id } };
+      if(ex){ Object.assign(ex, data); keep.push(ex); }
+      else keep.push({ id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), ...data });
+    });
+    target.damages = target.damages.filter(d => !isMine(d)).concat(keep);
+    changed.add(target);
+  }
+  changed.forEach(v => { persistVehicle(v); try{ vfrRefresh(v); }catch(e){} });
 }
 
 /* ── Вкладка «Ремонти» в картці авто ── */
@@ -23216,6 +23345,7 @@ function vfrRefresh(v){
   const ov = document.getElementById('vehicle-form-overlay');
   if(!ov || ov.style.display!=='flex' || !v) return;
   if(parseInt(document.getElementById('vf-id').value) !== v.id) return;
+  try{ vfdBadge(v); if(_vfzTab==='dmg') vfdRender(v); }catch(e){}
   vfrRender(v);
 }
 function vfrEditClose(){ document.getElementById('vfr-edit-modal')?.classList.remove('open'); }
@@ -24365,6 +24495,7 @@ window.saveBooking = async function(){
   if(wasEditBid){ apiFetch('PUT','/bookings/'+b.id, b); }
   else { const r=await apiFetch('POST','/bookings',b); if(r?.id) b.id=r.id; }
   try{ syncRepairWork(b); }catch(e){ console.error(e); }
+  try{ syncDamages(b); }catch(e){ console.error(e); }
   updateBookingModalTitle(b.status);
   showSuccessToast(wasEditBid ? 'Коригування успішно збережено' : 'Нове замовлення успішно додано');
 };
@@ -24399,6 +24530,7 @@ window.deleteBooking = function(bid){
   _origDelete(bid);
   if(_token) apiFetch('DELETE','/bookings/'+bid);
   try{ syncRepairWork({id:bid, repairPause:null}); }catch(e){ console.error(e); }
+  try{ syncDamages({id:bid, deductions:null}); }catch(e){ console.error(e); }
 };
 
 // Auto-save stickers to server — the backend already has full CRUD for
