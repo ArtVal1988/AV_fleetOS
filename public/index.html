@@ -3997,6 +3997,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .sub-ac button.del{color:#dc2626;}
 #bm-substitute-form-wrap{flex-direction:column;gap:16px;padding-top:6px;}
 .sub-date{flex:none;width:104px;}
+#bm-sub-rate2-field .vf-inp{padding:0 4px;text-align:center;}
 .sub-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
 .sub-f{position:relative;}
 .sub-f .vf-lbl{position:absolute;top:-6px;left:9px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#faf8ff;padding:0 4px;line-height:11px;z-index:2;}
@@ -5901,7 +5902,7 @@ input.dm-pf-val.tel{font-size:14px;}
               <label class="vf-lbl">По</label>
               <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" onmousedown="applySubDateBounds();if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div class="sub-f sub-price" style="flex:none;width:120px">
+            <div class="sub-f sub-price" style="flex:none;width:132px">
               <label class="vf-lbl">Ціна/добу</label>
               <input type="text" inputmode="numeric" id="bm-sub-rate" class="no-spinner vf-inp" oninput="formatThousandsInput(this)">
               <div class="dep-inline-wrap">
@@ -5909,7 +5910,7 @@ input.dm-pf-val.tel{font-size:14px;}
                 <button type="button" id="sub-cur-btn-uah" class="dep-cur-pill" onclick="setSubCurrency('₴')">₴</button>
               </div>
             </div>
-            <div class="sub-f" id="bm-sub-rate2-field" style="flex:none;width:80px">
+            <div class="sub-f" id="bm-sub-rate2-field" style="flex:none;width:52px">
               <label class="vf-lbl">Курс</label>
               <input type="text" inputmode="decimal" id="bm-sub-rate2" class="no-spinner vf-inp" placeholder="00,00" oninput="formatExchangeRateInput(this)">
             </div>
