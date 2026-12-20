@@ -111,22 +111,25 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 /* CONTROLS */
 
 /* NAV PICKER */
-.nav-picker{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,.14);min-width:280px;animation:popIn .12s ease;}
+.nav-picker{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid #d6e0f5;border-radius:14px;padding:16px;z-index:200;box-shadow:0 16px 40px rgba(30,58,138,.20);min-width:300px;animation:popIn .12s ease;}
 .controls{position:relative;}
 .np-section{margin-bottom:0;}
-.np-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6b7280;margin-bottom:7px;font-weight:500;}
-.np-date-input{width:100%;padding:7px 10px;border:1px solid #e5e7eb;border-radius:5px;font-family:var(--font-mono);font-size:12px;color:#1a1d26;outline:none;transition:border-color .15s;}
-.np-date-input:focus{border-color:#2563eb;}
-.np-divider{height:1px;background:#f0f2f5;margin:12px 0;}
-.np-year-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.np-yr-btn{background:none;border:1px solid #e5e7eb;border-radius:4px;width:26px;height:26px;cursor:pointer;font-size:13px;color:#6b7280;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.np-yr-btn:hover{border-color:#2563eb;color:#2563eb;}
-.np-year{font-family:var(--font-head);font-size:15px;font-weight:700;}
-.np-months{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
-.np-month-btn{background:none;border:1px solid #e5e7eb;border-radius:5px;padding:6px 4px;font-family:var(--font-mono);font-size:11px;cursor:pointer;transition:all .15s;text-align:center;color:#374151;}
-.np-month-btn:hover{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
-.np-month-btn.current{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600;}
-.np-month-btn.today-month{border-color:#22c55e;color:#166534;}
+.np-label{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#1e3a8a;margin-bottom:8px;font-weight:800;}
+.np-label:before{content:"";width:4px;height:12px;border-radius:2px;background:#2563eb;}
+.np-date-input{width:100%;box-sizing:border-box;height:42px;padding:0 40px 0 14px;border:1px solid #cdd7ea;border-radius:10px;background:#f7f9ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:var(--font-mono);font-size:14px;font-weight:700;color:#1e3a8a;outline:none;transition:border-color .15s,box-shadow .15s;cursor:pointer;}
+.np-date-input:hover{border-color:#9db8ee;}
+.np-date-input:focus{border-color:#2563eb;background-color:#fff;box-shadow:0 0 0 3px #dbe6ff;}
+.np-divider{height:1px;background:#e8edf7;margin:14px -16px;}
+.np-year-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.np-yr-btn{background:#eef3ff;border:none;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1;color:#2563eb;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;}
+.np-yr-btn:hover{background:#2563eb;color:#fff;}
+.np-year{font-family:var(--font-head);font-size:17px;font-weight:800;color:#1e3a8a;letter-spacing:.5px;}
+.np-months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.np-month-btn{position:relative;background:#f7f9ff;border:1px solid #e3eaf8;border-radius:10px;padding:10px 4px;font-family:var(--font-mono);font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s;text-align:center;color:#334155;}
+.np-month-btn:hover{background:#e8efff;border-color:#9db8ee;color:#1d4ed8;transform:translateY(-1px);}
+.np-month-btn.current{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(37,99,235,.35);}
+.np-month-btn.today-month{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.np-month-btn.today-month:after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#22c55e;}
 .np-quick-btns{display:flex;flex-direction:column;gap:4px;}
 .np-qbtn{background:none;border:1px solid #e5e7eb;border-radius:4px;padding:6px 10px;text-align:left;font-family:var(--font-mono);font-size:11px;color:#6b7280;cursor:pointer;transition:all .15s;}
 .np-qbtn:hover{background:#f7f8fb;color:#374151;border-color:#d1d5db;}
