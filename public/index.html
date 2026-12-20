@@ -3979,13 +3979,13 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-substitute-section{background:#faf8ff!important;border:1px solid #ddd6fe;border-left:3px solid #8b5cf6!important;border-radius:12px;padding:10px 12px;}
 #bm-substitute-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
 .sub-hd{display:flex;align-items:center;gap:8px;margin-bottom:0;}
-.sub-hd b{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#6d28d9;}
-#bm-substitute-add-btn{margin-left:auto;background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:7px 13px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
-#bm-substitute-add-btn:hover{background:#6d28d9;}
+.sub-hd b{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--sub-title,#6d28d9);}
+#bm-substitute-add-btn,.sub-hd-add{margin-left:auto;background:var(--sub-ac,#7c3aed);color:#fff;border:none;border-radius:8px;padding:7px 13px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
+#bm-substitute-add-btn:hover,.sub-hd-add:hover{filter:brightness(.92);}
 #bm-substitute-list{display:flex;flex-direction:column;gap:6px;}
 #bm-substitute-list:not(:empty){margin-top:8px;}
 #bm-substitute-list:has(+ #bm-substitute-form-wrap[style*="flex"]){margin-bottom:12px;}
-.sub-it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4dcfb;border-radius:9px;padding:6px 10px;font-size:12px;}
+.sub-it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--sub-it,#e4dcfb);border-radius:9px;padding:6px 10px;font-size:12px;}
 .sub-it.editing{background:#fef9c3;border-color:#fde047;}
 .sub-pl{flex:none;font-family:var(--font-mono);font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 8px;white-space:nowrap;}
 .sub-md{flex:none;color:#374151;white-space:nowrap;}
@@ -4000,15 +4000,25 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-sub-rate2-field .vf-inp{padding:0 3px;text-align:center;font-size:13px;background:#f5f6f8;border:1px solid #a0b4dd;border-radius:6px;}
 .sub-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
 .sub-f{position:relative;}
-.sub-f .vf-lbl{position:absolute;top:-6px;left:9px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#faf8ff;padding:0 4px;line-height:11px;z-index:2;}
-.sub-f .vf-inp{height:38px;width:100%;border:1px solid #b9a8ea;border-radius:8px;padding:0 10px;font-size:13px;background:#fff;box-sizing:border-box;}
-.sub-f .vf-inp:focus{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.15);}
+.sub-f .vf-lbl{position:absolute;top:-6px;left:9px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:var(--sub-bg,#faf8ff);padding:0 4px;line-height:11px;z-index:2;}
+.sub-f .vf-inp{height:38px;width:100%;border:1px solid var(--sub-bd,#b9a8ea);border-radius:8px;padding:0 10px;font-size:13px;background:#fff;box-sizing:border-box;}
+.sub-f .vf-inp:focus{border-color:var(--sub-ac,#7c3aed);box-shadow:0 0 0 2px var(--sub-ring,rgba(124,58,237,.15));}
 .sub-price .dep-inline-wrap{height:38px;box-sizing:border-box;background:#fffbeb;border:1px solid #a0b4dd;border-radius:6px;padding:0 3px;gap:4px;}
 .sub-price .dep-amount-input{width:100%;flex:1 1 0;height:34px;text-align:center;font-size:14px;font-weight:600;padding:0;}
 .sub-price .dep-cur-pill{flex:none;}
 .sub-ok,.sub-no{height:38px;border-radius:8px;padding:0 16px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
 .sub-ok{background:#2563eb;color:#fff;border:none;}
 .sub-no{background:#fff;color:#6b7280;border:1px solid #d1d5db;}
+/* «Штрафи» uses the same card, in red */
+#bm-fines-section{--sub-bg:#fff7f7;--sub-bd:#f1b5b5;--sub-ac:#dc2626;--sub-ring:rgba(220,38,38,.15);--sub-it:#fbd5d5;--sub-title:#b91c1c;background:var(--sub-bg)!important;border:1px solid #fecaca;border-left:3px solid #f87171!important;border-radius:12px;padding:10px 12px;}
+#bm-fines-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
+.sub-list{display:flex;flex-direction:column;gap:6px;}
+.sub-list:not(:empty){margin-top:8px;}
+.sub-list:has(+ .sub-form[style*="flex"]){margin-bottom:12px;}
+.sub-form{flex-direction:column;gap:16px;padding-top:6px;}
+.fine-it{flex-direction:column;align-items:stretch;gap:2px;}
+.fine-it.paid{background:#f0fdf4;border-color:#bbf7d0;}
+.fine-it .fine-line{flex:1;}
 @media (max-width:640px){.sub-it{flex-wrap:wrap;}.sub-cm{flex-basis:100%;}}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -5930,30 +5940,28 @@ input.dm-pf-val.tel{font-size:14px;}
 
     <div class="msec msec-sub" id="bm-fines-section" style="margin-top:14px">
       <div class="extras-panel" id="bm-fines-panel" style="display:none;margin-top:0;padding:0">
-        <button type="button" id="bm-fines-add-btn" onclick="openFinesForNewEntry()" style="width:100%;background:#fee2e2;border:1px dashed #fecaca;color:#dc2626;border-radius:7px;padding:9px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:8px">+ Додати штраф</button>
-        <div id="bm-fines-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px"></div>
-        <div id="bm-fines-form-wrap" style="display:none;flex-direction:column;gap:8px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px">
-          <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
-            <div>
+        <div class="sub-hd"><b>🚔 Штрафи</b><button type="button" id="bm-fines-add-btn" class="sub-hd-add" onclick="openFinesForNewEntry()">+ Додати</button></div>
+        <div id="bm-fines-list" class="sub-list"></div>
+        <div id="bm-fines-form-wrap" class="sub-form" style="display:none">
+          <div class="sub-row">
+            <div class="sub-f sub-date">
               <label class="vf-lbl">Дата</label>
-              <input type="date" id="bm-fine-date" class="vf-inp custom-dp-trigger" style="height:36px" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-fine-date" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div style="flex:1;min-width:140px">
+            <div class="sub-f" style="flex:1 1 0;min-width:140px">
               <label class="vf-lbl">Опис / причина</label>
-              <input type="text" id="bm-fine-desc" class="vf-inp" style="width:100%;height:36px" placeholder="Порушення ПДР, камера...">
+              <input type="text" id="bm-fine-desc" class="vf-inp" placeholder="Порушення ПДР, камера...">
             </div>
-            <div style="width:110px">
+            <div class="sub-f sub-price" style="flex:none;width:132px">
               <label class="vf-lbl">Сума</label>
-              <input type="text" inputmode="decimal" id="bm-fine-amount" class="vf-inp no-spinner" style="width:100%;height:36px" placeholder="0" oninput="formatRateInput(this)">
+              <div class="dep-inline-wrap">
+                <input type="text" inputmode="decimal" id="bm-fine-amount" placeholder="0" class="no-spinner dep-amount-input" oninput="formatRateInput(this)">
+                <button type="button" id="fine-cur-btn-uah" class="dep-cur-pill active" onclick="setFineCurrency('₴')">₴</button>
+                <button type="button" id="fine-cur-btn-usd" class="dep-cur-pill" onclick="setFineCurrency('$')">$</button>
+              </div>
             </div>
-            <div class="dep-inline-wrap" style="background:none;border:none;padding:0;margin-bottom:1px">
-              <button type="button" id="fine-cur-btn-uah" class="dep-cur-pill active" onclick="setFineCurrency('₴')">₴</button>
-              <button type="button" id="fine-cur-btn-usd" class="dep-cur-pill" onclick="setFineCurrency('$')">$</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" onclick="hideFinesForm()" style="background:#fff;border:1px solid #e5e7eb;color:#6b7280;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Скасувати</button>
-            <button type="button" onclick="saveFineEntry()" style="background:#dc2626;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Додати</button>
+            <button type="button" class="sub-ok" onclick="saveFineEntry()">+ Додати</button>
+            <button type="button" class="sub-no" onclick="hideFinesForm()">Скасувати</button>
           </div>
         </div>
       </div>
@@ -13096,7 +13104,7 @@ function renderFinesList(){
   if(!wrap) return;
   wrap.innerHTML = currentFines.map((f,i) => {
     const isEditing = editingFineIndex === i;
-    return `<div class="ext-history-row" style="display:flex;flex-direction:column;gap:2px;background:${isEditing?'#fef9c3':(f.paid?'#f0fdf4':'#fef2f2')};border:${isEditing?'1px solid #fde047':'none'};border-radius:4px;padding:5px 6px">
+    return `<div class="sub-it fine-it${isEditing?' editing':''}${f.paid?' paid':''}">
       <div class="fine-line" style="display:flex;align-items:center;gap:10px">
         ${f.paid
           ? '<span style="font-size:14px;flex-shrink:0;line-height:1">✅</span>'
@@ -13107,9 +13115,9 @@ function renderFinesList(){
         ${f.paid
           ? `<button type="button" onclick="toggleFinePaid(${i})" title="Натисніть, щоб скасувати позначку «Компенсація отримана»" style="flex-shrink:0;background:#16a34a;border:1px solid #16a34a;color:#fff;border-radius:5px;height:22px;padding:0 10px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">Компенсація отримана${f.paidAt?' · '+fmt(f.paidAt):''}</button>`
           : `<button type="button" onclick="toggleFinePaid(${i})" title="Позначити, що компенсацію за штраф отримано" style="flex-shrink:0;background:#16a34a;border:1px solid #16a34a;color:#fff;border-radius:5px;height:22px;padding:0 10px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;opacity:.4">Компенсація отримана</button>`}
-        <span style="display:flex;gap:4px;flex-shrink:0">
-          <button type="button" onclick="editFineEntry(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#2563eb;font-size:11px;padding:0">✏️</button>
-          <button type="button" onclick="deleteFineEntry(${i})" title="Видалити" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
+        <span class="sub-ac">
+          <button type="button" onclick="editFineEntry(${i})" title="Редагувати">✏️</button>
+          <button type="button" onclick="deleteFineEntry(${i})" title="Видалити" class="del">✕</button>
         </span>
       </div>
       ${isEditing?'<div style="font-size:10px;color:#a16207;font-weight:700">редагується…</div>':''}
