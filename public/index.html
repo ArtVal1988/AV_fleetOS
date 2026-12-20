@@ -12529,6 +12529,20 @@ function subDateBounds(){
   try{ const et = getExtDateField('bm-ext-to'); if(document.getElementById('bm-ext-active')?.checked && et && et > max) max = et; }catch(e){}
   return {min, max};
 }
+// «Ціна/добу» and «Курс» of the substitute form copy the widths of the same fields in the finance block (they differ per client type / VAT)
+function syncSubFinWidths(){
+  const pf = document.getElementById('bm-vartist-field'), rf = document.getElementById('bm-rate-row');
+  const sp = document.querySelector('#bm-substitute-form-wrap .sub-price'), sr = document.getElementById('bm-sub-rate2-field');
+  if(pf && sp && pf.offsetWidth > 0) sp.style.width = pf.offsetWidth + 'px';
+  if(rf && sr && rf.offsetWidth > 0) sr.style.width = rf.offsetWidth + 'px';
+}
+(function(){
+  const go = () => {
+    syncSubFinWidths();
+    if(window.ResizeObserver){ const ro = new ResizeObserver(() => syncSubFinWidths()); ['bm-vartist-field','bm-rate-row'].forEach(id => { const e = document.getElementById(id); if(e) ro.observe(e); }); }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
 function applySubDateBounds(){
   const {min, max} = subDateBounds();
   ['bm-sub-from','bm-sub-to'].forEach(id => {
@@ -12539,7 +12553,7 @@ function applySubDateBounds(){
   });
 }
 function showSubstituteForm(){
-  applySubDateBounds();
+  applySubDateBounds(); syncSubFinWidths();
   const w = document.getElementById('bm-substitute-form-wrap');
   if(w) w.style.display = 'flex';
 }
