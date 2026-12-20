@@ -3966,6 +3966,42 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-t{font-size:13px;font-weight:800;color:#0f172a;padding-right:54px;word-break:break-word;}
 .stk-card.pinned .stk-t::before{content:"📌 ";font-size:11px;}
 .stk-x{font-size:12px;color:#475569;margin:3px 0 7px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+#sticker-fulltext-popup{background:#fff;border:1px solid #d6e0f5;border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.22);padding:0;width:340px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;font-family:'Verdana',sans-serif;font-size:12px;color:#1a1d26;}
+.sfp-hd{background:#1e3a8a;color:#fff;padding:11px 14px;border-radius:11px 11px 0 0;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:1;}
+.sfp-hd>div{flex:1;min-width:0;}
+.sfp-hd b{display:block;font-size:14px;font-weight:800;line-height:1.3;word-break:break-word;}
+.sfp-hd small{display:block;font-size:10.5px;color:#bfd0f5;margin-top:1px;}
+.sfp-x{background:rgba(255,255,255,.14);border:none;color:#fff;border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;}
+.sfp-x:hover{background:rgba(255,255,255,.26);}
+.sfp-bd{padding:12px 14px 14px;}
+.sfp-tx{background:#fff7f7;border:1px solid #f3c9c9;border-left:4px solid #ef4444;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
+.sfp-tx.c-blue{background:#f4f8ff;border-color:#c7dafc;border-left-color:#3b82f6;}
+.sfp-tx.c-green{background:#f3fcf6;border-color:#bfe9cc;border-left-color:#22c55e;}
+.sfp-meta{margin-top:8px;}
+.sfp-sec{display:flex;align-items:center;gap:6px;margin:14px 0 6px;font-size:12px;font-weight:800;color:#1e3a8a;}
+.sfp-sec em{font-style:normal;background:#dbe6ff;border-radius:99px;font-size:10.5px;padding:1px 8px;}
+.sfp-c{border:1px solid #d6e0f5;border-radius:9px;padding:7px 10px;margin-bottom:6px;background:#f7f9ff;}
+.sfp-cm{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#7b8aa8;}
+.sfp-cm b{color:#1e3a8a;font-size:11px;}
+.sfp-cm span{white-space:nowrap;}.sfp-ed{font-style:italic;}
+.sfp-cm i{margin-left:auto;display:flex;gap:4px;}
+.sfp-cm i button{background:none;border:none;color:#94a3b8;cursor:pointer;padding:2px;display:flex;border-radius:5px;}
+.sfp-cm i button:hover{color:#2563eb;background:#e8efff;}
+.sfp-ct{margin-top:3px;font-size:12px;color:#334155;line-height:1.4;white-space:pre-wrap;word-break:break-word;}
+.sfp-empty{font-size:11.5px;color:#94a3b8;border:1px dashed #cdd7ea;border-radius:9px;padding:8px;text-align:center;}
+.sfp-fm{position:relative;margin-top:16px;border:1px solid #bcd0f5;border-radius:10px;padding:12px 10px 8px;}
+.sfp-fm label{position:absolute;top:-8px;left:10px;background:#fff;padding:0 5px;font-size:10.5px;font-weight:800;color:#2563eb;}
+.sfp-fm textarea{display:block;width:100%;box-sizing:border-box;border:none;outline:none;resize:none;background:#f6f8fc;border-radius:7px;padding:7px 9px;font:12px 'Verdana',sans-serif;height:56px;}
+.sfp-fm textarea:focus{background:#f0f5ff;}
+.sfp-err{color:#dc2626;font-size:10.5px;margin-top:4px;}
+.sfp-bt{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:10px;color:#94a3b8;}
+.sfp-bt button,.sfp-eb .sfp-save{background:#2563eb;color:#fff;border:none;border-radius:7px;padding:7px 16px;font:700 12px 'Verdana',sans-serif;cursor:pointer;}
+.sfp-bt button:hover,.sfp-eb .sfp-save:hover{background:#1d4ed8;}
+.sfp-c.editing{background:#fff;border-color:#93c5fd;}
+.sfp-edit{display:block;width:100%;box-sizing:border-box;border:1px solid #bcd0f5;border-radius:7px;padding:6px 8px;font:12px 'Verdana',sans-serif;resize:vertical;outline:none;}
+.sfp-eb{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;}
+.sfp-eb .sfp-cancel{background:#fff;border:1px solid #d6e0f5;border-radius:7px;padding:6px 12px;font:600 11.5px 'Verdana',sans-serif;color:#64748b;cursor:pointer;}
+.sfp-eb .sfp-save{padding:6px 14px;font-size:11.5px;}
 .stk-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
 .stk-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;background:#fff;border:1px solid #cbd5e1;color:#475569;}
 .stk-chip.late{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;}
@@ -5511,7 +5547,7 @@ input.dm-pf-val.tel{font-size:14px;}
 <div class="tooltip-mobile-backdrop" id="tooltip-mobile-backdrop" onclick="closeMobileTooltip()"></div>
 <div class="tooltip" id="tooltip"></div>
 <div id="vehicle-specs-popup" style="display:none;position:fixed;z-index:400;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px;width:260px;font-family:'Verdana',sans-serif;font-size:12px;max-height:calc(100vh - 24px);overflow-y:auto"></div>
-<div id="sticker-fulltext-popup" style="display:none;position:fixed;z-index:250;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px;width:240px;font-family:'Verdana',sans-serif;font-size:12px"></div>
+<div id="sticker-fulltext-popup" style="display:none;position:fixed;z-index:250;"></div>
 
 <!-- MINI PICKER (empty cell) -->
 <div class="mini-picker" id="mini-picker" style="display:none"></div>
@@ -11144,9 +11180,9 @@ function showStickerFullText(e, id){
   const rect = e.currentTarget.getBoundingClientRect();
   let left = rect.left;
   let top = rect.bottom + 6;
-  const popupWidth = 280;
+  const popupWidth = popup.offsetWidth || 340;
   if(left + popupWidth > window.innerWidth - 8) left = window.innerWidth - popupWidth - 8;
-  if(top + 340 > window.innerHeight) top = Math.max(8, rect.top - 340);
+  if(top + popup.offsetHeight > window.innerHeight - 8) top = Math.max(8, window.innerHeight - popup.offsetHeight - 8);
   popup.style.left = left + 'px';
   popup.style.top = top + 'px';
 }
@@ -11164,37 +11200,38 @@ function fmtDateTime(iso){
   return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 const escHtml = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const SFP_I = {
+  x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  edit:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+  del:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
+};
 function renderStickerFullTextContent(s){
   const popup = document.getElementById('sticker-fulltext-popup');
   const comments = s.comments || [];
   const commentsHtml = comments.length ? comments.map((c,i) => `
-    <div class="sc-comment-row" id="sc-comment-${i}" style="padding:6px 0;border-top:1px solid #f0f2f5">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <div style="font-size:10px;color:#1a1d26"><b>${escHtml(c.author)}</b> <span style="color:#9ca3af">${fmtDateTime(c.date)}</span>${c.edited?` <span style="color:#9ca3af;font-weight:400;font-style:italic">(редаговано${c.editedBy?' '+escHtml(c.editedBy):''}${c.editedAt?' '+fmtDateTime(c.editedAt):''})</span>`:''}</div>
-        <div style="display:flex;gap:4px;flex-shrink:0">
-          <button onclick="event.stopPropagation();editStickerComment(${s.id},${i})" title="Редагувати" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:11px;padding:0 2px">✏️</button>
-          <button onclick="event.stopPropagation();deleteStickerComment(${s.id},${i})" title="Видалити" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:11px;padding:0 2px">🗑️</button>
-        </div>
+    <div class="sfp-c" id="sc-comment-${i}">
+      <div class="sfp-cm"><b>${escHtml(c.author)}</b><span>${fmtDateTime(c.date)}</span>${c.edited?`<span class="sfp-ed" title="Редагував(ла)${c.editedBy?': '+escHtml(c.editedBy):''}">(ред.)</span>`:''}
+        <i><button type="button" onclick="event.stopPropagation();editStickerComment(${s.id},${i})" title="Редагувати">${SFP_I.edit}</button><button type="button" onclick="event.stopPropagation();deleteStickerComment(${s.id},${i})" title="Видалити">${SFP_I.del}</button></i>
       </div>
-      <div class="sc-comment-text" style="font-size:11px;color:#4b5563;white-space:pre-wrap;word-break:break-word">${(c.text||'').replace(/</g,'&lt;')}</div>
-    </div>`).join('') : '<div style="font-size:10px;color:#9ca3af;padding:6px 0;border-top:1px solid #f0f2f5">Ще немає коментарів</div>';
-
+      <div class="sc-comment-text sfp-ct">${escHtml(c.text||'')}</div>
+    </div>`).join('') : '<div class="sfp-empty">Ще немає коментарів</div>';
+  const meta = stkMetaChips(s);
+  const sub = (s.author||'Анонім') + (s.createdAt?' · '+fmtDateTime(s.createdAt):'')
+    + (s.editedBy?` · змінено: ${s.editedBy}${s.editedAt?' '+fmtDateTime(s.editedAt):''}`:'');
   popup.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-      <div style="font-size:12px;font-weight:800;color:#1a1d26">${(s.title||'').replace(/</g,'&lt;')}</div>
-      <button onclick="document.getElementById('sticker-fulltext-popup').style.display='none'" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:14px;padding:0 2px">✕</button>
-    </div>
-    <div style="white-space:pre-wrap;word-break:break-word;color:#1a1d26;margin-bottom:6px">${(s.text||'').replace(/</g,'&lt;')}</div>
-    ${stkMetaChips(s) ? `<div class="stk-meta" style="margin-bottom:8px">${stkMetaChips(s)}</div>` : ''}
-    <div style="text-align:right;font-size:11px;color:#6b7280;font-style:italic;margin-bottom:4px">— ${escHtml(s.author||'Анонім')}${s.createdAt?' · '+fmtDateTime(s.createdAt):''}${s.editedBy?`<br><span style="font-size:10px">змінено: ${escHtml(s.editedBy)}${s.editedAt?' · '+fmtDateTime(s.editedAt):''}</span>`:''}</div>
-    <div id="sticker-comments-list">${commentsHtml}</div>
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb">
-      <textarea id="sc-new-text" placeholder="Додати коментар..." maxlength="1000" rows="2"
-        style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #dde0e6;border-radius:5px;font-family:inherit;font-size:11px;resize:vertical;outline:none"></textarea>
-      <div id="sc-error" style="display:none;color:#dc2626;font-size:10px;margin-top:4px"></div>
-      <button onclick="event.stopPropagation();addStickerComment(${s.id})" style="margin-top:6px;width:100%;background:#2563eb;color:#fff;border:none;border-radius:5px;padding:7px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">Додати коментар</button>
-    </div>
-  `;
+    <div class="sfp-hd"><div><b>${escHtml(s.title||'Стікер')}</b><small>${escHtml(sub)}</small></div>
+      <button type="button" class="sfp-x" onclick="document.getElementById('sticker-fulltext-popup').style.display='none'" title="Закрити">${SFP_I.x}</button></div>
+    <div class="sfp-bd">
+      <div class="sfp-tx c-${s.color||'red'}">${escHtml(s.text||'')}</div>
+      ${meta ? `<div class="stk-meta sfp-meta">${meta}</div>` : ''}
+      <div class="sfp-sec">💬 Коментарі <em>${comments.length}</em></div>
+      <div id="sticker-comments-list">${commentsHtml}</div>
+      <div class="sfp-fm"><label for="sc-new-text">Новий коментар</label>
+        <textarea id="sc-new-text" placeholder="Напишіть коментар…" maxlength="1000" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addStickerComment(${s.id});}"></textarea>
+        <div id="sc-error" class="sfp-err" style="display:none"></div>
+        <div class="sfp-bt"><span>Enter — надіслати</span><button type="button" onclick="event.stopPropagation();addStickerComment(${s.id})">Додати</button></div>
+      </div>
+    </div>`;
 }
 function editStickerComment(id, idx){
   const s = stickers.find(x=>x.id===id);
@@ -11202,12 +11239,12 @@ function editStickerComment(id, idx){
   const row = document.getElementById('sc-comment-'+idx);
   if(!row) return;
   const c = s.comments[idx];
+  row.classList.add('editing');
   row.innerHTML = `
-    <textarea id="sc-edit-text-${idx}" maxlength="1000" rows="2"
-      style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #93c5fd;border-radius:5px;font-family:inherit;font-size:11px;resize:vertical;outline:none;margin-top:4px">${(c.text||'').replace(/</g,'&lt;')}</textarea>
-    <div style="display:flex;gap:6px;margin-top:5px">
-      <button onclick="event.stopPropagation();renderStickerFullTextContent(stickers.find(x=>x.id===${id}))" style="flex:1;background:none;border:1px solid #e5e7eb;border-radius:4px;padding:5px;font-family:inherit;font-size:10px;color:#6b7280;cursor:pointer">Скасувати</button>
-      <button onclick="event.stopPropagation();saveStickerCommentEdit(${id},${idx})" style="flex:1;background:#2563eb;color:#fff;border:none;border-radius:4px;padding:5px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer">Зберегти</button>
+    <textarea id="sc-edit-text-${idx}" class="sfp-edit" maxlength="1000" rows="2">${escHtml(c.text||'')}</textarea>
+    <div class="sfp-eb">
+      <button type="button" class="sfp-cancel" onclick="event.stopPropagation();renderStickerFullTextContent(stickers.find(x=>x.id===${id}))">Скасувати</button>
+      <button type="button" class="sfp-save" onclick="event.stopPropagation();saveStickerCommentEdit(${id},${idx})">Зберегти</button>
     </div>`;
   document.getElementById('sc-edit-text-'+idx).focus();
 }
