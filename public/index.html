@@ -3973,6 +3973,39 @@ input.dm-pf-val.tel{font-size:14px;}
 .sticker-popup .nm-cb select{width:100%;height:36px;padding:0 8px;border:1px solid #a0b4dd;border-radius:7px;font-family:inherit;font-size:13px;background:#fff;margin-bottom:12px;box-sizing:border-box;}
 @media (max-width:640px){#stk-strip{padding:6px 0 4px 10px;}.stk-sc{width:170px;}.stk-sc-x{-webkit-line-clamp:1;height:16px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}}
 
+/* «Підмінне авто»: one card — header with «+ Додати», list of rows, flat form with legends on the border */
+#bm-ext-home:empty{display:none;}
+#bm-substitute-section,#bm-fines-section,#bm-repair-section{margin-top:0!important;}
+#bm-substitute-section{background:#faf8ff!important;border:1px solid #ddd6fe;border-left:3px solid #8b5cf6!important;border-radius:12px;padding:10px 12px;}
+#bm-substitute-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
+.sub-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.sub-hd b{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#6d28d9;}
+#bm-substitute-add-btn{margin-left:auto;background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:7px 13px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
+#bm-substitute-add-btn:hover{background:#6d28d9;}
+#bm-substitute-list{display:flex;flex-direction:column;gap:6px;}
+#bm-substitute-list:has(+ #bm-substitute-form-wrap[style*="flex"]){margin-bottom:12px;}
+.sub-it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4dcfb;border-radius:9px;padding:6px 10px;font-size:12px;}
+.sub-it.editing{background:#fef9c3;border-color:#fde047;}
+.sub-pl{flex:none;font-family:var(--font-mono);font-weight:700;background:#f0f2f5;border:1px solid #d8dbe2;border-radius:5px;padding:2px 8px;white-space:nowrap;}
+.sub-md{flex:none;color:#374151;white-space:nowrap;}
+.sub-dt,.sub-pr{flex:none;color:#6b7280;white-space:nowrap;}
+.sub-pr{color:#1d4ed8;font-weight:700;}
+.sub-cm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#6b7280;}
+.sub-ac{display:flex;gap:4px;flex:none;}
+.sub-ac button{width:26px;height:26px;border:1px solid #d6e0f5;border-radius:7px;background:#fff;cursor:pointer;font-size:12px;padding:0;color:#2563eb;}
+.sub-ac button.del{color:#dc2626;}
+#bm-substitute-form-wrap{flex-direction:column;gap:16px;padding-top:6px;}
+.sub-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
+.sub-f{position:relative;}
+.sub-f .vf-lbl{position:absolute;top:-6px;left:9px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#faf8ff;padding:0 4px;line-height:11px;z-index:2;}
+.sub-f .vf-inp{height:38px;width:100%;border:1px solid #b9a8ea;border-radius:8px;padding:0 10px;font-size:13px;background:#fff;box-sizing:border-box;}
+.sub-f .vf-inp:focus{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.15);}
+.sub-price .vf-inp{padding-right:58px;text-align:left;}
+.sub-price .dep-inline-wrap{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:0;margin:0;display:flex;gap:2px;}
+.sub-ok,.sub-no{height:38px;border-radius:8px;padding:0 16px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
+.sub-ok{background:#2563eb;color:#fff;border:none;}
+.sub-no{background:#fff;color:#6b7280;border:1px solid #d1d5db;}
+@media (max-width:640px){.sub-it{flex-wrap:wrap;}.sub-cm{flex-basis:100%;}}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .sticker-popup-head{background:#1e3a8a;color:#fff;margin:0;padding:14px 18px;font-family:inherit;font-size:16px;font-weight:700}
@@ -5850,42 +5883,42 @@ input.dm-pf-val.tel{font-size:14px;}
 
     <div class="msec msec-sub" id="bm-substitute-section" style="margin-top:14px">
       <div class="extras-panel" id="bm-substitute-panel" style="display:none;margin-top:0;padding:0">
-        <button type="button" id="bm-substitute-add-btn" onclick="openSubstituteForNewEntry()" style="width:100%;background:#ede9fe;border:1px dashed #ddd6fe;color:#6d28d9;border-radius:7px;padding:9px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:8px">+ Додати підмінне авто</button>
-        <div id="bm-substitute-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px"></div>
-        <div id="bm-substitute-form-wrap" style="display:none;flex-direction:column;gap:8px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px">
-          <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
-            <div style="flex:1;min-width:110px">
+        <div class="sub-hd"><b>🔄 Підмінне авто</b><button type="button" id="bm-substitute-add-btn" onclick="openSubstituteForNewEntry()">+ Додати</button></div>
+        <div id="bm-substitute-list"></div>
+        <div id="bm-substitute-form-wrap" style="display:none">
+          <div class="sub-row">
+            <div class="sub-f" style="flex:1.6;min-width:150px">
               <label class="vf-lbl">Підмінне авто</label>
-              <select id="bm-sub-vehicle" class="vf-inp" style="width:100%;height:36px"></select>
+              <select id="bm-sub-vehicle" class="vf-inp"></select>
             </div>
-            <div>
+            <div class="sub-f" style="flex:1;min-width:110px">
               <label class="vf-lbl">З</label>
-              <input type="date" id="bm-sub-from" class="vf-inp custom-dp-trigger" style="height:36px" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-sub-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div>
+            <div class="sub-f" style="flex:1;min-width:110px">
               <label class="vf-lbl">По</label>
-              <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" style="height:36px" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div>
-              <label class="vf-lbl">Ціна</label>
-              <input type="text" inputmode="numeric" id="bm-sub-rate" class="no-spinner vf-inp" style="width:64px;height:36px;text-align:center;box-sizing:border-box;padding:0 6px" oninput="formatThousandsInput(this)">
+            <div class="sub-f sub-price" style="flex:.9;min-width:120px">
+              <label class="vf-lbl">Ціна/добу</label>
+              <input type="text" inputmode="numeric" id="bm-sub-rate" class="no-spinner vf-inp" oninput="formatThousandsInput(this)">
+              <div class="dep-inline-wrap">
+                <button type="button" id="sub-cur-btn-usd" class="dep-cur-pill active" onclick="setSubCurrency('$')">$</button>
+                <button type="button" id="sub-cur-btn-uah" class="dep-cur-pill" onclick="setSubCurrency('₴')">₴</button>
+              </div>
             </div>
-            <div class="dep-inline-wrap" style="background:none;border:none;padding:0;align-self:end;margin-bottom:1px">
-              <button type="button" id="sub-cur-btn-usd" class="dep-cur-pill active" onclick="setSubCurrency('$')">$</button>
-              <button type="button" id="sub-cur-btn-uah" class="dep-cur-pill" onclick="setSubCurrency('₴')">₴</button>
-            </div>
-            <div id="bm-sub-rate2-field">
+            <div class="sub-f" id="bm-sub-rate2-field" style="flex:.6;min-width:80px">
               <label class="vf-lbl">Курс</label>
-              <input type="text" inputmode="decimal" id="bm-sub-rate2" class="no-spinner vf-inp" style="width:64px;height:36px;text-align:center;box-sizing:border-box;padding:0 4px" placeholder="00,00" oninput="formatExchangeRateInput(this)">
+              <input type="text" inputmode="decimal" id="bm-sub-rate2" class="no-spinner vf-inp" placeholder="00,00" oninput="formatExchangeRateInput(this)">
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
-            <div style="flex:1;min-width:160px">
+          <div class="sub-row">
+            <div class="sub-f" style="flex:1;min-width:160px">
               <label class="vf-lbl">Коментар</label>
-              <input type="text" id="bm-sub-comment" class="vf-inp" placeholder="напр. ремонт двигуна" style="width:100%;height:36px">
+              <input type="text" id="bm-sub-comment" class="vf-inp" placeholder="напр. ремонт двигуна">
             </div>
-            <button type="button" id="bm-sub-add-btn" onclick="addSubstitutePeriod()" style="height:36px;background:#2563eb;color:#fff;border:none;border-radius:6px;padding:0 14px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;box-sizing:border-box">+ Додати</button>
-            <button type="button" id="bm-sub-cancel-btn" onclick="cancelEditSubstitute()" style="height:36px;background:#fff;color:#6b7280;border:1px solid #e5e7eb;border-radius:6px;padding:0 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;box-sizing:border-box">Скасувати</button>
+            <button type="button" id="bm-sub-add-btn" class="sub-ok" onclick="addSubstitutePeriod()">+ Додати</button>
+            <button type="button" id="bm-sub-cancel-btn" class="sub-no" onclick="cancelEditSubstitute()">Скасувати</button>
           </div>
         </div>
       </div>
@@ -13150,15 +13183,15 @@ function renderSubstituteList(){
       ? `${days} ${pluralDoba(days)} × ${fmt1(s.rate)} ${cur} = ${fmt1(total)} ${cur}`
       : '—';
     const note = isEditing ? '<span style="color:#a16207;font-weight:700">редагується…</span>' : (s.comment ? `<i>${s.comment}</i>` : '');
-    // One compact row: plate · dates · calculation · comment (flexible, truncated) · buttons
-    return `<div class="ext-history-row" title="${(s.comment||'').replace(/"/g,'&quot;')}" style="display:flex;align-items:center;gap:10px;background:${isEditing?'#fef9c3':(i%2?'#eceef1':'transparent')};border:${isEditing?'1px solid #fde047':'none'};border-radius:4px;padding:3px 6px;font-size:11px">
-      <span style="flex-shrink:0;white-space:nowrap"><b style="font-family:var(--font-mono)">${v?v.plate:'?'}</b> <span style="color:#6b7280">${v?stripYear(v.name):''}</span></span>
-      <span class="eh-dates" style="white-space:nowrap">${shortD(s.fromDate)}–${shortD(s.toDate)}</span>
-      <span style="flex-shrink:0;white-space:nowrap;color:#4b5563">${priceText}</span>
-      <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:#6b7280">${note}</span>
-      <span style="display:flex;gap:4px;flex-shrink:0">
-        <button type="button" onclick="editSubstitutePeriod(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#2563eb;font-size:11px;padding:0">✏️</button>
-        <button type="button" onclick="deleteSubstitutePeriod(${i})" title="Видалити" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
+    return `<div class="sub-it${isEditing?' editing':''}" title="${(s.comment||'').replace(/"/g,'&quot;')}">
+      <span class="sub-pl">${v?v.plate:'?'}</span>
+      <span class="sub-md">${v?stripYear(v.name):''}</span>
+      <span class="sub-dt">${shortD(s.fromDate)}–${shortD(s.toDate)}</span>
+      <span class="sub-pr">${priceText}</span>
+      <span class="sub-cm">${note}</span>
+      <span class="sub-ac">
+        <button type="button" onclick="editSubstitutePeriod(${i})" title="Редагувати">✏️</button>
+        <button type="button" onclick="deleteSubstitutePeriod(${i})" title="Видалити" class="del">✕</button>
       </span>
     </div>`;
   }).join('');
