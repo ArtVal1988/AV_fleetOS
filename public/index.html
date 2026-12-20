@@ -4037,6 +4037,42 @@ input.dm-pf-val.tel{font-size:14px;}
 .sub-time{flex:none;width:84px;}
 .sub-time select.vf-inp{padding:0 6px;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;}
 .rep-dur{flex:none;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:99px;height:24px;padding:0 10px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap;}
+/* Утримання — sub-card style, one row per item */
+#bm-block-5{--sub-ac:#dc2626;--sub-title:#b91c1c;background:#fff5f5!important;border:1px solid #fbd0d0;border-left:3px solid #f87171!important;border-radius:12px;padding:10px 12px;margin-top:0!important;}
+#bm-block-5 #ded-panel{background:transparent;border:0;padding:0;margin:0;}
+#bm-block-5 .sub-hd .sub-hd-add{margin-left:0;}
+.ded-total-chip{margin-left:auto;display:flex;align-items:center;gap:6px;background:#fee2e2;border:1px solid #fca5a5;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#991b1b;}
+.ded-total-chip #bm-ded-total-val{font-family:var(--font-mono);font-size:12px;font-weight:800;}
+#bm-block-5 .ded-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+#bm-block-5 .ded-row{gap:10px;padding:6px 10px;min-height:38px;border:1px solid #f5caca;border-radius:10px;background:#fffafa;box-sizing:border-box;}
+#bm-block-5 .ded-row.ded-on{background:#fff;}
+#bm-block-5 .ded-row:not(.ded-on) .ded-name{color:#9ca3af;}
+#bm-block-5 .ded-icon{font-size:15px;}
+#bm-block-5 .ded-name{font-size:13px;font-weight:600;}
+#bm-block-5 .ded-row .extra-toggle-btn{width:22px;height:22px;border-radius:50%;border:2px solid #d9a9a9;background:#fff;box-sizing:border-box;}
+#bm-block-5 .ded-row .extra-radio{font-size:0;color:transparent!important;}
+#bm-block-5 .ded-row.ded-on .extra-toggle-btn{background:#16a34a;border-color:#16a34a;}
+#bm-block-5 .ded-row.ded-on .extra-radio::after{content:"✓";font-size:13px;font-weight:800;color:#fff;line-height:1;}
+#bm-block-5 .ded-price-wrap{gap:3px;background:#fffbe6;border:1px solid #a0b4dd;border-radius:8px;height:34px;padding:0 5px 0 0;box-sizing:border-box;}
+#bm-block-5 .ded-price-input{width:96px;border:none;background:transparent;border-radius:0;text-align:center;font-size:14px;font-weight:700;padding:0 6px;height:32px;outline:none;font-family:var(--font-mono);}
+#bm-block-5 .ded-cur-btns{gap:2px;}
+#bm-block-5 .ded-cur-btn,#bm-block-5 .ded-refund .ded-cur-btn{background:none;color:#9ca3af;font-size:13px;font-weight:700;padding:4px 7px;border-radius:5px;}
+#bm-block-5 .ded-cur-btn.active[id$="-uah"],#bm-block-5 .ded-refund .ded-cur-btn.active[id$="-uah"]{background:#dcfce7;color:#166534;}
+#bm-block-5 .ded-cur-btn.active[id$="-usd"],#bm-block-5 .ded-refund .ded-cur-btn.active[id$="-usd"]{background:#dbeafe;color:#1d4ed8;}
+#bm-block-5 .ded-damage-entry,#bm-block-5 .ded-custom-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #f5caca;border-radius:10px;padding:6px 10px;margin:6px 0 0;box-sizing:border-box;}
+#bm-block-5 .ded-name-inp{flex:1;min-width:0;height:34px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;padding:0 10px;font-family:inherit;font-size:13px;box-sizing:border-box;}
+#bm-block-5 .ded-name-inp:focus{outline:none;border-color:#f87171;box-shadow:0 0 0 3px rgba(220,38,38,.12);}
+.ded-x{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #fca5a5;background:#fff;color:#dc2626;font-size:14px;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+.ded-x:hover{background:#fef2f2;}
+#bm-block-5 #ded-damage-list{margin:0!important;}
+#bm-block-5 #ded-damage-list .case-add-btn{margin-top:6px;padding:7px;border-color:#f5b5b5;color:#b91c1c;background:transparent;}
+@media (max-width:640px){
+  #bm-block-5 .sub-hd{flex-wrap:wrap;}
+  #bm-block-5 .ded-row{flex-wrap:wrap;}
+  #bm-block-5 .ded-price-wrap{margin-left:auto;}
+  #bm-block-5 .ded-price-input{width:80px;}
+  #bm-block-5 .ded-damage-entry,#bm-block-5 .ded-custom-row{flex-wrap:wrap;}
+}
 @media (max-width:640px){.sub-it{flex-wrap:wrap;}.sub-cm{flex-basis:100%;}}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -6024,6 +6060,10 @@ input.dm-pf-val.tel{font-size:14px;}
     <div class="msec msec-b5" id="bm-block-5">
       <div id="ded-toggle-btn" style="display:none"><span id="ded-active-count"></span></div>
       <div id="ded-panel" style="display:none;margin-top:0">
+        <div class="sub-hd"><b>💰 Утримання</b>
+          <div id="bm-ded-total-row" class="ded-total-chip" style="display:none"><span>Разом</span><span id="bm-ded-total-val"></span></div>
+          <button type="button" id="bm-ded-add-btn" class="sub-hd-add" onclick="addDedCustomRow()">+ Додати</button>
+        </div>
         <div class="ded-list" id="bm-ded-standard">
           <div class="ded-row">
             <button type="button" class="extra-toggle-btn" onclick="toggleDed('wash')"><span class="extra-radio" id="ded-radio-wash">○</span></button>
@@ -6065,11 +6105,6 @@ input.dm-pf-val.tel{font-size:14px;}
         
         <div id="ded-damage-list" style="display:none;margin:8px 0 4px 0"></div>
         <div id="bm-ded-custom-list" style="margin-top:6px"></div>
-        <button type="button" class="case-add-btn" style="margin-top:6px" onclick="addDedCustomRow()">+ Додати інше утримання</button>
-        <div id="bm-ded-total-row" style="display:none;margin-top:10px;padding:8px 10px;background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:11px;font-weight:600;color:#991b1b">Загальне утримання</span>
-          <span id="bm-ded-total-val" style="font-family:var(--font-head);font-weight:700;color:#991b1b;font-size:14px"></span>
-        </div>
       </div>
     </div>
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
@@ -11140,6 +11175,7 @@ function toggleDed(key){
   const active = radio.textContent === '●';
   radio.textContent = active ? '○' : '●';
   radio.style.color = active ? '' : '#dc2626';
+  radio.closest('.ded-row')?.classList.toggle('ded-on', !active);
   if(wrap) wrap.style.display = active ? 'none' : 'flex';
   if(key==='mileage'){
     // The user explicitly chose to turn this off (or back on) — respect
@@ -11174,6 +11210,7 @@ function toggleDedDamage(){
   const active = radio.textContent === '●';
   radio.textContent = active ? '○' : '●';
   radio.style.color = active ? '' : '#dc2626';
+  radio.closest('.ded-row')?.classList.toggle('ded-on', !active);
   const list = document.getElementById('ded-damage-list');
   if(active){
     list.style.display = 'none';
@@ -11191,10 +11228,10 @@ function addDamageRow(){
   const row = document.createElement('div');
   row.className = 'ded-damage-entry';
   row.id = 'ded-dmg-' + id;
-  row.innerHTML = `<input type="text" placeholder="Деталь / опис пошкодження" id="ded-dmg-part-${id}" oninput="updateDeductionsTotal()">
-    <input type="text" inputmode="decimal" placeholder="0" class="no-spinner" id="ded-dmg-amt-${id}" oninput="formatRateInput(this);updateDeductionsTotal()">
-    <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-dmg-cur-${id}-uah" onclick="setDmgCur(${id},'₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-dmg-cur-${id}-usd" onclick="setDmgCur(${id},'$')">$</button></div>
-    <button type="button" class="ext-del-btn" onclick="removeDamageRow(${id})">✕</button>`;
+  row.innerHTML = `<span class="ded-icon">🔧</span><input type="text" class="ded-name-inp" placeholder="Деталь / опис пошкодження" id="ded-dmg-part-${id}" oninput="updateDeductionsTotal()">
+    <div class="ded-price-wrap" style="display:flex"><input type="text" inputmode="decimal" placeholder="0" class="ded-price-input no-spinner" id="ded-dmg-amt-${id}" oninput="formatRateInput(this);updateDeductionsTotal()">
+    <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-dmg-cur-${id}-uah" onclick="setDmgCur(${id},'₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-dmg-cur-${id}-usd" onclick="setDmgCur(${id},'$')">$</button></div></div>
+    <button type="button" class="ded-x" onclick="removeDamageRow(${id})" title="Видалити">✕</button>`;
   document.getElementById('ded-damage-list').appendChild(row);
   if(dedDamageItems.length < 2){
     const addBtn = document.createElement('button');
@@ -11225,10 +11262,10 @@ function addDedCustomRow(){
   const row = document.createElement('div');
   row.className = 'ded-custom-row';
   row.id = 'ded-cust-' + id;
-  row.innerHTML = `<input type="text" placeholder="Назва утримання" id="ded-cust-name-${id}" oninput="updateDeductionsTotal()">
-    <input type="text" inputmode="decimal" placeholder="0" class="no-spinner" id="ded-cust-amt-${id}" oninput="formatRateInput(this);updateDeductionsTotal()">
-    <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-cust-cur-${id}-uah" onclick="setCustDedCur(${id},'₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-cust-cur-${id}-usd" onclick="setCustDedCur(${id},'$')">$</button></div>
-    <button type="button" class="ext-del-btn" onclick="removeDedCustomRow(${id})">✕</button>`;
+  row.innerHTML = `<span class="ded-icon">📝</span><input type="text" class="ded-name-inp" placeholder="Назва утримання" id="ded-cust-name-${id}" oninput="updateDeductionsTotal()">
+    <div class="ded-price-wrap" style="display:flex"><input type="text" inputmode="decimal" placeholder="0" class="ded-price-input no-spinner" id="ded-cust-amt-${id}" oninput="formatRateInput(this);updateDeductionsTotal()">
+    <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-cust-cur-${id}-uah" onclick="setCustDedCur(${id},'₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-cust-cur-${id}-usd" onclick="setCustDedCur(${id},'$')">$</button></div></div>
+    <button type="button" class="ded-x" onclick="removeDedCustomRow(${id})" title="Видалити">✕</button>`;
   document.getElementById('bm-ded-custom-list').appendChild(row);
 }
 function removeDedCustomRow(id){
@@ -11294,12 +11331,12 @@ function updateDeductionsTotal(){
 
 function resetDeductions(){
   DED_KEYS.forEach(k=>{
-    const r=document.getElementById('ded-radio-'+k); if(r){r.textContent='○';r.style.color='';}
+    const r=document.getElementById('ded-radio-'+k); if(r){r.textContent='○';r.style.color='';r.closest('.ded-row')?.classList.remove('ded-on');}
     const w=document.getElementById('ded-wrap-'+k); if(w) w.style.display='none';
     const a=document.getElementById('ded-amt-'+k); if(a) a.value='';
     setDedCur(k,'₴');
   });
-  const r=document.getElementById('ded-radio-damage'); if(r){r.textContent='○';r.style.color='';}
+  const r=document.getElementById('ded-radio-damage'); if(r){r.textContent='○';r.style.color='';r.closest('.ded-row')?.classList.remove('ded-on');}
   const dl=document.getElementById('ded-damage-list'); if(dl){dl.innerHTML='';dl.style.display='none';}
   dedDamageItems=[]; dedDamageIdSeq=1;
   const cl=document.getElementById('bm-ded-custom-list'); if(cl) cl.innerHTML='';
