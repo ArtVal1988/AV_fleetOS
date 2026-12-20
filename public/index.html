@@ -1935,6 +1935,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-e{position:relative;display:flex;align-items:center;gap:10px;background:#f7f9ff;border:1px solid #e3eaf8;border-left:4px solid var(--c);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:12px;cursor:pointer;transition:background .12s;}
 .dsh-e:hover{background:#eef3ff;}
 .dsh-e .dsh-tm{position:absolute;left:-74px;width:46px;text-align:right;font-weight:800;font-size:12px;color:#1e3a8a;top:50%;transform:translateY(-50%);line-height:1.15;}
+.dsh-e .dsh-tm .dsh-late{color:#dc2626;font-size:11.5px;}
 .dsh-e .dsh-tm small{font-size:9.5px;font-weight:700;color:#94a3b8;}
 .dsh-e:before{content:"";position:absolute;left:-17px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--c);}
 .dsh-ty{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
@@ -11975,15 +11976,20 @@ function renderDashboard(){
       k:'work', time:'', v, tag:({planned:'ТО',unplanned:'Ремонт',parts_purchase:'Запчастини'})[w.type]||'ТО',
       text: w.name||'', click:`vfrOpenWork(${v.id},${w.id})`}));
     if(v.osago?.end===todayStr) planEvents.push({k:'ins', time:'', v, tag:'ОСЦПВ', text:'закінчення договору сьогодні', click:`openInsuranceModal(${v.id})`});
-    if(v.kasko && !isKaskoClosed(v)){
-      kaskoActiveUnpaid(v.kasko).filter(p => p.date===todayStr).forEach(p => planEvents.push({k:'ins', time:'', v, tag:'КАСКО',
-        text:'платіж'+(p.amount?' '+fmtMon(p.amount):''), click:`openInsuranceModal(${v.id})`}));
-      if(v.kasko.end===todayStr) planEvents.push({k:'ins', time:'', v, tag:'КАСКО', text:'закінчення договору сьогодні', click:`openInsuranceModal(${v.id})`});
+    if(v.kasko){
+      // КАСКО instalments: due on this day → normal event; overdue → stays in the plan (red, on top) until it is marked paid / «без продовження»
+      kaskoActiveUnpaid(v.kasko).filter(p => p.date<=todayStr).forEach(p => {
+        const late = Math.round((new Date(todayStr)-new Date(p.date))/86400000);
+        if(late>0) planEvents.push({k:'late', time:'', v, tag:'КАСКО', late,
+          text:'платіж прострочено'+(p.amount?' · '+fmtMon(p.amount):'')+' · '+fmtD(p.date), click:`openInsuranceModal(${v.id})`});
+        else planEvents.push({k:'ins', time:'', v, tag:'КАСКО', text:'платіж'+(p.amount?' '+fmtMon(p.amount):''), click:`openInsuranceModal(${v.id})`});
+      });
+      if(!isKaskoClosed(v) && v.kasko.end===todayStr) planEvents.push({k:'ins', time:'', v, tag:'КАСКО', text:'закінчення договору сьогодні', click:`openInsuranceModal(${v.id})`});
     }
   });
   planEvents.forEach((e,i) => e._i = i);
-  planEvents.sort((x,y) => (x.time?0:1)-(y.time?0:1) || x.time.localeCompare(y.time) || x._i-y._i);
-  const PLAN_META = {pick:['#2563eb','Видача',DASH_I.up], ret:['#16a34a','Повернення',DASH_I.down], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield]};
+  planEvents.sort((x,y) => (y.k==='late'?1:0)-(x.k==='late'?1:0) || (x.time?0:1)-(y.time?0:1) || x.time.localeCompare(y.time) || x._i-y._i);
+  const PLAN_META = {pick:['#2563eb','Видача',DASH_I.up], ret:['#16a34a','Повернення',DASH_I.down], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield], late:['#dc2626','',DASH_I.warn]};
   const planExpanded = dashExpandedSections.has('plan');
   const planShown = planExpanded ? planEvents : planEvents.slice(0,8);
   const planHtml = planEvents.length ? planShown.map(e => {
@@ -11997,7 +12003,7 @@ function renderDashboard(){
         + (loc && loc!==BM_DEFAULT_ADDRESS ? ' <span class="dsh-loc">📍 '+escHtml(loc)+'</span>' : '');
     } else text = escHtml(e.text);
     return `<div class="dsh-e" style="--c:${col}" onclick="${e.click}">
-      <span class="dsh-tm">${e.time ? e.time : '<small>весь<br>день</small>'}</span>
+      <span class="dsh-tm">${e.time ? e.time : e.k==='late' ? `<b class="dsh-late">+${e.late} дн.</b>` : '<small>весь<br>день</small>'}</span>
       <span class="dsh-ty">${ico}</span>
       <span class="dsh-pl">${escHtml(vv?vv.plate:'?')}</span>
       <span class="dsh-s">${text}</span>
@@ -24760,6 +24766,8 @@ function persistVehicle(v){
   if(!_token || !v) return;
   const {id, ...data} = v;
   apiFetch('PUT','/vehicles/'+id, data);
+  // keep an open Dashboard in sync (e.g. a KASKO payment marked as paid disappears from the day plan at once)
+  try{ if(document.getElementById('dashboard-panel-overlay')?.style.display==='flex') renderDashboard(); }catch(e){}
 }
 // A repair marked in an order is mirrored into the car's «Ремонти» list (entry linked to the order by src.bookingId):
 // created / updated in place (so edits made in the car card are kept) / removed together with the repair or the order.
