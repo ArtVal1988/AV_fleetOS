@@ -3896,7 +3896,9 @@ input.dm-pf-val.tel{font-size:14px;}
 }
 
 /* REMINDERS (stickers): collapsible right-side drawer + edge tab */
-#stk-strip{flex:none;background:#fff;border-bottom:1px solid var(--border);padding:9px 20px 11px;}
+#stk-strip{flex:none;background:#fff;border-bottom:1px solid var(--border);padding:10px 0 5px 20px;}
+.stk-add{flex:none;width:44px;margin-bottom:6px;border:none;background:#1e3a8a;color:#fff;border-radius:12px 0 0 12px;font-family:inherit;font-size:34px;font-weight:400;line-height:1;cursor:pointer;box-shadow:-2px 0 10px rgba(30,58,138,.18);transition:background .15s;}
+.stk-add:hover{background:#1d4ed8;}
 #stk-strip.min{padding-bottom:9px;}
 .stk-sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .stk-sh-t{display:flex;align-items:center;gap:7px;color:#1e3a8a;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-right:6px;}
@@ -3911,7 +3913,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-fold:hover{background:#eef4ff;color:#1e3a8a;}
 .stk-fold svg{transition:transform .2s;}
 #stk-strip.min .stk-fold svg{transform:rotate(180deg);}
-.stk-row{display:flex;gap:10px;padding:9px 2px 0;align-items:stretch;}
+.stk-row{display:flex;gap:10px;padding:0;align-items:stretch;}
 .stk-scroll{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding-bottom:6px;scrollbar-width:thin;}
 #stk-strip.min .stk-row{display:none;}
 .stk-sc{position:relative;flex:none;width:170px;background:#fff;border:1px solid #d6e0f5;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(30,58,138,.06);cursor:pointer;transition:box-shadow .15s;}
@@ -3969,7 +3971,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-frow>div{flex:1;min-width:0;}
 .stk-frow label,.stk-lbl{display:block;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px;}
 .sticker-popup .nm-cb select{width:100%;height:36px;padding:0 8px;border:1px solid #a0b4dd;border-radius:7px;font-family:inherit;font-size:13px;background:#fff;margin-bottom:12px;box-sizing:border-box;}
-@media (max-width:640px){#stk-strip{padding:6px 10px 8px;}.stk-sc{width:170px;}.stk-sc-x{-webkit-line-clamp:1;height:16px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}}
+@media (max-width:640px){#stk-strip{padding:6px 0 4px 10px;}.stk-sc{width:170px;}.stk-sc-x{-webkit-line-clamp:1;height:16px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}}
 
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -7427,16 +7429,10 @@ function renderStickers(){
   const hidden = stkHidden();
   if(strip){
     strip.style.display = hidden ? 'none' : '';
-    const cntLate = active.filter(s=>{const i=stkDueInfo(s); return i && i.cls==='late';}).length;
-    const stripList = stkSorted(stkFilterList(active, me));
-    const pill = (k,t,n,extra) => `<button class="stk-pill${extra||''}${stkFilter===k?' on':''}" onclick="setStickerFilter('${k}')">${t} ${n}</button>`;
-    strip.classList.toggle('min', stkMin);
-    strip.innerHTML = `<div class="stk-sh"><div class="stk-sh-t">${STK_I.bell}<span>Нагадування</span></div>
-      ${pill('all','Усі',cntAll)}${pill('mine','Мої',cntMine)}${pill('today','Сьогодні',cntToday)}${cntLate?pill('late','Прострочені',cntLate,' late'):''}
-      <div class="stk-sh-sp"></div>
-      <button class="stk-new" onclick="openStickerForm()">${STK_I.plus}Нове нагадування</button>
-      <button class="stk-fold" onclick="toggleStickerStrip()" title="${stkMin?'Розгорнути':'Згорнути'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button></div>
-      <div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'У цьому розділі активних нагадувань немає':'Нагадувань поки немає — натисніть «Нове нагадування»')+'</div>'}</div></div>`;
+    const stripList = stkSorted(active);
+    strip.classList.remove('min');
+    strip.innerHTML = `<div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'Активних нагадувань немає':'Нагадувань поки немає — натисніть «+»')+'</div>'}</div>
+      <button class="stk-add" onclick="openStickerForm()" title="Нове нагадування" aria-label="Нове нагадування">+</button></div>`;
   }
   // drawer
   const list = stkSorted(stkFilterList(stickers, me));
