@@ -1961,6 +1961,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-grp h5 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .dsh-grp h5 b{margin-left:auto;background:#fff;border:1px solid #f0c9bf;border-radius:99px;padding:0 8px;font-size:11px;}
 .dsh-x{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:6px 0;border-top:1px dashed #f3d9d2;cursor:pointer;}
+.dsh-lbl{font-weight:600;font-size:10.5px;color:#9a3412;margin-right:2px;}
 .dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
 @media (max-width:640px){
   .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}
@@ -12110,6 +12111,11 @@ function renderDashboard(){
   const staleKmVehicles = ALL_VEHICLES.filter(v => v.category!=='Архів' && daysSinceKmUpdate(v) > MILEAGE_STALE_DAYS && !otherCatVehicleIds.has(v.id))
     .sort((a,b) => daysSinceKmUpdate(b) - daysSinceKmUpdate(a));
 
+  // КАСКО: payments/expiry and renewal deadlines share one block (a car may appear in both, as two rows)
+  const kaskoCombined = [
+    ...kaskoSoon.map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _d:getKaskoNextDue(v)||''})),
+    ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'ren', _v:v, _d:v.kasko.end||''}))
+  ].sort((x,y) => x._d.localeCompare(y._d));
   const attGroup = (title, ico, list, detailFn, onClickFn, id) => {
     const expanded = dashExpandedSections.has(title);
     const shown = expanded ? list : list.slice(0,6);
@@ -12127,8 +12133,10 @@ function renderDashboard(){
       </div>
       <div>
         ${attGroup('ОСЦПВ спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}
-        ${attGroup('КАСКО спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoSoon, v => { const p = getKaskoNextPayment(v); return (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); }, v => `openInsuranceModal(${v.id})`)}
-        ${attGroup('КАСКО пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoRenewalSoon, v => fmtD(v.kasko.end), v => `openInsuranceModal(${v.id})`)}
+        ${attGroup('КАСКО спливає / пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='ren'
+          ? `<span class="dsh-lbl">пролонгація</span> ${fmtD(r._v.kasko.end)}`
+          : (() => { const p = getKaskoNextPayment(r._v); return `<span class="dsh-lbl">спливає</span> ` + (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); })(),
+          r => `openInsuranceModal(${r.id})`)}
       </div>
     </div></div>`;
 
