@@ -1923,6 +1923,51 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .msec-b3{background:#f0fdf4;border-left-color:#4ade80;}
 .dash-day-btn{width:30px;height:30px;border-radius:50%;border:1px solid #bfdbfe;background:#fff;color:#2563eb;font-size:18px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit}
 .dash-day-btn:hover{background:#eff6ff}
+/* DASHBOARD (new layout) */
+.dsh-top{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:14px;}
+.dsh-card{background:#fff;border:1px solid #d6e0f5;border-radius:12px;padding:14px;}
+.dsh-card h4{margin:0 0 10px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#1e3a8a;display:flex;align-items:center;gap:7px;}
+.dsh-card h4 em{margin-left:auto;font-style:normal;background:#dbe6ff;border-radius:99px;padding:1px 10px;font-size:11px;}
+.dsh-debt{border-color:#f3c9c9;background:#fffafa;}.dsh-debt h4{color:#991b1b;}.dsh-debt h4 em{background:#fee2e2;color:#991b1b;}
+.dsh-tl{position:relative;padding-left:74px;}
+.dsh-tl:before{content:"";position:absolute;left:60px;top:6px;bottom:6px;width:2px;background:#dbe4f3;}
+.dsh-tl.none{padding-left:0;}.dsh-tl.none:before{display:none;}
+.dsh-e{position:relative;display:flex;align-items:center;gap:10px;background:#f7f9ff;border:1px solid #e3eaf8;border-left:4px solid var(--c);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:12px;cursor:pointer;transition:background .12s;}
+.dsh-e:hover{background:#eef3ff;}
+.dsh-e .dsh-tm{position:absolute;left:-74px;width:46px;text-align:right;font-weight:800;font-size:12px;color:#1e3a8a;top:50%;transform:translateY(-50%);line-height:1.15;}
+.dsh-e .dsh-tm small{font-size:9.5px;font-weight:700;color:#94a3b8;}
+.dsh-e:before{content:"";position:absolute;left:-17px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--c);}
+.dsh-ty{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.dsh-pl{font-family:var(--font-mono);font-weight:800;font-size:12.5px;letter-spacing:.3px;white-space:nowrap;}
+.dsh-s{flex:1;min-width:0;color:#64748b;font-size:11.5px;}
+.dsh-sub{color:#6d28d9;font-weight:700;font-size:10.5px;}.dsh-loc{color:#9a4d0a;font-size:10.5px;}
+.dsh-tg{font-size:10.5px;font-weight:800;color:var(--c);text-transform:uppercase;white-space:nowrap;}
+.dsh-dl{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f3e1e1;font-size:12px;cursor:pointer;}
+.dsh-dl:first-of-type{border-top:none;}.dsh-dl b{text-align:right;}.dsh-dl small{display:block;color:#7c3aed;font-weight:700;font-size:10.5px;}
+.dsh-empty,.dsh-none{font-size:11.5px;color:#9ca3af;font-style:italic;padding:6px 0;}
+.dsh-more{display:block;width:100%;margin-top:6px;background:none;border:1px dashed #cdd7ea;border-radius:8px;padding:5px;font-size:11px;font-weight:600;font-family:inherit;color:#2563eb;cursor:pointer;}
+.dsh-more:hover{background:#eef3ff;}
+.dsh-sh{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#1e3a8a;margin:0 2px 8px;}
+.dsh-strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#f4f7ff;border:1px solid #d6e0f5;border-radius:12px;margin-bottom:6px;}
+.dsh-strip div{padding:10px 8px;text-align:center;border-left:1px solid #e1e9f8;}.dsh-strip div:first-child{border-left:none;}
+.dsh-strip b{font-size:21px;display:block;line-height:1.1;}.dsh-strip span{font-size:10.5px;color:#64748b;}
+.dsh-ut{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#64748b;margin:0 2px 16px;}
+.dsh-bar{flex:1;height:7px;background:#e3eaf8;border-radius:5px;overflow:hidden;}.dsh-bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#1e3a8a);}
+.dsh-ut b{color:#1e3a8a;}
+.dsh-att{background:#fff7f5;border:1px solid #f5d3cb;border-radius:12px;padding:12px 16px 6px;}
+.dsh-cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start;}
+.dsh-grp{margin-bottom:10px;}
+.dsh-grp h5{margin:0;font-size:11.5px;color:#9a3412;display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:2px solid #f0c9bf;}
+.dsh-grp h5 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dsh-grp h5 b{margin-left:auto;background:#fff;border:1px solid #f0c9bf;border-radius:99px;padding:0 8px;font-size:11px;}
+.dsh-x{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:6px 0;border-top:1px dashed #f3d9d2;cursor:pointer;}
+.dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
+@media (max-width:640px){
+  .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}
+  .dsh-strip{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);}.dsh-strip div:nth-child(n+4){border-top:1px solid #e1e9f8;}.dsh-strip div:nth-child(4){border-left:none;}
+  .dsh-tl{padding-left:56px;}.dsh-tl:before{left:44px;}.dsh-e .dsh-tm{left:-56px;width:34px;font-size:11px;}.dsh-e:before{left:-17px;}
+  .dsh-tg{display:none;}.dsh-e{flex-wrap:wrap;}
+}
 .dash-date-pill{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-width:320px;padding:8px 26px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;box-shadow:0 1px 3px rgba(37,99,235,.10);cursor:pointer;transition:background .15s,border-color .15s}
 .dash-date-pill:hover{background:#dbeafe}
 .dash-date-pill .dash-date-icon{font-size:20px;line-height:1}
@@ -11916,13 +11961,65 @@ function renderDashboard(){
     ? dashBookingsWithRate.reduce((latest,b) => b.start > latest.start ? b : latest).exchangeRate
     : 0;
 
+  // ── Plan for the day: pickups, returns, planned works and insurance deadlines on that date ──
+  const dashVeh = v => v && v.category!=='Архів' && !otherCatVehicleIds.has(v.id);
+  const planEvents = [];
+  pickupsToday.forEach(b => planEvents.push({k:'pick', time:b.pickup?.time||'', b, click:`editBooking(${b.id})`}));
+  returnsToday.forEach(b => planEvents.push({k:'ret', time:b.ret?.time||'', b, click:`editBooking(${b.id})`}));
+  ALL_VEHICLES.filter(dashVeh).forEach(v => {
+    (v.works||[]).filter(w => w.status!=='done' && w.date===todayStr).forEach(w => planEvents.push({
+      k:'work', time:'', v, tag:({planned:'ТО',unplanned:'Ремонт',parts_purchase:'Запчастини'})[w.type]||'ТО',
+      text: w.name||'', click:`vfrOpenWork(${v.id},${w.id})`}));
+    if(v.osago?.end===todayStr) planEvents.push({k:'ins', time:'', v, tag:'ОСЦПВ', text:'поліс спливає сьогодні', click:`openInsuranceModal(${v.id})`});
+    if(v.kasko && !isKaskoClosed(v)){
+      kaskoActiveUnpaid(v.kasko).filter(p => p.date===todayStr).forEach(p => planEvents.push({k:'ins', time:'', v, tag:'КАСКО',
+        text:'платіж'+(p.amount?' '+fmtMon(p.amount):''), click:`openInsuranceModal(${v.id})`}));
+      if(v.kasko.end===todayStr) planEvents.push({k:'ins', time:'', v, tag:'КАСКО', text:'поліс спливає сьогодні', click:`openInsuranceModal(${v.id})`});
+    }
+  });
+  planEvents.forEach((e,i) => e._i = i);
+  planEvents.sort((x,y) => (x.time?0:1)-(y.time?0:1) || x.time.localeCompare(y.time) || x._i-y._i);
+  const PLAN_META = {pick:['#2563eb','Видача',DASH_I.up], ret:['#16a34a','Повернення',DASH_I.down], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield]};
+  const planExpanded = dashExpandedSections.has('plan');
+  const planShown = planExpanded ? planEvents : planEvents.slice(0,8);
+  const planHtml = planEvents.length ? planShown.map(e => {
+    const [col, tagDef, ico] = PLAN_META[e.k];
+    const vv = e.v || getVehicle(e.b.vehicleId);
+    let text;
+    if(e.b){
+      const loc = e.b[e.k==='pick'?'pickup':'ret']?.loc;
+      text = escHtml(e.b.customer?.company || e.b.customer?.name || '')
+        + (e.b._isSubReturn ? ' <span class="dsh-sub">🔄 підмінне</span>' : '')
+        + (loc && loc!==BM_DEFAULT_ADDRESS ? ' <span class="dsh-loc">📍 '+escHtml(loc)+'</span>' : '');
+    } else text = escHtml(e.text);
+    return `<div class="dsh-e" style="--c:${col}" onclick="${e.click}">
+      <span class="dsh-tm">${e.time ? e.time : '<small>весь<br>день</small>'}</span>
+      <span class="dsh-ty">${ico}</span>
+      <span class="dsh-pl">${escHtml(vv?vv.plate:'?')}</span>
+      <span class="dsh-s">${text}</span>
+      <span class="dsh-tg">${escHtml(e.tag||tagDef)}</span>
+    </div>`;
+  }).join('') + (planEvents.length>8 ? `<button type="button" class="dsh-more" onclick="toggleDashSection('plan')">${planExpanded?'Згорнути ▲':'Показати ще '+(planEvents.length-8)+' ▼'}</button>` : '')
+    : '<div class="dsh-empty">На цей день нічого не заплановано</div>';
+
+  const dashDebtExpanded = dashExpandedSections.has('debts');
+  const debtShown = dashDebtExpanded ? overdue : overdue.slice(0,6);
+  const debtHtml = overdue.length ? debtShown.map(b => {
+    const v = getVehicle(b.vehicleId);
+    const { debt, currency: cur } = calcBookingDebtInfo(b);
+    const finesDebt = calcFinesDebt(b, dashFallbackRate);
+    return `<div class="dsh-dl" onclick="expandBooking(${b.id})">
+      <span class="dsh-pl">${escHtml(v?v.plate:'?')}</span>
+      <span class="dsh-s">${escHtml(b.customer?.company || b.customer?.name || '')}</span>
+      <b style="color:${cur==='₴'?'#166534':'#dc2626'}">${debt.toLocaleString('uk-UA')} ${cur}${finesDebt.text?`<small>${finesDebt.text}</small>`:''}</b>
+    </div>`;
+  }).join('') + (overdue.length>6 ? `<button type="button" class="dsh-more" onclick="toggleDashSection('debts')">${dashDebtExpanded?'Згорнути ▲':'Показати ще '+(overdue.length-6)+' ▼'}</button>` : '')
+    : '<div class="dsh-empty">Боргів немає</div>';
+
   const activityHtml = `
-    <div class="msec-b2" style="margin-bottom:18px">
-      <div class="dash-activity-cols" style="display:grid;grid-template-columns:1fr 1fr 1fr">
-        <div class="dash-activity-col" style="padding-right:12px">${dashActivityCol('↑ Видача', pickupsToday, '#2563eb', 'pickup')}</div>
-        <div class="dash-activity-col" style="padding:0 12px;border-left:1px solid rgba(0,0,0,.08)">${dashActivityCol('↓ Повернення', returnsToday, '#166534', 'ret')}</div>
-        <div class="dash-activity-col" style="padding-left:12px;border-left:1px solid rgba(0,0,0,.08)">${dashDebtList('⚠ Заборгованість на сьогодні', overdue, '#dc2626', dashFallbackRate)}</div>
-      </div>
+    <div class="dsh-top">
+      <div class="dsh-card"><h4>${DASH_I.clock} План на день <em>${planEvents.length}</em></h4><div class="dsh-tl${planEvents.length?'':' none'}">${planHtml}</div></div>
+      <div class="dsh-card dsh-debt"><h4>${DASH_I.warn} Заборгованість <em>${overdue.length}</em></h4>${debtHtml}</div>
     </div>`;
 
   const dateLabelEl = document.getElementById('dash-date-label');
@@ -11975,23 +12072,18 @@ function renderDashboard(){
 
   // "В оренді", "Вільні" and the utilization bar are shown to administrators only.
   const dashIsAdmin = !!(_currentUser && _currentUser.role === 'admin');
-  const fleetCols = 2 + (dashIsAdmin?2:0) + (yamskaKey?1:0) + 1; // Всього, Резерв, В ремонті (+В оренді, Вільні) (+Ямська)
+  const fleetCells = [
+    [totalVehicles,'Всього','#334155'],
+    ...(dashIsAdmin ? [[inRental,'В оренді','#dc2626']] : []),
+    [reserved,'Резерв','#16a34a'],
+    [inRepair,'В ремонті','#ea580c'],
+    ...(yamskaKey ? [[onYamska,'Ямська','#7c3aed']] : []),
+    ...(dashIsAdmin ? [[available,'Вільні','#2563eb']] : []),
+  ];
   const fleetHtml = `
-    <div class="msec-b3" style="margin-bottom:18px">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:12px">🚗 Стан парку зараз</div>
-      <div class="dash-fleet-stats" style="display:grid;grid-template-columns:repeat(${fleetCols},1fr);gap:10px">
-        ${dashStatCard(totalVehicles, 'Всього', '#374151')}
-        ${dashIsAdmin ? dashStatCard(inRental, 'В оренді', '#dc2626') : ''}
-        ${dashStatCard(reserved, 'Резерв', '#16a34a')}
-        ${dashStatCard(inRepair, 'В ремонті', '#ea580c')}
-        ${yamskaKey ? dashStatCard(onYamska, 'Ямська', '#7c3aed') : ''}
-        ${dashIsAdmin ? dashStatCard(available, 'Вільні', '#2563eb') : ''}
-      </div>
-      ${dashIsAdmin ? `<div style="margin-top:12px;background:#f3f4f6;border-radius:8px;height:10px;overflow:hidden">
-        <div style="width:${utilization}%;height:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border-radius:8px"></div>
-      </div>
-      <div style="font-size:11px;color:#6b7280;margin-top:6px">Завантаженість парку: <b style="color:#1a1d26">${utilization}%</b></div>` : ''}
-    </div>`;
+    <div class="dsh-sh">🚗 Стан парку зараз</div>
+    <div class="dsh-strip">${fleetCells.map(([n,l,c]) => `<div><b style="color:${c}">${n}</b><span>${l}</span></div>`).join('')}</div>
+    ${dashIsAdmin ? `<div class="dsh-ut">Завантаженість парку <div class="dsh-bar"><i style="width:${utilization}%"></i></div><b>${utilization}%</b></div>` : '<div style="height:16px"></div>'}`;
 
   // ── 3. Needs attention ────────────────────────────────────────────
   const DASH_INS_ALERT_DAYS = 10; // ОСЦПВ / КАСКО / пролонгація: показувати за стільки днів до спливання
@@ -12015,94 +12107,39 @@ function renderDashboard(){
   const staleKmVehicles = ALL_VEHICLES.filter(v => v.category!=='Архів' && daysSinceKmUpdate(v) > MILEAGE_STALE_DAYS && !otherCatVehicleIds.has(v.id))
     .sort((a,b) => daysSinceKmUpdate(b) - daysSinceKmUpdate(a));
 
-  const attentionHtml = `
-    <div class="msec-b5">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#2563eb;margin-bottom:12px">🔔 Потребує уваги</div>
-      <div class="dash-activity-cols" style="display:grid;grid-template-columns:1fr 1fr 1fr">
-        <div class="dash-activity-col" style="padding-right:12px">
-          ${dashAlertList('🔧 Потрібне ТО найближчим часом', serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг - '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`)}
-          <div id="dash-stale-km-section" style="display:none;margin-top:14px">${dashAlertList('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`)}</div>
-        </div>
-        <div class="dash-activity-col" style="padding:0 12px;border-left:1px solid rgba(0,0,0,.08)">${dashAlertList('🛡 ОСЦПВ спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}</div>
-        <div class="dash-activity-col" style="padding-left:12px;border-left:1px solid rgba(0,0,0,.08)">
-          ${dashAlertList('🛡 КАСКО спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', kaskoSoon, v => { const p = getKaskoNextPayment(v); return (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); }, v => `openInsuranceModal(${v.id})`)}
-          <div style="margin-top:14px">${dashAlertList('🛡 КАСКО пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', kaskoRenewalSoon, v => fmtD(v.kasko.end), v => `openInsuranceModal(${v.id})`)}</div>
-        </div>
-      </div>
+  const attGroup = (title, ico, list, detailFn, onClickFn, id) => {
+    const expanded = dashExpandedSections.has(title);
+    const shown = expanded ? list : list.slice(0,6);
+    return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
+      <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
+      ${list.length ? shown.map(v => `<div class="dsh-x" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length>6 ? `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+(list.length-6)+' ▼'}</button>` : ''}
     </div>`;
+  };
+  const attentionHtml = `
+    <div class="dsh-att"><div class="dsh-cols2">
+      <div>
+        ${attGroup('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг - '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`)}
+        ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`, 'dash-stale-km-section')}
+      </div>
+      <div>
+        ${attGroup('ОСЦПВ спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}
+        ${attGroup('КАСКО спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoSoon, v => { const p = getKaskoNextPayment(v); return (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); }, v => `openInsuranceModal(${v.id})`)}
+        ${attGroup('КАСКО пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoRenewalSoon, v => fmtD(v.kasko.end), v => `openInsuranceModal(${v.id})`)}
+      </div>
+    </div></div>`;
 
   document.getElementById('dashboard-body').innerHTML = activityHtml + fleetHtml + attentionHtml;
 }
-function dashDebtList(title, list, color, fallbackRate){
-  const expanded = dashExpandedSections.has(title);
-  const shown = expanded ? list : list.slice(0,6);
-  const toggleable = list.length > 6;
-  return `<div style="background:rgb(249,250,251);border:1px solid rgb(229,231,235);border-radius:8px;padding:6px 5px!important;text-align:center">
-    <div style="font-size:10px;font-weight:700;color:${color};margin-bottom:6px${toggleable?';cursor:pointer':''}"${toggleable?` onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})"`:''}>${title} (${list.length})${toggleable?` <span style="font-size:9px">${expanded?'▲':'▼'}</span>`:''}</div>
-    ${list.length ? shown.map(b => {
-      const v = getVehicle(b.vehicleId);
-      const { debt, currency: cur } = calcBookingDebtInfo(b);
-      const debtColor = cur==='₴' ? '#166534' : color;
-      const finesDebt = calcFinesDebt(b, fallbackRate);
-      const displayName = b.customer?.company || b.customer?.name || '';
-      return `<div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:11px;padding:4px 0;border-bottom:1px solid #f3f4f6;cursor:pointer;text-align:left" onclick="expandBooking(${b.id})">
-        <span>
-          <span style="font-family:var(--font-mono);font-weight:700">${v?v.plate:'?'}</span>
-          <div style="color:#6b7280">${displayName}</div>
-        </span>
-        <span style="flex-shrink:0;margin-left:8px;text-align:right">
-          <div style="color:${debtColor};font-weight:700">${debt.toLocaleString('uk-UA')} ${cur}</div>
-          ${finesDebt.text ? `<div style="color:#7c3aed;font-weight:700;margin-top:2px">${finesDebt.text}</div>` : ''}
-        </span>
-      </div>`;
-    }).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic">Немає</div>'}
-  </div>`;
-}
-function dashActivityCol(title, list, color, locField){
-  const expanded = dashExpandedSections.has(title);
-  const shown = expanded ? list : list.slice(0,6);
-  const toggleable = list.length > 6;
-  return `<div style="background:rgb(249,250,251);border:1px solid rgb(229,231,235);border-radius:8px;padding:6px 5px!important;text-align:center">
-    <div style="font-size:10px;font-weight:700;color:${color};margin-bottom:6px${toggleable?';cursor:pointer':''}"${toggleable?` onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})"`:''}>${title} (${list.length})${toggleable?` <span style="font-size:9px">${expanded?'▲':'▼'}</span>`:''}</div>
-    ${list.length ? shown.map(b => {
-      const v = getVehicle(b.vehicleId);
-      const displayName = b.customer?.company || b.customer?.name || '';
-      const loc = locField ? b[locField]?.loc : null;
-      const time = locField ? b[locField]?.time : null;
-      const isCustomLoc = loc && loc !== BM_DEFAULT_ADDRESS;
-      return `<div onclick="editBooking(${b.id})" style="cursor:pointer;font-size:11px;padding:4px 0;border-bottom:1px solid #f3f4f6;text-align:left">
-        <div>
-          <span style="font-family:var(--font-mono);font-weight:700">${v?v.plate:'?'}</span>
-          ${time ? `<span style="font-family:var(--font-mono);color:${color};font-weight:600"> · ${time}</span>` : ''}
-          ${b._isSubReturn ? `<span style="color:#6d28d9;font-size:9.5px;font-weight:700"> 🔄 підмінне</span>` : ''}
-        </div>
-        <div style="color:#6b7280">${displayName}</div>
-        ${isCustomLoc ? `<div style="font-size:9.5px;color:#9a4d0a;margin-top:1px">📍 ${loc}</div>` : ''}
-      </div>`;
-    }).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic">Немає</div>'}
-  </div>`;
-}
-function dashStatCard(value, label, color){
-  return `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px 10px;text-align:center">
-    <div style="font-size:22px;font-weight:800;color:${color}">${value}</div>
-    <div style="font-size:10px;color:#6b7280;margin-top:2px">${label}</div>
-  </div>`;
-}
-function dashAlertList(title, list, detailFn, onClickFn){
-  const expanded = dashExpandedSections.has(title);
-  const shown = expanded ? list : list.slice(0,6);
-  const toggleable = list.length > 6;
-  return `<div style="background:rgb(249,250,251);border:1px solid rgb(229,231,235);border-radius:8px;padding:6px 5px!important;text-align:center">
-    <div style="font-size:10px;font-weight:700;color:#991b1b;margin-bottom:6px${toggleable?';cursor:pointer':''}"${toggleable?` onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})"`:''}>${title} (${list.length})${toggleable?` <span style="font-size:9px">${expanded?'▲':'▼'}</span>`:''}</div>
-    ${list.length ? shown.map(v => `
-      <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid #f3f4f6;text-align:left${onClickFn?';cursor:pointer':''}"${onClickFn?` onclick="${onClickFn(v)}"`:''}>
-        <span style="font-family:var(--font-mono);font-weight:700">${v.plate}</span>
-        <span style="color:#dc2626;font-weight:600;flex-shrink:0;margin-left:8px">${detailFn(v)}</span>
-      </div>
-    `).join('') : '<div style="font-size:11px;color:#9ca3af;font-style:italic">Немає</div>'}
-  </div>`;
-}
-
+var DASH_I = {
+  up:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  down:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  tool:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+  shield:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+  warn:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  gauge:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg>'
+};
 // ── PROFITABILITY REPORT ──────────────────────────────────────────
 // Converts any booking amount to its $ equivalent using the booking's own
 // exchange rate (₴/€ amount ÷ курс). $ amounts pass through unchanged.
