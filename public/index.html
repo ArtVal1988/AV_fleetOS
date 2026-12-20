@@ -11962,7 +11962,7 @@ function renderDashboard(){
     : 0;
 
   // ── Plan for the day: pickups, returns, planned works and insurance deadlines on that date ──
-  const dashVeh = v => v && v.category!=='Архів' && !otherCatVehicleIds.has(v.id);
+  const dashVeh = v => v && !catNameIn(v.category,['Архів']) && !CATEGORIES.some(c=>catNameIn(c.name,['Архів']) && (c.vehicles||[]).some(x=>x.id===v.id)) && !otherCatVehicleIds.has(v.id);
   const planEvents = [];
   pickupsToday.forEach(b => planEvents.push({k:'pick', time:b.pickup?.time||'', b, click:`editBooking(${b.id})`}));
   returnsToday.forEach(b => planEvents.push({k:'ret', time:b.ret?.time||'', b, click:`editBooking(${b.id})`}));
@@ -12088,14 +12088,17 @@ function renderDashboard(){
   // ── 3. Needs attention ────────────────────────────────────────────
   const DASH_INS_ALERT_DAYS = 10; // ОСЦПВ / КАСКО / пролонгація: показувати за стільки днів до спливання
   const soon = (dateStr, days) => { if(!dateStr) return false; const d = new Date(dateStr); const diff = Math.round((d-today)/86400000); return diff <= days; };
-  const osagoSoon = ALL_VEHICLES.filter(v => v.osago && soon(v.osago.end, DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.osago.end.localeCompare(b.osago.end));
+  // archived cars are out of fleet: no insurance alerts for them
+  const dashArchivedIds = new Set(CATEGORIES.filter(c=>catNameIn(c.name,['Архів'])).flatMap(c=>(c.vehicles||[]).map(v=>v.id)));
+  const insAlertVeh = v => !otherCatVehicleIds.has(v.id) && !dashArchivedIds.has(v.id) && !catNameIn(v.category,['Архів']);
+  const osagoSoon = ALL_VEHICLES.filter(v => v.osago && soon(v.osago.end, DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>a.osago.end.localeCompare(b.osago.end));
   const getKaskoNextPayment = v => {
     const unpaid = kaskoActiveUnpaid(v.kasko).sort((a,b)=>new Date(a.date)-new Date(b.date));
     return unpaid[0] || (v.kasko?.end ? {date: v.kasko.end, amount: null} : null);
   };
   const getKaskoNextDue = v => getKaskoNextPayment(v)?.date;
-  const kaskoSoon = ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && soon(getKaskoNextDue(v), DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>getKaskoNextDue(a).localeCompare(getKaskoNextDue(b)));
-  const kaskoRenewalSoon = ALL_VEHICLES.filter(v => v.kasko?.end && !isKaskoClosed(v) && soon(v.kasko.end, DASH_INS_ALERT_DAYS) && !otherCatVehicleIds.has(v.id)).sort((a,b)=>a.kasko.end.localeCompare(b.kasko.end));
+  const kaskoSoon = ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && soon(getKaskoNextDue(v), DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>getKaskoNextDue(a).localeCompare(getKaskoNextDue(b)));
+  const kaskoRenewalSoon = ALL_VEHICLES.filter(v => v.kasko?.end && !isKaskoClosed(v) && soon(v.kasko.end, DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>a.kasko.end.localeCompare(b.kasko.end));
   const serviceSoon = ALL_VEHICLES.filter(v => v.service && ['warn','danger'].includes(computeServiceStatus(v)) && !otherCatVehicleIds.has(v.id))
     .sort((a,b) => {
       const leftA = a.service.nextKm-(a.currentKm??a.service.lastKm??0);
@@ -20458,9 +20461,9 @@ function closeInsuranceOverviewPanel(){
 function insSet(kind, v){ if(kind==='os') _insOs = v; else if(kind==='ka') _insKa = v; else _insTerm = v; renderInsuranceOverviewPanel(); }
 function renderInsuranceOverviewPanel(){
   const q = (document.getElementById('ins-ov-search')?.value||'').trim().toLowerCase();
-  // 'Інше' and 'Партнери' are non-fleet buckets — excluded from the
+  // 'Інше', 'Партнери' and 'Архів' are non-fleet buckets — excluded from the
   // insurance overview entirely, per request.
-  const insOvExcludedCats = ['Інше', 'Партнери'];
+  const insOvExcludedCats = ['Інше', 'Партнери', 'Архів'];
   const orderedCategories = [...CATEGORIES].filter(c=>!catNameIn(c.name,insOvExcludedCats)).sort((a,b)=>(a.name==='Архів')-(b.name==='Архів'));
   // per-vehicle facts
   const info = v => {
