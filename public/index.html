@@ -12092,9 +12092,11 @@ function renderDashboard(){
   // ── 3. Needs attention ────────────────────────────────────────────
   const DASH_INS_ALERT_DAYS = 10; // ОСЦПВ / КАСКО / пролонгація: показувати за стільки днів до спливання
   const soon = (dateStr, days) => { if(!dateStr) return false; const d = new Date(dateStr); const diff = Math.round((d-today)/86400000); return diff <= days; };
-  // archived cars are out of fleet: no insurance / service / mileage alerts for them
+  // archived and partner cars are out of our fleet: no insurance / service / mileage alerts for them
   const dashArchivedIds = new Set(CATEGORIES.filter(c=>catNameIn(c.name,['Архів'])).flatMap(c=>(c.vehicles||[]).map(v=>v.id)));
-  const insAlertVeh = v => !otherCatVehicleIds.has(v.id) && !dashArchivedIds.has(v.id) && !catNameIn(v.category,['Архів']);
+  const dashPartnerIds = new Set(CATEGORIES.filter(c=>catNameIn(c.name,['Партнери'])).flatMap(c=>(c.vehicles||[]).map(v=>v.id)));
+  const insAlertVeh = v => !otherCatVehicleIds.has(v.id) && !dashArchivedIds.has(v.id) && !catNameIn(v.category,['Архів'])
+    && !dashPartnerIds.has(v.id) && !catNameIn(v.category,['Партнери']);   // «Потребує уваги»: no archived and no partner cars
   const osagoSoon = ALL_VEHICLES.filter(v => v.osago && soon(v.osago.end, DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>a.osago.end.localeCompare(b.osago.end));
   const getKaskoNextPayment = v => {
     const unpaid = kaskoActiveUnpaid(v.kasko).sort((a,b)=>new Date(a.date)-new Date(b.date));
