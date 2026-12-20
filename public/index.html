@@ -1961,7 +1961,10 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-grp h5 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .dsh-grp h5 b{margin-left:auto;background:#fff;border:1px solid #f0c9bf;border-radius:99px;padding:0 8px;font-size:11px;}
 .dsh-x{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:6px 0;border-top:1px dashed #f3d9d2;cursor:pointer;}
-.dsh-lbl{font-weight:600;font-size:10.5px;color:#9a3412;margin-right:2px;}
+.dsh-lbl{font-weight:700;font-size:10px;letter-spacing:.3px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:4px;}
+.dsh-lbl.exp{background:#dc2626;color:#fff;}
+.dsh-lbl.ren{background:#fff;color:#9a3412;border:1px solid #f0c9bf;}
+.dsh-x.exp{background:#fde8e4;border-radius:8px;padding-left:8px;padding-right:8px;margin:0 -8px;border-top-color:transparent;}
 .dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
 @media (max-width:640px){
   .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}
@@ -12116,12 +12119,12 @@ function renderDashboard(){
     ...kaskoSoon.map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _d:getKaskoNextDue(v)||''})),
     ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'ren', _v:v, _d:v.kasko.end||''}))
   ].sort((x,y) => x._d.localeCompare(y._d));
-  const attGroup = (title, ico, list, detailFn, onClickFn, id) => {
+  const attGroup = (title, ico, list, detailFn, onClickFn, id, rowCls) => {
     const expanded = dashExpandedSections.has(title);
     const shown = expanded ? list : list.slice(0,6);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? shown.map(v => `<div class="dsh-x" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length ? shown.map(v => `<div class="dsh-x${rowCls?' '+rowCls(v):''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('') : '<div class="dsh-none">Немає</div>'}
       ${list.length>6 ? `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+(list.length-6)+' ▼'}</button>` : ''}
     </div>`;
   };
@@ -12134,9 +12137,9 @@ function renderDashboard(){
       <div>
         ${attGroup('ОСЦПВ спливає (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}
         ${attGroup('КАСКО спливає / пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='ren'
-          ? `<span class="dsh-lbl">пролонгація</span> ${fmtD(r._v.kasko.end)}`
-          : (() => { const p = getKaskoNextPayment(r._v); return `<span class="dsh-lbl">спливає</span> ` + (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); })(),
-          r => `openInsuranceModal(${r.id})`)}
+          ? `<span class="dsh-lbl ren">пролонгація</span> ${fmtD(r._v.kasko.end)}`
+          : (() => { const p = getKaskoNextPayment(r._v); return `<span class="dsh-lbl exp">спливає</span> ` + (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); })(),
+          r => `openInsuranceModal(${r.id})`, null, r => r._t==='pay' ? 'exp' : '')}
       </div>
     </div></div>`;
 
