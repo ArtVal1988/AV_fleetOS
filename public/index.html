@@ -4080,13 +4080,14 @@ input.dm-pf-val.tel{font-size:14px;}
 .ded-save{background:#2563eb;border:none;color:#fff;border-radius:8px;padding:9px 22px;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
 .ded-save:hover{background:#1d4ed8;}
 #bm-ded-view:empty{display:none;}
-#bm-ded-view{margin-top:8px;}
+#bm-ded-view{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:start;}
+.ded-vcol{display:flex;flex-direction:column;gap:6px;min-width:0;}
 .ded-v-it{display:flex;align-items:center;gap:10px;}
 .ded-v-name{flex:1;min-width:0;font-size:13px;font-weight:600;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .ded-v-sum{font-family:var(--font-mono);font-size:13px;font-weight:800;flex-shrink:0;}
 @media (max-width:640px){
   #bm-block-5 .sub-hd{flex-wrap:wrap;}
-  #bm-block-5 .ded-list{grid-template-columns:1fr;}
+  #bm-block-5 .ded-list,#bm-ded-view{grid-template-columns:1fr!important;}
   .ded-foot{flex-wrap:wrap;}
   .ded-more{flex:1 1 100%;margin-right:0;}
   .ded-cancel,.ded-save{flex:1;}
@@ -11354,20 +11355,22 @@ function renderDedView(){
   const money = (amt,cur)=> amt>0 ? `<span class="ded-v-sum" style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>` : `<span class="ded-v-sum" style="color:#9ca3af">—</span>`;
   const row = (icon,name,amt,cur,del)=>`<div class="sub-it ded-v-it"><span class="ded-icon">${icon}</span><span class="ded-v-name">${esc(name)}</span>${money(amt,cur)}<span class="sub-ac"><button type="button" onclick="openDedForm()" title="Редагувати"${dis}>✏️</button><button type="button" class="del" onclick="${del}" title="Видалити"${dis}>✕</button></span></div>`;
   const icons={wash:'🚿',fuel:'⛽',mileage:'🛣️'}, names={wash:'Мийка авто',fuel:'Дозаправка',mileage:'Перепробіг'};
-  let h='';
-  DED_KEYS.forEach(k=>{ if(isDedActive(k)) h+=row(icons[k],names[k],getDedAmt(k),getDedCur(k),`removeDedStd('${k}')`); });
+  // two columns, same split as the form: left = Мийка/Дозаправка, right = Перепробіг/Пошкодження; extra items go to the shorter column
+  const L=[], R=[];
+  DED_KEYS.forEach(k=>{ if(isDedActive(k)) (k==='mileage'?R:L).push(row(icons[k],names[k],getDedAmt(k),getDedCur(k),`removeDedStd('${k}')`)); });
   dedDamageItems.forEach(({id})=>{
     const part=document.getElementById('ded-dmg-part-'+id)?.value.trim()||'';
     const amt=parseThousands(document.getElementById('ded-dmg-amt-'+id)?.value)||0;
     const cur=document.getElementById('ded-dmg-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
-    h+=row('🔧','Пошкодження'+(part?': '+part:''),amt,cur,`removeDedDamage(${id})`);
+    R.push(row('🔧','Пошкодження'+(part?': '+part:''),amt,cur,`removeDedDamage(${id})`));
   });
   dedCustomItems.forEach(({id})=>{
     const name=document.getElementById('ded-cust-name-'+id)?.value.trim()||'Інше утримання';
     const amt=parseThousands(document.getElementById('ded-cust-amt-'+id)?.value)||0;
     const cur=document.getElementById('ded-cust-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
-    h+=row('📝',name,amt,cur,`removeDedCustomRow(${id})`);
+    (L.length<=R.length?L:R).push(row('📝',name,amt,cur,`removeDedCustomRow(${id})`));
   });
+  const h = (L.length||R.length) ? `<div class="ded-vcol">${L.join('')}</div><div class="ded-vcol">${R.join('')}</div>` : '';
   wrap.innerHTML = h;
 }
 function removeDedStd(k){
