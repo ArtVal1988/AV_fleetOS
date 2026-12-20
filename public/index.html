@@ -18188,6 +18188,7 @@ function renderSvcStrips(force){
     let h = '';
     if(svcPop && svcPop.host === hid){
       if(svcPop.kind === 'menu'){
+        SVC_TOK_ORDER[leg].forEach(k => { if(svcEff(k)) return; const [ic, nm] = SVC_OPT_LABEL[k]; h += `<button type="button" class="svc-opt" onclick="svcTokClick('${hid}','key','${k}')">${ic} ${nm}</button>`; }); // «За адресою» / «Неробоча година» (switched-on ones show as pills next to «+»)
         EQUIP_PRESETS.forEach((p, i) => { h += `<button type="button" class="svc-opt" onclick="svcAddPreset('${leg}',${i})">${esc(p.icon)} ${esc(p.label)}</button>`; });
         h = `<div class="svc-pop">${h}<button type="button" class="svc-opt" onclick="svcAddEquip('${leg}')">🧰 Інше…</button></div>`;
       } else if(svcPop.kind === 'key'){
