@@ -4043,7 +4043,6 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-block-5 .sub-hd .sub-hd-add{margin-left:0;}
 .ded-total-chip{margin-left:auto;display:flex;align-items:center;gap:6px;background:#fee2e2;border:1px solid #fca5a5;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#991b1b;}
 .ded-total-chip #bm-ded-total-val{font-family:var(--font-mono);font-size:12px;font-weight:800;}
-#bm-block-5 .ded-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
 #bm-block-5 .ded-row{gap:10px;padding:6px 10px;min-height:38px;border:1px solid #f5caca;border-radius:10px;background:#fffafa;box-sizing:border-box;}
 #bm-block-5 .ded-row.ded-on{background:#fff;}
 #bm-block-5 .ded-row:not(.ded-on) .ded-name{color:#9ca3af;}
@@ -4054,7 +4053,7 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-block-5 .ded-row.ded-on .extra-toggle-btn{background:#16a34a;border-color:#16a34a;}
 #bm-block-5 .ded-row.ded-on .extra-radio::after{content:"✓";font-size:13px;font-weight:800;color:#fff;line-height:1;}
 #bm-block-5 .ded-price-wrap{gap:3px;background:#fffbe6;border:1px solid #a0b4dd;border-radius:8px;height:34px;padding:0 5px 0 0;box-sizing:border-box;}
-#bm-block-5 .ded-price-input{width:96px;border:none;background:transparent;border-radius:0;text-align:center;font-size:14px;font-weight:700;padding:0 6px;height:32px;outline:none;font-family:var(--font-mono);}
+#bm-block-5 .ded-price-input{width:70px;border:none;background:transparent;border-radius:0;text-align:center;font-size:14px;font-weight:700;padding:0 6px;height:32px;outline:none;font-family:var(--font-mono);}
 #bm-block-5 .ded-cur-btns{gap:2px;}
 #bm-block-5 .ded-cur-btn,#bm-block-5 .ded-refund .ded-cur-btn{background:none;color:#9ca3af;font-size:13px;font-weight:700;padding:4px 7px;border-radius:5px;}
 #bm-block-5 .ded-cur-btn.active[id$="-uah"],#bm-block-5 .ded-refund .ded-cur-btn.active[id$="-uah"]{background:#dcfce7;color:#166534;}
@@ -4066,8 +4065,30 @@ input.dm-pf-val.tel{font-size:14px;}
 .ded-x:hover{background:#fef2f2;}
 #bm-block-5 #ded-damage-list{margin:0!important;}
 #bm-block-5 #ded-damage-list .case-add-btn{margin-top:6px;padding:7px;border-color:#f5b5b5;color:#b91c1c;background:transparent;}
+#bm-block-5{--sub-bg:#fff5f5;--sub-bd:#f5caca;--sub-it:#fde2e2;}
+#bm-block-5 .ded-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:start;margin-top:10px;}
+#bm-block-5 .ded-col{display:flex;flex-direction:column;gap:6px;min-width:0;}
+#bm-block-5 .ded-price-input{width:70px;}
+#bm-block-5 #ded-damage-list{margin:6px 0 0!important;}
+#bm-block-5 #bm-ded-custom-list{margin:0;}
+.ded-foot{display:flex;align-items:center;gap:8px;margin-top:12px;}
+.ded-more{margin-right:auto;background:transparent;border:1px dashed #f5b5b5;color:#b91c1c;border-radius:8px;padding:8px 12px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;}
+.ded-more:hover{background:#fef2f2;}
+.ded-cancel{background:#fff;border:1px solid #d1d5db;color:#6b7280;border-radius:8px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.ded-cancel:hover{background:#f3f4f6;}
+.ded-save{background:#2563eb;border:none;color:#fff;border-radius:8px;padding:9px 22px;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;}
+.ded-save:hover{background:#1d4ed8;}
+#bm-ded-view:empty{display:none;}
+#bm-ded-view{margin-top:8px;}
+.ded-v-it{display:flex;align-items:center;gap:10px;}
+.ded-v-name{flex:1;min-width:0;font-size:13px;font-weight:600;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ded-v-sum{font-family:var(--font-mono);font-size:13px;font-weight:800;flex-shrink:0;}
 @media (max-width:640px){
   #bm-block-5 .sub-hd{flex-wrap:wrap;}
+  #bm-block-5 .ded-list{grid-template-columns:1fr;}
+  .ded-foot{flex-wrap:wrap;}
+  .ded-more{flex:1 1 100%;margin-right:0;}
+  .ded-cancel,.ded-save{flex:1;}
   #bm-block-5 .ded-row{flex-wrap:wrap;}
   #bm-block-5 .ded-price-wrap{margin-left:auto;}
   #bm-block-5 .ded-price-input{width:80px;}
@@ -6062,9 +6083,12 @@ input.dm-pf-val.tel{font-size:14px;}
       <div id="ded-panel" style="display:none;margin-top:0">
         <div class="sub-hd"><b>💰 Утримання</b>
           <div id="bm-ded-total-row" class="ded-total-chip" style="display:none"><span>Разом</span><span id="bm-ded-total-val"></span></div>
-          <button type="button" id="bm-ded-add-btn" class="sub-hd-add" onclick="addDedCustomRow()">+ Додати</button>
+          <button type="button" id="bm-ded-add-btn" class="sub-hd-add" onclick="openDedForm()">+ Додати</button>
         </div>
-        <div class="ded-list" id="bm-ded-standard">
+        <div id="bm-ded-view" class="sub-list"></div>
+        <div id="bm-ded-form" style="display:none">
+          <div class="ded-list" id="bm-ded-standard">
+            <div class="ded-col">
           <div class="ded-row">
             <button type="button" class="extra-toggle-btn" onclick="toggleDed('wash')"><span class="extra-radio" id="ded-radio-wash">○</span></button>
             <span class="ded-icon">🚿</span><span class="ded-name">Мийка авто</span>
@@ -6081,6 +6105,8 @@ input.dm-pf-val.tel{font-size:14px;}
               <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-cur-fuel-uah" onclick="setDedCur('fuel','₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-cur-fuel-usd" onclick="setDedCur('fuel','$')">$</button></div>
             </div>
           </div>
+            </div>
+            <div class="ded-col">
           <div class="ded-row">
             <button type="button" class="extra-toggle-btn" onclick="toggleDed('mileage')"><span class="extra-radio" id="ded-radio-mileage">○</span></button>
             <span class="ded-icon">🛣️</span><span class="ded-name">Перепробіг</span>
@@ -6093,18 +6119,16 @@ input.dm-pf-val.tel{font-size:14px;}
             <button type="button" class="extra-toggle-btn" onclick="toggleDedDamage()"><span class="extra-radio" id="ded-radio-damage">○</span></button>
             <span class="ded-icon">🔧</span><span class="ded-name">Пошкодження</span>
           </div>
-          <div class="ded-row ded-refund">
-            <button type="button" class="extra-toggle-btn" onclick="toggleDed('refund')"><span class="extra-radio" id="ded-radio-refund">○</span></button>
-            <span class="ded-icon">↩️</span><span class="ded-name">Повернення клієнту</span>
-            <div class="ded-price-wrap" id="ded-wrap-refund" style="display:none">
-              <input type="text" inputmode="decimal" class="ded-price-input no-spinner" id="ded-amt-refund" placeholder="0" style="color:#166534" oninput="formatRateInput(this);updateDeductionsTotal()">
-              <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-cur-refund-uah" onclick="setDedCur('refund','₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-cur-refund-usd" onclick="setDedCur('refund','$')">$</button></div>
             </div>
           </div>
+          <div id="ded-damage-list" style="display:none"></div>
+          <div id="bm-ded-custom-list"></div>
+          <div class="ded-foot">
+            <button type="button" class="ded-more" onclick="addDedCustomRow()">+ Інше утримання</button>
+            <button type="button" class="ded-cancel" onclick="cancelDedForm()">Скасувати</button>
+            <button type="button" class="ded-save" onclick="saveDedForm()">Зберегти</button>
+          </div>
         </div>
-        
-        <div id="ded-damage-list" style="display:none;margin:8px 0 4px 0"></div>
-        <div id="bm-ded-custom-list" style="margin-top:6px"></div>
       </div>
     </div>
     <div class="msec msec-er" id="bm-early-return-section" style="display:none;margin-top:14px">
@@ -11163,7 +11187,7 @@ function saveCurrentKm(vid){
 
 /* ── BOOKING MILEAGE SYNC ── */
 // ── POST-RENTAL DEDUCTIONS ──────────────────────────────────────
-const DED_KEYS = ['wash','fuel','mileage','refund'];
+const DED_KEYS = ['wash','fuel','mileage'];
 let dedDamageItems = [];
 let dedCustomItems = [];
 let dedDamageIdSeq = 1;
@@ -11283,6 +11307,78 @@ function setCustDedCur(id, cur){
   updateDeductionsTotal();
 }
 
+// ── Утримання: saved-list view + edit form (Зберегти / Скасувати) ──
+var dedFormOpen = false, dedSnapshot = null;
+function applyDedFormUI(){
+  const f=document.getElementById('bm-ded-form'), v=document.getElementById('bm-ded-view'), a=document.getElementById('bm-ded-add-btn');
+  if(f) f.style.display = dedFormOpen ? '' : 'none';
+  if(v) v.style.display = dedFormOpen ? 'none' : '';
+  if(a) a.style.display = dedFormOpen ? 'none' : '';
+  if(!dedFormOpen) renderDedView();
+}
+function openDedForm(){
+  dedSnapshot = readDeductions();
+  dedFormOpen = true;
+  applyDedFormUI();
+}
+function cancelDedForm(){
+  const snap = dedSnapshot; dedSnapshot = null;
+  loadDeductions(snap);   // restores the state from before opening (also closes the form)
+}
+function saveDedForm(){
+  const missing = [];
+  DED_KEYS.forEach(k=>{ if(isDedActive(k) && !(getDedAmt(k)>0)) missing.push(document.querySelector('#ded-radio-'+k)?.closest('.ded-row')?.querySelector('.ded-name')?.textContent||k); });
+  dedDamageItems.slice().forEach(({id})=>{
+    const part = document.getElementById('ded-dmg-part-'+id)?.value.trim();
+    const amt = parseThousands(document.getElementById('ded-dmg-amt-'+id)?.value)||0;
+    if(!part && !amt) removeDamageRow(id);
+    else if(!(amt>0)) missing.push('Пошкодження'+(part?': '+part:''));
+  });
+  if(document.getElementById('ded-radio-damage')?.textContent==='●' && !dedDamageItems.length) toggleDedDamage();
+  dedCustomItems.slice().forEach(({id})=>{
+    const name = document.getElementById('ded-cust-name-'+id)?.value.trim();
+    const amt = parseThousands(document.getElementById('ded-cust-amt-'+id)?.value)||0;
+    if(!name && !amt) removeDedCustomRow(id);
+    else if(!(amt>0)) missing.push(name||'Інше утримання');
+  });
+  if(missing.length){ alert('Вкажіть суму для: ' + missing.join(', ')); return; }
+  dedFormOpen = false; dedSnapshot = null;
+  updateDeductionsTotal();
+  applyDedFormUI();
+}
+function renderDedView(){
+  const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const wrap = document.getElementById('bm-ded-view'); if(!wrap) return;
+  const dis = (typeof IS_ACCOUNTANT_ROLE!=='undefined' && IS_ACCOUNTANT_ROLE) ? ' disabled' : '';
+  const money = (amt,cur)=> amt>0 ? `<span class="ded-v-sum" style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>` : `<span class="ded-v-sum" style="color:#9ca3af">—</span>`;
+  const row = (icon,name,amt,cur,del)=>`<div class="sub-it ded-v-it"><span class="ded-icon">${icon}</span><span class="ded-v-name">${esc(name)}</span>${money(amt,cur)}<span class="sub-ac"><button type="button" onclick="openDedForm()" title="Редагувати"${dis}>✏️</button><button type="button" class="del" onclick="${del}" title="Видалити"${dis}>✕</button></span></div>`;
+  const icons={wash:'🚿',fuel:'⛽',mileage:'🛣️'}, names={wash:'Мийка авто',fuel:'Дозаправка',mileage:'Перепробіг'};
+  let h='';
+  DED_KEYS.forEach(k=>{ if(isDedActive(k)) h+=row(icons[k],names[k],getDedAmt(k),getDedCur(k),`removeDedStd('${k}')`); });
+  dedDamageItems.forEach(({id})=>{
+    const part=document.getElementById('ded-dmg-part-'+id)?.value.trim()||'';
+    const amt=parseThousands(document.getElementById('ded-dmg-amt-'+id)?.value)||0;
+    const cur=document.getElementById('ded-dmg-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
+    h+=row('🔧','Пошкодження'+(part?': '+part:''),amt,cur,`removeDedDamage(${id})`);
+  });
+  dedCustomItems.forEach(({id})=>{
+    const name=document.getElementById('ded-cust-name-'+id)?.value.trim()||'Інше утримання';
+    const amt=parseThousands(document.getElementById('ded-cust-amt-'+id)?.value)||0;
+    const cur=document.getElementById('ded-cust-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
+    h+=row('📝',name,amt,cur,`removeDedCustomRow(${id})`);
+  });
+  wrap.innerHTML = h;
+}
+function removeDedStd(k){
+  if(isDedActive(k)) toggleDed(k);
+  const a=document.getElementById('ded-amt-'+k); if(a) a.value='';
+  updateDeductionsTotal();
+}
+function removeDedDamage(id){
+  removeDamageRow(id);
+  if(!dedDamageItems.length && document.getElementById('ded-radio-damage')?.textContent==='●') toggleDedDamage();
+}
+
 function toggleDedPanel(){
   const panel = document.getElementById('ded-panel');
   const btn   = document.getElementById('ded-toggle-btn');
@@ -11327,6 +11423,7 @@ function updateDeductionsTotal(){
     countEl.textContent = total;
   }
   updateBmSectionButtons();
+  if(!dedFormOpen) renderDedView();
 }
 
 function resetDeductions(){
@@ -11341,6 +11438,7 @@ function resetDeductions(){
   dedDamageItems=[]; dedDamageIdSeq=1;
   const cl=document.getElementById('bm-ded-custom-list'); if(cl) cl.innerHTML='';
   dedCustomItems=[]; dedCustomIdSeq=1;
+  dedFormOpen=false; applyDedFormUI();
   updateDeductionsTotal();
 }
 
