@@ -4028,6 +4028,12 @@ input.dm-pf-val.tel{font-size:14px;}
 .fine-chip.wait:hover{background:#ffedd5;}
 .fine-chip.ok{background:#dcfce7;color:#166534;border-color:#86efac;}
 .fine-chip.ok:hover{background:#bbf7d0;}
+/* «Ремонт»: orange card, same layout as «Підмінне» / «Штрафи» */
+#bm-repair-section{--sub-bg:#fffaf0;--sub-bd:#f3c98b;--sub-ac:#d97706;--sub-ring:rgba(217,119,6,.15);--sub-it:#fde4b8;--sub-title:#b45309;background:var(--sub-bg)!important;border:1px solid #fde4b8;border-left:3px solid #fb923c!important;border-radius:12px;padding:10px 12px;}
+#bm-repair-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
+.sub-time{flex:none;width:84px;}
+.sub-time select.vf-inp{padding:0 6px;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.rep-dur{flex:none;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:99px;height:24px;padding:0 10px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap;}
 @media (max-width:640px){.sub-it{flex-wrap:wrap;}.sub-cm{flex-basis:100%;}}
 /* sticker pop-up */
 .sticker-popup{padding:0;overflow:hidden;background:#f9fbff;border-radius:14px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -5978,37 +5984,32 @@ input.dm-pf-val.tel{font-size:14px;}
 
     <div class="msec msec-sub" id="bm-repair-section" style="margin-top:14px">
       <div class="extras-panel" id="bm-repair-panel" style="display:none;margin-top:0;padding:0">
-        <div id="bm-repair-active-view" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:8px">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:16px">🔧</span>
-            <div style="flex:1;font-size:11.5px">
-              <div><b id="bm-repair-view-dates"></b> <span id="bm-repair-view-days" style="color:#b45309"></span></div>
-              <div id="bm-repair-view-reason" style="color:#6b7280;margin-top:2px"></div>
-            </div>
-            <button type="button" onclick="editRepairPause()" title="Редагувати" style="background:none;border:1px solid #fde68a;border-radius:4px;width:24px;height:24px;cursor:pointer;color:#b45309;font-size:11px;padding:0">✏️</button>
-            <button type="button" onclick="deleteRepairPause()" title="Видалити" style="background:none;border:1px solid #fde68a;border-radius:4px;width:24px;height:24px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
-          </div>
-        </div>
-        <button type="button" id="bm-repair-add-btn" onclick="openRepairForNewEntry()" style="width:100%;background:#fffbeb;border:1px dashed #fde68a;color:#b45309;border-radius:7px;padding:9px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer">+ Позначити період ремонту</button>
-        <div id="bm-repair-form-wrap" style="display:none;flex-direction:column;gap:8px;background:#f7f8fb;border:1px solid #e5e7eb;border-radius:8px;padding:10px">
-          <div style="font-size:10px;color:#9ca3af">Оплачені дні ремонту автоматично переносяться на кінець оренди — дата повернення зсувається на стільки ж діб, скільки триває ремонт.</div>
-          <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
-            <div>
+        <div class="sub-hd"><b>🔧 Ремонт</b><button type="button" id="bm-repair-add-btn" class="sub-hd-add" onclick="openRepairForNewEntry()">+ Позначити</button></div>
+        <div id="bm-repair-active-view" class="sub-list" style="display:none"></div>
+        <div id="bm-repair-form-wrap" class="sub-form" style="display:none">
+          <div class="sub-row">
+            <div class="sub-f sub-date">
               <label class="vf-lbl">З</label>
-              <input type="date" id="bm-repair-from" class="vf-inp custom-dp-trigger" style="height:36px" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-repair-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div>
+            <div class="sub-f sub-time">
+              <label class="vf-lbl">Година</label>
+              <select id="bm-repair-from-time" class="vf-inp" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}"></select>
+            </div>
+            <div class="sub-f sub-date">
               <label class="vf-lbl">По</label>
-              <input type="date" id="bm-repair-to" class="vf-inp custom-dp-trigger" style="height:36px" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-repair-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
-            <div style="flex:1;min-width:140px">
+            <div class="sub-f sub-time">
+              <label class="vf-lbl">Година</label>
+              <select id="bm-repair-to-time" class="vf-inp" onmousedown="document.activeElement!==this&&document.activeElement.blur&&document.activeElement.blur();if(!isMobileViewport()){event.preventDefault();this.focus();openTimeDropdown(this);}"></select>
+            </div>
+            <div class="sub-f" style="flex:1 1 0;min-width:140px">
               <label class="vf-lbl">Причина</label>
-              <input type="text" id="bm-repair-reason" class="vf-inp" style="width:100%;height:36px" placeholder="Планове ТО, поломка...">
+              <input type="text" id="bm-repair-reason" class="vf-inp" placeholder="Планове ТО, поломка...">
             </div>
-          </div>
-          <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" onclick="hideRepairForm()" style="background:#fff;border:1px solid #e5e7eb;color:#6b7280;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Скасувати</button>
-            <button type="button" onclick="saveRepairPause()" style="background:#b45309;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Зберегти</button>
+            <button type="button" class="sub-ic sub-ic-no" onclick="hideRepairForm()" title="Скасувати" aria-label="Скасувати">✕</button>
+            <button type="button" class="sub-ic sub-ic-ok" onclick="saveRepairPause()" title="Зберегти ремонт" aria-label="Зберегти ремонт">✓</button>
           </div>
         </div>
       </div>
@@ -8146,7 +8147,7 @@ function showTooltip(e,bid,subContext){
     <div class="tt-divider"></div>
     <div style="background:#f0906014;border-radius:6px;padding:8px 10px">
     <div class="tt-label" style="margin-bottom:4px">🔧 В ремонті</div>
-    <div class="tt-row"><span class="tt-val" style="text-align:left;color:var(--text)">Період</span><span class="tt-val">${fmt(b.repairPause.fromDate)}–${fmt(b.repairPause.toDate)} (${repairPauseDays(b.repairPause)} д)</span></div>
+    <div class="tt-row"><span class="tt-val" style="text-align:left;color:var(--text)">Період</span><span class="tt-val">${repairPeriodText(b.repairPause)}${repairPauseDuration(b.repairPause) ? ' (' + repairPauseDuration(b.repairPause) + ')' : ''}</span></div>
     ${b.repairPause.reason ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${b.repairPause.reason}</div>` : ''}
     </div>
   ` : '';
@@ -13146,7 +13147,7 @@ function loadFines(fines){
 // and the paid days lost to the repair get pushed onto the end of the
 // rental so the client doesn't lose them: e.g. pickup 01→return 10 (9
 // days), repair 05→07 (2 days) pushes the return date to 12.
-let currentRepairPause = null; // {fromDate, toDate, reason} or null
+let currentRepairPause = null; // {fromDate, fromTime, toDate, toTime, reason} or null
 function repairPauseDays(p){
   if(!p || !p.fromDate || !p.toDate) return 0;
   return Math.max(1, Math.round((new Date(p.toDate) - new Date(p.fromDate)) / 86400000) + 1);
@@ -13159,7 +13160,24 @@ function toggleRepairSection(){
   if(icon) icon.textContent = isOpen ? '⊕' : '⊖';
   if(isOpen) hideRepairForm();
 }
+function repairFillTimes(){
+  ['bm-repair-from-time','bm-repair-to-time'].forEach(id => { const el = document.getElementById(id); if(el && !el.options.length) el.innerHTML = timeOptionsHtml(); });
+}
+function repairDT(d, t){ return d + 'T' + (t || '00:00'); }
+function repairPauseDuration(p){
+  if(!p || !p.fromDate || !p.toDate) return '';
+  const mins = Math.round((new Date(repairDT(p.toDate, p.toTime)) - new Date(repairDT(p.fromDate, p.fromTime))) / 60000);
+  if(!(mins > 0)) return '';
+  const d = Math.floor(mins / 1440), h = Math.round((mins % 1440) / 60);
+  const dd = d ? d + ' д' : '', hh = h ? h + ' год' : '';
+  return [dd, hh].filter(Boolean).join(' ') || '< 1 год';
+}
+function repairPeriodText(p){
+  if(!p) return '';
+  return `${fmt(p.fromDate)}${p.fromTime ? ' ' + p.fromTime : ''} – ${fmt(p.toDate)}${p.toTime ? ' ' + p.toTime : ''}`;
+}
 function showRepairForm(){
+  repairFillTimes();
   const w = document.getElementById('bm-repair-form-wrap');
   if(w) w.style.display = 'flex';
   document.getElementById('bm-repair-add-btn').style.display = 'none';
@@ -13167,10 +13185,13 @@ function showRepairForm(){
 function hideRepairForm(){
   const w = document.getElementById('bm-repair-form-wrap');
   if(w) w.style.display = 'none';
-  document.getElementById('bm-repair-add-btn').style.display = currentRepairPause ? 'none' : 'block';
+  document.getElementById('bm-repair-add-btn').style.display = currentRepairPause ? 'none' : '';
   document.getElementById('bm-repair-from').value = '';
   document.getElementById('bm-repair-to').value = '';
   document.getElementById('bm-repair-reason').value = '';
+  repairFillTimes();
+  document.getElementById('bm-repair-from-time').value = '09:00';
+  document.getElementById('bm-repair-to-time').value = '18:00';
 }
 function openRepairForNewEntry(){
   const panel = document.getElementById('bm-repair-panel');
@@ -13180,18 +13201,22 @@ function openRepairForNewEntry(){
 }
 function editRepairPause(){
   if(!currentRepairPause) return;
+  showRepairForm();
   document.getElementById('bm-repair-from').value = currentRepairPause.fromDate;
   document.getElementById('bm-repair-to').value = currentRepairPause.toDate;
+  document.getElementById('bm-repair-from-time').value = currentRepairPause.fromTime || '09:00';
+  document.getElementById('bm-repair-to-time').value = currentRepairPause.toTime || '18:00';
   document.getElementById('bm-repair-reason').value = currentRepairPause.reason || '';
-  showRepairForm();
 }
 function saveRepairPause(){
   const fromDate = document.getElementById('bm-repair-from').value;
   const toDate = document.getElementById('bm-repair-to').value;
+  const fromTime = document.getElementById('bm-repair-from-time').value || '09:00';
+  const toTime = document.getElementById('bm-repair-to-time').value || '18:00';
   const reason = document.getElementById('bm-repair-reason').value.trim();
   if(!fromDate || !toDate){ alert('Вкажіть обидві дати ремонту'); return; }
-  if(new Date(toDate) <= new Date(fromDate)){ alert('Дата "По" має бути пізніше за "З"'); return; }
-  currentRepairPause = { fromDate, toDate, reason };
+  if(repairDT(toDate, toTime) <= repairDT(fromDate, fromTime)){ alert('Кінець ремонту має бути пізніше за початок'); return; }
+  currentRepairPause = { fromDate, fromTime, toDate, toTime, reason };
   hideRepairForm();
   renderRepairView();
 }
@@ -13206,21 +13231,20 @@ function renderRepairView(){
   const addBtn = document.getElementById('bm-repair-add-btn');
   const summaryEl = document.getElementById('bm-repair-summary');
   if(!currentRepairPause){
-    if(view) view.style.display = 'none';
-    if(addBtn) addBtn.style.display = 'block';
+    if(view){ view.style.display = 'none'; view.innerHTML = ''; }
+    if(addBtn) addBtn.style.display = '';
     if(summaryEl) summaryEl.textContent = '';
     updateBmSectionButtons();
     return;
   }
-  const days = repairPauseDays(currentRepairPause);
+  const p = currentRepairPause, dur = repairPauseDuration(p);
+  const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   if(view){
-    view.style.display = 'block';
-    document.getElementById('bm-repair-view-dates').textContent = `${fmt(currentRepairPause.fromDate)} – ${fmt(currentRepairPause.toDate)}`;
-    document.getElementById('bm-repair-view-days').textContent = `(${days} ${days===1?'доба':'доби(и)'})`;
-    document.getElementById('bm-repair-view-reason').textContent = currentRepairPause.reason || '';
+    view.style.display = 'flex';
+    view.innerHTML = `<div class="sub-it"><span style="font-size:15px">🔧</span><b style="font-size:12px;white-space:nowrap">${repairPeriodText(p)}</b>${dur ? `<span class="rep-dur">${dur}</span>` : ''}<span class="sub-cm">${esc(p.reason)}</span><span class="sub-ac"><button type="button" onclick="editRepairPause()" title="Редагувати">✏️</button><button type="button" onclick="deleteRepairPause()" title="Видалити" class="del">✕</button></span></div>`;
   }
   if(addBtn) addBtn.style.display = 'none';
-  if(summaryEl) summaryEl.textContent = `— ${fmt(currentRepairPause.fromDate)}–${fmt(currentRepairPause.toDate)}`;
+  if(summaryEl) summaryEl.textContent = `— ${fmt(p.fromDate)}–${fmt(p.toDate)}`;
   updateBmSectionButtons();
 }
 function loadRepairPause(pause){
@@ -23104,7 +23128,7 @@ function vfrRender(v){
     const total = (w.labor||0)+matCost;
     if(w.date && new Date(w.date).getFullYear()===nowY) yearSum += total;
     return '<tr onclick="vfrOpenWork('+id+','+w.id+')"><td><span class="vfr-tag '+(tagC[w.type]||'pl')+'">'+(tagL[w.type]||'Робота')+'</span></td>'+
-      '<td class="n">'+E(w.name)+(w.status && w.status!=='done' ? '<span class="vfr-st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>' : '')+
+      '<td class="n">'+E(w.name)+(w.src ? '<small>📋 Із замовлення №'+E(w.src.bookingId)+(w.period ? ' · '+E(fD(w.period.fromDate)+(w.period.fromTime?' '+w.period.fromTime:'')+' – '+fD(w.period.toDate)+(w.period.toTime?' '+w.period.toTime:'')) : '')+'</small>' : '')+(w.status && w.status!=='done' ? '<span class="vfr-st '+E(w.status)+'">'+(stLabel[w.status]||'')+'</span>' : '')+
         ((w.garage||(w.materials||[]).length) ? '<small>'+(w.garage?'🔧 '+E(w.garage):'')+(w.garage&&(w.materials||[]).length?' · ':'')+((w.materials||[]).length?'🧩 '+w.materials.length+' матер.':'')+'</small>' : '')+'</td>'+
       '<td>'+fD(w.date)+'</td><td>'+(w.mileage?fK(w.mileage)+' км':'—')+'</td><td class="r">'+(total>0?fM(total):'—')+'</td></tr>';
   }).join('');
@@ -24115,6 +24139,7 @@ window.saveBooking = async function(){
   if(wasEditBid && JSON.stringify(b) === beforeSnapshot) return; // validation blocked the save — nothing actually changed, don't touch the server or show a success message
   if(wasEditBid){ apiFetch('PUT','/bookings/'+b.id, b); }
   else { const r=await apiFetch('POST','/bookings',b); if(r?.id) b.id=r.id; }
+  try{ syncRepairWork(b); }catch(e){ console.error(e); }
   updateBookingModalTitle(b.status);
   showSuccessToast(wasEditBid ? 'Коригування успішно збережено' : 'Нове замовлення успішно додано');
 };
@@ -24148,6 +24173,7 @@ const _origDelete = deleteBooking;
 window.deleteBooking = function(bid){
   _origDelete(bid);
   if(_token) apiFetch('DELETE','/bookings/'+bid);
+  try{ syncRepairWork({id:bid, repairPause:null}); }catch(e){ console.error(e); }
 };
 
 // Auto-save stickers to server — the backend already has full CRUD for
@@ -24205,6 +24231,33 @@ function persistVehicle(v){
   if(!_token || !v) return;
   const {id, ...data} = v;
   apiFetch('PUT','/vehicles/'+id, data);
+}
+// A repair marked in an order is mirrored into the car's «Ремонти» list (entry linked to the order by src.bookingId):
+// created / updated in place (so edits made in the car card are kept) / removed together with the repair or the order.
+function syncRepairWork(b){
+  if(!b || !b.id) return;
+  const isMine = w => w && w.src && w.src.kind === 'bookingRepair' && w.src.bookingId === b.id;
+  const rp = b.repairPause && b.repairPause.fromDate && b.repairPause.toDate ? b.repairPause : null;
+  const target = rp && b.vehicleId ? ALL_VEHICLES.find(v => v.id === b.vehicleId) : null;
+  const changed = new Set();
+  ALL_VEHICLES.forEach(v => {
+    if(v === target) return;
+    const n = (v.works || []).length;
+    if(n){ v.works = v.works.filter(w => !isMine(w)); if(v.works.length !== n) changed.add(v); }
+  });
+  if(target){
+    if(!target.works) target.works = [];
+    const now = new Date(), st = new Date(repairDT(rp.fromDate, rp.fromTime)), en = new Date(repairDT(rp.toDate, rp.toTime));
+    const status = en <= now ? 'done' : (st <= now ? 'progress' : 'planned');
+    const data = { type:'unplanned', status, name: rp.reason || 'Ремонт під час оренди', date: rp.fromDate,
+      desc: 'Період: ' + repairPeriodText(rp) + '. Додано автоматично із замовлення №' + b.id + '.',
+      src: { kind:'bookingRepair', bookingId: b.id }, period: { fromDate: rp.fromDate, fromTime: rp.fromTime || '', toDate: rp.toDate, toTime: rp.toTime || '' } };
+    const ex = target.works.find(isMine);
+    if(ex) Object.assign(ex, data);
+    else target.works.push({ id:getNextWorkId(), mileage:0, labor:0, garage:'', materials:[], ...data });
+    changed.add(target);
+  }
+  changed.forEach(v => { persistVehicle(v); try{ vfrRefresh(v); }catch(e){} });
 }
 const _origSaveVehicleForm = saveVehicleForm;
 window.saveVehicleForm = function(){

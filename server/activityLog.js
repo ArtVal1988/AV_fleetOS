@@ -101,7 +101,7 @@ const BOOKING_LABELS = {
   daysOverride: 'Кількість діб', earlyReturn: 'Дострокове повернення', discount: 'Знижка',
   startKm: 'Пробіг на початку', endKm: 'Пробіг в кінці', deductions: 'Утримання', fines: 'Штрафи',
   repairPause: 'Ремонт (пауза)', 'repairPause.fromDate': 'Ремонт: з', 'repairPause.toDate': 'Ремонт: по',
-  'repairPause.reason': 'Ремонт: причина', 'repairPause.days': 'Ремонт: діб',
+  'repairPause.fromTime': 'Ремонт: година з', 'repairPause.toTime': 'Ремонт: година по', 'repairPause.reason': 'Ремонт: причина', 'repairPause.days': 'Ремонт: діб',
   extras: 'Додаткові послуги', equipment: 'Обладнання', messengers: 'Месенджери', notes: 'Нотатки',
 };
 const CLIENT_LABELS = {
