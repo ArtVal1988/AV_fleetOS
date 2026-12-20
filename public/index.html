@@ -5895,11 +5895,11 @@ input.dm-pf-val.tel{font-size:14px;}
             </div>
             <div class="sub-f sub-date">
               <label class="vf-lbl">З</label>
-              <input type="date" id="bm-sub-from" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-sub-from" class="vf-inp custom-dp-trigger" onmousedown="applySubDateBounds();if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
             <div class="sub-f sub-date">
               <label class="vf-lbl">По</label>
-              <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" onmousedown="applySubDateBounds();if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
             <div class="sub-f sub-price" style="flex:none;width:120px">
               <label class="vf-lbl">Ціна/добу</label>
@@ -6469,6 +6469,8 @@ function renderDateDropdown(){
   }
   const selVal = _dateDropdownTarget.value; // YYYY-MM-DD
   const minVal = _dateDropdownTarget.dataset.ddMin || ''; // optional: days before this are inactive
+  const maxVal = _dateDropdownTarget.dataset.ddMax || ''; // optional: days after this are inactive
+  const ddHint = _dateDropdownTarget.dataset.ddHint || '';
   const todayVal = dStr(today.getFullYear(), today.getMonth(), today.getDate());
   const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Monday-first
   const daysInMonth = new Date(y, m+1, 0).getDate();
@@ -6478,8 +6480,8 @@ function renderDateDropdown(){
     const val = dStr(y, m, d);
     const isSel = val === selVal;
     const isToday = val === todayVal;
-    if(minVal && val < minVal){
-      daysHtml += `<div data-val="${val}" title="Раніше дати отримання" style="padding:6px 0;text-align:center;cursor:not-allowed;border-radius:5px;font-size:12px;color:#cbd5e1;text-decoration:line-through;text-decoration-thickness:1px">${d}</div>`;
+    if((minVal && val < minVal) || (maxVal && val > maxVal)){
+      daysHtml += `<div data-val="${val}" title="${ddHint || 'Раніше дати отримання'}" style="padding:6px 0;text-align:center;cursor:not-allowed;border-radius:5px;font-size:12px;color:#cbd5e1;text-decoration:line-through;text-decoration-thickness:1px">${d}</div>`;
       continue;
     }
     daysHtml += `<div data-val="${val}" style="padding:6px 0;text-align:center;cursor:pointer;border-radius:5px;font-size:12px;${isSel?'background:#2563eb;color:#fff;font-weight:700;':isToday?'color:#2563eb;font-weight:700;':'color:#1a1d26;'}" onmouseover="if(this.dataset.val!=='${selVal}')this.style.background='#f0f4ff'" onmouseout="if(this.dataset.val!=='${selVal}')this.style.background='${isToday?'transparent':'transparent'}'" onclick="pickDateDropdownDay('${val}')">${d}</div>`;
@@ -6496,7 +6498,7 @@ function renderDateDropdown(){
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:0 8px 6px">${daysHtml}</div>
     <div style="display:flex;justify-content:space-between;padding:6px 10px;border-top:1px solid #f0f2f5">
       <span style="font-size:11px;color:#6b7280;cursor:pointer" onclick="clearDateDropdown()">Очистити</span>
-      ${(minVal && todayVal < minVal) ? '<span style="font-size:11px;color:#cbd5e1;font-weight:600;cursor:not-allowed">Сьогодні</span>' : `<span style="font-size:11px;color:#2563eb;cursor:pointer;font-weight:600" onclick="pickDateDropdownDay('${todayVal}')">Сьогодні</span>`}
+      ${((minVal && todayVal < minVal) || (maxVal && todayVal > maxVal)) ? '<span style="font-size:11px;color:#cbd5e1;font-weight:600;cursor:not-allowed">Сьогодні</span>' : `<span style="font-size:11px;color:#2563eb;cursor:pointer;font-weight:600" onclick="pickDateDropdownDay('${todayVal}')">Сьогодні</span>`}
     </div>`;
 }
 function shiftDateDropdownMonth(delta){
@@ -6573,7 +6575,7 @@ function onPickupDateChanged(el){
 }
 function pickDateDropdownDay(val){
   const el = _dateDropdownTarget;
-  if(el && el.dataset.ddMin && val < el.dataset.ddMin) return; // inactive day
+  if(el && ((el.dataset.ddMin && val < el.dataset.ddMin) || (el.dataset.ddMax && val > el.dataset.ddMax))) return; // inactive day
   el.value = val;
   syncDateDisplay(el.id);
   el.dispatchEvent(new Event('input', {bubbles:true}));
@@ -6593,7 +6595,11 @@ function openDateDropdown(inputEl, positionEl){
   if(_dateDropdownTarget === inputEl){ closeDateDropdown(); return; }
   closeDateDropdown();
   _dateDropdownTarget = inputEl;
-  const base = inputEl.value ? new Date(inputEl.value+'T00:00:00') : new Date(today);
+  let base = inputEl.value ? new Date(inputEl.value+'T00:00:00') : new Date(today);
+  if(!inputEl.value){
+    const tv = dStr(today.getFullYear(), today.getMonth(), today.getDate()), mn = inputEl.dataset.ddMin || '', mx = inputEl.dataset.ddMax || '';
+    if(mn && tv < mn) base = new Date(mn+'T00:00:00'); else if(mx && tv > mx) base = new Date(mx+'T00:00:00');
+  }
   _dateDropdownViewY = base.getFullYear();
   _dateDropdownViewM = base.getMonth();
   _dateDropdownMode = 'day';
@@ -12513,7 +12519,26 @@ function openExtensionForNewEntry(){
   const hasData = getExtDateField('bm-ext-from') && getExtDateField('bm-ext-to');
   if(hasData) closeAndStartNewExtension();
 }
+// Substitute car dates must stay inside the order period: pickup … return (incl. extensions); days outside are inactive in the picker
+function subDateBounds(){
+  const g = id => document.getElementById(id)?.value || '';
+  const min = g('bm-start') || g('bm-pickup-date');
+  let max = g('bm-end') || g('bm-return-date');
+  (currentExtHistory||[]).forEach(h => { if(h.toDate && h.toDate > max) max = h.toDate; });
+  try{ const et = getExtDateField('bm-ext-to'); if(document.getElementById('bm-ext-active')?.checked && et && et > max) max = et; }catch(e){}
+  return {min, max};
+}
+function applySubDateBounds(){
+  const {min, max} = subDateBounds();
+  ['bm-sub-from','bm-sub-to'].forEach(id => {
+    const el = document.getElementById(id); if(!el) return;
+    if(min){ el.dataset.ddMin = min; el.min = min; } else { delete el.dataset.ddMin; el.removeAttribute('min'); }
+    if(max){ el.dataset.ddMax = max; el.max = max; } else { delete el.dataset.ddMax; el.removeAttribute('max'); }
+    el.dataset.ddHint = 'Поза періодом замовлення';
+  });
+}
 function showSubstituteForm(){
+  applySubDateBounds();
   const w = document.getElementById('bm-substitute-form-wrap');
   if(w) w.style.display = 'flex';
 }
@@ -12571,6 +12596,7 @@ function addSubstitutePeriod(){
   const exchangeRate = parseFloat((document.getElementById('bm-sub-rate2').value||'').replace(',','.'))||0;
   if(!vehicleId || !fromDate || !toDate){ alert('Оберіть авто та обидві дати'); return; }
   if(toDate < fromDate){ alert('Дата "По" не може бути раніше дати "З"'); return; }
+  { const b = subDateBounds(); if((b.min && fromDate < b.min) || (b.max && toDate > b.max)){ alert('Дати підмінного авто мають бути в межах періоду замовлення (' + fmt(b.min) + '–' + fmt(b.max) + ')'); return; } }
   if(!(exchangeRate>0)){ alert('Вкажіть курс обміну для підмінного авто'); return; }
 
   // «Лише статус» entries (storage, investor, ...) are just a label on the car,
