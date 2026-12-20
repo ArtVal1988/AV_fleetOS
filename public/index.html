@@ -11389,26 +11389,19 @@ function toggleDedPanel(){
 }
 
 function updateDeductionsTotal(){
-  const parts = [];
-  DED_KEYS.forEach(k => {
-    if(isDedActive(k)){
-      const amt = getDedAmt(k);
-      const cur = getDedCur(k);
-      if(amt > 0) parts.push(`<span style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>`);
-    }
-  });
-  // Damage rows
+  const sums = {}; // per-currency totals
+  let itemCount = 0; // number of filled items (shown as the badge on the section tab)
+  const add = (amt,cur)=>{ if(amt>0){ sums[cur]=(sums[cur]||0)+amt; itemCount++; } };
+  DED_KEYS.forEach(k => { if(isDedActive(k)) add(getDedAmt(k), getDedCur(k)); });
   dedDamageItems.forEach(({id}) => {
-    const amt = parseThousands(document.getElementById('ded-dmg-amt-' + id)?.value)||0;
-    const cur = document.getElementById('ded-dmg-cur-' + id + '-uah')?.classList.contains('active') ? '₴' : '$';
-    if(amt > 0) parts.push(`<span style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>`);
+    add(parseThousands(document.getElementById('ded-dmg-amt-' + id)?.value)||0,
+        document.getElementById('ded-dmg-cur-' + id + '-uah')?.classList.contains('active') ? '₴' : '$');
   });
-  // Custom rows
   dedCustomItems.forEach(({id}) => {
-    const amt = parseThousands(document.getElementById('ded-cust-amt-' + id)?.value)||0;
-    const cur = document.getElementById('ded-cust-cur-' + id + '-uah')?.classList.contains('active') ? '₴' : '$';
-    if(amt > 0) parts.push(`<span style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>`);
+    add(parseThousands(document.getElementById('ded-cust-amt-' + id)?.value)||0,
+        document.getElementById('ded-cust-cur-' + id + '-uah')?.classList.contains('active') ? '₴' : '$');
   });
+  const parts = Object.entries(sums).map(([cur,amt])=>`<span style="color:${curColor(cur)}">${(Math.round(amt*100)/100).toLocaleString('uk-UA')} ${cur}</span>`);
   const totalRow = document.getElementById('bm-ded-total-row');
   const totalVal = document.getElementById('bm-ded-total-val');
   if(parts.length){
@@ -11419,7 +11412,7 @@ function updateDeductionsTotal(){
   }
   const countEl = document.getElementById('ded-active-count');
   if(countEl){
-    const total = parts.length;
+    const total = itemCount;
     countEl.style.display = total ? '' : 'none';
     countEl.textContent = total;
   }
