@@ -3930,6 +3930,14 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-sc-x{font-size:12px;color:#475569;margin:4px 0 0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 .stk-sc:hover .stk-acts{opacity:1;}
 .stk-sc .stk-acts{top:6px;right:7px;}
+/* Стікер у стрічці: «виконано» + закріпити / редагувати / видалити — стовпчиком справа */
+.stk-sc-main{display:flex;align-items:stretch;}
+.stk-sc-main .stk-sc-b{flex:1;min-width:0;padding:8px 4px 10px 12px;}
+.stk-sc .stk-sc-t{padding-right:0;}
+.stk-sc .stk-acts{position:static;opacity:1;flex:none;flex-direction:column;align-items:center;gap:0;padding:5px 6px 4px 5px;border-left:1px solid #eef2f7;}
+.stk-sc .stk-acts button{width:22px;height:20px;}
+.stk-sc .stk-acts .stk-chk{width:17px;height:17px;margin:1px 0 3px;border:2px solid #cbd5e1;background:#fff;border-radius:50%;}
+.stk-sc .stk-acts .stk-chk:hover{border-color:#22c55e;background:#fff;}
 .stk-all{flex:none;width:68px;flex-direction:column;gap:2px;line-height:1.1;margin-bottom:6px;border:1.5px dashed #c7d7fb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#2563eb;font-weight:700;font-size:12px;cursor:pointer;background:#fff;font-family:inherit;}
 .stk-all:hover{background:#eef4ff;}
 .stk-empty-row{font-size:12.5px;color:#94a3b8;padding:12px 4px 2px;}
@@ -7608,14 +7616,17 @@ function stkStripCard(s){
   const late = info && info.cls==='late';
   return `<div class="stk-sc c-${s.color||'red'}${late?' late':''}${s.pinned?' pinned':''} stk-open" onclick="stkCardClick(event,${s.id})" title="Відкрити текст і коментарі">
     <div class="stk-sc-bar"></div>
-    <div class="stk-sc-b">
-      <div class="stk-sc-top"><button class="stk-chk" onclick="toggleStickerDone(${s.id})" title="Позначити виконаним"></button><b class="stk-sc-t">${escHtml(s.title||s.author||'')}</b></div>
-      <div class="stk-sc-x">${escHtml(s.text||'')}</div>
-    </div>
-    <div class="stk-acts">
-      <button class="${s.pinned?'on':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}">${STK_I.pin}</button>
-      <button onclick="openStickerForm(${s.id})" title="Редагувати">${STK_I.edit}</button>
-      <button onclick="removeSticker(${s.id})" title="Видалити">${STK_I.del}</button>
+    <div class="stk-sc-main">
+      <div class="stk-sc-b">
+        <div class="stk-sc-top"><b class="stk-sc-t">${escHtml(s.title||s.author||'')}</b></div>
+        <div class="stk-sc-x">${escHtml(s.text||'')}</div>
+      </div>
+      <div class="stk-acts">
+        <button class="stk-chk" onclick="toggleStickerDone(${s.id})" title="Позначити виконаним"></button>
+        <button class="${s.pinned?'on':''}" onclick="togglePinSticker(${s.id})" title="${s.pinned?'Відкріпити':'Закріпити'}">${STK_I.pin}</button>
+        <button onclick="openStickerForm(${s.id})" title="Редагувати">${STK_I.edit}</button>
+        <button onclick="removeSticker(${s.id})" title="Видалити">${STK_I.del}</button>
+      </div>
     </div>
   </div>`;
 }
