@@ -80,7 +80,9 @@ router.put('/:id', auth, (req, res) => {
   const data = before ? stampUpdate(req.body, before, userLabel(req), nowIso()) : { ...req.body };
   delete data.id;
   db.prepare('UPDATE stickers SET data = ? WHERE id = ?').run(JSON.stringify(data), req.params.id);
-  const changes = diffData(before, data, STICKER_LABELS);
+  // manual strip order (drag & drop) is not a content change — keep it out of the journal
+  const noOrder = (o) => { if (!o) return o; const c = { ...o }; delete c.order; return c; };
+  const changes = diffData(noOrder(before), noOrder(data), STICKER_LABELS);
   if (changes.length) {
     logReq(req, {
       action: 'update', entityType: 'sticker', entityId: req.params.id,

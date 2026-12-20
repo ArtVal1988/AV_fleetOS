@@ -4017,6 +4017,9 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-frow>div{flex:1;min-width:0;}
 .stk-frow label,.stk-lbl{display:block;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px;}
 .sticker-popup .nm-cb select{width:100%;height:36px;padding:0 8px;border:1px solid #a0b4dd;border-radius:7px;font-family:inherit;font-size:13px;background:#fff;margin-bottom:12px;box-sizing:border-box;}
+.stk-sc.dragging{opacity:.45;}
+.stk-sc.drop-l{box-shadow:-4px 0 0 0 #2563eb,0 2px 8px rgba(30,58,138,.06);}
+.stk-sc.drop-r{box-shadow:4px 0 0 0 #2563eb,0 2px 8px rgba(30,58,138,.06);}
 @media (max-width:640px){#stk-strip{padding:6px 0 4px 10px;}.stk-sc{width:170px;}.stk-sc-x{-webkit-line-clamp:1;height:16px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}}
 
 /* «Підмінне авто»: one card — header with «+ Додати», list of rows, flat form with legends on the border */
@@ -7613,6 +7616,13 @@ function stkSorted(list){
   return [...list].sort((a,b)=>{
     if(!!a.done !== !!b.done) return a.done ? 1 : -1;
     if(!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+    // manual order set by dragging cards in the strip (new cards without it go first)
+    const oa=a.order, ob=b.order;
+    if(oa!==ob){
+      if(oa==null) return -1;
+      if(ob==null) return 1;
+      return oa-ob;
+    }
     const da=stkDays(a), db=stkDays(b);
     if(da!==db){ if(da===null) return 1; if(db===null) return -1; return da-db; }
     return 0;
@@ -7650,7 +7660,7 @@ function stkFilterList(list, me){
 function stkStripCard(s){
   const info = stkDueInfo(s);
   const late = info && info.cls==='late';
-  return `<div class="stk-sc c-${s.color||'red'}${late?' late':''}${s.pinned?' pinned':''} stk-open" onclick="stkCardClick(event,${s.id})" title="Відкрити текст і коментарі">
+  return `<div class="stk-sc c-${s.color||'red'}${late?' late':''}${s.pinned?' pinned':''} stk-open" draggable="true" data-sid="${s.id}" onclick="stkCardClick(event,${s.id})" title="Відкрити текст і коментарі. Перетягніть, щоб змінити порядок">
     <div class="stk-sc-bar"></div>
     <div class="stk-sc-main">
       <div class="stk-sc-b">
@@ -7669,6 +7679,62 @@ function stkStripCard(s){
 function stkCardClick(e,id){
   if(e.target.closest('.stk-chk, .stk-acts')) return;
   showStickerFullText(e,id);
+}
+// ── drag & drop: change the order of cards in the strip ──
+var _stkDragId = null;
+function stkDropInfo(e){
+  const card = e.target.closest && e.target.closest('.stk-sc[data-sid]');
+  if(!card || _stkDragId==null) return null;
+  const tid = +card.dataset.sid;
+  if(tid===_stkDragId) return null;
+  const a = stickers.find(x=>x.id===_stkDragId), b = stickers.find(x=>x.id===tid);
+  if(!a || !b || !!a.pinned !== !!b.pinned) return null;   // pinned cards always stay in front
+  const r = card.getBoundingClientRect();
+  return {card, tid, after: e.clientX > r.left + r.width/2};
+}
+function stkClearDrop(){ document.querySelectorAll('#stk-strip .drop-l,#stk-strip .drop-r').forEach(x=>x.classList.remove('drop-l','drop-r')); }
+function stkInitDrag(){
+  const strip = document.getElementById('stk-strip');
+  if(!strip || strip._dnd) return;
+  strip._dnd = true;
+  strip.addEventListener('dragstart', e=>{
+    const c = e.target.closest && e.target.closest('.stk-sc[data-sid]');
+    if(!c){ return; }
+    _stkDragId = +c.dataset.sid;
+    c.classList.add('dragging');
+    try{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', String(_stkDragId)); }catch(_){}
+  });
+  strip.addEventListener('dragover', e=>{
+    const d = stkDropInfo(e);
+    stkClearDrop();
+    if(!d) return;
+    e.preventDefault();
+    d.card.classList.add(d.after?'drop-r':'drop-l');
+  });
+  strip.addEventListener('dragleave', e=>{ if(!strip.contains(e.relatedTarget)) stkClearDrop(); });
+  strip.addEventListener('drop', e=>{
+    const d = stkDropInfo(e);
+    stkClearDrop();
+    if(!d) return;
+    e.preventDefault();
+    stkMoveSticker(_stkDragId, d.tid, d.after);
+  });
+  strip.addEventListener('dragend', ()=>{ _stkDragId=null; stkClearDrop(); strip.querySelectorAll('.dragging').forEach(x=>x.classList.remove('dragging')); });
+}
+function stkMoveSticker(id, targetId, after){
+  const ids = [...document.querySelectorAll('#stk-strip .stk-sc[data-sid]')].map(c=>+c.dataset.sid).filter(x=>x!==id);
+  let i = ids.indexOf(targetId);
+  if(i<0) return;
+  ids.splice(after ? i+1 : i, 0, id);
+  ids.forEach((sid, n)=>{
+    const s = stickers.find(x=>x.id===sid); if(!s) return;
+    const ord = (n+1)*10;
+    if(s.order !== ord){
+      s.order = ord;
+      if(_token) apiFetch('PUT','/stickers/'+sid, stickerPayload(s));
+    }
+  });
+  renderStickers();
 }
 function toggleStickerStrip(){
   stkMin = !stkMin;
@@ -7693,6 +7759,7 @@ function renderStickers(){
     strip.innerHTML = `<div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'Активних нагадувань немає':'Нагадувань поки немає — натисніть «+»')+'</div>'}</div>
       <button class="stk-add" onclick="openStickerForm()" title="Нове нагадування" aria-label="Нове нагадування">+</button></div>`;
   }
+  stkInitDrag();
   // drawer
   const list = stkSorted(stkFilterList(stickers, me));
   const flt = (k,t,n) => `<button class="${stkFilter===k?'on':''}" onclick="setStickerFilter('${k}')">${t}${n!==''?' '+n:''}</button>`;
