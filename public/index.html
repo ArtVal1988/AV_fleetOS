@@ -3997,14 +3997,15 @@ input.dm-pf-val.tel{font-size:14px;}
 .sub-ac button.del{color:#dc2626;}
 #bm-substitute-form-wrap{flex-direction:column;gap:16px;padding-top:6px;}
 .sub-date{flex:none;width:104px;}
-#bm-sub-rate2-field .vf-inp{padding:0 4px;text-align:center;}
+#bm-sub-rate2-field .vf-inp{padding:0 3px;text-align:center;font-size:13px;background:#f5f6f8;border:1px solid #a0b4dd;border-radius:6px;}
 .sub-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
 .sub-f{position:relative;}
 .sub-f .vf-lbl{position:absolute;top:-6px;left:9px;margin:0;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none;color:#6b7280;background:#faf8ff;padding:0 4px;line-height:11px;z-index:2;}
 .sub-f .vf-inp{height:38px;width:100%;border:1px solid #b9a8ea;border-radius:8px;padding:0 10px;font-size:13px;background:#fff;box-sizing:border-box;}
 .sub-f .vf-inp:focus{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.15);}
-.sub-price .vf-inp{padding-right:58px;text-align:left;}
-.sub-price .dep-inline-wrap{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:0;margin:0;display:flex;gap:2px;}
+.sub-price .dep-inline-wrap{height:38px;box-sizing:border-box;background:#fffbeb;border:1px solid #a0b4dd;border-radius:6px;padding:0 3px;gap:4px;}
+.sub-price .dep-amount-input{width:100%;flex:1 1 0;height:34px;text-align:center;font-size:14px;font-weight:600;padding:0;}
+.sub-price .dep-cur-pill{flex:none;}
 .sub-ok,.sub-no{height:38px;border-radius:8px;padding:0 16px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
 .sub-ok{background:#2563eb;color:#fff;border:none;}
 .sub-no{background:#fff;color:#6b7280;border:1px solid #d1d5db;}
@@ -5903,9 +5904,9 @@ input.dm-pf-val.tel{font-size:14px;}
               <input type="date" id="bm-sub-to" class="vf-inp custom-dp-trigger" onmousedown="applySubDateBounds();if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
             <div class="sub-f sub-price" style="flex:none;width:132px">
-              <label class="vf-lbl">Ціна/добу</label>
-              <input type="text" inputmode="numeric" id="bm-sub-rate" class="no-spinner vf-inp" oninput="formatThousandsInput(this)">
+              <label class="vf-lbl">Ціна за добу</label>
               <div class="dep-inline-wrap">
+                <input type="text" inputmode="numeric" id="bm-sub-rate" placeholder="0" class="no-spinner dep-amount-input" oninput="formatThousandsInput(this)">
                 <button type="button" id="sub-cur-btn-usd" class="dep-cur-pill active" onclick="setSubCurrency('$')">$</button>
                 <button type="button" id="sub-cur-btn-uah" class="dep-cur-pill" onclick="setSubCurrency('₴')">₴</button>
               </div>
@@ -12553,7 +12554,7 @@ function applySubDateBounds(){
   });
 }
 function showSubstituteForm(){
-  applySubDateBounds(); syncSubFinWidths();
+  applySubDateBounds(); syncSubFinWidths(); setSubCurrency(subCurrency);
   const w = document.getElementById('bm-substitute-form-wrap');
   if(w) w.style.display = 'flex';
 }
