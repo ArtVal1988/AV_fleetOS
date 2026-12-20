@@ -4009,6 +4009,11 @@ input.dm-pf-val.tel{font-size:14px;}
 .sub-ok,.sub-no{height:38px;border-radius:8px;padding:0 16px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
 .sub-ok{background:#2563eb;color:#fff;border:none;}
 .sub-no{background:#fff;color:#6b7280;border:1px solid #d1d5db;}
+.sub-ic{flex:none;width:38px;height:38px;border-radius:8px;font-family:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
+.sub-ic-ok{background:#2563eb;color:#fff;border:none;}
+.sub-ic-ok:hover{background:#1d4ed8;}
+.sub-ic-no{background:#fff;color:#6b7280;border:1px solid #d1d5db;}
+.sub-ic-no:hover{background:#f3f4f6;}
 /* «Штрафи» uses the same card, in red */
 #bm-fines-section{--sub-bg:#fff7f7;--sub-bd:#f1b5b5;--sub-ac:#dc2626;--sub-ring:rgba(220,38,38,.15);--sub-it:#fbd5d5;--sub-title:#b91c1c;background:var(--sub-bg)!important;border:1px solid #fecaca;border-left:3px solid #f87171!important;border-radius:12px;padding:10px 12px;}
 #bm-fines-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
@@ -5946,7 +5951,7 @@ input.dm-pf-val.tel{font-size:14px;}
           <div class="sub-row">
             <div class="sub-f sub-date">
               <label class="vf-lbl">Дата</label>
-              <input type="date" id="bm-fine-date" class="vf-inp custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
+              <input type="date" id="bm-fine-date" class="vf-inp custom-dp-trigger" onmousedown="applySubDateBounds();if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)">
             </div>
             <div class="sub-f" style="flex:1 1 0;min-width:140px">
               <label class="vf-lbl">Опис / причина</label>
@@ -5960,8 +5965,8 @@ input.dm-pf-val.tel{font-size:14px;}
                 <button type="button" id="fine-cur-btn-usd" class="dep-cur-pill" onclick="setFineCurrency('$')">$</button>
               </div>
             </div>
-            <button type="button" class="sub-ok" onclick="saveFineEntry()">+ Додати</button>
-            <button type="button" class="sub-no" onclick="hideFinesForm()">Скасувати</button>
+            <button type="button" class="sub-ic sub-ic-no" onclick="hideFinesForm()" title="Скасувати" aria-label="Скасувати">✕</button>
+            <button type="button" class="sub-ic sub-ic-ok" onclick="saveFineEntry()" title="Додати штраф" aria-label="Додати штраф">✓</button>
           </div>
         </div>
       </div>
@@ -12554,7 +12559,7 @@ function syncSubFinWidths(){
 })();
 function applySubDateBounds(){
   const {min, max} = subDateBounds();
-  ['bm-sub-from','bm-sub-to'].forEach(id => {
+  ['bm-sub-from','bm-sub-to','bm-fine-date'].forEach(id => {
     const el = document.getElementById(id); if(!el) return;
     if(min){ el.dataset.ddMin = min; el.min = min; } else { delete el.dataset.ddMin; el.removeAttribute('min'); }
     if(max){ el.dataset.ddMax = max; el.max = max; } else { delete el.dataset.ddMax; el.removeAttribute('max'); }
@@ -13040,6 +13045,7 @@ function updateFinesSummary(){
   }
 }
 function showFinesForm(){
+  applySubDateBounds();
   const w = document.getElementById('bm-fines-form-wrap');
   if(w) w.style.display = 'flex';
 }
@@ -13063,6 +13069,7 @@ function saveFineEntry(){
   const desc = document.getElementById('bm-fine-desc').value.trim();
   const amount = parseThousands(document.getElementById('bm-fine-amount').value);
   if(!date){ alert('Вкажіть дату штрафу'); return; }
+  { const b = subDateBounds(); if((b.min && date < b.min) || (b.max && date > b.max)){ alert('Дата штрафу має бути в межах періоду замовлення (' + fmt(b.min) + '–' + fmt(b.max) + ')'); return; } }
   if(!(amount>0)){ alert('Вкажіть суму штрафу'); return; }
   const entry = { date, description: desc, amount, currency: fineCurrency, paid: false };
   if(editingFineIndex !== null){
