@@ -12103,7 +12103,6 @@ function renderDashboard(){
     return unpaid[0] || (v.kasko?.end ? {date: v.kasko.end, amount: null} : null);
   };
   const getKaskoNextDue = v => getKaskoNextPayment(v)?.date;
-  const kaskoSoon = ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && soon(getKaskoNextDue(v), DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>getKaskoNextDue(a).localeCompare(getKaskoNextDue(b)));
   const kaskoRenewalSoon = ALL_VEHICLES.filter(v => v.kasko?.end && !isKaskoClosed(v) && soon(v.kasko.end, DASH_INS_ALERT_DAYS) && insAlertVeh(v)).sort((a,b)=>a.kasko.end.localeCompare(b.kasko.end));
   const serviceSoon = ALL_VEHICLES.filter(v => v.service && ['warn','danger'].includes(computeServiceStatus(v)) && insAlertVeh(v))
     .sort((a,b) => {
@@ -12116,10 +12115,12 @@ function renderDashboard(){
   const staleKmVehicles = ALL_VEHICLES.filter(v => daysSinceKmUpdate(v) > MILEAGE_STALE_DAYS && insAlertVeh(v))
     .sort((a,b) => daysSinceKmUpdate(b) - daysSinceKmUpdate(a));
 
-  // КАСКО: payments/expiry and renewal deadlines share one block (a car may appear in both, as two rows)
+  // КАСКО block: «закінчення договору» = ONLY the contract end date (kasko.end); «платіж» = the next real unpaid instalment.
+  const kaskoNextRealPay = v => kaskoActiveUnpaid(v.kasko).slice().sort((x,y)=>new Date(x.date)-new Date(y.date))[0] || null;
   const kaskoCombined = [
-    ...kaskoSoon.map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _d:getKaskoNextDue(v)||''})),
-    ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'ren', _v:v, _d:v.kasko.end||''}))
+    ...ALL_VEHICLES.filter(v => v.kasko && !isKaskoClosed(v) && insAlertVeh(v) && kaskoNextRealPay(v) && soon(kaskoNextRealPay(v).date, DASH_INS_ALERT_DAYS))
+      .map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _p:kaskoNextRealPay(v), _d:kaskoNextRealPay(v).date})),
+    ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'end', _v:v, _d:v.kasko.end||''}))
   ].sort((x,y) => x._d.localeCompare(y._d));
   const attGroup = (title, ico, list, detailFn, onClickFn, id, rowCls) => {
     const expanded = dashExpandedSections.has(title);
@@ -12138,10 +12139,10 @@ function renderDashboard(){
       </div>
       <div>
         ${attGroup('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}
-        ${attGroup('КАСКО: закінчення / пролонгація (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='ren'
-          ? `<span class="dsh-lbl ren">пролонгація</span> ${fmtD(r._v.kasko.end)}`
-          : (() => { const p = getKaskoNextPayment(r._v); return `<span class="dsh-lbl exp">закінчення договору</span> ` + (p?.amount ? `<span style="color:#166534">${fmtMon(p.amount)}</span> · ` : '') + fmtD(p?.date); })(),
-          r => `openInsuranceModal(${r.id})`, null, r => r._t==='pay' ? 'exp' : '')}
+        ${attGroup('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='end'
+          ? `<span class="dsh-lbl exp">закінчення договору</span> ${fmtD(r._v.kasko.end)}`
+          : `<span class="dsh-lbl ren">платіж</span> ` + (r._p.amount ? `<span style="color:#166534">${fmtMon(r._p.amount)}</span> · ` : '') + fmtD(r._p.date),
+          r => `openInsuranceModal(${r.id})`, null, r => r._t==='end' ? 'exp' : '')}
       </div>
     </div></div>`;
 
