@@ -3974,7 +3974,7 @@ input.dm-pf-val.tel{font-size:14px;}
 
 /* «Підмінне авто»: one card — header with «+ Додати», list of rows, flat form with legends on the border */
 #bm-ext-home:empty{display:none;}
-#bm-substitute-section,#bm-fines-section,#bm-repair-section{margin-top:0!important;}
+#bm-substitute-section,#bm-fines-section,#bm-repair-section,#bm-notes-section{margin-top:0!important;}
 #bm-substitute-section{background:#faf8ff!important;border:1px solid #ddd6fe;border-left:3px solid #8b5cf6!important;border-radius:12px;padding:10px 12px;}
 #bm-substitute-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;}
 .sub-hd{display:flex;align-items:center;gap:8px;margin-bottom:0;}
@@ -4094,6 +4094,29 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-block-4 .km-lv,#bm-block-4 .km-res-h b{color:#334155!important;}
 #bm-block-4 .km-res-bar{background:#fff!important;border:1px solid #b6c2d1;}
 #bm-block-4 .km-res-bar i{background:#64748b!important;}
+/* Нотатки — fifth section tile + card (cyan) */
+#bm-sec-btn-notes{background:#ecfeff;border-color:#a5e1ec;color:#0e7490}
+#bm-sec-btn-notes .bm-sec-badge{background:#0891b2;}
+#bm-notes-section{--sub-bg:#ecfeff;--sub-bd:#a5e1ec;--sub-ac:#0891b2;--sub-ring:rgba(8,145,178,.15);--sub-it:#cffafe;--sub-title:#0e7490;background:var(--sub-bg)!important;border:1px solid var(--sub-it);border-left:3px solid var(--sub-ac)!important;border-radius:12px;padding:10px 12px;margin-top:0!important;}
+#bm-notes-section #notes-panel{background:none;border:none;padding:0;margin:0;}
+#bm-notes-section .sub-hd b{flex:1 1 auto;}
+#bm-notes-section .sub-hd .sub-hd-add{margin-left:0;}
+.nt-cnt,#bm-notes-section #notes-active-count{background:#0891b2;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;}
+#bm-notes-section .notes-log{margin:6px 0 0;max-height:none;gap:0;padding:0;}
+.nt-it{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--sub-bd);border-radius:10px;padding:7px 10px;margin-top:6px;}
+.nt-it.imp{background:#fffbeb;border-color:#f3d38a;}
+.nt-it .who{font-size:11px;font-weight:800;color:var(--sub-title);white-space:nowrap;padding-top:2px;}
+.nt-it .tm{font-size:10px;color:#9ca3af;white-space:nowrap;padding-top:3px;}
+.nt-it .star{color:#f59e0b;font-size:13px;line-height:1.3;}
+.nt-it .tx{font-size:12px;color:#374151;flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;padding-top:1px;}
+.nt-ic{flex:none;width:24px;height:24px;border:1px solid #d6e0f5;border-radius:6px;background:#fff;color:#6b7280;font-size:12px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+.nt-ic:hover{background:#f3f4f6;}
+#bm-notes-section .note-entry.nt-editing{background:#fff;border:1px solid var(--sub-bd);border-radius:10px;padding:8px 10px;margin-top:6px;}
+#bm-notes-section .sub-form{margin-top:10px;}
+#bm-notes-section .nt-ta{height:38px;min-height:38px;max-height:120px;padding:9px 10px;resize:none;line-height:1.3;font-family:inherit;font-size:13px;}
+.nt-imp{flex:none;height:38px;border:1px solid var(--sub-bd);background:#fff;border-radius:8px;padding:0 10px;font-size:12px;color:#9ca3af;display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;}
+.nt-imp input{display:none;}
+.nt-imp:has(input:checked){color:#b45309;background:#fffbeb;border-color:#f3d38a;font-weight:700;}
 /* Утримання — compact 12px variant */
 #bm-block-5 .ded-name,#bm-block-5 .ded-v-name,#bm-block-5 .ded-v-sum,#bm-block-5 .ded-name-inp,#bm-block-5 .ded-price-input,#bm-block-5 .ded-cur-btn,#bm-block-5 .ded-refund .ded-cur-btn{font-size:12px;}
 #bm-block-5 .ded-row{min-height:32px;padding:4px 8px;gap:8px;}
@@ -4106,6 +4129,10 @@ input.dm-pf-val.tel{font-size:14px;}
 #bm-block-5 .ded-name-inp{height:28px;}
 #bm-block-5 .ded-v-it{padding:4px 8px;min-height:32px;box-sizing:border-box;}
 @media (max-width:640px){
+  .nt-it{flex-wrap:wrap;align-items:center;}
+  .nt-it .tx{order:5;flex:1 1 100%;}
+  .nt-it .nt-ic{order:4;}
+  .nt-it .nt-ic:nth-last-of-type(2){margin-left:auto;}
   #bm-block-5 .sub-hd{flex-wrap:wrap;}
   #bm-block-5 .ded-list,#bm-ded-view{grid-template-columns:1fr!important;}
   .ded-foot{flex-wrap:wrap;}
@@ -5851,7 +5878,7 @@ input.dm-pf-val.tel{font-size:14px;}
     </div>
 
     <div class="msec" id="bm-sections-nav-row" style="margin-top:14px;position:relative">
-      <div id="bm-sec-nav-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+      <div id="bm-sec-nav-grid" style="display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px">
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-ext" onclick="activateBmSection('ext')"><span class="bm-sec-badge" id="bm-sec-badge-ext"></span>
           <span style="font-size:18px">↷</span><span>Продовження</span>
         </button>
@@ -5866,6 +5893,9 @@ input.dm-pf-val.tel{font-size:14px;}
         </button>
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-ded" onclick="activateBmSection('ded')"><span class="bm-sec-badge" id="bm-sec-badge-ded"></span>
           <span style="font-size:18px">💰</span><span>Утримання</span>
+        </button>
+        <button type="button" class="bm-sec-btn" id="bm-sec-btn-notes" onclick="activateBmSection('notes')"><span class="bm-sec-badge" id="bm-sec-badge-notes"></span>
+          <span style="font-size:18px">📝</span><span>Нотатки</span>
         </button>
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-er" style="display:none" onclick="activateBmSection('er')"><span class="bm-sec-badge" id="bm-sec-badge-er"></span>
           <span style="font-size:18px">⏪</span><span>Достроково</span>
@@ -6214,6 +6244,28 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="er-info" id="bm-early-return-info" style="margin-top:10px"><span class="erx-notch" id="erx-notch"></span><div id="er-steps"></div><div class="er-split" id="er-split"><div class="er-keep-box" id="er-keep-box"><label>Залишок компанії</label><span class="er-ret-v" id="er-keep-v1">—</span><span class="er-ret-v er-ret-uah" id="er-keep-v2"></span></div><div class="er-ret-box" id="er-ret-box"><label id="er-ret-lab">Повернути клієнту</label><span class="er-ret-v er-ret-usd" id="er-ret-v1">—</span><span class="er-ret-v er-ret-uah" id="er-ret-v2"></span></div></div></div>
       <button type="button" class="er-cancel" onclick="cancelEarlyReturn()">✕ Скасувати дострокове повернення</button>
     </div>
+    <div class="msec msec-notes" id="bm-notes-section" style="display:none">
+      <div id="notes-panel" style="display:none">
+        <div class="sub-hd"><b>📝 Нотатки</b><span id="notes-active-count" class="nt-cnt" style="display:none"></span><button type="button" id="bm-note-add-btn" class="sub-hd-add" onclick="openNoteForm()">+ Додати</button></div>
+        <div id="bm-notes-log" class="notes-log" style="display:none"></div>
+        <div id="bm-note-form" class="sub-form" style="display:none">
+          <div class="sub-row">
+            <div class="sub-f" style="flex:none;width:130px">
+              <label class="vf-lbl">Від кого</label>
+              <input type="text" id="bm-note-author" class="vf-inp" placeholder="Менеджер">
+            </div>
+            <div class="sub-f" style="flex:1 1 0;min-width:140px">
+              <label class="vf-lbl">Текст нотатки</label>
+              <textarea id="bm-new-note" class="vf-inp nt-ta" rows="1" placeholder="Що потрібно запам'ятати…" oninput="this.style.height='38px';this.style.height=Math.min(this.scrollHeight,120)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();saveNoteFromForm();}"></textarea>
+            </div>
+            <label class="nt-imp" title="Позначити нотатку як важливу"><input type="checkbox" id="bm-note-important"><span>★ Важливо</span></label>
+            <button type="button" class="sub-ic sub-ic-no" onclick="hideNoteForm()" title="Скасувати" aria-label="Скасувати">✕</button>
+            <button type="button" class="sub-ic sub-ic-ok" onclick="saveNoteFromForm()" title="Додати нотатку" aria-label="Додати нотатку">✓</button>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" id="bm-notes-hidden">
+    </div>
     <div class="msec msec-b4" id="bm-block-4">
       <div class="km-row-compact">
         <div class="km-compact-field">
@@ -6238,27 +6290,6 @@ input.dm-pf-val.tel{font-size:14px;}
         <div class="km-diff-badge" id="bm-km-avg" style="display:none"></div>
       </div>
     </div>
-    </div>
-    <div class="msec msec-b6">
-      <button type="button" class="extras-toggle" id="notes-toggle-btn" onclick="toggleNotesPanel()">
-        <span id="notes-toggle-icon">⊕</span>
-        <span>Показати / додати нотатку</span>
-        <span id="notes-active-count" style="display:none"></span>
-        <span class="extras-toggle-chevron" id="notes-chevron">▾</span>
-      </button>
-      <div id="notes-panel" style="display:none;margin-top:0">
-      <div id="bm-notes-log" class="notes-log" style="display:none"></div>
-      <div class="note-compose-box">
-        <div style="display:flex;align-items:center">
-          <input type="text" id="bm-note-author" class="note-author-input" placeholder="Від кого" style="flex:1;border-bottom:none">
-          <label style="display:flex;align-items:center;gap:4px;font-size:10px;color:#9ca3af;padding:0 10px;white-space:nowrap;cursor:pointer">
-            <input type="checkbox" id="bm-note-important" style="width:auto;margin:0">★ Важливо
-          </label>
-        </div>
-        <textarea id="bm-new-note" class="note-text-input" placeholder="Текст нотатки..."></textarea>
-      </div>
-      </div>
-      <input type="hidden" id="bm-notes-hidden">
     </div>
   </div>
   <div id="bm-closed-banner" style="display:none;background:#fef2f2;border-top:1px solid #fca5a5;padding:8px 20px;font-size:11px;color:#991b1b;text-align:center"></div>
@@ -8956,7 +8987,7 @@ function openBookingModal(vid=null,start=null,end=null){
   _noteEdit = null;
   renderNotesLog('','bm-notes-log','');
   document.getElementById('notes-panel').style.display='none';
-  document.getElementById('notes-toggle-btn').classList.remove('open');
+  hideNoteForm();
   document.getElementById('notes-active-count').style.display='none';
   // Reset extras
   setClientType('individual');
@@ -9129,16 +9160,9 @@ function editBooking(bid){
   document.getElementById('bm-new-note').value='';
   if(document.getElementById('bm-note-important')) document.getElementById('bm-note-important').checked=false;
   _noteEdit = null;
-  renderNotesLog(b.notes||'','bm-notes-log','Нотаток ще немає');
-  const hasExistingNotes = parseNotesLog(b.notes||'').length > 0;
-  document.getElementById('notes-panel').style.display = hasExistingNotes ? 'block' : 'none';
-  document.getElementById('notes-toggle-btn').classList.toggle('open', hasExistingNotes);
-  const noteCount = parseNotesLog(b.notes||'').length;
-  const notesCountEl = document.getElementById('notes-active-count');
-  if(notesCountEl){
-    notesCountEl.style.display = noteCount ? 'inline-flex' : 'none';
-    notesCountEl.textContent = noteCount || '';
-  }
+  renderNotesLog(b.notes||'','bm-notes-log','');
+  document.getElementById('notes-panel').style.display = parseNotesLog(b.notes||'').length ? 'block' : 'none';
+  hideNoteForm();
   // Load extras
   // Always start collapsed — the chips row above already shows what's selected;
   // the full selection panel only opens when the user clicks the toggle.
@@ -9211,7 +9235,7 @@ function closeBookingModal(){
     const el = document.getElementById(id);
     if(el){ el.style.opacity=''; el.style.pointerEvents=''; }
   });
-  document.querySelectorAll('#bm-order-details > .msec, .msec-b5, .msec-b6').forEach(el=>{
+  document.querySelectorAll('#bm-order-details > .msec, .msec-b5, .msec-notes').forEach(el=>{
     el.style.opacity=''; el.style.pointerEvents='';
   });
 }
@@ -9249,7 +9273,7 @@ function applyOrderLockState(){
     el.disabled = lock;
   });
 
-  document.querySelectorAll('.msec-b5, .msec-b6').forEach(el=>{
+  document.querySelectorAll('.msec-b5, .msec-notes').forEach(el=>{
     el.style.opacity = lock ? '.65' : '1';
     el.style.pointerEvents = lock ? 'none' : '';
   });
@@ -12994,6 +13018,7 @@ function hideExtHoverDetails(){
   const popup = document.getElementById('bm-ext-hover-popup');
   if(popup) popup.style.display = 'none';
 }
+function bmNotesHasData(){ return parseNotesLog(document.getElementById('bm-notes-hidden')?.value||'').length > 0; }
 function bmFineHasData(){ return (currentFines||[]).length > 0; }
 function bmRepHasData(){ return !!currentRepairPause; }
 function bmDedHasData(){
@@ -13017,6 +13042,8 @@ function autoOpenBmSectionsWithData(savedCollapsed){
   if(bmRepHasData() !== repOpen) toggleRepairSection();
   const dedOpen = document.getElementById('ded-panel')?.style.display !== 'none';
   if(bmDedHasData() !== dedOpen) toggleDedPanel();
+  const notesOpen = document.getElementById('notes-panel')?.style.display !== 'none';
+  if(bmNotesHasData() !== notesOpen) toggleNotesPanel();
   // restore the sections the user collapsed before the last save (only ones that hold data)
   (Array.isArray(savedCollapsed) ? savedCollapsed : []).forEach(k => {
     if(k in bmCollapsed && bmSectionOpen(k) && bmSectionHasData(k)) bmCollapsed[k] = true;
@@ -13036,20 +13063,20 @@ function updateBmSectionAvailability(){
 // Sections of the booking form (Продовження / Підмінне / Штрафи / Ремонт / Утримання) can be
 // collapsed while they hold data: a click on the section's button hides the body (data stays in
 // the form and in the badge), another click shows it again. View state only — never saved.
-const bmCollapsed = {ext:false, sub:false, fine:false, rep:false, ded:false, er:false};
+const bmCollapsed = {ext:false, sub:false, fine:false, rep:false, ded:false, notes:false, er:false};
 function bmExpandAllSections(){ Object.keys(bmCollapsed).forEach(k => bmCollapsed[k] = false); }
 function bmSectionOpen(id){
   if(id==='ext') return !!(document.getElementById('bm-ext-active')?.checked || extPanelOpen || currentExtHistory.length>0);
   if(id==='er') return isEarlyReturnActive();
-  const panel = {sub:'bm-substitute-panel', fine:'bm-fines-panel', rep:'bm-repair-panel', ded:'ded-panel'}[id];
+  const panel = {sub:'bm-substitute-panel', fine:'bm-fines-panel', rep:'bm-repair-panel', ded:'ded-panel', notes:'notes-panel'}[id];
   return document.getElementById(panel)?.style.display !== 'none';
 }
 function bmSectionHasData(id){
-  return {ext:bmExtHasData, sub:bmSubHasData, fine:bmFineHasData, rep:bmRepHasData, ded:bmDedHasData, er:isEarlyReturnActive}[id]();
+  return {ext:bmExtHasData, sub:bmSubHasData, fine:bmFineHasData, rep:bmRepHasData, ded:bmDedHasData, notes:bmNotesHasData, er:isEarlyReturnActive}[id]();
 }
 function activateBmSection(id){
   const currentStatus = document.getElementById('bm-status')?.value;
-  if(!isRentedLikeStatus(currentStatus)){
+  if(id !== 'notes' && !isRentedLikeStatus(currentStatus)){ // Нотатки are available for any status
     alert('Спочатку встановіть статус "В оренді" — доти ці розділи недоступні.');
     return;
   }
@@ -13065,6 +13092,7 @@ function activateBmSection(id){
   if(id !== 'fine' && !bmFineHasData() && document.getElementById('bm-fines-panel')?.style.display !== 'none') toggleFinesSection();
   if(id !== 'rep' && !bmRepHasData() && document.getElementById('bm-repair-panel')?.style.display !== 'none') toggleRepairSection();
   if(id !== 'ded' && !bmDedHasData() && document.getElementById('ded-panel')?.style.display !== 'none') toggleDedPanel();
+  if(id !== 'notes' && !bmNotesHasData() && document.getElementById('notes-panel')?.style.display !== 'none') toggleNotesPanel();
 
   if(id !== 'ext' && !bmExtHasData()) extPanelOpen = false;
 
@@ -13091,6 +13119,10 @@ function activateBmSection(id){
     if(document.getElementById('bm-repair-panel').style.display === 'none') toggleRepairSection();
     else if(!bmRepHasData()) toggleRepairSection();
     else document.getElementById('bm-repair-section').scrollIntoView({behavior:'smooth', block:'nearest'});
+  } else if(id === 'notes'){
+    if(document.getElementById('notes-panel').style.display === 'none') toggleNotesPanel();
+    else if(!bmNotesHasData()) toggleNotesPanel();
+    else document.getElementById('bm-notes-section').scrollIntoView({behavior:'smooth', block:'nearest'});
   } else if(id === 'ded'){
     if(document.getElementById('ded-panel').style.display === 'none') toggleDedPanel();
     else if(!bmDedHasData()) toggleDedPanel();
@@ -13100,7 +13132,7 @@ function activateBmSection(id){
 }
 function updateBmSectionButtons(){
   // a section that is no longer open/has no data cannot stay "collapsed"; chevron + tooltip on the buttons
-  const _st = {ext:[bmSectionOpen('ext'),bmExtHasData()], sub:[bmSectionOpen('sub'),bmSubHasData()], fine:[bmSectionOpen('fine'),bmFineHasData()], rep:[bmSectionOpen('rep'),bmRepHasData()], ded:[bmSectionOpen('ded'),bmDedHasData()], er:[bmSectionOpen('er'),isEarlyReturnActive()]};
+  const _st = {ext:[bmSectionOpen('ext'),bmExtHasData()], sub:[bmSectionOpen('sub'),bmSubHasData()], fine:[bmSectionOpen('fine'),bmFineHasData()], rep:[bmSectionOpen('rep'),bmRepHasData()], ded:[bmSectionOpen('ded'),bmDedHasData()], notes:[bmSectionOpen('notes'),bmNotesHasData()], er:[bmSectionOpen('er'),isEarlyReturnActive()]};
   Object.keys(_st).forEach(k => {
     const [o,d] = _st[k];
     if(!(o && d)) bmCollapsed[k] = false;
@@ -13135,6 +13167,10 @@ function updateBmSectionButtons(){
   const dedLocked = bmDedHasData();
   const btnDed = document.getElementById('bm-sec-btn-ded');
   if(btnDed){ btnDed.classList.toggle('locked-active', dedLocked && !bmCollapsed.ded); btnDed.classList.toggle('active', dedOpen && !dedLocked); }
+  const notesOpen = document.getElementById('notes-panel')?.style.display !== 'none';
+  const notesLocked = bmNotesHasData();
+  const btnNotes = document.getElementById('bm-sec-btn-notes');
+  if(btnNotes){ btnNotes.classList.toggle('locked-active', notesLocked && !bmCollapsed.notes); btnNotes.classList.toggle('active', notesOpen && !notesLocked); }
   const erActive = isEarlyReturnActive();
   const btnEr = document.getElementById('bm-sec-btn-er');
   if(btnEr){ btnEr.classList.toggle('locked-active', erActive && !bmCollapsed.er); }
@@ -13154,6 +13190,8 @@ function updateBmSectionButtons(){
   if(secRep) secRep.style.display = ((repOpen || repLocked) && !bmCollapsed.rep) ? '' : 'none';
   const secDed = document.getElementById('bm-block-5');
   if(secDed) secDed.style.display = ((dedOpen || dedLocked) && !bmCollapsed.ded) ? '' : 'none';
+  const secNotes = document.getElementById('bm-notes-section');
+  if(secNotes) secNotes.style.display = ((notesOpen || notesLocked) && !bmCollapsed.notes) ? '' : 'none';
   const secEr = document.getElementById('bm-early-return-section');
   if(secEr) secEr.style.display = (erActive && !bmCollapsed.er) ? '' : 'none';
   try{ if(erUpdateReturnRowView() && typeof updateVatPreview === 'function') updateVatPreview(); }catch(e){}
@@ -13168,13 +13206,14 @@ function updateBmSectionButtons(){
     fine: (currentFines||[]).length,
     rep: currentRepairPause ? 1 : 0,
     ded: dedCount,
+    notes: parseNotesLog(document.getElementById('bm-notes-hidden')?.value||'').length,
     er: erActive ? Math.max(1, Math.ceil(earlyUnusedDays() - 1e-9)) : 0
   };
   Object.keys(badgeCounts).forEach(k => {
     const el = document.getElementById('bm-sec-badge-'+k);
     if(!el) return;
     const n = badgeCounts[k];
-    const show = !!(bmCollapsed[k] && n > 0);
+    const show = !!((bmCollapsed[k] || k==='notes') && n > 0); // Нотатки: the count is always shown on the tile
     el.textContent = show ? n : '';
     el.style.display = show ? 'block' : 'none';
   });
@@ -18577,10 +18616,32 @@ function toggleExtrasPanel(){
 
 function toggleNotesPanel(){
   const panel = document.getElementById('notes-panel');
-  const btn   = document.getElementById('notes-toggle-btn');
-  const open  = panel.style.display === 'none';
+  if(!panel) return;
+  const open = panel.style.display === 'none';
   panel.style.display = open ? 'block' : 'none';
-  btn.classList.toggle('open', open);
+  if(!open) hideNoteForm();
+  updateBmSectionButtons();
+}
+function openNoteForm(){
+  const f=document.getElementById('bm-note-form'), a=document.getElementById('bm-note-add-btn');
+  if(f) f.style.display=''; if(a) a.style.display='none';
+  document.getElementById('bm-new-note')?.focus();
+}
+function hideNoteForm(){
+  const f=document.getElementById('bm-note-form'), a=document.getElementById('bm-note-add-btn');
+  if(f) f.style.display='none'; if(a) a.style.display='';
+  const t=document.getElementById('bm-new-note'); if(t){ t.value=''; t.style.height=''; }
+  const i=document.getElementById('bm-note-important'); if(i) i.checked=false;
+}
+// ✓ in the note form: the note is added to the list right away (and saved together with the booking)
+function saveNoteFromForm(){
+  const t=document.getElementById('bm-new-note');
+  const text=(t?.value||'').trim();
+  if(!text){ t?.focus(); return; }
+  const hidden=document.getElementById('bm-notes-hidden');
+  hidden.value=appendNote(hidden.value, text, document.getElementById('bm-note-author')?.value.trim()||'Менеджер', !!document.getElementById('bm-note-important')?.checked);
+  hideNoteForm();
+  renderNotesLog(hidden.value,'bm-notes-log','');
 }
 
 let BM_DEFAULT_ADDRESS = 'Офіс, вул. Антоновича, 112'; // overwritten from Налаштування → Компанія (applyAppSettings)
@@ -18907,6 +18968,7 @@ function renderNotesLog(notesStr, containerId, emptyMsg){
   if(!entries.length){
     el.innerHTML=emptyMsg?`<div class="notes-empty">${emptyMsg}</div>`:'';
     el.style.display=emptyMsg?'block':'none';
+    if(containerId==='bm-notes-log'){ const c=document.getElementById('notes-active-count'); if(c) c.style.display='none'; try{ updateBmSectionButtons(); }catch(_){} }
     return;
   }
   el.style.display='flex';
@@ -18918,19 +18980,24 @@ function renderNotesLog(notesStr, containerId, emptyMsg){
     const editing = canEdit && _noteEdit && _noteEdit.containerId===containerId && _noteEdit.index===i;
     const body = editing ? _noteEditorHtml(containerId,i,e) : `<div class="note-text"${e.isLog?'':' style="color:#6b7280"'}>${e.text}</div>`;
     const btns = editing ? '' : editBtn(i) + delBtn(i);
+    if(canEdit){
+      if(editing) return `<div class="note-entry nt-editing">${body}</div>`;
+      return `<div class="nt-it${e.important?' imp':''}">${e.isLog?`<span class="who">${e.author}</span><span class="tm">${e.time}</span>${e.important?'<span class="star">★</span>':''}`:''}<span class="tx"${e.isLog?'':' style="color:#6b7280"'}>${e.text}</span><button type="button" class="nt-ic" onclick="editNoteEntry('${containerId}',${i})" title="Редагувати нотатку">✎</button><button type="button" class="nt-ic" onclick="removeNoteEntry('${containerId}',${i})" title="Видалити нотатку">✕</button></div>`;
+    }
     return e.isLog
       ? `<div class="note-entry" style="${e.important?'border-left-color:#f59e0b;background:#fffbeb':''};position:relative"><div class="note-meta"><span class="note-author">${e.author}</span><span class="note-time">${e.time}</span>${e.important?' <span style="color:#f59e0b;font-weight:700">★ Важливо</span>':''}${btns}</div>${body}</div>`
       : `<div class="note-entry" style="position:relative">${body}${btns}</div>`;
   }).join('');
+  if(canEdit){ const c=document.getElementById('notes-active-count'); if(c){ c.textContent=entries.length; c.style.display=entries.length?'':'none'; } try{ updateBmSectionButtons(); }catch(_){} }
   if(canEdit && _noteEdit && _noteEdit.containerId===containerId){ const ta=document.getElementById('note-edit-ta'); if(ta && !ta.dataset.focused){ ta.dataset.focused='1'; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
 }
 function editNoteEntry(containerId, index){
   _noteEdit = {containerId, index};
-  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, 'Нотаток ще немає');
+  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, '');
 }
 function cancelNoteEdit(containerId){
   _noteEdit = null;
-  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, 'Нотаток ще немає');
+  renderNotesLog(document.getElementById('bm-notes-hidden').value, containerId, '');
 }
 // Rewrites the text of one stored note (author and original date stay; "(ред. дата)" is added to the header).
 // The change is saved with the booking and appears in its «Історія» as «Нотатки: було → стало».
@@ -18954,7 +19021,7 @@ function saveNoteEdit(containerId, index){
   }
   hidden.value = lines.join('\n');
   _noteEdit = null;
-  renderNotesLog(hidden.value, containerId, 'Нотаток ще немає');
+  renderNotesLog(hidden.value, containerId, '');
 }
 function removeNoteEntry(containerId, index){
   if(!confirm('Видалити цю нотатку?')) return;
@@ -18965,7 +19032,7 @@ function removeNoteEntry(containerId, index){
   lines.splice(index,1);
   _noteEdit = null;
   hidden.value = lines.join('\n');
-  renderNotesLog(hidden.value, containerId, 'Нотаток ще немає');
+  renderNotesLog(hidden.value, containerId, '');
 }
 function renderBpNotes(notesStr){
   const entries=parseNotesLog(notesStr);
