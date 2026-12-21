@@ -107,6 +107,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   #return-banner .rb-text{display:none;}
 }
 .mobile-menu-fab{display:none;}
+.scroll-top-fab{display:none;}
 
 /* CONTROLS */
 
@@ -239,6 +240,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .cat-row td{padding:2px 8px!important;}
   /* menu button: small, bottom-right, out of the plate column */
   .mobile-menu-fab{left:auto!important;right:10px!important;bottom:8px!important;width:34px!important;height:34px!important;font-size:16px!important;opacity:.85;}
+  .scroll-top-fab{right:54px!important;bottom:8px!important;width:34px!important;height:34px!important;}
 }
 @media (max-width: 640px), (max-height: 500px) and (orientation: landscape){
   .ext-stack-mobile{flex-direction:column!important;align-items:stretch!important;gap:2px!important;}
@@ -295,6 +297,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
   .app.sb-hidden-mobile .sidebar{width:0;min-width:0;padding:0;overflow:hidden;border-right:none;box-shadow:none;}
   .mobile-menu-fab{display:none;position:fixed;bottom:16px;left:16px;z-index:200;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:18px;align-items:center;justify-content:center;}
   .app.sb-hidden-mobile .mobile-menu-fab{display:flex;}
+  /* «Нагору» — bottom-right, appears after scrolling down */
+  .scroll-top-fab{display:flex;position:fixed;bottom:16px;right:16px;z-index:200;width:44px;height:44px;border-radius:50%;background:#1e3a8a;color:#fff;border:none;box-shadow:0 4px 12px rgba(0,0,0,.25);align-items:center;justify-content:center;padding:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;-webkit-tap-highlight-color:transparent;}
+  .scroll-top-fab.show{opacity:.95;visibility:visible;transform:none;}
 
   /* ── MODAL-WIDE MOBILE FIXES (замовлення/страхування/ТО/документи/характеристики) ── */
   /* Guarantee the close button is always reachable, regardless of how much
@@ -5604,6 +5609,7 @@ input.dm-pf-val.tel{font-size:14px;}
 
 <div class="app">
 <button class="mobile-menu-fab" onclick="toggleSidebar()" title="Відкрити меню">☰</button>
+<button type="button" id="scroll-top-fab" class="scroll-top-fab" onclick="scrollMainToTop()" title="Нагору" aria-label="Нагору"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <aside class="sidebar">
   <div class="logo" onclick="location.reload()" style="cursor:pointer" title="Оновити сторінку">
     <img class="logo-full" src="/logo-dark.png" alt="AV-FCS" style="width:100%;height:auto;display:block">
@@ -11116,6 +11122,18 @@ function applyAccountantBookingFormRestrictions(){
     if(el) el.disabled = true;
   });
 }
+// «Нагору» button (phones): shown once the schedule (or the page) is scrolled down, smooth scroll back to the top.
+// The vertical scroller is the schedule block (.calendar-scroll) when the list of cars is long, otherwise .main — handle both.
+function scrollMainToTop(){ ['.main','.calendar-scroll'].forEach(q=>{ const e=document.querySelector(q); if(e && e.scrollTop>0) e.scrollTo({top:0,behavior:'smooth'}); }); }
+(function(){
+  function upd(){
+    const b=document.getElementById('scroll-top-fab'); if(!b) return;
+    const y=Math.max(document.querySelector('.main')?.scrollTop||0, document.querySelector('.calendar-scroll')?.scrollTop||0);
+    b.classList.toggle('show', y>150);
+  }
+  document.addEventListener('scroll', upd, {passive:true, capture:true}); // scroll doesn't bubble — capture catches both containers, even after re-render
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',upd); else upd();
+})();
 function toggleSidebar(){
   const app = document.querySelector('.app');
   if(!app) return;
