@@ -1156,10 +1156,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .stg-lgo{width:40px;height:40px;border-radius:10px;font-size:17px;}
 .vsp-logo img,.stg-lgo img{width:80%;height:80%;object-fit:contain;}
 .vsp-hd .t{flex:1;min-width:0;}
-.vsp-hd .t{display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
-.vsp-plate{display:inline-flex;align-items:stretch;border:2px solid #111;border-radius:7px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:34px;max-width:100%;}
-.vsp-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;width:16px;padding-bottom:2px;flex:none;}
-.vsp-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;white-space:nowrap;}
+.vsp-hd .t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.vsp-plate{font-family:var(--font-mono);font-weight:800;font-size:24px;letter-spacing:1.5px;color:#0f1f4a;line-height:1.1;white-space:nowrap;max-width:100%;}
 .vsp-nm{font-size:12.5px;font-weight:600;color:#64748b;line-height:1.2;overflow-wrap:anywhere;}
 .vsp-x{width:34px;height:34px;border-radius:10px;border:none;background:#eef2f7;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;}
 .vsp-x:hover{background:#e2e8f0;}
@@ -11064,7 +11062,7 @@ async function showVehicleSpecs(e, vid){
   const headerHtml = `
     <div class="vsp-hd">
       ${vfzLogoHtml(s?.brand || '', 'vsp-logo')}
-      <div class="t">${v.plate?`<span class="vsp-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span>`:''}<span class="vsp-nm">${escHtml(v.name||'')}</span></div>
+      <div class="t">${v.plate?`<span class="vsp-plate">${escHtml(v.plate)}</span>`:''}<span class="vsp-nm">${escHtml(v.name||'')}</span></div>
       <button type="button" class="vsp-x" onclick="${closeJs}">${VS_I.x}</button>
     </div>`;
   const specsBlock = LS
