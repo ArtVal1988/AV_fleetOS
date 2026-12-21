@@ -19848,12 +19848,12 @@ function stgLogosBody(){
     const custom = !!_vfzCustom[r.slug];
     const std = _vfzBrandFiles ? _vfzBrandFiles.has(r.slug) : true;
     const st = custom ? '<span class="stg-ok">власний</span>' : (std ? '<span class="stg-code" style="font-family:inherit">стандартний</span>' : '<span class="stg-wr">немає — літера</span>');
-    return '<div class="stg-trw" style="--c:52px minmax(0,231px) 110px 230px 34px">'+
+    return '<div class="stg-trw" style="--c:52px minmax(0,231px) 110px 118px 118px 34px">'+
       '<div>'+vfzLogoHtml(r.name, 'stg-lgo')+'</div>'+
       '<div style="min-width:0"><b style="font-size:13px;color:#1e293b">'+escHtml(r.name)+'</b>'+(r.n ? '<div class="stg-code" style="font-family:inherit">'+r.n+' авто</div>' : '<div class="stg-code" style="font-family:inherit">не використовується</div>')+'</div>'+
       '<div>'+st+'</div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="stg-b3" onclick="stgLogoPick(\''+r.slug+'\')">'+(custom ? 'Замінити' : 'Завантажити')+'</button>'+
-      ((custom || std) ? '<button type="button" class="stg-b3" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8" onclick="stgLogoFit(\''+r.slug+'\')">Підігнати'+(_vfzFit[r.slug] ? ' ✓' : '')+'</button>' : '')+'</div>'+
+      '<div><button type="button" class="stg-b3" style="width:100%;white-space:nowrap;padding-left:6px;padding-right:6px" onclick="stgLogoPick(\''+r.slug+'\')">'+(custom ? 'Замінити' : 'Завантажити')+'</button></div>'+
+      '<div>'+((custom || std) ? '<button type="button" class="stg-b3" style="width:100%;white-space:nowrap;padding-left:6px;padding-right:6px;background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8" onclick="stgLogoFit(\''+r.slug+'\')">Підігнати'+(_vfzFit[r.slug] ? ' ✓' : '')+'</button>' : '')+'</div>'+
       '<div>'+(custom ? stgIb('dng','Повернути стандартний','stgLogoReset(\''+r.slug+'\')','✕') : '')+'</div></div>';
   }).join('');
 }
@@ -19952,7 +19952,7 @@ STG_SECTIONS.logos = {
   render(){
     return stgLiveHint()+'<div id="stg-lg-ed"></div>'+
       stgTblCard('blue','🚘 Марки',
-        '<div class="stg-trh" style="--c:52px minmax(0,231px) 110px 230px 34px"><span></span><span>Марка</span><span>Логотип</span><span></span><span></span></div><div id="stg-lg-body"></div>'+
+        '<div class="stg-trh" style="--c:52px minmax(0,231px) 110px 118px 118px 34px"><span></span><span>Марка</span><span>Логотип</span><span></span><span></span><span></span></div><div id="stg-lg-body"></div>'+
         '<div class="stg-tfoot" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="stg-lg-new" class="stg-ti" placeholder="Інша марка (напр. Toyota або Тойота)" style="max-width:300px"><button type="button" class="stg-b3" onclick="stgLogoAdd()">+ Завантажити логотип…</button></div>')+
       '<div class="stg-hint">Логотип зберігається в оригінальних пропорціях (до 512 пікс., прозорий фон зберігається). Розмір у блоці налаштовується кнопкою «Підігнати».</div>'+
       '<input type="file" id="stg-lg-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" onchange="stgLogoPicked(this)">';
