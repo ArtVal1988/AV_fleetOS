@@ -4195,7 +4195,20 @@ input.dm-pf-val.tel{font-size:14px;}
 .stk-sc.dragging{opacity:.45;}
 .stk-sc.drop-l{box-shadow:-4px 0 0 0 #2563eb,0 2px 8px rgba(30,58,138,.06);}
 .stk-sc.drop-r{box-shadow:4px 0 0 0 #2563eb,0 2px 8px rgba(30,58,138,.06);}
-@media (max-width:640px){#stk-strip{padding:6px 0 4px 10px;}.stk-sc{width:170px;}.stk-sc-x{-webkit-line-clamp:1;height:16px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}}
+.stk-sc-due{display:none;}
+@media (max-width:640px){#stk-strip{padding:6px 0 4px 10px;}.stk-acts{opacity:1;}.stk-sh-t span{display:none;}.stk-sh .stk-pill{padding:4px 9px;}
+  /* phone: compact strip cards (title + due only; pin / edit / delete live in the drawer and the full-text popup) */
+  .stk-sc{width:113px;border-radius:10px;}
+  .stk-sc-bar{height:3px;}
+  .stk-sc-x{display:none;}
+  .stk-sc-main .stk-sc-b{padding:5px 3px 6px 8px;}
+  .stk-sc .stk-sc-t{font-size:10.5px;font-weight:600;}
+  .stk-sc-due{display:block;font-size:9.5px;font-weight:600;color:#64748b;margin-top:1px;white-space:nowrap;}
+  .stk-sc-due.late{color:#b91c1c;}
+  .stk-sc .stk-acts{justify-content:center;padding:3px 2px;}
+  .stk-sc .stk-acts button:not(.stk-chk){display:none;}
+  .stk-add{width:30px;margin-bottom:4px;}
+}
 
 /* «Підмінне авто»: one card — header with «+ Додати», list of rows, flat form with legends on the border */
 #bm-ext-home:empty{display:none;}
@@ -7841,6 +7854,7 @@ function stkStripCard(s){
       <div class="stk-sc-b">
         <div class="stk-sc-top"><b class="stk-sc-t">${escHtml(s.title||s.author||'')}</b></div>
         <div class="stk-sc-x">${escHtml(s.text||'')}</div>
+        ${info?`<div class="stk-sc-due${late?' late':''}">${escHtml(info.text.replace('Прострочено ','−').replace(' дн.',' дн'))}</div>`:''}
       </div>
       <div class="stk-acts">
         <button class="stk-chk" onclick="toggleStickerDone(${s.id})" title="Позначити виконаним"></button>
