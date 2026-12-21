@@ -4435,6 +4435,148 @@ input.dm-pf-val.tel{font-size:14px;}
 .sticker-popup .btn{border-radius:8px;font-family:inherit;font-weight:700;padding:10px 16px;letter-spacing:.05em}
 .sticker-popup .btn-ghost{background:#fff;border:1px solid #cbd5e8;color:#334155}
 .sticker-popup .btn-primary{background:#2563eb}
+
+/* ═══════════ ORDER FORM — PHONE REDESIGN (dark header, compact blocks) ═══════════ */
+.bm-plate-show,.bm-more-btn,.bmf-close{display:none;}
+#bm-more-menu{display:none;}
+@media (max-width:380px){
+  #booking-modal .modal-head{padding:12px 9px!important;gap:5px!important;}
+  #booking-modal .bm-plate-show{font-size:15.5px!important;}
+  #booking-modal .modal-head>div:first-child{gap:5px!important;}
+  #booking-modal #bm-status{max-width:92px!important;font-size:11px!important;padding:0 17px 0 6px!important;}
+  #booking-modal #bm-company-toprent,#booking-modal #bm-company-rentplus{padding:6px 5px!important;font-size:11px!important;}
+}
+@media (max-width:640px){
+  #booking-modal.modal-overlay{padding:0!important;}
+  #booking-modal .modal{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;border:none!important;}
+  /* header */
+  #booking-modal .modal-head{background:#1e3a8a!important;border-bottom:none!important;padding:12px 14px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;}
+  #booking-modal .modal-head>div:not(:first-child){display:contents!important;}
+  #booking-modal .modal-head>div:first-child{position:relative;display:flex!important;align-items:center;gap:8px;min-width:0;flex:0 1 auto;}
+  #booking-modal .bm-plate-show{display:block;font:700 19px var(--font-mono),monospace;color:#fff;letter-spacing:.2px;white-space:nowrap;}
+  #booking-modal #bm-vehicle{position:absolute!important;left:0;top:0;width:100%!important;max-width:none!important;height:100%!important;opacity:0;z-index:2;padding:0!important;border:0!important;}
+  #booking-modal #bm-veh-info{position:relative;z-index:3;width:22px!important;height:22px!important;min-width:22px;padding:0!important;border-radius:50%!important;background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.7)!important;display:flex!important;align-items:center;justify-content:center;}
+  #booking-modal #bm-veh-info svg{width:12px;height:12px;}
+  #booking-modal .modal-head .modal-x{display:none!important;}
+  #booking-modal .modal-head .modal-title{display:none!important;}
+  #booking-modal #bm-status{order:2;margin-left:auto!important;flex:0 1 auto!important;min-width:0;max-width:112px!important;height:28px!important;-webkit-appearance:none;appearance:none;border:none!important;border-radius:7px!important;padding:0 21px 0 9px!important;background:var(--st-bg,#dc2626) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 7px center!important;color:#fff!important;font:800 12px Verdana,sans-serif!important;text-overflow:ellipsis;}
+  #booking-modal #bm-status option{color:#0f172a;background:#fff;font-weight:600;}
+  #booking-modal #bm-company-toprent,#booking-modal #bm-company-rentplus{order:3;flex:none;padding:6px 8px!important;border-radius:7px!important;font:800 12px Verdana,sans-serif!important;letter-spacing:0!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;background:transparent!important;opacity:.55;}
+  #booking-modal #bm-company-toprent[data-st=on]{background:#187361!important;opacity:1;}
+  #booking-modal #bm-company-rentplus[data-st=on]{background:#0955a3!important;opacity:1;}
+  #booking-modal #bm-more-btn{display:flex;order:5;flex:none;width:30px;height:28px;align-items:center;justify-content:center;padding:0 0 5px;border:1px solid rgba(255,255,255,.45);border-radius:7px;background:transparent;color:#fff;font:800 17px/1 Verdana,sans-serif;cursor:pointer;}
+  /* ⋯ menu */
+  #bm-more-menu{display:block;position:fixed;top:56px;right:10px;z-index:900;min-width:230px;background:#fff;border:1px solid #d6e0f5;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.28);padding:5px;}
+  #bm-more-menu button{display:flex;align-items:center;gap:10px;width:100%;height:46px;border:none;background:none;border-radius:8px;padding:0 12px;font:700 14px Verdana,sans-serif;color:#0f172a;text-align:left;cursor:pointer;}
+  #bm-more-menu button:active{background:#eef4ff;}
+  #bm-more-menu button.danger{color:#b91c1c;}
+  #bm-more-menu .empty{padding:14px;font-size:13px;color:#64748b;}
+  /* footer: one row «Закрити 25% | Зберегти 75%» */
+  #booking-modal #bm-footer{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px!important;padding:10px 14px 12px!important;justify-content:stretch!important;position:sticky;}
+  #booking-modal #bm-footer #bm-delete-btn,#booking-modal #bm-footer #bm-edit-history-btn,#booking-modal #bm-footer .bm-docseg{display:none!important;}
+  #booking-modal #bm-footer > div:nth-child(2){position:static!important;width:0!important;height:0;flex:0 0 0!important;min-width:0!important;margin:0!important;padding:0;}
+  #booking-modal #bm-edit-history-panel{position:absolute!important;left:8px!important;right:8px!important;bottom:calc(100% + 6px)!important;width:auto!important;max-height:60vh!important;}
+  #booking-modal #bm-footer #bm-closed-label{order:0;flex:1 1 100%;padding:0 !important;}
+  #booking-modal #bm-footer .bmf-close{display:flex!important;order:1;flex:1 1 0;min-width:0;height:46px;align-items:center;justify-content:center;background:#de7b0c!important;border:none!important;color:#fff!important;border-radius:9px!important;font:800 13px Verdana,sans-serif!important;letter-spacing:.5px;text-transform:uppercase;padding:0 4px!important;}
+  #booking-modal #bm-footer .bmf-save{order:2;flex:3 1 0!important;min-width:0;height:46px;margin:0!important;border-radius:9px!important;justify-content:center;padding:0 6px!important;font-size:13px!important;}
+}
+
+/* ── phone: order form body ── */
+.bm-rent-hd{display:none;}
+.bm-loc-chip,.bm-wd{display:none;}
+@media (max-width:640px){
+  #booking-modal .modal-body{padding:0 0 16px!important;gap:10px!important;}
+  /* client band */
+  #booking-modal .msec-b1{background:#f3f7ff!important;border:none!important;border-top:1px solid #dbe4f7!important;border-bottom:1px solid #dbe4f7!important;border-radius:0!important;padding:12px 14px!important;margin:0!important;}
+  #booking-modal .bm-cl-cols{display:block!important;}
+  #booking-modal .bm-cl-card{background:none!important;border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;}
+  #booking-modal .bm-cl-client .bm-cl-cap{display:block!important;font:800 10px Verdana,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#1e3a8a;margin:0 0 6px;}
+  #booking-modal .bm-cl-client .bm-cl-cap svg,#booking-modal .bm-cl-contacts .bm-cl-cap{display:none!important;}
+  #booking-modal #bm-name-label,#booking-modal .bm-cl-contacts .fg>label{display:none!important;}
+  #booking-modal #bm-name{height:auto!important;border:none!important;border-bottom:1px dashed #9db3e6!important;border-radius:0!important;background:transparent!important;padding:4px 0 7px!important;font:800 17px Verdana,sans-serif!important;color:#0f172a;}
+  #booking-modal #bm-name::placeholder{font-weight:400;font-size:14px;color:#94a3b8;}
+  #booking-modal .phone-messenger-row{align-items:center;gap:6px;}
+  #booking-modal #bm-phone{flex:1 1 auto;min-width:0;height:auto!important;border:none!important;border-bottom:1px dashed #9db3e6!important;border-radius:0!important;background:transparent!important;padding:4px 0 3px!important;font:800 15.5px var(--font-mono),monospace!important;color:#1e3a8a;}
+  #booking-modal #bm-block-1 .msg-btn{width:30px!important;height:30px!important;border-radius:7px!important;}
+  #booking-modal .client-type-switcher{margin:8px 0 6px!important;}
+  /* pickup / return band */
+  #booking-modal .msec-b2{background:none!important;border:none!important;padding:0!important;gap:0!important;border-radius:0!important;}
+  #booking-modal #bm-normal-dates-wrap{position:relative;background:#f3f7ff;border-top:1px solid #dbe4f7;border-bottom:1px solid #dbe4f7;padding:9px 14px 7px!important;margin:0!important;}
+  #booking-modal #bm-normal-dates-wrap:not(:has(.ext-styled))::before{content:"";position:absolute;left:22px;top:31px;bottom:36px;width:2px;background:#d3dcf0;}
+  #booking-modal .bm-period-tl{display:none!important;}
+  #booking-modal #bm-pickup-row:not(.ext-styled),#booking-modal #bm-return-row:not(.ext-styled){position:relative;display:grid!important;grid-template-columns:94px auto minmax(0,1fr) 58px;column-gap:6px;row-gap:6px;align-items:center;padding:4px 0 4px 27px!important;margin:0!important;background:none!important;border:none!important;}
+  #booking-modal #bm-pickup-row:not(.ext-styled)::before,#booking-modal #bm-return-row:not(.ext-styled)::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid #f3f7ff;}
+  #booking-modal #bm-pickup-row:not(.ext-styled)::before{background:#14532d;box-shadow:0 0 0 2px #14532d;}
+  #booking-modal #bm-return-row:not(.ext-styled)::before{background:#0f172a;box-shadow:0 0 0 2px #0f172a;}
+  #booking-modal #bm-pickup-row:not(.ext-styled) .lr-label,#booking-modal #bm-return-row:not(.ext-styled) .lr-label{grid-column:1;position:static!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;font:800 10.5px Verdana,sans-serif!important;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;}
+  #booking-modal #bm-pickup-label{color:#14532d!important;}#booking-modal #bm-return-label{color:#0f172a!important;}
+  #booking-modal #bm-pickup-row:not(.ext-styled) .lr-inputs,#booking-modal #bm-return-row:not(.ext-styled) .lr-inputs{display:contents!important;}
+  #booking-modal .logistics-row:not(.ext-styled) .bm-loc-chip{display:flex;grid-column:2;align-items:center;justify-content:center;height:34px;padding:0 7px;border:1.5px dashed #9db3e6;border-radius:8px;background:transparent;color:#475569;font:700 12px Verdana,sans-serif;white-space:nowrap;cursor:pointer;}
+  #booking-modal .logistics-row:not(.ext-styled) .bm-loc-chip.on{border-style:solid;border-color:#2563eb;background:#e8f0ff;color:#1d4ed8;}
+  #booking-modal .logistics-row:not(.ext-styled) input[type=date].lr-date{grid-column:3;grid-row:1;width:100%!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border:1px solid #b9c8ea!important;border-right:none!important;border-radius:8px 0 0 8px!important;background:#fff!important;padding:0 9px!important;position:relative;font:700 12.5px Verdana,sans-serif!important;text-align:left;}
+  #booking-modal .logistics-row:not(.ext-styled) input[type=date].lr-date{color:transparent!important;}
+  #booking-modal .logistics-row:not(.ext-styled) input[type=date].lr-date::-webkit-datetime-edit{opacity:0;}
+  #booking-modal .logistics-row:not(.ext-styled) input[type=date].lr-date::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;}
+  #booking-modal .logistics-row:not(.ext-styled) .lr-date-display{display:none!important;}
+  #booking-modal .logistics-row:not(.ext-styled) .bm-wd{display:block;grid-column:3;grid-row:1;align-self:center;justify-self:start;margin-left:10px;font:700 12.5px Verdana,sans-serif;color:#0f172a;pointer-events:none;white-space:nowrap;position:relative;z-index:2;}
+  #booking-modal .logistics-row:not(.ext-styled) select.lr-time{grid-column:4;grid-row:1;width:100%!important;height:34px!important;box-sizing:border-box;border:1px solid #b9c8ea!important;border-radius:0 8px 8px 0!important;background:#fff!important;padding:0 2px 0 8px!important;font:700 12.5px Verdana,sans-serif!important;-webkit-appearance:none;appearance:none;}
+  #booking-modal .logistics-row:not(.ext-styled) .lr-loc{display:none!important;}
+  #booking-modal .logistics-row.bm-loc-open:not(.ext-styled) .lr-loc{display:block!important;grid-column:1/-1;grid-row:2;width:100%!important;height:38px;box-sizing:border-box;border:1px solid #2563eb!important;border-radius:9px!important;background:#fff;padding:0 10px;font:12.5px Verdana,sans-serif;box-shadow:0 0 0 3px #dbe7ff;}
+  #booking-modal .logistics-row:not(.ext-styled) .svc-strip{grid-column:1/-1;}
+  #booking-modal .logistics-row:not(.ext-styled) .svc-toks,#booking-modal .logistics-row:not(.ext-styled) .svc-plus{display:none!important;}
+  #booking-modal #bm-return-row{margin-top:0!important;}
+}
+
+/* ── phone: finance card + sections tiles ── */
+@media (max-width:640px){
+  #booking-modal #bm-block-3{margin:12px 14px 0!important;padding:0!important;border:1px solid #d6e0f5!important;border-radius:12px!important;background:#fff!important;overflow:hidden;}
+  #booking-modal .bm-rent-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 11px;background:#f3f7ff;border-bottom:1px solid #dbe4f7;font:700 11px Verdana,sans-serif;color:#1e3a8a;}
+  #booking-modal .bm-rent-hd b{font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:10px;}
+  #booking-modal #bm-rent-calc{font-family:var(--font-mono),monospace;font-weight:700;color:#0f172a;white-space:nowrap;}
+  #booking-modal #bm-pay2,#booking-modal #bm-pay2-cost,#booking-modal #bm-pay2-main{border:none!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important;}
+  #booking-modal #bm-pay2{padding:9px 10px 8px!important;}
+  #booking-modal #bm-fin-main-row,#booking-modal #bm-deposit-mobile-row{display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:flex-start!important;gap:6px!important;margin:0!important;padding:0!important;width:auto!important;}
+  #booking-modal #bm-deposit-mobile-row{margin-top:9px!important;}
+  #booking-modal .fin-field{flex-direction:column;gap:2px;min-width:0;margin:0!important;}
+  #booking-modal #bm-svc-chip-field{display:none!important;}
+  #booking-modal #bm-fin-main-row .fin-field:not(#bm-svc-chip-field):not(#bm-base-rate-field):not(#bm-company-percent-field){display:flex;}
+  #booking-modal .fin-field > label{font:700 8.5px Verdana,sans-serif!important;letter-spacing:.5px;text-transform:uppercase;color:#64748b!important;text-align:center;white-space:nowrap;line-height:1.1;}
+  #booking-modal .fin-field > label.fin-legend-only,#booking-modal #bm-deposit-paymethod-field > label{visibility:visible;}
+  #booking-modal .fin-days{flex:0 0 42px!important;min-width:42px!important;}
+  #booking-modal #bm-days-override{width:42px!important;height:34px!important;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:8px!important;font-size:14px!important;padding:0!important;}
+  #booking-modal #bm-vartist-field{flex:1 1 0!important;min-width:0;}
+  #booking-modal #bm-rate-wrap,#booking-modal #bm-deposit-field .dep-inline-wrap{display:flex;align-items:center;gap:2px;height:34px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;background:#fffbea;padding:0 3px 0 0;min-width:0;}
+  #booking-modal #bm-rate,#booking-modal #bm-deposit{flex:1 1 0!important;width:auto!important;min-width:0;height:32px!important;border:none!important;background:transparent!important;box-shadow:none!important;font:800 15px var(--font-mono),monospace!important;color:#1d4ed8;text-align:center;padding:0 2px!important;}
+  #booking-modal .dep-cur-pill{min-width:0;}
+  #booking-modal #fin-cur-btn-usd,#booking-modal #fin-cur-btn-uah,#booking-modal #dep-cur-btn-usd,#booking-modal #dep-cur-btn-uah,#booking-modal #dep-cur-btn-eur{width:19px!important;height:22px!important;min-width:19px!important;padding:0!important;font-size:11px!important;border-radius:6px!important;flex:0 0 19px;}
+  #booking-modal #bm-paymethod-icons-wrap,#booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{display:flex;gap:3px;height:34px;align-items:center;border:none!important;background:none!important;padding:0!important;}
+  #booking-modal #bm-paymethod-icons-wrap .dep-cur-pill,#booking-modal #bm-deposit-paymethod-field .dep-cur-pill{width:26px!important;height:28px!important;min-width:26px!important;padding:0!important;border-radius:7px!important;display:inline-flex;align-items:center;justify-content:center;}
+  #booking-modal #bm-paymethod-icons-wrap .dep-cur-pill svg,#booking-modal #bm-deposit-paymethod-field .dep-cur-pill svg{width:14px;height:14px;}
+  #booking-modal #bm-paymethod-field,#booking-modal #bm-deposit-paymethod-field{flex:0 0 auto!important;}
+  #booking-modal #bm-rate-row{flex:0 0 54px!important;min-width:54px!important;}
+  #booking-modal #bm-exchange-rate{width:54px!important;height:34px!important;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:8px!important;font-size:13.5px!important;padding:0 2px!important;}
+  #booking-modal #bm-deposit-field{flex:1 1 0!important;min-width:0;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){flex-wrap:wrap!important;row-gap:6px!important;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-field{display:flex!important;flex:1 1 140px!important;min-width:70px!important;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-excel{width:100%!important;height:34px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-vartist-field{flex:1 1 200px!important;order:5;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-paymethod-field{order:6;flex:0 0 auto!important;}
+  #booking-modal #bm-dual-total #dp-total-row{height:auto!important;min-height:46px;padding:6px 12px!important;}
+  #booking-modal #bm-dual-total #dp-total-row .dp-total-lcell{overflow:visible!important;flex-wrap:wrap!important;}
+  /* services right under the rent row */
+  #booking-modal #bm-block-extras{margin:8px 0 0!important;padding:0!important;border:none!important;background:none!important;}
+  #booking-modal #bm-block-extras #extras-toggle-btn{width:100%;height:32px;border-radius:8px!important;}
+  /* Загалом / Частково */
+  #booking-modal #bm-dual-total{margin:8px -10px -8px!important;border-radius:0!important;border:none!important;border-top:1px solid #dbe4f7!important;}
+  /* sections: tiles, 3 per row */
+  #booking-modal #bm-sections-nav-row{margin:12px 14px 0!important;padding:0!important;}
+  #booking-modal #bm-sec-nav-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:6px!important;}
+  #booking-modal .bm-sec-btn{padding:8px 1px 6px!important;font-size:9.5px!important;gap:2px!important;border-radius:10px;min-width:0;}
+  #booking-modal .bm-sec-btn span:first-child:not(.bm-sec-badge){font-size:19px!important;}
+}
+/* sections not chosen / without data stay gray and slightly transparent (phones + desktop) */
+.bm-sec-btn:not(.active):not(.locked-active):not(.bm-sec-collapsed):not(.bm-sec-collapsible):not(#bm-sec-btn-er.erblocked){background:#f1f5f9!important;border-color:#e2e8f0!important;color:#64748b!important;opacity:.72;}
+.bm-sec-btn:not(.active):not(.locked-active):not(.bm-sec-collapsed):not(.bm-sec-collapsible):hover{opacity:1;}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -5759,6 +5901,7 @@ input.dm-pf-val.tel{font-size:14px;}
 <div class="modal">
   <div class="modal-head">
     <div style="display:flex;align-items:center;gap:6px;min-width:0">
+      <span class="bm-plate-show" id="bm-plate-show"></span>
       <select id="bm-vehicle" class="bm-head-select veh-plate-badge" onchange="updateKmDiff();updatePartnerPercentVisibility()"></select>
       <button type="button" id="bm-veh-info" class="veh-act-btn" title="Характеристики авто" onclick="openVehicleSpecsFromBooking(event)" style="color:#9ca3af;border-color:#9ca3af;flex-shrink:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
     </div>
@@ -5771,6 +5914,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <select id="bm-status" class="bm-head-select" onchange="updateStatusSelectColor(true);updateCompanyToggleVisibility()"></select>
       <button class="modal-x" onclick="closeBookingModal()">✕</button>
     </div>
+    <button type="button" class="bm-more-btn" id="bm-more-btn" onclick="toggleBmMoreMenu(event)" title="Ще" aria-label="Ще">⋯</button>
   </div>
   <div class="modal-body">
     <input type="hidden" id="bm-start">
@@ -5970,6 +6114,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="bm-period-tl" id="bm-period-tl" aria-hidden="true"><span class="tl-dot tl-g"></span><span class="tl-line"><span class="tl-badge" id="bm-period-badge"></span></span><span class="tl-dot tl-r"></span></div>
       </div><!-- /bm-normal-dates-wrap -->
     <div class="msec-inner-sep" id="bm-block-3">
+      <div class="bm-rent-hd" id="bm-rent-hd"><b>Оренда</b><span id="bm-rent-calc"></span></div>
       <!-- Row 1: ставка + валюта + курс + ПДВ% + депозит — all in one row -->
       <div class="pay2" id="bm-pay2">
       <div class="pay2-cost" id="bm-pay2-cost">
@@ -6589,6 +6734,7 @@ input.dm-pf-val.tel{font-size:14px;}
       <span class="bm-docseg-sep"></span>
       <button class="btn bmf-doc" id="bm-gen-act-btn" onclick="generateDocument('act')" style="display:none"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><span>Акт</span></button>
     </div>
+    <button type="button" class="btn bmf-close" onclick="closeBookingModal()">Закрити</button>
     <button class="btn btn-primary bmf-save" onclick="saveBooking()" style="margin-left:auto"><svg class="bmf-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>Зберегти замовлення</span></button>
   </div>
 </div>
@@ -7164,10 +7310,11 @@ function arrangeFinRowForViewport(){
   const rateField = document.getElementById('bm-rate-row');
   const mainRow = document.getElementById('bm-fin-main-row');
   const depBox = document.getElementById('bm-pay2-dep');
+  const extras = document.getElementById('bm-block-extras');
   if(!depositField || !depositPayField || !mainRow) return;
   let mobileRow = document.getElementById('bm-deposit-mobile-row');
-  const arranged = !!mobileRow && depositField.parentElement === mobileRow
-    && (!rateField || rateField.parentElement === mobileRow);
+  let extrasHome = document.getElementById('bm-extras-home');
+  const arranged = !!mobileRow && depositField.parentElement === mobileRow;
   if(isMobileViewport()){
     // Already in the mobile row — do nothing. Re-appending the nodes on every
     // resize (the on-screen keyboard fires one) moved the focused deposit
@@ -7180,14 +7327,19 @@ function arrangeFinRowForViewport(){
       mobileRow.style.cssText = 'justify-content:space-between;flex-wrap:nowrap;gap:8px;margin-top:8px';
       mainRow.parentNode.insertBefore(mobileRow, mainRow.nextSibling);
     }
-    // One line below the main row: Курс · Депозит · deposit payment icons
-    if(rateField) mobileRow.appendChild(rateField);
+    // Phones: row 1 = Діб · Ціна · Курс · Оплата; then «Послуги»; then Депозит · його оплата
+    if(rateField && rateField.parentElement !== mainRow) mainRow.appendChild(rateField);
+    if(extras){
+      if(!extrasHome){ extrasHome = document.createElement('span'); extrasHome.id = 'bm-extras-home'; extrasHome.hidden = true; extras.parentNode.insertBefore(extrasHome, extras); }
+      mobileRow.parentNode.insertBefore(extras, mobileRow);
+    }
     mobileRow.appendChild(depositField);
     mobileRow.appendChild(depositPayField);
   } else if(mobileRow){
     // Desktop: Курс back into the main row, deposit into its own card (#bm-pay2-dep)
     if(rateField) mainRow.appendChild(rateField);
     if(depBox){ depBox.appendChild(depositField); depBox.appendChild(depositPayField); }
+    if(extras && extrasHome) extrasHome.parentNode.insertBefore(extras, extrasHome.nextSibling);
     mobileRow.remove();
   }
 }
@@ -9669,6 +9821,74 @@ document.addEventListener('mouseup', () => {
 document.addEventListener('dblclick', e => {
   if(e.target.closest('#booking-modal .modal-head') && !e.target.closest('button, select, input, textarea, a, label')) bmResetDrag();
 });
+// ── Order form (phones): plate label in the header + «⋯» menu (history / contract / act / delete) ──
+function syncBmPlateShow(){
+  const sel=document.getElementById('bm-vehicle'), out=document.getElementById('bm-plate-show');
+  if(!sel||!out) return;
+  const t=sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].text : 'Авто';
+  out.textContent = t.split(' · ')[0];
+}
+(function(){
+  function init(){
+    const sel=document.getElementById('bm-vehicle'); if(!sel) return;
+    new MutationObserver(syncBmPlateShow).observe(sel,{childList:true});
+    sel.addEventListener('change',syncBmPlateShow); syncBmPlateShow();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+// ── Order form (phones): «Офіс / Адреса» chips, weekday tags, rent summary in the finance header ──
+(function(){
+  const WD=['нд','пн','вт','ср','чт','пт','сб'];
+  function setup(){
+    ['pickup','return'].forEach(k=>{
+      const row=document.getElementById('bm-'+k+'-row'); if(!row||document.getElementById('bm-'+k+'-chip')) return;
+      const label=row.querySelector('.lr-label'), dateEl=document.getElementById('bm-'+k+'-date');
+      const chip=document.createElement('button'); chip.type='button'; chip.className='bm-loc-chip'; chip.id='bm-'+k+'-chip'; chip.textContent='Офіс ▾';
+      chip.addEventListener('click',()=>{ row.dataset.locOpen='1'; syncBmPhoneExtras(); document.getElementById('bm-'+k+'-loc')?.focus(); });
+      if(label) label.after(chip); else row.prepend(chip);
+      const wd=document.createElement('span'); wd.className='bm-wd'; wd.id='bm-'+k+'-wd';
+      if(dateEl) dateEl.after(wd);
+    });
+  }
+  window.syncBmPhoneExtras=function(){
+    const modal=document.getElementById('booking-modal');
+    const open=!!modal && modal.classList.contains('open');
+    ['pickup','return'].forEach(k=>{
+      const row=document.getElementById('bm-'+k+'-row'); if(!row) return;
+      if(!open){ delete row.dataset.locOpen; return; }
+      const loc=document.getElementById('bm-'+k+'-loc'), chip=document.getElementById('bm-'+k+'-chip'), d=document.getElementById('bm-'+k+'-date'), wd=document.getElementById('bm-'+k+'-wd');
+      const v=(loc?.value||'').trim();
+      const isDef = v==='' || v===BM_DEFAULT_ADDRESS || /^офіс/i.test(v);
+      const isOpen = !isDef || row.dataset.locOpen==='1';
+      row.classList.toggle('bm-loc-open',isOpen);
+      if(chip){ chip.classList.toggle('on',isOpen); const t=isOpen?'Адреса ▴':'Офіс ▾'; if(chip.textContent!==t) chip.textContent=t; }
+      if(wd && d){ const dv=d.value; const t=/^\d{4}-\d{2}-\d{2}$/.test(dv) ? WD[new Date(dv+'T00:00:00').getDay()]+' '+dv.slice(8,10)+'.'+dv.slice(5,7)+'.'+dv.slice(2,4) : ''; if(wd.textContent!==t) wd.textContent=t; }
+    });
+    const calc=document.getElementById('bm-rent-calc');
+    if(calc){
+      const num=x=>parseFloat(String(x||'').replace(/[\s\u00a0]/g,'').replace(',','.'));
+      const days=num(document.getElementById('bm-days-override')?.value), rate=num(document.getElementById('bm-rate')?.value);
+      const cur=document.getElementById('bm-currency')?.value||'$';
+      const t=(days>0&&rate>0) ? `${fmtSmart(days)} діб × ${fmtSmart(rate)} ${cur} = ${fmtSmart(days*rate)} ${cur}` : '';
+      if(calc.textContent!==t) calc.textContent=t;
+    }
+  };
+  function init(){ setup(); setInterval(syncBmPhoneExtras,350); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+function closeBmMoreMenu(){ document.getElementById('bm-more-menu')?.remove(); }
+function toggleBmMoreMenu(e){
+  if(e) e.stopPropagation();
+  if(document.getElementById('bm-more-menu')){ closeBmMoreMenu(); return; }
+  const defs=[['bm-edit-history-btn','🕘','Історія змін і документів'],['bm-gen-contract-btn','📄','Договір'],['bm-gen-act-btn','📋','Акт'],['bm-delete-btn','🗑','Видалити замовлення',true]];
+  const items=defs.filter(([id])=>{ const b=document.getElementById(id); return b && b.style.display!=='none' && !b.disabled; });
+  const m=document.createElement('div'); m.id='bm-more-menu';
+  m.innerHTML = items.length ? items.map(([id,ic,t,danger])=>`<button type="button" class="${danger?'danger':''}" data-for="${id}"><span>${ic}</span>${t}</button>`).join('')
+    : '<div class="empty">Додаткових дій поки немає</div>';
+  m.addEventListener('click',ev=>{ const b=ev.target.closest('button[data-for]'); if(!b) return; closeBmMoreMenu(); document.getElementById(b.dataset.for)?.click(); });
+  document.body.appendChild(m);
+  setTimeout(()=>document.addEventListener('click',function h(ev){ if(!ev.target.closest('#bm-more-menu')){ closeBmMoreMenu(); document.removeEventListener('click',h); } }),0);
+}
 function closeBookingModal(){
   document.getElementById('booking-modal').classList.remove('open');
   bmResetDrag();
@@ -16947,6 +17167,8 @@ function renderOrderCompanyToggle(){
   const rpActive = base+'border:1px solid #2563eb;background:#2563eb;color:#fff';
   const inactiveStyle = base+'border:1px solid #e5e7eb;background:#f7f8fb;color:#9ca3af';
   const dimStyle = base+'border:1px solid #e5e7eb;background:#f3f4f6;color:#d1d5db';
+  trBtn.dataset.st = currentOrderCompany==='toprent' ? 'on' : (currentOrderCompany==='rentplus' ? 'dim' : 'off');
+  rpBtn.dataset.st = currentOrderCompany==='rentplus' ? 'on' : (currentOrderCompany==='toprent' ? 'dim' : 'off');
   trBtn.style.cssText = currentOrderCompany==='toprent' ? trActive : (currentOrderCompany==='rentplus' ? dimStyle : inactiveStyle);
   rpBtn.style.cssText = currentOrderCompany==='rentplus' ? rpActive : (currentOrderCompany==='toprent' ? dimStyle : inactiveStyle);
 }
@@ -16981,6 +17203,7 @@ function updateStatusSelectColor(isUserChange){
   const s=SM[sel.value];
   sel.style.color = s ? s.color : '';
   sel.style.fontWeight = '600';
+  sel.style.setProperty('--st-bg', s ? s.color : '#64748b'); // phone header: status shown as a coloured pill
   updateBookingDetailsVisibility();
   updateBmSectionAvailability();
   // Status just switched to «В оренді»: outline EVERY mandatory field that is
