@@ -591,6 +591,40 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .tooltip{position:fixed;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.18);border-radius:8px;padding:13px 16px;z-index:500;pointer-events:none;width:396px;box-sizing:border-box;box-shadow:0 8px 32px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;font-size:12px;}
 .tooltip.visible{opacity:1;}
 .tooltip.mobile-tap{pointer-events:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow-y:auto;z-index:501;}
+.tooltip.mobile-tap{padding:0!important;border-radius:18px;}
+.tt-m-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-height:62px;padding:12px 60px 12px 16px;background:#dbeafe;border-bottom:1px solid #bfdbfe;}
+.tt-m-plate{font-family:var(--font-mono);font-size:20px;font-weight:800;letter-spacing:.4px;color:#0f2a5c;line-height:1.1;}
+.tt-m-chip{font-size:11px;font-weight:800;color:#fff;border-radius:7px;padding:4px 9px;letter-spacing:.3px;}
+.tt-m-st{font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:4px 11px;}
+.tt-m-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:11px;border:none;background:rgba(255,255,255,.75);color:#475569;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;}
+.tt-m-body{padding:14px 16px 14px;}
+.tt-m-name{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.25;color:#0f172a;}
+.tt-m-contact{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.tt-m-phone{font-size:14px;color:#475569;}
+.tt-m-msgs{display:flex;gap:5px;align-items:center;}
+.tt-m-call{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(22,163,74,.35);text-decoration:none;}
+.tt-m-cli{margin-bottom:12px;}
+.tt-m-money{border:1px solid #dbe4f7;border-radius:12px;overflow:hidden;margin-top:10px;}
+.tt-m-money .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #eef2fb;font-size:12.5px;}
+.tt-m-money .r:first-child{border-top:none;}
+.tt-m-money .l{color:#64748b;font-size:12px;flex:none;}
+.tt-m-money .v{font-weight:700;text-align:right;}
+.tt-m-kpis{display:grid;gap:8px;margin-top:10px;}
+.tt-m-kpis .k{border-radius:12px;padding:8px 10px;min-width:0;}
+.tt-m-kpis .k label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:.85;}
+.tt-m-kpis .k b{display:block;font-size:15px;margin-top:2px;white-space:nowrap;font-family:var(--font-mono);}
+.tt-m-kpis .tot{background:#eaf0ff;color:#1e3a8a;}
+.tt-m-kpis .dep{background:#fdf3e7;color:#8a4b0f;}
+.tt-m-kpis .debt{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;}
+.tt-m-kpis .paid{background:#dcfce7;color:#166534;}
+.tt-m-fine{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:7px 11px;border-radius:10px;background:#fee2e2;font-size:12px;font-weight:700;color:#dc2626;}
+.tt-m-rep{margin-top:10px;background:#fff1e6;border-radius:10px;padding:9px 12px;}
+.tt-m-rep-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;}
+.tt-m-rep-l{display:flex;align-items:center;gap:7px;font-weight:800;color:#9a3412;}
+.tt-m-rep-r{font-weight:700;text-align:right;color:#1a1d26;}
+.tt-m-rep-why{font-size:11.5px;color:#7c4a2a;margin-top:4px;}
+.tt-m-dbt{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#b91c1c;padding:0 4px;}
+.tt-m-dbt b{font-weight:800;}
 .tt-mobile-edit-row{display:none;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);}
 .tooltip.mobile-tap .tt-mobile-edit-row{display:block;}
 .tooltip-mobile-backdrop{display:none;position:fixed;inset:0;background:rgba(20,24,34,.35);z-index:499;}
@@ -8215,6 +8249,7 @@ function showTooltip(e,bid,subContext){
 
   const v=getVehicle(b.vehicleId);
   const st=SM[b.status];
+  const mobT = tt.classList.contains('mobile-tap'); // phone layout (see the «mobT» branch at the end of this function)
   // "Оренда" should show just the first/base period, not combined with any
   // already-committed extension — b.end gets pushed forward once an
   // extension is committed to history, so countDays(b.start,b.end) alone
@@ -8408,7 +8443,9 @@ function showTooltip(e,bid,subContext){
       activeRow = perRow(`${fmtShortYear(ext.fromDate)}–${fmtShortYear(ext.toDate)}`, '', '', actRight, 'cur');
       if(st !== 'paid'){
         const actDebt = (ext.cost||0)-(ext.amountPaid||0);
-        activeRow += `<div class="tt-debt-strip"><span>${(ext.amountPaid||0)>0 ? 'Сплачено частково' : 'Не сплачено'}</span><span>борг ${fmtSmart(actDebt)} ${extCurTxt} ⚠</span></div>`;
+        activeRow += mobT
+          ? `<div class="tt-m-dbt"><span>${(ext.amountPaid||0)>0 ? 'сплачено частково' : 'не сплачено'}</span><b>борг ${fmtSmart(actDebt)} ${extCurTxt}</b></div>`
+          : `<div class="tt-debt-strip"><span>${(ext.amountPaid||0)>0 ? 'Сплачено частково' : 'Не сплачено'}</span><span>борг ${fmtSmart(actDebt)} ${extCurTxt} ⚠</span></div>`;
       }
 
       // "Тест" debt-at-date widget: only relevant while there's still an
@@ -8539,6 +8576,58 @@ function showTooltip(e,bid,subContext){
       ${b.deposit?`<div class="tt-total-row" style="flex:1;margin-top:0;background:#fdf3e7"><span class="tt-total-label" style="color:#8a4b0f">Депозит</span><span class="tt-total-val" style="color:#8a4b0f"><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></span></div>`:''}
       ${b.rate?`<div class="tt-total-row" style="flex:${(isCompanyClient && b.clientType!=='fop_no_vat')?'1.25':'1'};margin-top:0;white-space:nowrap"><span class="tt-total-label">${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом (з ПДВ)':'Загалом'}</span><span class="tt-total-val">${hasExtPeriods?`<span>${ttWholeDays} ${pluralDoba(ttWholeDays)}</span>`:`<span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span>`}</span></div>`:''}
     </div>`:'';
+  // ── PHONE layout: light-blue header (plate · TR/R+ · status), client on 2 rows, finance box, Загалом/Борг/Депозит tiles ──
+  if(mobT){
+    const compChip = b.orderCompany==='toprent' ? '<span class="tt-m-chip" style="background:#187361">TR</span>'
+                   : b.orderCompany==='rentplus' ? '<span class="tt-m-chip" style="background:#0955a3">R+</span>' : '';
+    const hdM = `<div class="tt-m-hd"><span class="tt-m-plate">${v?escHtml(v.plate):'—'}</span>${compChip}<span class="tt-m-st" style="background:${st.color}">${st.label}</span>
+      <button type="button" class="tt-m-x" onclick="closeMobileTooltip()" aria-label="Закрити"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+    // client: legal entities keep the blue company card; people get name (full width) + phone row with a call button
+    let cliM = nameRow;
+    if(!(b.clientType && b.clientType!=='individual' && primaryName)){
+      const telHref = b.customer?.phone ? b.customer.phone.replace(/[^+\d]/g,'') : '';
+      cliM = `<div class="tt-m-cli"><div class="tt-m-name" style="${primaryName?'':'color:var(--muted)'}">${clientTierIconHtml(b.customer?.clientId)}${primaryName}</div>`
+        + (secondaryName?`<div style="font-size:11px;color:var(--muted);margin-top:1px">${secondaryName}</div>`:'')
+        + (telHref?`<div class="tt-m-contact"><span class="tt-m-phone">${b.customer.phone}</span>${ttExtraContactsCount?`<span style="font-size:9px;font-weight:700;background:#f3f4f6;color:#6b7280;border-radius:8px;padding:1px 5px">☎+${ttExtraContactsCount}</span>`:''}<span class="tt-m-msgs">${msgIconsInline}</span>
+          <a class="tt-m-call" href="tel:${telHref}" onclick="event.stopPropagation()" aria-label="Подзвонити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a></div>`:'')
+        + `</div>`;
+    }
+    // finance box (rows «Оренда» / «Послуги»)
+    const svcNames = [...extrasList.map(x=>`${x.icon||''} ${x.label}${x.qty>1?' ×'+x.qty:''}`.trim()), ...equipList.map(x=>`🔧 ${x.name}`)];
+    const svcAmt = extrasTotal>0 ? ` · <b style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">+${canShowUahOnly?fmtSmart(extrasUah)+' ₴':fmtSmart(extrasTotal)+' '+cur}</b>` : '';
+    const rentRowM = hasExtPeriods ? '' : `<div class="r"><span class="l">${isVat?'Оренда з ПДВ':'Оренда'}</span><span class="v">${b.rate?`${days} * <span style="color:${curColor(cur)}">${fmtSmart(b.rate)} ${cur}</span>${cur==='₴'&&b.exchangeRate>0?` <span style="color:#1d4ed8">(${fmtSmart(b.rate/b.exchangeRate)} $)</span>`:''} = <span style="color:${curColor(cur)}">${fmtSmart(days*b.rate)} ${cur}</span>`:days}</span></div>`;
+    const svcRowM = svcNames.length ? `<div class="r"><span class="l">Послуги</span><span class="v">${svcNames.join(', ')}${svcAmt}</span></div>` : '';
+    const moneyM = (!isSpecialStatus && (rentRowM||svcRowM)) ? `<div class="tt-m-money">${rentRowM}${svcRowM}</div>` : '';
+    // debt / paid state (same rules as the desktop header badge)
+    const totalForPartialM = cur==='₴' ? (totalUah||0) : (total||0);
+    const mainRemM = b.partialPaymentActive ? Math.max(0, totalForPartialM - (b.amountPaid||0)) : 0;
+    const hasActiveExtM = b.extension && b.extension.active && getExtStatus(b.extension)!=='paid';
+    const extRemM = hasActiveExtM ? Math.max(0, (b.extension.cost||0) - (b.extension.amountPaid||0)) : 0;
+    const remM = mainRemM + extRemM;
+    const debtCurM = hasActiveExtM && !b.partialPaymentActive ? (b.extension.currency||b.currency||'$') : cur;
+    const paidFullM = (b.partialPaymentActive || hasActiveExtM) && remM <= 0.009;
+    const totalCellM = hasExtPeriods ? `<span>${ttWholeDays} ${pluralDoba(ttWholeDays)}</span>` : `<span style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">${canShowUahOnly?fmtSmart(totalUah)+' ₴':fmtSmart(total)+' '+cur}</span>`;
+    const kpis = [];
+    if(b.rate) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
+    if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:#b91c1c">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
+    else if(paidFullM) kpis.push(`<div class="k paid"><label>Оплата</label><b>✓ сплачено</b></div>`);
+    if(b.deposit) kpis.push(`<div class="k dep"><label>Депозит</label><b><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></b></div>`);
+    const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
+    const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid); if(!uf.length) return '';
+      const byC={}; uf.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
+      return `<div class="tt-m-fine"><span>🚔 Штраф${uf.length>1?' ('+uf.length+')':''}</span><b>${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</b></div>`; })();
+    // repair: ONE line in two columns — «В ремонті» left, dates right (reason below, small)
+    const repairM = (b.repairPause && b.repairPause.fromDate && b.repairPause.toDate) ? `<div class="tt-m-rep"><div class="tt-m-rep-row"><span class="tt-m-rep-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>В ремонті</span><span class="tt-m-rep-r">${repairPeriodText(b.repairPause)}${repairPauseDuration(b.repairPause) ? ' ('+repairPauseDuration(b.repairPause)+')' : ''}</span></div>${b.repairPause.reason?`<div class="tt-m-rep-why">${b.repairPause.reason}</div>`:''}</div>` : '';
+    const erRowM = (earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active)?`<div class="tt-row" style="padding:0 8px"><span class="tt-label">⏪ Дострокове</span><span class="tt-val" style="color:#3730a3">план до ${fmt(b.earlyReturn.plannedEnd)} · повернув ${fmt(b.ret?.date || b.end)}${b.ret?.time ? ' ' + b.ret.time : ''} · ${earlyRefundLabel(b)}</span></div>`:'';
+    tt.innerHTML = hdM + `<div class="tt-m-body">${cliM}
+      ${!isSpecialStatus ? (hasExtPeriods ? `${pickupBarHtml}<div class="tt-divider" style="margin:8px 0 6px"></div>${periodsBlock}${retBarHtml}` : `${pickupRow}${retRow}`) : ''}
+      ${erRowM}${moneyM}${kpiM}${finesM}${substituteBlock}${repairM}${notesBlock}
+      <div class="tt-mobile-edit-row"><button type="button" class="btn btn-primary" style="width:100%" onclick="editBooking(${bid})">✏ Редагувати замовлення</button></div></div>`;
+    ttW=tt.offsetWidth||240; ttH=tt.offsetHeight||160;
+    positionTooltip(e);
+    tt.classList.add('visible');
+    return;
+  }
   tt.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <span style="display:flex;align-items:center;gap:5px">
