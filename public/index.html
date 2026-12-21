@@ -2012,6 +2012,14 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-rows2{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;}
 .dsh-rows2 .dsh-x{flex-wrap:nowrap;gap:6px;min-width:0;}.dsh-rows2 .dsh-x i{font-size:11px;margin-left:auto;white-space:nowrap;}.dsh-rows2 .dsh-x .dsh-pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .dsh-rows2 .dsh-x:nth-child(-n+2){border-top:none;}
+.dsh-br{display:grid;grid-template-columns:92px minmax(40px,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed #f3d9d2;cursor:pointer;font-size:12px;}
+.dsh-br.sub{grid-template-columns:118px minmax(40px,1fr) auto;}
+.dsh-br:first-of-type{border-top:none;}.dsh-br:hover{background:#fff1ee;}
+.dsh-br .dsh-pl{font-weight:700;white-space:nowrap;}
+.dsh-br .dsh-pl small{display:block;font-weight:400;font-size:10px;color:#64748b;white-space:nowrap;line-height:1.25;}
+.dsh-bar2{height:8px;border-radius:5px;background:#eef2f7;overflow:hidden;}.dsh-bar2 i{display:block;height:100%;border-radius:5px;}
+.dsh-bv{font-size:11.5px;font-weight:800;text-align:right;white-space:nowrap;}
+.dsh-hint{font-size:10.5px;color:#64748b;margin:3px 0 2px;}
 .dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
 @media (max-width:640px){
   .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}.dsh-rows2{grid-template-columns:1fr;}.dsh-rows2 .dsh-x:nth-child(2){border-top:1px dashed #f3d9d2;}
@@ -12144,28 +12152,60 @@ function renderDashboard(){
       .map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _p:kaskoNextRealPay(v), _d:kaskoNextRealPay(v).date})),
     ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'end', _v:v, _d:v.kasko.end||''}))
   ].sort((x,y) => x._d.localeCompare(y._d));
-  const attGroup = (title, ico, list, detailFn, onClickFn, id, rowCls, cols2) => {
+  const attMoreBtn = (title, expanded, rest) => `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+rest+' ▼'}</button>`;
+  // plain plates list in two columns (no values) — used for «Пробіг не актуалізовано»
+  const attGroup = (title, ico, list, onClickFn, id) => {
     const expanded = dashExpandedSections.has(title);
-    const LIM = cols2 ? 8 : 6; // у дві колонки показуємо 8 (4 рядки), інакше 6
+    const LIM = 8;
     const shown = expanded ? list : list.slice(0,LIM);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? `<div class="${cols2?'dsh-rows2':'dsh-rows1'}">`+shown.map(v => `<div class="dsh-x${rowCls?' '+rowCls(v):''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('')+'</div>' : '<div class="dsh-none">Немає</div>'}
-      ${list.length>LIM ? `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+(list.length-LIM)+' ▼'}</button>` : ''}
+      ${list.length ? `<div class="dsh-rows2">`+shown.map(v => `<div class="dsh-x" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span></div>`).join('')+'</div>' : '<div class="dsh-none">Немає</div>'}
+      ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
     </div>`;
   };
+  // bar rows: plate | urgency bar | value.  fn(v) → {f:0..1, col:'#hex', tx:'#hex', txt, sub?}
+  const attBars = (title, ico, list, hint, fn, onClickFn, id) => {
+    const expanded = dashExpandedSections.has(title);
+    const LIM = 6;
+    const shown = expanded ? list : list.slice(0,LIM);
+    return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
+      <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
+      ${list.length ? `<div class="dsh-hint">${hint}</div>`+shown.map(v => { const r = fn(v); return `<div class="dsh-br${r.sub?' sub':''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="dsh-bar2"><i style="width:${Math.round(Math.max(.06,Math.min(1,r.f))*100)}%;background:${r.col}"></i></div><span class="dsh-bv" style="color:${r.tx}">${r.txt}</span></div>`; }).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
+    </div>`;
+  };
+  const C_RED=['#dc2626','#b91c1c'], C_AMB=['#f59e0b','#92400e'], C_GRY=['#94a3b8','#475569'];
+  const daysTo = dateStr => Math.round((new Date(dateStr)-today)/86400000);
+  const fmtDM = dateStr => { const d = new Date(dateStr); return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0'); };
+  // date-based urgency (ОСЦПВ / КАСКО): overdue = full red bar; the closer the date, the longer the bar
+  const dateUrg = dateStr => {
+    const d = daysTo(dateStr);
+    const c = d<=2 ? C_RED : (d<=5 ? C_AMB : C_GRY);
+    const f = d<=0 ? 1 : 1 - d/(DASH_INS_ALERT_DAYS+1);
+    const txt = d<0 ? 'прострочено '+(-d)+' дн' : d===0 ? 'сьогодні' : d===1 ? 'завтра' : fmtDM(dateStr)+' · '+d+' дн';
+    return {f, col:c[0], tx:c[1], txt};
+  };
+  const svcCfg = APP_CFG.service || {};
   const attentionHtml = `
     <div class="dsh-att"><div class="dsh-cols2">
       <div>
-        ${attGroup('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`, null, null, true)}
-        ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`, 'dash-stale-km-section', null, true)}
+        ${attBars('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, 'чим довша смужка — тим ближче ТО', v => {
+          const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0);
+          const warnKm = svcCfg.warnKm || 3000, dangerKm = svcCfg.dangerKm || 1000;
+          const c = left<=dangerKm ? C_RED : C_AMB;
+          const f = left<=0 ? 1 : 1 - left/warnKm;
+          return {f, col:c[0], tx:c[1], txt: left>0 ? 'ще '+left.toLocaleString('uk-UA')+' км' : 'перепробіг '+Math.abs(left).toLocaleString('uk-UA')+' км'};
+        }, v => `openToModal(${v.id})`)}
+        ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => `openToModal(${v.id})`, 'dash-stale-km-section')}
       </div>
       <div>
-        ${attGroup('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`, null, null, true)}
-        ${attGroup('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='end'
-          ? `<span class="dsh-lbl exp">закінчення договору</span> ${fmtD(r._v.kasko.end)}`
-          : `<span class="dsh-lbl ren">платіж</span> ` + (r._p.amount ? `<span style="color:#166534">${fmtMon(r._p.amount)}</span> · ` : '') + fmtD(r._p.date),
-          r => `openInsuranceModal(${r.id})`, null, r => r._t==='end' ? 'exp' : '')}
+        ${attBars('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, 'чим довша смужка — тим ближче дата', v => dateUrg(v.osago.end), v => `openInsuranceModal(${v.id})`)}
+        ${attBars('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, 'чим довша смужка — тим ближче дата або більше прострочено', r => {
+          const u = dateUrg(r._d);
+          u.sub = r._t==='end' ? 'закінчення договору' : 'платіж' + (r._p.amount ? ' '+fmtMon(r._p.amount) : '');
+          return u;
+        }, r => `openInsuranceModal(${r.id})`)}
       </div>
     </div></div>`;
 
