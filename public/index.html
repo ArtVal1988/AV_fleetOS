@@ -1158,6 +1158,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .vsp-x{width:34px;height:34px;border-radius:10px;border:none;background:#eef2f7;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;}
 .vsp-x:hover{background:#e2e8f0;}
 .vsp-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 8px;}
+.vsp-sep{border-top:1px solid #d6e0f5;margin:4px -14px 12px;}
 .vsp-lbl{font-size:10px;font-weight:800;letter-spacing:.9px;color:#1e3a8a;text-transform:uppercase;margin:0 0 7px;display:flex;align-items:center;gap:8px;}
 .vsp-lbl:after{content:'';flex:1;height:1px;background:#d6e0f5;}
 .vsp-sg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d6e0f5;border-radius:12px;overflow:hidden;margin-bottom:8px;}
@@ -1172,20 +1173,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .vsp-empty{color:#9ca3af;font-style:italic;padding:6px 0 10px;}
 .vsp-pt{display:grid;grid-template-columns:1fr 68px 1fr;margin-bottom:6px;}
 .vsp-pt .ph{font-weight:800;font-size:12.5px;padding:8px 4px;text-align:center;color:#fff;}
-.vsp-pt .ph.tr{background:#2563eb;border-radius:10px 10px 0 0;}
-.vsp-pt .ph.rp{background:#16a34a;border-radius:10px 10px 0 0;}
-.vsp-pt .c{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:9px 3px;white-space:nowrap;}
+.vsp-pt .ph.tr{background:#14433a;border-radius:10px 10px 0 0;}
+.vsp-pt .ph.rp{background:#0a1a2a;border-radius:10px 10px 0 0;}
+.vsp-pt .c{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:5px 3px;white-space:nowrap;}
 .vsp-pt .c b{font-size:14px;}
 .vsp-pt .c small{font-size:10.5px;opacity:.75;font-weight:400;}
-.vsp-pt .c.tr{background:#f1f6ff;border-top:1px solid #dbe6fb;color:#1d4ed8;}
-.vsp-pt .c.rp{background:#f0faf3;border-top:1px solid #d3eedb;color:#166534;}
+.vsp-pt .c.tr{background:#eff6f4;border-top:1px solid #d3e4df;color:#14433a;}
+.vsp-pt .c.rp{background:#eef2f6;border-top:1px solid #d5dde6;color:#0a1a2a;}
 .vsp-pt .m{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:#64748b;border-top:1px solid #eef2fb;padding:0 2px;}
 .vsp-pt .c.dp{background:#fef3c7;color:#92400e;border-top:1px solid #f5e3a0;}
 .vsp-pt .m.dm{background:#fef3c7;color:#92400e;font-weight:800;border-top:1px solid #f5e3a0;}
 .vsp-pt .lkc{padding:8px 3px 2px;display:flex;}
-.vsp-lk{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:34px;border-radius:10px;font:700 11.5px Verdana,sans-serif;border:1px solid;cursor:pointer;}
-.vsp-lk.b{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
-.vsp-lk.g{background:#f0fdf4;border-color:#86efac;color:#166534;}
+.vsp-lk{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:10px;font:700 12.5px Verdana,sans-serif;border:1px solid;cursor:pointer;}
+.vsp-lk.b{background:#eff6f4;border-color:#b9d3cc;color:#14433a;}
+.vsp-lk.g{background:#eef2f6;border-color:#b8c4d1;color:#0a1a2a;}
 .vsp-tgl{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#f7f9fd;border:1px solid #d6e0f5;border-radius:10px;padding:9px;margin-bottom:8px;font:700 12px Verdana,sans-serif;color:#1e3a8a;cursor:pointer;}
 #vehicle-specs-popup #specs-quick-actions{gap:8px;padding:10px 14px 14px;background:#fff;border-top:1px solid #e3eaf8;flex:none;}
 #vehicle-specs-popup #specs-quick-actions button{flex:1;height:44px;border-radius:12px;font:800 12px Verdana,sans-serif!important;padding:0!important;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid;}
@@ -11043,7 +11044,7 @@ async function showVehicleSpecs(e, vid){
   const optionsHtml = (s && s.options && s.options.length)
     ? `<div class="vsp-opts">${s.options.map(o=>`<span>${escHtml(o)}</span>`).join('')}</div>` : '';
   const bodyHtml = rowCells
-    ? `<div class="vsp-lbl">Характеристики</div><div class="vsp-sg">${rowCells}</div>${optionsHtml}`
+    ? `<div class="vsp-sg">${rowCells}</div>${optionsHtml}`
     : '<div class="vsp-empty">Характеристики ще не вказані. Додайте їх у «Автомобілі» → редагувати авто.</div>' + optionsHtml;
 
   const priceSectionHtml = (s?.priceLink || s?.priceLink2)
@@ -11206,7 +11207,7 @@ async function loadPriceIntoSpecsPopup(vid, priceLink, priceLink2){
     const footerRow = `<div class="lkc">${linkBtn(priceLink,'b')}</div><div></div><div class="lkc">${linkBtn(priceLink2,'g')}</div>`;
 
     section.innerHTML = `
-      <div class="vsp-lbl">Ціни за добу</div>
+      <div class="vsp-sep"></div>
       <div class="vsp-pt">
         <div class="ph tr">TopRent</div><div></div><div class="ph rp">RentPlus</div>
         ${tierRows}
