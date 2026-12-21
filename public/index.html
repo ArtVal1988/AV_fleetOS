@@ -651,6 +651,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .tt-m-rep-l{display:flex;align-items:center;gap:7px;font-weight:800;color:#9a3412;}
 .tt-m-rep-r{font-weight:700;text-align:right;color:#1a1d26;}
 .tt-m-rep-why{font-size:11.5px;color:#7c4a2a;margin-top:4px;}
+.tooltip.mobile-tap .tt-m-bar{flex-wrap:wrap;align-items:center;gap:3px 8px;padding:8px 12px;border-radius:8px;}
+.tooltip.mobile-tap .tt-m-bar .lb{white-space:nowrap;font-size:12px;}
+.tooltip.mobile-tap .tt-m-bar b{margin-left:auto;font-size:12.5px;white-space:nowrap;}
+.tooltip.mobile-tap .tt-m-bar .tt-bar-addr{flex:0 0 100%;text-align:left;margin:0;font-size:11px;word-break:break-word;}
 .tooltip.mobile-tap .tt-per{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:1px 0;}
 .tooltip.mobile-tap .tt-per-sum{text-align:right;}
 .tt-m-dbt{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#b91c1c;padding:0 4px;}
@@ -8552,11 +8556,13 @@ function showTooltip(e,bid,subContext){
   // Final return for an extended booking is shown at the very bottom of the rental data.
   const retBarHtml = (hasExtPeriods && !isSpecialStatus) ? (()=>{
     const defLoc = (!b.ret?.loc || b.ret.loc === BM_DEFAULT_ADDRESS);
+    if(mobT) return `<div class="tt-ret-bar tt-m-bar"><span class="lb">↩ Повернення</span><b>${fmt(getEffectiveEnd(b))}${b.ret?.time?' · '+b.ret.time:''}${defLoc?' <span class="tt-bar-inl">· Офіс</span>':''}</b>${defLoc?'':`<div class="tt-bar-addr">${b.ret.loc}</div>`}</div>`;
     return `<div class="tt-ret-bar"><span>↩ Повернення</span><div class="tt-bar-right"><b>${fmt(getEffectiveEnd(b))}${b.ret?.time?' · '+b.ret.time:''}${defLoc?' <span class="tt-bar-inl">· Офіс</span>':''}</b>${defLoc?'':`<div class="tt-bar-addr">${b.ret.loc}</div>`}</div></div>`;
   })() : '';
 
   const pickupBarHtml = (hasExtPeriods && !isSpecialStatus) ? (()=>{
     const defLoc = (!b.pickup?.loc || b.pickup.loc === BM_DEFAULT_ADDRESS);
+    if(mobT) return `<div class="tt-divider"></div><div class="tt-ret-bar tt-pick-bar tt-m-bar"><span class="lb">↪ Отримання</span><b>${fmt(b.pickup?.date)}${b.pickup?.time?' · '+b.pickup.time:''}${defLoc?' <span class="tt-bar-inl">· Офіс</span>':''}</b>${defLoc?'':`<div class="tt-bar-addr">${b.pickup.loc}</div>`}</div>` + firstPeriodBlock;
     return `<div class="tt-divider"></div><div class="tt-ret-bar tt-pick-bar"><span>↪ Отримання</span><div class="tt-bar-right"><b>${fmt(b.pickup?.date)}${b.pickup?.time?' · '+b.pickup.time:''}${defLoc?' <span class="tt-bar-inl">· Офіс</span>':''}</b>${defLoc?'':`<div class="tt-bar-addr">${b.pickup.loc}</div>`}</div></div>` + firstPeriodBlock;
   })() : pickupRow;
 
