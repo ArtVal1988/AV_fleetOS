@@ -1156,8 +1156,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .stg-lgo{width:40px;height:40px;border-radius:10px;font-size:17px;}
 .vsp-logo img,.stg-lgo img{width:80%;height:80%;object-fit:contain;}
 .vsp-hd .t{flex:1;min-width:0;}
-.vsp-hd .t b{display:block;font-size:15px;line-height:1.2;overflow-wrap:anywhere;}
-.vsp-plate{display:inline-block;margin-top:3px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.3px;background:#eef3ff;color:#1e3a8a;border-radius:6px;padding:2px 7px;}
+.vsp-hd .t{display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+.vsp-plate{display:inline-flex;align-items:stretch;border:2px solid #111;border-radius:7px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:34px;max-width:100%;}
+.vsp-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;width:16px;padding-bottom:2px;flex:none;}
+.vsp-plate b{padding:0 12px;display:flex;align-items:center;font-size:18px;letter-spacing:1.5px;white-space:nowrap;}
+.vsp-nm{font-size:12.5px;font-weight:600;color:#64748b;line-height:1.2;overflow-wrap:anywhere;}
 .vsp-x{width:34px;height:34px;border-radius:10px;border:none;background:#eef2f7;color:#64748b;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;}
 .vsp-x:hover{background:#e2e8f0;}
 .vsp-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;background:#eef2f9;}
@@ -1191,7 +1194,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .vsp-lk.b{background:#eff6f4;border-color:#b9d3cc;color:#14433a;}
 .vsp-lk.g{background:#edf2f8;border-color:#b5c5d8;color:#07284a;}
 .vsp-tgl{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#fff;border:1px solid #d6e0f5;border-radius:10px;padding:9px;margin-bottom:8px;font:700 12px Verdana,sans-serif;color:#1e3a8a;cursor:pointer;}
-#vehicle-specs-popup #specs-quick-actions{gap:8px;padding:10px 14px 14px;background:#fff;border-top:1px solid #e3eaf8;flex:none;}
+#vehicle-specs-popup #specs-quick-actions{gap:8px;padding:14px 14px 14px;background:#fff;border-top:1px solid #8aa1cf;flex:none;}
 #vehicle-specs-popup #specs-quick-actions button{flex:1;height:44px;border-radius:12px;font:800 12px Verdana,sans-serif!important;padding:0!important;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid;}
 #vehicle-specs-popup #specs-quick-actions .to{background:#fffbeb;border-color:#fde68a;color:#92400e;}
 #vehicle-specs-popup #specs-quick-actions .in{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
@@ -11061,7 +11064,7 @@ async function showVehicleSpecs(e, vid){
   const headerHtml = `
     <div class="vsp-hd">
       ${vfzLogoHtml(s?.brand || '', 'vsp-logo')}
-      <div class="t"><b>${escHtml(v.name||'')}</b>${v.plate?`<span class="vsp-plate">${escHtml(v.plate)}</span>`:''}</div>
+      <div class="t">${v.plate?`<span class="vsp-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span>`:''}<span class="vsp-nm">${escHtml(v.name||'')}</span></div>
       <button type="button" class="vsp-x" onclick="${closeJs}">${VS_I.x}</button>
     </div>`;
   const specsBlock = LS
