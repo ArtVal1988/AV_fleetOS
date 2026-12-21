@@ -592,27 +592,34 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .tooltip.visible{opacity:1;}
 .tooltip.mobile-tap{pointer-events:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow-y:auto;z-index:501;}
 .tooltip.mobile-tap{padding:0!important;border-radius:18px;}
-.tt-m-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-height:50px;padding:11px 50px 11px 16px;background:#1e3a8a;}
+.tt-m-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-height:50px;padding:11px 16px;background:#1e3a8a;}
 .tt-m-plate{font-family:var(--font-mono);font-size:20px;font-weight:800;letter-spacing:.4px;color:#fff;line-height:1.15;}
-.tt-m-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.3px;border:1px solid rgba(255,255,255,.45);}
-.tt-m-st{font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:4px 11px;border:1px solid rgba(255,255,255,.35);}
-.tt-m-x{position:absolute;right:12px;top:10px;width:26px;height:26px;border-radius:7px;border:none;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0;}
+.tt-m-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
+.tt-m-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.3px;border:1px solid rgba(255,255,255,.45);white-space:nowrap;}
+.tt-m-st{font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:4px 11px;border:1px solid rgba(255,255,255,.35);white-space:nowrap;}
 .tt-m-body{padding:14px 16px 14px;}
 .tt-m-name{font-family:var(--font-head);font-size:15px;font-weight:800;line-height:1.25;color:#0f172a;}
 .tt-m-contact{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px;}
 .tt-m-phone{font-size:14px;font-weight:700;color:#1e3a8a;}
-.tt-m-acts{margin-left:auto;display:flex;align-items:center;gap:7px;}
+.tt-m-acts{margin-left:auto;display:flex;align-items:center;gap:6px;}
 .tt-m-msg{display:block;line-height:0;}
-.tt-m-call{width:32px;height:32px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none;}
+.tt-m-call{width:30px;height:30px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none;}
 .tt-m-cli{margin-bottom:12px;}
 .tt-m-tab{border:1px solid #dbe4f7;border-radius:12px;overflow:hidden;}
 .tt-m-tab .h{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f4f7ff;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#64748b;}
 .tt-m-tab .h b{font-size:12px;letter-spacing:0;text-transform:none;color:#0f172a;text-align:right;}
-.tt-m-tab .r{display:grid;grid-template-columns:84px auto 44px 1fr;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid #eef2fb;font-size:13px;}
-.tt-m-tab .r>span:first-child{font-size:11.5px;color:#64748b;}
-.tt-m-tab .r b{font-size:13.5px;}.tt-m-tab .r b small{font-size:11px;font-weight:600;color:#64748b;}
-.tt-m-tab .r .tm{font-weight:700;color:#0f172a;}
-.tt-m-tab .r .pl{font-size:11.5px;color:#64748b;text-align:right;word-break:break-word;}
+.tt-m-tab .sv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #eef2fb;font-size:12.5px;}
+.tt-m-tab .sv span{color:#64748b;font-size:12px;flex:none;}.tt-m-tab .sv b{text-align:right;font-weight:700;}
+.tt-m-rail{position:relative;margin:4px 0 12px 6px;padding-left:26px;}
+.tt-m-rail .n{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;}
+.tt-m-rail .n:before{content:"";position:absolute;z-index:2;left:-26px;top:10px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--c);background:var(--c);box-sizing:border-box;}
+.tt-m-rail .n.g:after{content:"";position:absolute;z-index:1;left:-20px;top:17px;bottom:-17px;width:2px;background:#cbd5e1;}
+.tt-m-rail .n.g{--c:#14532d;}.tt-m-rail .n.d{--c:#0f172a;}
+.tt-m-rail .lb{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#64748b;padding-top:3px;}
+.tt-m-rail .rv{text-align:right;font-size:13px;color:#475569;min-width:0;}
+.tt-m-rail .rv b{color:#0f172a;font-size:13.5px;}.tt-m-rail .rv em{font-style:normal;color:#64748b;font-size:12px;margin-right:2px;}
+.tt-m-rail .rv small{font-size:11px;color:#64748b;}
+.tt-m-rail .ad{display:block;font-size:11.5px;color:#64748b;margin-top:2px;word-break:break-word;}
 .tt-m-tab .dbt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;background:#fee2e2;font-size:11.5px;color:#991b1b;}
 .tt-m-tab .dbt b{font-weight:800;color:#b91c1c;}
 .tt-m-svc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border:1px solid #dbe4f7;border-radius:12px;font-size:12.5px;}
@@ -626,6 +633,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .tt-m-kpis .dep{border-color:#f0c48a;color:#8a4b0f;}
 .tt-m-kpis .debt{border-color:#f3a5a5;color:#991b1b;}
 .tt-m-kpis .paid{border-color:#86d9a0;color:#166534;}
+.tt-m-ft{display:flex!important;gap:8px;}
+.tt-m-ft .btn{height:46px;font-size:12px;letter-spacing:.3px;padding:0 6px;min-width:0;white-space:nowrap;}
+.tt-m-close{flex:1 1 0;background:#eaf0ff;color:#1e3a8a;border:1px solid #c7d6f5;}
+.tt-m-edit{flex:3 1 0;}
 .tt-m-fine{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:7px 11px;border-radius:10px;background:#fee2e2;font-size:12px;font-weight:700;color:#dc2626;}
 .tt-m-er{background:#4f46e514;border-radius:6px;padding:8px 10px;}
 .tt-m-rep{margin-top:10px;background:#fff1e6;border-radius:10px;padding:9px 12px;}
@@ -8601,8 +8612,7 @@ function showTooltip(e,bid,subContext){
     const compChip = b.orderCompany==='toprent' ? '<span class="tt-m-chip" style="background:#187361">TR</span>'
                    : b.orderCompany==='rentplus' ? '<span class="tt-m-chip" style="background:#0955a3">R+</span>' : '';
     const debtChip = remM>0.009 ? `<span class="tt-m-chip" style="background:#dc2626">${ICON_WARN} ${fmtSmart(remM)} ${debtCurM}</span>` : '';
-    const hdM = `<div class="tt-m-hd"><span class="tt-m-plate">${v?escHtml(v.plate):'—'}</span>${compChip}<span class="tt-m-st" style="background:${st.color}">${st.label}</span>${debtChip}
-      <button type="button" class="tt-m-x" onclick="closeMobileTooltip()" aria-label="Закрити"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+    const hdM = `<div class="tt-m-hd"><span class="tt-m-plate">${v?escHtml(v.plate):'—'}</span><span class="tt-m-right"><span class="tt-m-st" style="background:${st.color}">${st.label}</span>${compChip}${debtChip}</span></div>`;
     // client: legal entities keep the blue company card; people get the name (full width) + phone row with messengers and a small call button
     let cliM = nameRow;
     if(!(b.clientType && b.clientType!=='individual' && primaryName)){
@@ -8610,28 +8620,30 @@ function showTooltip(e,bid,subContext){
       const msgBtns = msgEntries.map(([type,m])=>{
         const uri = MSG_ICON_DATA[type]; if(!uri) return '';
         const link = getMsgUrl(type, m.contact, b.customer?.phone, b.customer?.name);
-        return `<a href="${link}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="tt-m-msg"><img src="${uri}" width="26" height="26" style="display:block;border-radius:7px" alt="${MSG_CONFIG[type]?.label||type}"></a>`;
+        return `<a href="${link}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="tt-m-msg"><img src="${uri}" width="22" height="22" style="display:block;border-radius:6px" alt="${MSG_CONFIG[type]?.label||type}"></a>`;
       }).join('');
       cliM = `<div class="tt-m-cli"><div class="tt-m-name" style="${primaryName?'':'color:var(--muted)'}">${clientTierIconHtml(b.customer?.clientId)}${primaryName}</div>`
         + (secondaryName?`<div style="font-size:11px;color:var(--muted);margin-top:1px">${secondaryName}</div>`:'')
         + (telHref?`<div class="tt-m-contact"><span class="tt-m-phone">${b.customer.phone}</span>${ttExtraContactsCount?`<span style="font-size:9px;font-weight:700;background:#f3f4f6;color:#6b7280;border-radius:8px;padding:1px 5px">☎+${ttExtraContactsCount}</span>`:''}
-          <span class="tt-m-acts">${msgBtns}<a class="tt-m-call" href="tel:${telHref}" onclick="event.stopPropagation()" aria-label="Подзвонити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a></span></div>`:'')
+          <span class="tt-m-acts">${msgBtns}<a class="tt-m-call" href="tel:${telHref}" onclick="event.stopPropagation()" aria-label="Подзвонити"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a></span></div>`:'')
         + `</div>`;
     }
-    // «Оренда» table (not for extended orders — they keep the periods list): header = title + «8 діб * 45 $ = 360 $», rows = pickup / return
+    // Pickup / return as a vertical time line («Офіс» goes before the date so date + time sit at the right edge, other addresses on a 2nd line),
+    // then ONE divided block: «Оренда» (title left, «8 діб * 45 $ = 360 $» right) + «Послуги» + unpaid-balance strip. Extended orders keep the periods list.
     const fShort = s0 => { if(!s0) return '—'; const [y0,m0,d0]=s0.split('-'); return d0+'.'+m0+'.'+y0.slice(2); };
     const wdShort = s0 => s0 ? ['нд','пн','вт','ср','чт','пт','сб'][new Date(s0+'T12:00:00').getDay()] : '';
-    const locM = l => (!l || l===BM_DEFAULT_ADDRESS) ? 'Офіс' : l;
+    const isOffM = l => (!l || l===BM_DEFAULT_ADDRESS);
     const rentCalcM = b.rate ? `${days} ${pluralDoba(days)} * <span style="color:${curColor(cur)}">${fmtSmart(b.rate)} ${cur}</span>${cur==='₴'&&b.exchangeRate>0?` <span style="color:#1d4ed8">(${fmtSmart(b.rate/b.exchangeRate)} $)</span>`:''} = <span style="color:${curColor(cur)}">${fmtSmart(days*b.rate)} ${cur}</span>` : `${days} ${pluralDoba(days)}`;
     const pickD = b.pickup?.date || b.start, retD = getEffectiveEnd(b);
-    const rentTableM = (!isSpecialStatus && !hasExtPeriods) ? `<div class="tt-m-tab"><div class="h"><span>${isVat?'Оренда з ПДВ':'Оренда'}</span><b>${rentCalcM}</b></div>
-      <div class="r"><span>Отримання</span><b>${fShort(pickD)} <small>${wdShort(pickD)}</small></b><span class="tm">${b.pickup?.time||''}</span><span class="pl">${locM(b.pickup?.loc)}</span></div>
-      <div class="r"><span>Повернення</span><b>${fShort(retD)} <small>${wdShort(retD)}</small></b><span class="tm">${b.ret?.time||''}</span><span class="pl">${locM(b.ret?.loc)}</span></div>
-      ${mainRemM>0.009 ? `<div class="dbt"><span>${(b.amountPaid||0)>0?'сплачено частково':'не сплачено'}</span><b>борг ${fmtSmart(mainRemM)} ${cur}</b></div>` : ''}</div>` : '';
-    // services: one line under the period block
     const svcNames = [...extrasList.map(x=>`${x.icon||''} ${x.label}${x.qty>1?' ×'+x.qty:''}`.trim()), ...equipList.map(x=>`🔧 ${x.name}`)];
     const svcAmt = extrasTotal>0 ? ` · <b style="color:${canShowUahOnly?curColor('₴'):curColor(cur)}">+${canShowUahOnly?fmtSmart(extrasUah)+' ₴':fmtSmart(extrasTotal)+' '+cur}</b>` : '';
-    const svcLineM = (!isSpecialStatus && svcNames.length) ? `<div class="tt-m-svc"><span class="l">Послуги</span><span class="v">${svcNames.join(', ')}${svcAmt}</span></div>` : '';
+    const railNode = (cls, lab, d0, t0, loc0) => `<div class="n ${cls}"><span class="lb">${lab}</span><span class="rv">${isOffM(loc0)?'<em>Офіс</em> ':''}<b>${fShort(d0)}</b> <small>${wdShort(d0)}</small> <b>${t0||''}</b>${isOffM(loc0)?'':`<span class="ad">${loc0}</span>`}</span></div>`;
+    const rentTableM = (!isSpecialStatus && !hasExtPeriods) ? `<div class="tt-m-rail">${railNode('g','Отримання',pickD,b.pickup?.time,b.pickup?.loc)}${railNode('d','Повернення',retD,b.ret?.time,b.ret?.loc)}</div>
+      <div class="tt-m-tab"><div class="h"><span>${isVat?'Оренда з ПДВ':'Оренда'}</span><b>${rentCalcM}</b></div>
+      ${svcNames.length ? `<div class="sv"><span>Послуги</span><b>${svcNames.join(', ')}${svcAmt}</b></div>` : ''}
+      ${mainRemM>0.009 ? `<div class="dbt"><span>${(b.amountPaid||0)>0?'сплачено частково':'не сплачено'}</span><b>борг ${fmtSmart(mainRemM)} ${cur}</b></div>` : ''}</div>` : '';
+    // extended orders: services as a separate one-line block under the periods
+    const svcLineM = (!isSpecialStatus && hasExtPeriods && svcNames.length) ? `<div class="tt-m-svc"><span class="l">Послуги</span><span class="v">${svcNames.join(', ')}${svcAmt}</span></div>` : '';
     // Загалом: just the sum (for extended orders — the sum of all periods, per currency)
     let totalCellM;
     if(hasExtPeriods){
@@ -8666,7 +8678,7 @@ function showTooltip(e,bid,subContext){
     tt.innerHTML = hdM + `<div class="tt-m-body">${cliM}
       ${!isSpecialStatus ? (hasExtPeriods ? `${pickupBarHtml}<div class="tt-divider" style="margin:8px 0 6px"></div>${periodsBlock}${retBarHtml}` : rentTableM) : ''}
       ${svcLineM}${kpiM}${finesM}${erM}${substituteBlock}${repairM}${notesBlock}
-      <div class="tt-mobile-edit-row"><button type="button" class="btn btn-primary" style="width:100%" onclick="editBooking(${bid})">✏ Редагувати замовлення</button></div></div>`;
+      <div class="tt-mobile-edit-row tt-m-ft"><button type="button" class="btn tt-m-close" onclick="closeMobileTooltip()">Закрити</button><button type="button" class="btn btn-primary tt-m-edit" onclick="editBooking(${bid})">✏ Редагувати замовлення</button></div></div>`;
     ttW=tt.offsetWidth||240; ttH=tt.offsetHeight||160;
     positionTooltip(e);
     tt.classList.add('visible');
