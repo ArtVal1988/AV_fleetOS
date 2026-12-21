@@ -2009,9 +2009,12 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-lbl.exp{background:#dc2626;color:#fff;}
 .dsh-lbl.ren{background:#fff;color:#9a3412;border:1px solid #f0c9bf;}
 .dsh-x.exp{background:#fde8e4;border-radius:8px;padding-left:8px;padding-right:8px;margin:0 -8px;border-top-color:transparent;}
+.dsh-rows2{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;}
+.dsh-rows2 .dsh-x{flex-wrap:nowrap;gap:6px;min-width:0;}.dsh-rows2 .dsh-x i{font-size:11px;margin-left:auto;white-space:nowrap;}.dsh-rows2 .dsh-x .dsh-pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.dsh-rows2 .dsh-x:nth-child(-n+2){border-top:none;}
 .dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
 @media (max-width:640px){
-  .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}
+  .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}.dsh-rows2{grid-template-columns:1fr;}.dsh-rows2 .dsh-x:nth-child(2){border-top:1px dashed #f3d9d2;}
   .dsh-strip{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);}.dsh-strip div:nth-child(n+4){border-top:1px solid #e1e9f8;}.dsh-strip div:nth-child(4){border-left:none;}
   .dsh-tl{padding-left:56px;}.dsh-tl:before{left:44px;}.dsh-e .dsh-tm{left:-56px;width:34px;font-size:11px;}.dsh-e:before{left:-17px;}
   .dsh-tg{display:none;}.dsh-e{flex-wrap:wrap;}
@@ -12141,23 +12144,24 @@ function renderDashboard(){
       .map(v => ({id:v.id, plate:v.plate, _t:'pay', _v:v, _p:kaskoNextRealPay(v), _d:kaskoNextRealPay(v).date})),
     ...kaskoRenewalSoon.map(v => ({id:v.id, plate:v.plate, _t:'end', _v:v, _d:v.kasko.end||''}))
   ].sort((x,y) => x._d.localeCompare(y._d));
-  const attGroup = (title, ico, list, detailFn, onClickFn, id, rowCls) => {
+  const attGroup = (title, ico, list, detailFn, onClickFn, id, rowCls, cols2) => {
     const expanded = dashExpandedSections.has(title);
-    const shown = expanded ? list : list.slice(0,6);
+    const LIM = cols2 ? 8 : 6; // у дві колонки показуємо 8 (4 рядки), інакше 6
+    const shown = expanded ? list : list.slice(0,LIM);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? shown.map(v => `<div class="dsh-x${rowCls?' '+rowCls(v):''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('') : '<div class="dsh-none">Немає</div>'}
-      ${list.length>6 ? `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+(list.length-6)+' ▼'}</button>` : ''}
+      ${list.length ? `<div class="${cols2?'dsh-rows2':'dsh-rows1'}">`+shown.map(v => `<div class="dsh-x${rowCls?' '+rowCls(v):''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span><i>${detailFn(v)}</i></div>`).join('')+'</div>' : '<div class="dsh-none">Немає</div>'}
+      ${list.length>LIM ? `<button type="button" class="dsh-more" onclick="toggleDashSection(${JSON.stringify(title).replace(/"/g,'&quot;')})">${expanded?'Згорнути ▲':'Показати ще '+(list.length-LIM)+' ▼'}</button>` : ''}
     </div>`;
   };
   const attentionHtml = `
     <div class="dsh-att"><div class="dsh-cols2">
       <div>
-        ${attGroup('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг - '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`)}
-        ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`, 'dash-stale-km-section')}
+        ${attGroup('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, v => { const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0); return left>0? left.toLocaleString('uk-UA')+' км':'Перепробіг '+Math.abs(left).toLocaleString('uk-UA')+' км'; }, v => `openToModal(${v.id})`, null, null, true)}
+        ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => v.currentKmDate ? daysSinceKmUpdate(v)+' дн. тому' : 'ніколи не оновлювався', v => `openToModal(${v.id})`, 'dash-stale-km-section', null, true)}
       </div>
       <div>
-        ${attGroup('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`)}
+        ${attGroup('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, v => fmtD(v.osago.end), v => `openInsuranceModal(${v.id})`, null, null, true)}
         ${attGroup('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => r._t==='end'
           ? `<span class="dsh-lbl exp">закінчення договору</span> ${fmtD(r._v.kasko.end)}`
           : `<span class="dsh-lbl ren">платіж</span> ` + (r._p.amount ? `<span style="color:#166534">${fmtMon(r._p.amount)}</span> · ` : '') + fmtD(r._p.date),
