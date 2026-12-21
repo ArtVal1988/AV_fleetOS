@@ -2020,8 +2020,17 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-bar2{height:8px;border-radius:5px;background:#eef2f7;overflow:hidden;}.dsh-bar2 i{display:block;height:100%;border-radius:5px;}
 .dsh-bv{font-size:11.5px;font-weight:800;text-align:right;white-space:nowrap;}
 .dsh-hint{font-size:10.5px;color:#64748b;margin:3px 0 2px;}
+.dsh-kr{display:grid;grid-template-columns:88px 158px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed #f3d9d2;cursor:pointer;font-size:12px;}
+.dsh-kr:first-of-type{border-top:none;}.dsh-kr:hover{background:#fff1ee;}
+.dsh-kr .dsh-pl{font-weight:700;white-space:nowrap;}
+.dsh-kb{display:inline-block;justify-self:start;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;border-radius:6px;padding:3px 8px;white-space:nowrap;}
+.dsh-kb.end{background:#dc2626;color:#fff;}
+.dsh-kb.pay{background:#fff;color:#92400e;border:1px solid #f0c9bf;}
+.dsh-kd{text-align:right;line-height:1.25;white-space:nowrap;font-weight:700;}
+.dsh-kd small{display:block;font-weight:400;font-size:10px;color:#64748b;}
 .dsh-x:first-of-type{border-top:none;}.dsh-x i{font-style:normal;color:#dc2626;font-weight:700;text-align:right;}
 @media (max-width:640px){
+  .dsh-kr{grid-template-columns:1fr auto;}.dsh-kr .dsh-kb{grid-column:1;grid-row:2;}.dsh-kr .dsh-kd{grid-column:2;grid-row:1 / span 2;}
   .dsh-top{grid-template-columns:1fr;}.dsh-cols2{grid-template-columns:1fr;}.dsh-rows2{grid-template-columns:1fr;}.dsh-rows2 .dsh-x:nth-child(2){border-top:1px dashed #f3d9d2;}
   .dsh-strip{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);}.dsh-strip div:nth-child(n+4){border-top:1px solid #e1e9f8;}.dsh-strip div:nth-child(4){border-left:none;}
   .dsh-tl{padding-left:56px;}.dsh-tl:before{left:44px;}.dsh-e .dsh-tm{left:-56px;width:34px;font-size:11px;}.dsh-e:before{left:-17px;}
@@ -12186,6 +12195,23 @@ function renderDashboard(){
     const txt = d<0 ? 'прострочено '+(-d)+' дн' : d===0 ? 'сьогодні' : d===1 ? 'завтра' : fmtDM(dateStr)+' · '+d+' дн';
     return {f, col:c[0], tx:c[1], txt};
   };
+  // КАСКО: accent = what it is (end of contract / payment) + the date; days are only a small note
+  const attKasko = (title, ico, list, onClickFn) => {
+    const expanded = dashExpandedSections.has(title);
+    const LIM = 6;
+    const shown = expanded ? list : list.slice(0,LIM);
+    return `<div class="dsh-grp">
+      <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
+      ${list.length ? shown.map(r => {
+        const d = daysTo(r._d);
+        const note = d<0 ? 'прострочено '+(-d)+' дн' : d===0 ? 'сьогодні' : d===1 ? 'завтра' : 'через '+d+' дн';
+        const badge = r._t==='end' ? '<span class="dsh-kb end">закінчення договору</span>'
+          : '<span class="dsh-kb pay">платіж'+(r._p.amount?' '+fmtMon(r._p.amount):'')+'</span>';
+        return `<div class="dsh-kr" onclick="${onClickFn(r)}"><span class="dsh-pl">${escHtml(r.plate)}</span>${badge}<span class="dsh-kd" style="color:${d<=2?'#b91c1c':'#92400e'}">${fmtD(r._d)}<small>${note}</small></span></div>`;
+      }).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
+    </div>`;
+  };
   const svcCfg = APP_CFG.service || {};
   const attentionHtml = `
     <div class="dsh-att"><div class="dsh-cols2">
@@ -12201,11 +12227,7 @@ function renderDashboard(){
       </div>
       <div>
         ${attBars('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, 'чим довша смужка — тим ближче дата', v => dateUrg(v.osago.end), v => `openInsuranceModal(${v.id})`)}
-        ${attBars('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, 'чим довша смужка — тим ближче дата або більше прострочено', r => {
-          const u = dateUrg(r._d);
-          u.sub = r._t==='end' ? 'закінчення договору' : 'платіж' + (r._p.amount ? ' '+fmtMon(r._p.amount) : '');
-          return u;
-        }, r => `openInsuranceModal(${r.id})`)}
+        ${attKasko('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => `openInsuranceModal(${r.id})`)}
       </div>
     </div></div>`;
 
