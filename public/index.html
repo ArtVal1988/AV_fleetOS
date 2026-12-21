@@ -8654,7 +8654,7 @@ function showTooltip(e,bid,subContext){
     if(hasExtPeriods){
       const byC = {};
       const addC = (c,a) => { if(a) byC[c] = (byC[c]||0) + a; };
-      addC(cur, (countDays(b.start, firstPeriodEnd) * (b.rate||0)) + (extrasTotal||0));
+      addC(cur, (days * (b.rate||0)) + (extrasTotal||0));   // «days» = the same base-period days the first row of the periods list shows
       (b.extensionHistory||[]).forEach(h => addC(h.currency||'$', (h.days || countDays(h.fromDate,h.toDate)) * (h.rate||0)));
       if(b.extension && b.extension.active) addC(b.extension.currency||cur, b.extension.cost||0);
       totalCellM = Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ') || '—';
