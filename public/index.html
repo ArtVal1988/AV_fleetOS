@@ -1177,23 +1177,23 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .vsp-empty{color:#9ca3af;font-style:italic;padding:6px 0 10px;}
 .vsp-pt{display:grid;grid-template-columns:1fr 68px 1fr;margin-bottom:6px;}
 .vsp-pt .ph{font-weight:800;font-size:12.5px;padding:8px 4px;text-align:center;color:#fff;}
-.vsp-pt .ph.tr{background:#14433a;border-radius:10px 10px 0 0;}
-.vsp-pt .ph.rp{background:#07284a;border-radius:10px 10px 0 0;}
+.vsp-pt .ph.tr{background:#187361;border-radius:10px 10px 0 0;}
+.vsp-pt .ph.rp{background:#0955a3;border-radius:10px 10px 0 0;}
 .vsp-pt .c{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:5px 3px;white-space:nowrap;}
 .vsp-pt .c b{font-size:14px;}
 .vsp-pt .c small{font-size:10.5px;opacity:.75;font-weight:400;}
-.vsp-pt .c.tr{background:#eff6f4;border-top:1px solid #d3e4df;color:#14433a;}
-.vsp-pt .c.rp{background:#edf2f8;border-top:1px solid #d0dbe8;color:#07284a;}
+.vsp-pt .c.tr{background:#eef6f4;border-top:1px solid #cfe3de;color:#187361;}
+.vsp-pt .c.rp{background:#edf4fb;border-top:1px solid #c7dbef;color:#0955a3;}
 .vsp-pt .m{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:#64748b;border-top:1px solid #eef2fb;padding:0 2px;}
 .vsp-pt .c.dp{background:#fef3c7;color:#92400e;border-top:1px solid #f5e3a0;}
 .vsp-pt .m.dm{background:#fef3c7;color:#92400e;font-weight:800;border-top:1px solid #f5e3a0;}
 .vsp-pt .lkc{padding:18px 3px 2px;display:flex;}
 .vsp-lk{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:10px;font:700 12.5px Verdana,sans-serif;border:1px solid;cursor:pointer;}
-.vsp-lk.b{background:#eff6f4;border-color:#b9d3cc;color:#14433a;}
-.vsp-lk.g{background:#edf2f8;border-color:#b5c5d8;color:#07284a;}
+.vsp-lk.b{background:#eef6f4;border-color:#b6d6cd;color:#187361;}
+.vsp-lk.g{background:#edf4fb;border-color:#b3cde8;color:#0955a3;}
 .vsp-tgl{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#fff;border:1px solid #d6e0f5;border-radius:10px;padding:9px;margin-bottom:8px;font:700 12px Verdana,sans-serif;color:#1e3a8a;cursor:pointer;}
 #vehicle-specs-popup #specs-quick-actions{gap:8px;padding:14px 14px 14px;background:#fff;border-top:1px solid #8aa1cf;flex:none;}
-#vehicle-specs-popup #specs-quick-actions button{flex:1;height:44px;border-radius:12px;font:800 12px Verdana,sans-serif!important;padding:0!important;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid;}
+#vehicle-specs-popup #specs-quick-actions button{flex:1 1 0;min-width:0;height:54px;border-radius:12px;font:800 11px Verdana,sans-serif!important;padding:0 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:1px solid;white-space:nowrap;}
 #vehicle-specs-popup #specs-quick-actions .to{background:#fffbeb;border-color:#fde68a;color:#92400e;}
 #vehicle-specs-popup #specs-quick-actions .in{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
 #vehicle-specs-popup #specs-quick-actions .dc{background:#fef2f2;border-color:#fecaca;color:#991b1b;}
@@ -11096,7 +11096,7 @@ async function showVehicleSpecs(e, vid){
       ${specsBlock}
       ${priceSectionHtml}
     </div>
-    <div id="specs-quick-actions">${qa('rep','to','wrench','ТО')}${qa('ins','in','shield','Страх.')}${qa('docs','dc','doc','Док.')}</div>
+    <div id="specs-quick-actions">${qa('rep','to','wrench','Ремонти')}${qa('ins','in','shield','Страхування')}${qa('docs','dc','doc','Документи')}</div>
   </div>`;
 
   popup.style.display = 'block';
