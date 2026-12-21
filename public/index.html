@@ -1151,7 +1151,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 @media (max-width:640px), (max-height:500px) and (orientation:landscape){#vehicle-specs-popup{box-shadow:0 0 0 100vmax rgba(20,24,34,.5),0 20px 50px rgba(0,0,0,.35);}}
 .vsp{display:flex;flex-direction:column;max-height:inherit;color:#1a1d26;}
 .vsp-hd{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid #e3eaf8;flex:none;}
-.vsp-ic{width:38px;height:38px;border-radius:11px;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.vsp-logo,.stg-lgo{display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800;color:#fff;background:#fff;flex:none;border:1px solid #d6e0f5;}
+.vsp-logo{width:42px;height:42px;border-radius:12px;font-size:18px;}
+.stg-lgo{width:40px;height:40px;border-radius:10px;font-size:17px;}
+.vsp-logo img,.stg-lgo img{width:80%;height:80%;object-fit:contain;}
 .vsp-hd .t{flex:1;min-width:0;}
 .vsp-hd .t b{display:block;font-size:15px;line-height:1.2;overflow-wrap:anywhere;}
 .vsp-plate{display:inline-block;margin-top:3px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.3px;background:#eef3ff;color:#1e3a8a;border-radius:6px;padding:2px 7px;}
@@ -11057,7 +11060,7 @@ async function showVehicleSpecs(e, vid){
   const closeJs = "document.getElementById('vehicle-specs-popup').style.display='none'";
   const headerHtml = `
     <div class="vsp-hd">
-      <span class="vsp-ic">${VS_I.car}</span>
+      ${vfzLogoHtml(s?.brand || '', 'vsp-logo')}
       <div class="t"><b>${escHtml(v.name||'')}</b>${v.plate?`<span class="vsp-plate">${escHtml(v.plate)}</span>`:''}</div>
       <button type="button" class="vsp-x" onclick="${closeJs}">${VS_I.x}</button>
     </div>`;
@@ -19567,6 +19570,7 @@ const STG_MENU = [
     {id:'service', ic:'🔧', t:'ТО і страхування'},
     {id:'mileage', ic:'📏', t:'Нагадування про пробіг'},
     {id:'fleetlist', ic:'📋', t:'Перелік авто', ext:true},
+    {id:'logos',   ic:'🚘', t:'Логотипи авто', live:true},
   ]},
   {g:'Компанія', items:[ {id:'company', ic:'🏢', t:'Компанія і контакти'} ]},
   {g:'Система', items:[
@@ -19822,6 +19826,75 @@ function stgTblCard(color, title, inner, right){ return '<div class="stg-card"><
 function stgLiveHint(){ return '<div class="stg-hint" style="margin:-6px 2px 12px">✓ Зміни в цьому розділі зберігаються одразу — кнопка «Зберегти» не потрібна.</div>'; }
 const stgIb = (cls, title, onclick, txt, dis) => '<button type="button" class="stg-ib '+(cls||'')+'" title="'+title+'" onclick="'+onclick+'"'+(dis?' disabled':'')+'>'+txt+'</button>';
 function stgIsOpen(id){ const o = stgEl('settings-hub-panel-overlay'); return !!o && o.style.display==='flex' && _stgId===id; }
+
+
+// ═══ Налаштування → Логотипи авто (власні логотипи марок; зберігаються одразу) ═══
+function stgLogoBrands(){
+  const m = new Map();
+  ALL_VEHICLES.forEach(v => {
+    const b = String(v.specs?.brand || '').trim(); if(!b) return;
+    const sl = vfzBrandSlug(b); if(!sl) return;
+    const e = m.get(sl) || {slug:sl, name:b, n:0}; e.n++; m.set(sl, e);
+  });
+  Object.keys(_vfzCustom).forEach(sl => { if(!m.has(sl)) m.set(sl, {slug:sl, name:sl, n:0}); });
+  return [...m.values()].sort((a,b) => a.name.localeCompare(b.name, 'uk'));
+}
+function stgLogosBody(){
+  const body = stgEl('stg-lg-body'); if(!body) return;
+  const rows = stgLogoBrands();
+  if(!rows.length){ body.innerHTML = '<div class="stg-hint" style="margin:12px 14px">У автопарку ще не вказано жодної марки (поле «Марка» у картці авто).</div>'; return; }
+  body.innerHTML = rows.map(r => {
+    const custom = !!_vfzCustom[r.slug];
+    const std = _vfzBrandFiles ? _vfzBrandFiles.has(r.slug) : true;
+    const st = custom ? '<span class="stg-ok">власний</span>' : (std ? '<span class="stg-code" style="font-family:inherit">стандартний</span>' : '<span class="stg-wr">немає — літера</span>');
+    return '<div class="stg-trw" style="--c:52px minmax(0,1fr) 120px 150px 34px">'+
+      '<div>'+vfzLogoHtml(r.name, 'stg-lgo')+'</div>'+
+      '<div style="min-width:0"><b style="font-size:13px;color:#1e293b">'+escHtml(r.name)+'</b>'+(r.n ? '<div class="stg-code" style="font-family:inherit">'+r.n+' авто</div>' : '<div class="stg-code" style="font-family:inherit">не використовується</div>')+'</div>'+
+      '<div>'+st+'</div>'+
+      '<div><button type="button" class="stg-b3" onclick="stgLogoPick(\''+r.slug+'\')">'+(custom ? 'Замінити' : 'Завантажити')+'</button></div>'+
+      '<div>'+(custom ? stgIb('dng','Повернути стандартний','stgLogoReset(\''+r.slug+'\')','✕') : '')+'</div></div>';
+  }).join('');
+}
+function stgLogoPick(slug){ const f = stgEl('stg-lg-file'); if(!f) return; f.dataset.slug = slug; f.value = ''; f.click(); }
+function stgLogoAdd(){
+  const inp = stgEl('stg-lg-new'); const slug = vfzBrandSlug(inp ? inp.value : '');
+  if(!slug){ alert('Вкажіть назву марки.'); return; }
+  stgLogoPick(slug);
+}
+function stgLogoPicked(inp){
+  const file = inp.files && inp.files[0]; if(!file) return;
+  const slug = inp.dataset.slug;
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){ alert('Підтримуються PNG, JPG, WEBP або GIF.'); return; }
+  if(file.size > 6*1024*1024){ alert('Файл завеликий (до 6 МБ).'); return; }
+  const fr = new FileReader();
+  fr.onload = async () => {
+    const r = await apiFetch('PUT', '/brand-logos/' + encodeURIComponent(slug), {dataUrl: fr.result});
+    if(!r){ alert('Не вдалося завантажити логотип. Перевірте файл (PNG, JPG, WEBP до 6 МБ).'); return; }
+    _vfzCustom = r.logos || {}; vfzRefreshLogos();
+    const n = stgEl('stg-lg-new'); if(n) n.value = '';
+    if(stgIsOpen('logos')) stgLogosBody();
+  };
+  fr.readAsDataURL(file);
+}
+async function stgLogoReset(slug){
+  if(!confirm('Повернути стандартний логотип цієї марки?')) return;
+  const r = await apiFetch('DELETE', '/brand-logos/' + encodeURIComponent(slug));
+  if(!r){ alert('Не вдалося скинути логотип.'); return; }
+  _vfzCustom = r.logos || {}; vfzRefreshLogos();
+  if(stgIsOpen('logos')) stgLogosBody();
+}
+STG_SECTIONS.logos = {
+  desc: 'Логотипи марок показуються в списку авто, картці авто та картці характеристик. Стандартний набір вбудований; тут можна завантажити власний логотип для будь-якої марки або повернути стандартний.',
+  render(){
+    return stgLiveHint()+
+      stgTblCard('blue','🚘 Марки',
+        '<div class="stg-trh" style="--c:52px minmax(0,1fr) 120px 150px 34px"><span></span><span>Марка</span><span>Логотип</span><span></span><span></span></div><div id="stg-lg-body"></div>'+
+        '<div class="stg-tfoot" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="stg-lg-new" class="stg-ti" placeholder="Інша марка (напр. Toyota або Тойота)" style="max-width:300px"><button type="button" class="stg-b3" onclick="stgLogoAdd()">+ Завантажити логотип…</button></div>')+
+      '<div class="stg-hint">Логотип автоматично вписується у квадрат 256×256 (прозорий фон зберігається). Краще завантажувати квадратне зображення на прозорому або білому тлі.</div>'+
+      '<input type="file" id="stg-lg-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" onchange="stgLogoPicked(this)">';
+  },
+  after(){ stgLogosBody(); }
+};
 
 STG_SECTIONS.statuses = {
   desc: 'Назви, кольори та рівні статусів замовлень на графіку. Порядок тут — це порядок у легенді та у списку вибору статусу.',
@@ -23882,6 +23955,18 @@ function vfzApply(on){
 // Лого марки: кладіть файли в public/brands/<марка>.svg (або .png), напр. toyota.svg, mercedes-benz.png.
 // Якщо файлу немає — показується кольорове коло з першою літерою марки.
 const _vfzNoLogo = new Set();
+// Власні логотипи (Налаштування → Логотипи авто): slug -> {url, v}; мають пріоритет над вбудованим набором.
+let _vfzCustom = {};
+function vfzRefreshLogos(){
+  try{ if(document.getElementById('vehicles-panel-overlay')?.style.display === 'flex') renderVehiclesPanelList(); }catch(e){}
+  try{ if(typeof vfzUpdateHead === 'function'){ const h = document.getElementById('vfz-head'); if(h) delete h.dataset.brand; vfzUpdateHead(); } }catch(e){}
+}
+function vfzLoadCustomLogos(){
+  fetch(API_BASE + '/brand-logos').then(r => r.ok ? r.json() : null).then(d => {
+    if(d && d.logos){ _vfzCustom = d.logos; vfzRefreshLogos(); }
+  }).catch(()=>{});
+}
+vfzLoadCustomLogos();
 let _vfzBrandFiles = null; // slug -> file name, from /brands/index.json
 const _vfzAlias = {vw:'volkswagen', mercedes:'mercedes-benz', benz:'mercedes-benz', 'range-rover':'land-rover', chevy:'chevrolet', 'rolls-royce':'rolls-royce', ssang:'ssangyong'};
 function vfzBrandSlug(b){
@@ -23901,6 +23986,8 @@ function vfzLogoHtml(brand, cls){
   const slug = vfzBrandSlug(b);
   let h = 0; for(const ch of b.toLowerCase()) h = (h*31 + ch.charCodeAt(0)) % 360;
   const mono = '<div class="'+cls+'" style="background:hsl('+h+',45%,45%)">'+escHtml(b.charAt(0).toUpperCase())+'</div>';
+  const cu = slug && _vfzCustom[slug];
+  if(cu) return '<div class="'+cls+'"><img alt="" data-brand="'+escAttr(b)+'" data-png="1" src="'+cu.url+'?v='+cu.v+'" onerror="vfzLogoFallback(this,\''+slug+'\')"></div>';
   if(!slug || _vfzNoLogo.has(slug)) return mono;
   if(_vfzBrandFiles){
     const f = _vfzBrandFiles.get(slug);
