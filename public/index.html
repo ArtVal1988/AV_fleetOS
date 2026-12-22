@@ -5135,7 +5135,7 @@ html,body{overscroll-behavior-x:none;}
 }
 @media (min-width:641px) and (min-height:501px){
   /* ── Client form (ЮР): same look as ФІЗ — dossier head, section cards, labels on the border ── */
-  #client-form-overlay.cfz-co > div{width:880px!important;max-width:calc(100vw - 24px)!important}
+  #client-form-overlay.cfz-co > div{width:520px!important;max-width:calc(100vw - 24px)!important}
   #client-form-overlay.cfz-co > div > div[style*="padding:16px 24px 12px"]{padding:10px 18px!important}
   #client-form-overlay.cfz-co > div > div[style*="padding:16px 24px;"]{padding:14px 18px 12px!important}
   #client-form-overlay.cfz-co #cfz-layout{display:block}
@@ -5144,12 +5144,12 @@ html,body{overscroll-behavior-x:none;}
   #client-form-overlay.cfz-co .client-type-switcher{margin-bottom:12px!important}
   #client-form-overlay.cfz-co .ct-btn{padding:7px 8px!important}
   #client-form-overlay.cfz-co #cfz-head{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:8px 12px;margin:0}
-  #client-form-overlay.cfz-co #cf-block-main{display:grid!important;grid-template-columns:1.5fr 1fr 1.5fr;gap:12px 10px;align-items:start}
+  #client-form-overlay.cfz-co #cf-block-main{display:grid!important;grid-template-columns:1.6fr 1fr;gap:12px 10px;align-items:start}
   #client-form-overlay.cfz-co #cf-block-main > *{grid-column:1 / -1;min-width:0}
   #client-form-overlay.cfz-co #cf-block-main > .cf-row{display:contents!important}
   #client-form-overlay.cfz-co #cf-name-wrap{grid-column:1!important;grid-row:3;min-width:0}
   #client-form-overlay.cfz-co #cf-tier-wrap{grid-column:2!important;grid-row:3;min-width:0}
-  #client-form-overlay.cfz-co #cf-block-main > .cf-innphone{grid-column:3!important;grid-row:3;margin:0!important}
+  #client-form-overlay.cfz-co #cf-block-main > .cf-innphone{grid-column:1 / -1!important;grid-row:4;margin:0!important}
   #client-form-overlay.cfz-co #cf-block-main > #cfz-head{margin:0!important}
   #client-form-overlay.cfz-co #cf-block-main .messenger-icons{display:flex;gap:4px;margin-top:6px}
   #client-form-overlay.cfz-co #cf-block-main .msg-btn{width:30px;height:30px;border-radius:7px;flex:1 1 0;min-width:0}
@@ -5164,7 +5164,7 @@ html,body{overscroll-behavior-x:none;}
   #client-form-overlay.cfz-co select.vf-inp{padding:0 6px!important}
   #client-form-overlay.cfz-co textarea.vf-inp{height:auto!important;padding:8px 10px!important}
   /* section cards */
-  #client-form-overlay.cfz-co #cf-company-rep-fields,#client-form-overlay.cfz-co #cf-company-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin:0 0 10px}
+  #client-form-overlay.cfz-co #cf-company-rep-fields,#client-form-overlay.cfz-co #cf-company-extra{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;margin:0 0 10px}
   #client-form-overlay.cfz-co #cf-company-rep-fields > .msec,#client-form-overlay.cfz-co #cf-company-extra > .msec{background:#fff!important;border:1px solid #c7d2e8!important;border-left:1px solid #c7d2e8!important;border-radius:10px!important;padding:12px 10px 0!important;margin:0!important;overflow:hidden;gap:11px 8px!important;min-width:0}
   #client-form-overlay.cfz-co #cf-company-rep-fields > .msec::before{grid-column:1 / -1;display:block;margin:-12px -10px 0;background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
   #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b1::before{content:"Суб'єкт господарювання"}
@@ -5196,6 +5196,38 @@ html,body{overscroll-behavior-x:none;}
 }
 @media (min-width:641px) and (min-height:501px){
   #booking-modal #bm-block-1 #bm-company,#booking-modal #bm-block-1 #bm-edrpou{height:37px!important;font-size:14px!important;box-sizing:border-box;}
+}
+@media (min-width:641px) and (min-height:501px){
+  /* section colours so the blocks do not blend together (dark shades, white titles) */
+  #client-form-overlay.cfz-on .cfz-g > .cfz-h::after,#client-form-overlay.cfz-on #cfz-g-history .cf-block-title::after,#client-form-overlay.cfz-co #cf-company-extra > .msec > .cf-block-title::after{color:#fff!important}
+  #client-form-overlay.cfz-on #cfz-g-notes .extras-toggle *,#client-form-overlay.cfz-on #cf-passport-toggle-btn *,#client-form-overlay.cfz-on #cf-idcard-toggle-btn *{color:inherit!important}
+  #client-form-overlay.cfz-on #cfz-g-person{--h:#1e40af;--b:#1e40af;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-g-contacts{--h:#6d28d9;--b:#6d28d9;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-g-nr{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-g-files{--h:#15803d;--b:#15803d;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-g-notes{--h:#0f766e;--b:#0f766e;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-g-history #cf-history-section{--h:#475569;--b:#475569;--t:#fff}
+  #client-form-overlay.cfz-on #cf-passport-toggle-btn{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cf-idcard-toggle-btn{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cf-doc-passport-fields{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cf-doc-idcard-fields{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-addr-passport{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on #cfz-addr-idcard{--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-on .cfz-g,#client-form-overlay.cfz-on #cfz-g-history #cf-history-section{border-color:var(--b,#c7d2e8)!important}
+  #client-form-overlay.cfz-on .cfz-g > .cfz-h,#client-form-overlay.cfz-on #cfz-g-history .cf-block-title,#client-form-overlay.cfz-on #cfz-g-notes .extras-toggle{background:var(--h,#eef3fb)!important;border-bottom-color:var(--b,#c7d2e8)!important;color:var(--t,#1e3a8a)!important}
+  #client-form-overlay.cfz-on #cf-passport-toggle-btn,#client-form-overlay.cfz-on #cf-idcard-toggle-btn{background:var(--h)!important;border-color:var(--b)!important;color:var(--t)!important}
+  #client-form-overlay.cfz-on #cf-doc-passport-fields,#client-form-overlay.cfz-on #cf-doc-idcard-fields,#client-form-overlay.cfz-on #cfz-addr-passport,#client-form-overlay.cfz-on #cfz-addr-idcard{border-color:var(--b)!important;background:#fffdf5!important}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b1{--h:#1e40af;--b:#1e40af;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b2{--h:#6d28d9;--b:#6d28d9;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b3{--h:#0f766e;--b:#0f766e;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b4{--h:#475569;--b:#475569;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec:nth-child(2){--h:#b45309;--b:#b45309;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec:nth-child(3){--h:#be123c;--b:#be123c;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec:nth-child(4){--h:#4338ca;--b:#4338ca;--t:#fff}
+  #client-form-overlay.cfz-co .cf-block.cf-b3{--h:#15803d;--b:#15803d;--t:#fff}
+  #client-form-overlay.cfz-co #cf-history-section{--h:#475569;--b:#475569;--t:#fff}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec,#client-form-overlay.cfz-co #cf-company-extra > .msec,#client-form-overlay.cfz-co .cf-block.cf-b3,#client-form-overlay.cfz-co #cf-history-section{border-color:var(--b)!important}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec::before,#client-form-overlay.cfz-co #cf-company-extra > .msec > .cf-block-title,#client-form-overlay.cfz-co .cf-block.cf-b3::before,#client-form-overlay.cfz-co #cf-history-section > .cf-block-title{background:var(--h)!important;border-bottom-color:var(--b)!important;color:var(--t)!important}
 }
 </style>
 </head>
