@@ -3205,7 +3205,17 @@ input.dm-pf-val.tel{font-size:14px;}
   .cfz-nm.empty{color:#94a3b8;font-weight:600}
   .cfz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
   .cfz-chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #c7d2e8;color:#334155}
-  .cfz-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+  .cfz-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .cfz-col > *,#cfz-g-history #cf-history-section{grid-column:1 / -1}
+  /* Паспорт / ID-картка: two folded bars side by side, the chosen form opens below at full width */
+  #cfz-g-passport,#cfz-g-idcard,#cfz-top-passport,#cfz-top-idcard{display:contents}
+  #cfz-g-passport #cf-passport-toggle-btn,#cfz-g-idcard #cf-idcard-toggle-btn{width:100%!important;border:1px solid #c7d2e8!important;border-radius:10px!important;grid-column:auto;min-width:0}
+  .extras-toggle.cfz-dim,#cf-passport-toggle-btn.cfz-dim,#cf-idcard-toggle-btn.cfz-dim{opacity:.4!important;filter:grayscale(1);cursor:not-allowed!important;background:#f1f5f9!important}
+  #cfz-g-passport #cf-passport-toggle-btn{order:3;grid-column:1}
+  #cfz-g-idcard #cf-idcard-toggle-btn{order:3;grid-column:2}
+  #cf-doc-passport-fields,#cf-doc-idcard-fields{order:4;grid-column:1 / -1;background:#fff!important;border:1px solid #c7d2e8!important;border-radius:10px!important;padding:14px 10px 2px!important;margin:0!important}
+  #cfz-addr-passport,#cfz-addr-idcard{order:5;grid-column:1 / -1;background:#fff;border:1px solid #c7d2e8;border-radius:10px;padding:14px 10px 2px!important;margin-top:-8px}
+  #cfz-g-passport .cf-row,#cfz-g-idcard .cf-row{margin-bottom:12px!important}
   .cfz-col{display:contents}
   #cfz-g-person{order:1}#cfz-g-contacts{order:2}#cfz-g-passport{order:3}#cfz-g-nr{order:3}#cfz-g-idcard{order:4}#cfz-g-files{order:5}#cfz-g-notes{order:6}#cfz-g-history #cf-history-section{order:7}
   #cfz-g-history{display:contents}
@@ -22938,6 +22948,18 @@ function updateCfDocLock(){
     idcardBtn.style.cursor = passportHasData ? 'not-allowed' : 'pointer';
     idcardBtn.title = passportHasData ? 'Спочатку очистіть поля паспорта' : '';
   }
+  // New desktop layout: while one document form is open, the other bar is greyed out and inactive
+  if(typeof _cfzOn !== 'undefined' && _cfzOn){
+    const open = t => { const p = document.getElementById('cf-doc-'+t+'-fields'); return !!p && p.style.display !== 'none'; };
+    const pOpen = open('passport'), iOpen = open('idcard');
+    [[passportBtn, iOpen && !pOpen, 'ID-картку'], [idcardBtn, pOpen && !iOpen, 'паспорт']].forEach(([b, dim, other]) => {
+      if(!b) return;
+      b.classList.toggle('cfz-dim', dim);
+      if(dim){ b.disabled = true; b.title = 'Спочатку згорніть ' + other; }
+    });
+  } else {
+    ['cf-passport-toggle-btn','cf-idcard-toggle-btn'].forEach(id => document.getElementById(id)?.classList.remove('cfz-dim'));
+  }
 }
 document.addEventListener('input', e => {
   if(e.target.closest('#cf-doc-passport-fields') || e.target.closest('#cf-doc-idcard-fields')) updateCfDocLock();
@@ -22984,10 +23006,11 @@ function cfzMirrorAddr(src){
 // Місце проживання показуємо лише в тій картці документа, що обрана (паспорт АБО ID-картка)
 function cfzAddrVis(){
   if(!_cfzOn) return;
+  setTimeout(updateCfDocLock, 0);
   const open = t => { const p = document.getElementById('cf-doc-'+t+'-fields'); return !!p && p.style.display !== 'none'; };
   const pOpen = open('passport'), iOpen = open('idcard');
   const pa = document.getElementById('cfz-addr-passport'), ia = document.getElementById('cfz-addr-idcard');
-  if(pa) pa.style.display = (iOpen && !pOpen) ? 'none' : '';
+  if(pa) pa.style.display = pOpen ? '' : 'none';
   if(ia) ia.style.display = (iOpen && !pOpen) ? '' : 'none';
 }
 function cfzVis(){
