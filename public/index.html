@@ -4941,6 +4941,20 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal .equip-row.eq-m .equip-del{width:26px;height:26px;padding:0;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#dc2626;}
   #booking-modal #bm-block-extras .case-add-btn{height:36px;border:1.5px dashed #9db3e6!important;border-radius:10px!important;background:#fff!important;color:#1d4ed8!important;font:700 11.5px Verdana,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin-top:16px!important;}
 }
+
+/* ── phones: finance block — no «Оренда» title; «Загалом» + formula on the border of the total box; taller payment-method buttons ── */
+@media (max-width:640px){
+  #booking-modal #bm-rent-hd{display:none!important;}
+  #booking-modal #bm-block-3{margin-top:12px!important;}
+  #booking-modal #bm-pay2{padding-top:10px!important;}
+  #booking-modal #bm-dual-total #dp-total-row{position:relative;display:flex!important;align-items:center!important;justify-content:space-between;margin:14px 8px 8px!important;padding:0 12px!important;min-height:46px;gap:8px!important;}
+  #booking-modal #bm-dual-total #dp-total-row .dp-total-lcell{margin-right:auto!important;align-self:center!important;flex-wrap:nowrap!important;}
+  #booking-modal #bm-dual-total #dp-total-row #dp-total-label{position:absolute;top:-8px;left:12px;padding:0 5px;font:800 11px/15px Verdana,sans-serif!important;letter-spacing:.4px;text-transform:uppercase;background:linear-gradient(to bottom,#fff 8px,#f5fbf7 8px);}
+  #booking-modal #bm-dual-total #dp-total-row #bm-rent-calc{position:absolute;top:-8px;right:12px;padding:0 5px;font:700 11px/15px var(--font-mono),monospace;color:#0f172a;background:linear-gradient(to bottom,#fff 8px,#f5fbf7 8px);}
+  #booking-modal #dp-total-row #dp-total{margin-left:auto;text-align:right;}
+  #booking-modal #bm-paymethod-field .dep-cur-pill,#booking-modal #bm-deposit-paymethod-field .dep-cur-pill{height:38px!important;min-height:38px;border-radius:9px!important;}
+  #booking-modal #bm-paymethod-field .dep-inline-wrap,#booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{align-items:stretch;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7707,7 +7721,12 @@ function arrangeFinRowForViewport(){
     }
     mobileRow.appendChild(depositField);
     mobileRow.appendChild(depositPayField);
+    // the «N діб × ціна = сума» formula lives on the border of the total box
+    const calcEl = document.getElementById('bm-rent-calc'), totRow = document.getElementById('dp-total-row');
+    if(calcEl && totRow && calcEl.parentElement !== totRow) totRow.appendChild(calcEl);
   } else if(mobileRow){
+    const calcBack = document.getElementById('bm-rent-calc'), hdBack = document.getElementById('bm-rent-hd');
+    if(calcBack && hdBack && calcBack.parentElement !== hdBack) hdBack.appendChild(calcBack);
     // Desktop: Курс back into the main row, deposit into its own card (#bm-pay2-dep)
     if(rateField) mainRow.appendChild(rateField);
     if(depBox){ depBox.appendChild(depositField); depBox.appendChild(depositPayField); }
