@@ -5398,6 +5398,8 @@ body.bm-pd #booking-modal .modal-head .modal-title{display: none !important;}
 body.bm-pd #booking-modal #bm-status{order: 2; min-width: 0px; appearance: none; text-overflow: ellipsis; margin-left: auto !important; flex: 0 1 auto !important; max-width: 112px !important; height: 28px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; border-radius: 7px !important; padding: 0px 21px 0px 9px !important; background: var(--st-bg,#dc2626) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 7px center !important; color: rgb(255, 255, 255) !important; font: 800 12px Verdana, sans-serif !important;}
 body.bm-pd #booking-modal #bm-status option{color: rgb(15, 23, 42); background: rgb(255, 255, 255); font-weight: 600;}
 body.bm-pd #booking-modal #bm-company-toprent,body.bm-pd #booking-modal #bm-company-rentplus{order: 3; flex: 0 0 auto; opacity: 0.55; padding: 6px 8px !important; border-radius: 7px !important; font: 800 12px Verdana, sans-serif !important; letter-spacing: 0px !important; color: rgb(255, 255, 255) !important; border: 1px solid rgba(255, 255, 255, 0.45) !important; background: transparent !important;}
+body.bm-pd #booking-modal #bm-company-toprent[data-st="on"]{opacity: 1; background: rgb(24, 115, 97) !important;}
+body.bm-pd #booking-modal #bm-company-rentplus[data-st="on"]{opacity: 1; background: rgb(9, 85, 163) !important;}
 body.bm-pd #booking-modal #bm-more-btn{display: flex; order: 5; flex: 0 0 auto; width: 30px; height: 28px; align-items: center; justify-content: center; padding: 0px 0px 5px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 7px; background: transparent; color: rgb(255, 255, 255); font: 800 17px / 1 Verdana, sans-serif; cursor: pointer;}
 body.bm-pd #booking-modal #bm-footer{align-items: center; position: sticky; display: flex !important; flex-wrap: wrap !important; gap: 8px !important; padding: 10px 14px 12px !important; justify-content: stretch !important;}
 body.bm-pd #booking-modal #bm-footer #bm-delete-btn,body.bm-pd #booking-modal #bm-footer #bm-edit-history-btn,body.bm-pd #booking-modal #bm-footer .bm-docseg{display: none !important;}
@@ -5432,6 +5434,7 @@ body.bm-pd #booking-modal #bm-pickup-label{color: rgb(20, 83, 45) !important;}
 body.bm-pd #booking-modal #bm-return-label{color: rgb(15, 23, 42) !important;}
 body.bm-pd #booking-modal #bm-pickup-row:not(.ext-styled) .lr-inputs,body.bm-pd #booking-modal #bm-return-row:not(.ext-styled) .lr-inputs{display: contents !important;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .bm-loc-chip{display: flex; grid-column: 2; align-items: center; justify-content: center; height: 34px; padding: 0px 7px; border: 1.5px dashed rgb(157, 179, 230); border-radius: 8px; background: transparent; color: rgb(71, 85, 105); font: 700 12px Verdana, sans-serif; white-space: nowrap; cursor: pointer;}
+body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .bm-loc-chip.on{border-style: solid; border-color: rgb(37, 99, 235); background: rgb(232, 240, 255); color: rgb(29, 78, 216);}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date{grid-area: 1 / 3; box-sizing: border-box; position: relative; text-align: left; width: 100% !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important; border-width: 1px medium 1px 1px !important; border-style: solid none solid solid !important; border-color: rgb(185, 200, 234) currentcolor rgb(185, 200, 234) rgb(185, 200, 234) !important; border-image: none !important; border-radius: 8px 0px 0px 8px !important; background: rgb(255, 255, 255) !important; padding: 0px 9px !important; font: 700 12.5px Verdana, sans-serif !important;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date{color: transparent !important;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date::-webkit-datetime-edit{opacity: 0;}
@@ -5440,6 +5443,7 @@ body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .lr-date-display{displ
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .bm-wd{display: block; grid-area: 1 / 3; place-self: center start; margin-left: 10px; font: 700 12.5px Verdana, sans-serif; color: rgb(15, 23, 42); pointer-events: none; white-space: nowrap; position: relative; z-index: 2;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) select.lr-time{grid-area: 1 / 4; box-sizing: border-box; appearance: none; width: 100% !important; height: 34px !important; border: 1px solid rgb(185, 200, 234) !important; border-radius: 0px 8px 8px 0px !important; background: rgb(255, 255, 255) !important; padding: 0px 2px 0px 8px !important; font: 700 12.5px Verdana, sans-serif !important;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .lr-loc{display: none !important;}
+body.bm-pd #booking-modal .logistics-row.bm-loc-open:not(.ext-styled) .lr-loc{grid-area: 2 / 1 / auto / -1; height: 38px; box-sizing: border-box; background: rgb(255, 255, 255); padding: 0px 10px; font: 12.5px Verdana, sans-serif; box-shadow: rgb(219, 231, 255) 0px 0px 0px 3px; display: block !important; width: 100% !important; border: 1px solid rgb(37, 99, 235) !important; border-radius: 9px !important;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .svc-strip{grid-column: 1 / -1;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .svc-toks,body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .svc-plus{display: none !important;}
 body.bm-pd #booking-modal #bm-return-row{margin-top: 0px !important;}
@@ -5470,13 +5474,20 @@ body.bm-pd #booking-modal #bm-paymethod-field,body.bm-pd #booking-modal #bm-depo
 body.bm-pd #booking-modal #bm-rate-row{flex: 0 0 54px !important; min-width: 54px !important;}
 body.bm-pd #booking-modal #bm-exchange-rate{box-sizing: border-box; width: 54px !important; height: 34px !important; border: 1px solid rgb(203, 213, 225) !important; border-radius: 8px !important; font-size: 13.5px !important; padding: 0px 2px !important;}
 body.bm-pd #booking-modal #bm-deposit-field{min-width: 0px; flex: 1 1 0px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){flex-wrap: wrap !important; row-gap: 6px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-field{display: flex !important; flex: 1 1 140px !important; min-width: 70px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-excel{height: 34px; box-sizing: border-box; border: 1px solid rgb(203, 213, 225); border-radius: 8px; width: 100% !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-vartist-field{order: 5; flex: 1 1 200px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-paymethod-field{order: 6; flex: 0 0 auto !important;}
 body.bm-pd #booking-modal #bm-dual-total #dp-total-row{min-height: 46px; height: auto !important; padding: 6px 12px !important;}
 body.bm-pd #booking-modal #bm-dual-total #dp-total-row .dp-total-lcell{overflow: visible !important; flex-wrap: wrap !important;}
 body.bm-pd #booking-modal #bm-block-extras{margin: 8px 0px 0px !important; padding: 0px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: none !important;}
+body.bm-pd #booking-modal #bm-block-extras #extras-toggle-btn{width: 100%; height: 32px; border-radius: 8px !important;}
 body.bm-pd #booking-modal #bm-dual-total{margin: 8px -10px -8px !important; border-radius: 0px !important; border-width: 1px medium medium !important; border-style: solid none none !important; border-color: rgb(219, 228, 247) currentcolor currentcolor !important; border-image: none !important;}
 body.bm-pd #booking-modal #bm-sections-nav-row{margin: 12px 14px 0px !important; padding: 0px !important;}
 body.bm-pd #booking-modal #bm-sec-nav-grid{display: grid !important; grid-template-columns: repeat(4, minmax(0px, 1fr)) !important; grid-auto-flow: row !important; gap: 6px !important;}
 body.bm-pd #booking-modal .bm-sec-btn{border-radius: 10px; min-width: 0px; padding: 8px 1px 6px !important; font-size: 9.5px !important; gap: 2px !important;}
+body.bm-pd #booking-modal .bm-sec-btn span:first-child:not(.bm-sec-badge){font-size: 19px !important;}
 body.bm-pd #booking-modal.modal-overlay{height: 100dvh !important;}
 body.bm-pd #booking-modal .modal{overscroll-behavior: contain; height: 100dvh !important; max-height: 100dvh !important;}
 body.bm-pd #booking-modal .bm-cl-client{flex-wrap: wrap; align-items: center; column-gap: 10px; display: flex !important;}
@@ -5501,11 +5512,28 @@ body.bm-pd #booking-modal .bm-rent-hd{position: absolute; top: -8px; left: 0px; 
 body.bm-pd #booking-modal .bm-rent-hd b,body.bm-pd #booking-modal #bm-rent-calc{background: rgb(255, 255, 255); padding: 0px 5px; line-height: 15px;}
 body.bm-pd #booking-modal #bm-pay2{padding: 14px 10px 8px !important;}
 body.bm-pd #booking-modal #bm-dual-total{border-radius: 0px 0px 11px 11px !important;}
+body.bm-pd #booking-modal #bm-deposit-mobile-row #extras-toggle-btn{flex: 0 0 96px; text-align: left; align-self: flex-end; overflow: hidden; white-space: normal; width: 96px !important; height: 34px !important; padding: 0px 4px !important; gap: 3px !important; font: 700 10px / 1.1 Verdana, sans-serif !important; border-radius: 8px !important;}
+body.bm-pd #booking-modal #bm-deposit-mobile-row #extras-toggle-btn .extras-toggle-chevron{display: none !important;}
+body.bm-pd #booking-modal #bm-deposit-mobile-row #extras-toggle-icon{font-size: 13px; flex: 0 0 auto;}
 body.bm-pd #booking-modal #bm-deposit-mobile-row #bm-deposit-paymethod-field{margin-left: auto;}
 body.bm-pd #booking-modal #bm-deposit-mobile-row #bm-deposit-paymethod-field .dep-cur-pill{width: 24px !important; min-width: 24px !important;}
 body.bm-pd #booking-modal #bm-block-extras{margin-top: 6px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){flex-wrap: nowrap !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-field{flex: 0 0 62px !important; min-width: 62px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) .fin-days{order: 1 !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-base-rate-field{order: 2 !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-vartist-field{flex: 1 1 0px !important; order: 3 !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate-row{order: 4 !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-paymethod-field{order: 5 !important; flex: 0 0 auto !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate-label{gap: 1px; font-size: 8px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate-label #bm-rate-comment-btn{display: none !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate-row{flex: 0 0 46px !important; min-width: 46px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-exchange-rate{width: 46px !important; font-size: 12.5px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate-wrap #bm-vat-status-label{font-size: 8.5px !important; padding: 0px 2px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])) #bm-rate{font-size: 14px !important;}
 body.bm-pd #booking-modal #bm-sec-nav-grid{grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: minmax(0px, 1fr) !important; gap: 4px !important;}
 body.bm-pd #booking-modal .bm-sec-btn{border-radius: 9px; padding: 6px 0px 5px !important; gap: 1px !important;}
+body.bm-pd #booking-modal .bm-sec-btn span:first-child:not(.bm-sec-badge){font-size: 17px !important;}
 body.bm-pd #booking-modal .bm-sec-btn > span:last-child{font-size: 0px !important;}
 body.bm-pd #booking-modal .bm-sec-btn > span:last-child::after{font-size: 8.5px; font-weight: 700; letter-spacing: 0px;}
 body.bm-pd #booking-modal #bm-sec-btn-ext > span:last-child::after{content: "Продовж.";}
@@ -5519,6 +5547,7 @@ body.bm-pd #booking-modal #bm-block-4 .km-compact-field{box-sizing: border-box; 
 body.bm-pd #booking-modal #bm-block-4 .km-compact-label{z-index: 3; height: 12px; text-transform: uppercase; letter-spacing: 0.3px; top: -6px !important; left: 9px !important; line-height: 12px !important; font-size: 9.5px !important; font-weight: 600 !important; color: rgb(71, 85, 105) !important; background: linear-gradient(rgb(241, 245, 249) 6px, rgb(255, 255, 255) 6px) !important; padding: 0px 4px !important;}
 body.bm-pd #booking-modal #bm-block-4 .km-compact-field input{font-size: 17px !important; height: 100% !important;}
 body.bm-pd #booking-modal #bm-ext-cur-marker{display: none !important;}
+body.bm-pd #booking-modal #bm-ext-fields.ext-fields-block:not([style*="none"]){margin-top: 16px; background: rgb(255, 247, 237) !important; border: 1px solid rgb(246, 211, 174) !important; border-radius: 12px !important; padding: 16px 10px 10px !important;}
 body.bm-pd #booking-modal #bm-ext-fields.ext-fields-block::before{content: "Поточне продовження"; position: absolute; top: -8px; left: 12px; background: rgb(238, 247, 245); padding: 0px 6px; font: 800 10px Verdana, sans-serif; letter-spacing: 0.8px; color: rgb(154, 52, 18); text-transform: uppercase;}
 body.bm-pd #booking-modal #bm-ext-fields .ext-fin-row{grid-template-columns: repeat(12, minmax(0px, 1fr)) !important; gap: 16px 6px !important;}
 body.bm-pd #booking-modal #bm-ext-fields .ext-fin-row > .ext-compact-box:nth-child(1){grid-column: span 4; order: 1;}
@@ -5540,6 +5569,7 @@ body.bm-pd #booking-modal #bm-ext-fields .ext-compact-box:has(> input[type="date
 body.bm-pd #booking-modal #bm-ext-fields .ext-fin-row > .ext-compact-box > input[type="date"]{inset: 0px; opacity: 0; appearance: none; z-index: 2; position: absolute !important; width: 100% !important; height: 100% !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important;}
 body.bm-pd #booking-modal #bm-ext-fields .bm-ext-dt{height: 100% !important;}
 body.bm-pd #booking-modal #bm-ext-remaining{flex-wrap: nowrap; white-space: nowrap; flex-direction: row !important; align-items: baseline !important; justify-content: flex-start !important; gap: 10px !important;}
+body.bm-pd #booking-modal #bm-ext-remaining > span:nth-child(2){font-size: 14px !important; margin-top: 0px !important;}
 body.bm-pd #booking-modal #ext-debt-at-date-widget{margin-top: 6px !important;}
 body.bm-pd #booking-modal #ext-debt-toggle-btn{height: 40px !important; width: 100% !important; font-size: 12px !important; border: 1px solid rgb(251, 224, 192) !important; border-radius: 10px !important; justify-content: space-between !important; padding: 0px 12px !important;}
 body.bm-pd #booking-modal #ext-debt-panel{position: static !important; width: 100% !important; margin: 6px 0px 0px !important; padding: 4px 12px !important; background: rgb(255, 255, 255) !important; border: 1px solid rgb(251, 224, 192) !important; border-radius: 12px !important; box-shadow: none !important;}
@@ -5572,6 +5602,23 @@ body.bm-pd #booking-modal #ext-rem-col > div:first-child{background: rgb(255, 24
 body.bm-pd #booking-modal #ext-rem-col .ext-compact-box{border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: none !important; text-align: left !important;}
 body.bm-pd #booking-modal #ext-rem-col .ext-compact-label{display: block; background: none; padding: 0px; letter-spacing: 0.6px; position: static !important; transform: none !important; color: rgb(185, 28, 28) !important; font: 700 8.5px Verdana, sans-serif !important;}
 body.bm-pd #booking-modal #ext-rem-col .ext-remaining-display{justify-content: flex-start !important; align-items: flex-start !important; font-size: 17px !important; height: auto !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: none !important;}
+body.bm-pd #booking-modal #bm-pickup-row.ext-styled,body.bm-pd #booking-modal #bm-return-row.ext-styled{position: relative; grid-template-columns: 98px 52px minmax(0px, 1fr) 54px; gap: 6px 5px; align-items: center; display: grid !important; padding: 8px 10px !important; margin: 0px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; border-radius: 10px !important;}
+body.bm-pd #booking-modal #bm-return-row.ext-styled{margin-top: 10px !important;}
+body.bm-pd #booking-modal #bm-pickup-row.ext-styled .lr-label,body.bm-pd #booking-modal #bm-return-row.ext-styled .lr-label{grid-area: 1 / 1; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; align-self: center !important; position: static !important; margin: 0px !important; padding: 0px !important; background: none !important; font: 800 10.5px Verdana, sans-serif !important; color: rgb(255, 255, 255) !important;}
+body.bm-pd #booking-modal #bm-pickup-row.ext-styled .lr-inputs,body.bm-pd #booking-modal #bm-return-row.ext-styled .lr-inputs{display: contents !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date{grid-area: 1 / 3; position: relative; appearance: none; z-index: 1; width: 100% !important; min-width: 0px !important; height: 34px !important; border-width: 1px medium 1px 1px !important; border-style: solid none solid solid !important; border-color: rgba(255, 255, 255, 0.35) currentcolor rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.35) !important; border-image: none !important; border-radius: 8px 0px 0px 8px !important; background: rgba(255, 255, 255, 0.14) !important; color: transparent !important; padding: 0px !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date::-webkit-datetime-edit{opacity: 0;}
+body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date::-webkit-calendar-picker-indicator{opacity: 0; position: absolute; inset: 0px; width: 100%; height: 100%;}
+body.bm-pd #booking-modal .logistics-row.ext-styled .lr-date-display{display: none !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled .bm-wd{display: block; grid-area: 1 / 3; place-self: center start; margin-left: 10px; font: 700 12.5px Verdana, sans-serif; color: rgb(255, 255, 255); pointer-events: none; white-space: nowrap; position: relative; z-index: 2;}
+body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{grid-area: 1 / 4; box-sizing: border-box; appearance: none; width: 100% !important; height: 34px !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; border-radius: 0px 8px 8px 0px !important; background: rgba(255, 255, 255, 0.14) !important; color: rgb(255, 255, 255) !important; padding: 0px 2px 0px 8px !important; font: 700 12.5px Verdana, sans-serif !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time option{color: rgb(15, 23, 42);}
+body.bm-pd #booking-modal .logistics-row.ext-styled .bm-loc-chip{display: flex; grid-area: 1 / 2; align-items: center; justify-content: center; height: 34px; padding: 0px 5px; border: 1.5px dashed rgba(255, 255, 255, 0.55); border-radius: 8px; background: transparent; color: rgb(255, 255, 255); font: 700 11.5px Verdana, sans-serif; white-space: nowrap; cursor: pointer;}
+body.bm-pd #booking-modal .logistics-row.ext-styled .bm-loc-chip.on{background: rgba(255, 255, 255, 0.22);}
+body.bm-pd #booking-modal .logistics-row.ext-styled .lr-loc{display: none !important;}
+body.bm-pd #booking-modal .logistics-row.bm-loc-open.ext-styled .lr-loc{grid-area: 2 / 1 / auto / -1; height: 38px; box-sizing: border-box; background: rgb(255, 255, 255); padding: 0px 10px; font: 12.5px Verdana, sans-serif; display: block !important; width: 100% !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; border-radius: 9px !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled .svc-strip{grid-column: 1 / -1;}
+body.bm-pd #booking-modal .logistics-row.ext-styled .svc-toks,body.bm-pd #booking-modal .logistics-row.ext-styled .svc-plus{display: none !important;}
 body.bm-pd #booking-modal #bm-main-payments-wrap > div{grid-template-columns: minmax(0px, 1fr) !important;}
 body.bm-pd #booking-modal #bm-main-payments-wrap .ext-compact-box{display: none !important;}
 body.bm-pd #booking-modal #bm-deposit-mobile-row #bm-deposit{flex: 1 1 44px !important; min-width: 40px !important; width: auto !important; padding: 0px 2px !important; font-size: 13.5px !important;}
@@ -5584,6 +5631,7 @@ body.bm-pd #booking-modal #bm-name::placeholder{font-size: 13px;}
 body.bm-pd #booking-modal .bm-cl-client .fg.fin-label-style > div:first-child{position: relative;}
 body.bm-pd #booking-modal #bm-add-client-btn,body.bm-pd #booking-modal #bm-goto-client-btn{right: 7px; top: 8px; z-index: 4; position: absolute !important; width: 26px !important; height: 26px !important;}
 body.bm-pd #booking-modal #bm-goto-client-btn{right: 38px;}
+body.bm-pd #booking-modal .bm-cl-client > .fg-pair:first-of-type{margin-top: 14px !important;}
 body.bm-pd #booking-modal .bm-cl-contacts{margin-top: 14px !important;}
 body.bm-pd #booking-modal .bm-cl-contacts .fg{position: relative;}
 body.bm-pd #booking-modal .bm-cl-contacts .fg > label{position: absolute; top: -7px; left: 9px; z-index: 3; background: rgb(255, 255, 255); padding: 0px 4px; font: 600 8.5px Verdana, sans-serif; letter-spacing: 0.4px; text-transform: uppercase; color: rgb(100, 116, 139); width: auto; display: block !important;}
@@ -5614,15 +5662,19 @@ body.bm-pd #booking-modal #bm-svc-row #extras-toggle-btn{align-items: center; ju
 body.bm-pd #booking-modal #bm-svc-row #extras-toggle-btn span{font-size: inherit;}
 body.bm-pd #booking-modal #bm-svc-row #extras-toggle-icon{display: inline !important; font-size: 15px;}
 body.bm-pd #booking-modal #bm-svc-row #extras-toggle-btn .extras-toggle-chevron{font-size: 10px; margin-left: 2px; display: inline !important;}
+body.bm-pd #booking-modal #bm-svc-row #extras-toggle-btn.open,body.bm-pd #booking-modal #bm-svc-row #extras-toggle-btn.active{border-style: solid !important; background: rgb(232, 240, 255) !important;}
 body.bm-pd #booking-modal #bm-company-row,body.bm-pd #booking-modal #bm-edrpou-row{position: relative; margin-top: 14px;}
 body.bm-pd #booking-modal #bm-company-row > label,body.bm-pd #booking-modal #bm-edrpou-row > label{top: -7px; left: 9px; z-index: 3; background: rgb(255, 255, 255); padding: 0px 4px; letter-spacing: 0.4px; text-transform: uppercase; position: absolute !important; font: 600 8.5px Verdana, sans-serif !important; color: rgb(100, 116, 139) !important; width: auto !important;}
 body.bm-pd #booking-modal #bm-company,body.bm-pd #booking-modal #bm-edrpou{box-sizing: border-box; height: 42px !important; border: 1px solid rgb(195, 208, 238) !important; border-radius: 9px !important; background: rgb(255, 255, 255) !important; padding: 0px 10px !important; font: 700 13px Verdana, sans-serif !important; width: 100% !important;}
 body.bm-pd #booking-modal #bm-base-rate-excel{box-sizing: border-box; height: 38px !important; border: 1px solid rgb(203, 213, 225) !important; border-radius: 8px !important;}
-body.bm-pd #booking-modal #bm-pickup-row:not(.ext-styled),body.bm-pd #booking-modal #bm-return-row:not(.ext-styled){justify-content: normal; grid-template-columns: 103px minmax(0px, 1fr) 102px 54px !important; column-gap: 0px !important;}
+body.bm-pd #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){align-items: flex-end !important;}
+body.bm-pd #booking-modal #bm-pickup-row:not(.ext-styled),body.bm-pd #booking-modal #bm-return-row:not(.ext-styled),body.bm-pd #booking-modal #bm-pickup-row.ext-styled,body.bm-pd #booking-modal #bm-return-row.ext-styled{justify-content: normal; grid-template-columns: 103px minmax(0px, 1fr) 102px 54px !important; column-gap: 0px !important;}
 body.bm-pd #booking-modal #bm-pickup-row .bm-loc-chip,body.bm-pd #booking-modal #bm-return-row .bm-loc-chip{margin-right: 5px; justify-self: end; min-width: 52px;}
 body.bm-pd #booking-modal .logistics-row:not(.ext-styled) select.lr-time{border-left: 1px solid rgb(217, 225, 243) !important;}
-body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date{justify-self: end !important; width: 100% !important; user-select: none !important;}
-body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .bm-wd{justify-self: end !important; margin-left: 0px !important; margin-right: 9px !important; user-select: none !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{border-left: 1px solid rgba(255, 255, 255, 0.3) !important;}
+body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date,body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{height: 34px !important; min-height: 34px !important; max-height: 34px !important;}
+body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date,body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date{justify-self: end !important; width: 100% !important; user-select: none !important;}
+body.bm-pd #booking-modal .logistics-row:not(.ext-styled) .bm-wd,body.bm-pd #booking-modal .logistics-row.ext-styled .bm-wd{justify-self: end !important; margin-left: 0px !important; margin-right: 9px !important; user-select: none !important;}
 body.bm-pd #booking-modal .bm-cl-client > .fg-pair:has(#bm-name){margin-top: 17px !important; margin-bottom: 0px !important;}
 body.bm-pd #booking-modal .bm-cl-client > .fg-pair:has(#bm-name) .fg{margin-bottom: 0px !important;}
 body.bm-pd #booking-modal .bm-cl-client > .fg-pair:has(#bm-company-row[style*="none"]):has(#bm-edrpou-row[style*="none"]){display: none !important;}
@@ -5637,16 +5689,28 @@ body.bm-pd #booking-modal .extra-pair-group{flex-direction: column; gap: 16px; m
 body.bm-pd #booking-modal .extra-pair-label{order: -1; text-align: center; letter-spacing: 0.6px; font: 800 9px Verdana, sans-serif !important; color: rgb(100, 116, 139) !important; margin: 2px 0px 0px !important; position: static !important; background: none !important; padding: 0px !important;}
 body.bm-pd #booking-modal .extra-pair-row{display: contents !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item{max-width: 100%; align-self: stretch; position: relative; height: 40px; box-sizing: border-box; pointer-events: none; width: 100% !important; min-width: 0px !important; border: 1px solid rgb(195, 208, 238) !important; border-radius: 9px !important; background: rgb(244, 246, 251) !important; padding: 0px 6px 0px 8px !important; gap: 4px !important;}
+body.bm-pd #booking-modal .extra-item.extra-pair-item.active{border-color: rgb(37, 99, 235) !important; background: rgb(255, 253, 243) !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-toggle-btn{display: none !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-icon,body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-name{position: absolute; top: -7px; z-index: 2; background: rgb(255, 255, 255); letter-spacing: 0.2px; white-space: nowrap; font: 600 9px Verdana, sans-serif !important; color: rgb(100, 116, 139) !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-icon{left: 8px; padding: 0px 0px 0px 4px;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-name{left: 24px; padding: 0px 4px 0px 2px;}
+body.bm-pd #booking-modal .extra-item.extra-pair-item.active .extra-name{color: rgb(29, 78, 216) !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-price-wrap{flex: 1 1 0%; min-width: 0px; align-items: center; gap: 4px; pointer-events: auto; display: flex !important; padding: 0px !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extra-price-input{flex: 1 1 0px; min-width: 0px; text-align: right; color: rgb(167, 177, 198); width: auto !important; height: 36px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: transparent !important; box-shadow: none !important; font: 800 14px Verdana, sans-serif !important; padding: 0px 4px 0px 0px !important;}
+body.bm-pd #booking-modal .extra-item.extra-pair-item.active .extra-price-input{color: rgb(29, 78, 216);}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extras-cur-toggle{gap: 1px; background: none; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extras-cur-btn{width: 21px; height: 22px; font: 800 11px Verdana, sans-serif; padding: 0px !important; border-radius: 6px !important; background: none !important; color: rgb(148, 163, 184) !important;}
 body.bm-pd #booking-modal .extra-item.extra-pair-item .extras-cur-btn.active{background: rgb(219, 231, 255) !important; color: rgb(29, 78, 216) !important;}
 body.bm-pd #booking-modal #equipment-list{margin-top: 16px; display: flex; flex-direction: column; gap: 16px;}
+body.bm-pd #booking-modal .equip-row.eq-m{grid-template-columns: minmax(0px, 1fr) 128px 26px; gap: 6px; align-items: center; display: grid !important; background: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; padding: 0px !important; margin: 0px !important;}
+body.bm-pd #booking-modal .eq-f{position: relative; height: 40px; box-sizing: border-box; border: 1px solid rgb(37, 99, 235); border-radius: 9px; background: rgb(255, 253, 243); display: flex; align-items: center; padding: 0px 6px 0px 8px; gap: 4px;}
+body.bm-pd #booking-modal .eq-f > i{position: absolute; top: -7px; left: 8px; background: rgb(255, 255, 255); padding: 0px 4px; font: 600 9px Verdana, sans-serif; color: rgb(29, 78, 216);}
+body.bm-pd #booking-modal .eq-f input{flex: 1 1 0%; min-width: 0px; width: auto !important; height: 36px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: transparent !important; box-shadow: none !important; padding: 0px !important; font: 700 13px Verdana, sans-serif !important;}
+body.bm-pd #booking-modal .eq-sum input{text-align: right; color: rgb(29, 78, 216); font-weight: 800 !important; font-size: 14px !important;}
+body.bm-pd #booking-modal .eq-f .extras-cur-toggle{gap: 1px; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important;}
+body.bm-pd #booking-modal .eq-f .extras-cur-btn{width: 21px; height: 22px; font: 800 11px Verdana, sans-serif; padding: 0px !important; border-radius: 6px !important; background: none !important; color: rgb(148, 163, 184) !important;}
+body.bm-pd #booking-modal .eq-f .extras-cur-btn.active{background: rgb(219, 231, 255) !important; color: rgb(29, 78, 216) !important;}
+body.bm-pd #booking-modal .equip-row.eq-m .equip-del{width: 26px; height: 26px; padding: 0px; border: 1px solid rgb(229, 231, 235); border-radius: 7px; background: rgb(255, 255, 255); color: rgb(220, 38, 38);}
 body.bm-pd #booking-modal #bm-block-extras .case-add-btn{height: 36px; border: 1.5px dashed rgb(157, 179, 230) !important; border-radius: 10px !important; background: rgb(255, 255, 255) !important; color: rgb(29, 78, 216) !important; font: 700 11.5px Verdana, sans-serif !important; text-transform: none !important; letter-spacing: 0px !important; margin-top: 16px !important;}
 body.bm-pd #booking-modal #bm-block-3 .fin-days .fin-lbl-qty{display: none !important;}
 body.bm-pd #booking-modal #bm-block-3 .fin-days .fin-lbl-days{display: inline !important;}
@@ -5663,6 +5727,7 @@ body.bm-pd #booking-modal #bm-paymethod-field,body.bm-pd #booking-modal #bm-depo
 body.bm-pd #booking-modal #bm-paymethod-field .dep-inline-wrap,body.bm-pd #booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{gap: 4px !important;}
 body.bm-pd #booking-modal #bm-deposit-mobile-row #bm-deposit-paymethod-field .dep-cur-pill{width: 38px !important; min-width: 38px !important;}
 body.bm-pd #booking-modal #dp-total-row #dp-total{font-size: 22px !important; line-height: 1.1;}
+body.bm-pd #booking-modal #dp-total-row #dp-total .cur,body.bm-pd #booking-modal #dp-total-row #dp-total small{font-size: 14px;}
 body.bm-pd #booking-modal #bm-paymethod-field .dep-inline-wrap,body.bm-pd #booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{align-items: stretch;}
 body.bm-pd #booking-modal #bm-main-payments-block{padding: 0px !important; background: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; margin-top: 8px !important;}
 body.bm-pd #booking-modal #bm-main-payments-wrap{margin: 0px !important;}
@@ -5680,14 +5745,13 @@ body.bm-pd #booking-modal .mpx-tile b{display: block; margin-top: 3px; font: 800
 body.bm-pd #booking-modal .mpx-tile.bad{background: rgb(253, 236, 235);}
 body.bm-pd #booking-modal .mpx-tile.bad b{color: rgb(185, 28, 28);}
 body.bm-pd #booking-modal .mpx-add{width: 100%; height: 40px; margin-top: 8px; border: 1.5px dashed rgb(157, 179, 230); border-radius: 10px; background: rgb(244, 247, 255); color: rgb(29, 78, 216); font: 800 12.5px Verdana, sans-serif; cursor: pointer;}
-body.bm-pd #booking-modal #bm-order-details > #bm-block-ext-section,body.bm-pd #booking-modal #bm-order-details > #bm-substitute-section,body.bm-pd #booking-modal #bm-order-details > #bm-fines-section,body.bm-pd #booking-modal #bm-order-details > #bm-repair-section,body.bm-pd #booking-modal #bm-order-details > #bm-block-5,body.bm-pd #booking-modal #bm-order-details > #bm-early-return-section,body.bm-pd #booking-modal #bm-order-details > #bm-notes-section,body.bm-pd #booking-modal #bm-order-details > #bm-block-4{margin-left: 14px !important; margin-right: 14px !important;}
+body.bm-pd #booking-modal #main-pm-btn-cash:not(.active),body.bm-pd #booking-modal #main-pm-btn-card:not(.active){background: rgb(255, 255, 255) !important; border-color: rgb(203, 213, 225) !important; color: rgb(100, 116, 139) !important; box-shadow: none !important;}
+body.bm-pd #booking-modal #bm-order-details > #bm-block-ext-section,body.bm-pd #booking-modal #bm-order-details > #bm-substitute-section,body.bm-pd #booking-modal #bm-order-details > #bm-fines-section,body.bm-pd #booking-modal #bm-order-details > #bm-repair-section,body.bm-pd #booking-modal #bm-order-details > #bm-block-5,body.bm-pd #booking-modal #bm-order-details > #bm-early-return-section,body.bm-pd #booking-modal #bm-order-details > #bm-notes-section,body.bm-pd #booking-modal #bm-order-details > #bm-return-row,body.bm-pd #booking-modal #bm-order-details > #bm-block-4{margin-left: 14px !important; margin-right: 14px !important;}
 body.bm-pd #booking-modal #bm-order-details > #bm-block-4{border-radius: 12px !important; padding-left: 12px !important; padding-right: 12px !important;}
 body.bm-pd #booking-modal .nt-it{flex-wrap: wrap; align-items: center;}
 body.bm-pd #booking-modal .nt-it .tx{order: 5; flex: 1 1 100%;}
 body.bm-pd #booking-modal .nt-it .nt-ic{order: 4;}
 body.bm-pd #booking-modal .nt-it .nt-ic:nth-last-of-type(2){margin-left: auto;}
-body.bm-pd #booking-modal #bm-company-toprent[data-st="on"]{opacity: 1; background: rgb(24, 115, 97) !important;}
-body.bm-pd #booking-modal #bm-company-rentplus[data-st="on"]{opacity: 1; background: rgb(9, 85, 163) !important;}
 body.bm-pd #booking-modal #bm-ext-timeline:has(.ext-tbl) .ext-tbl{display: block; position: relative; border: 1px solid rgb(207, 224, 220); border-radius: 12px; background: rgb(255, 255, 255); padding: 12px 8px 4px; margin: 14px 0px 8px;}
 body.bm-pd #booking-modal .ext-tbl .tt{position: absolute; top: -8px; left: 10px; background: rgb(238, 247, 245); padding: 0px 6px; font: 800 10px Verdana, sans-serif; letter-spacing: 0.8px; color: rgb(31, 99, 87); text-transform: uppercase;}
 body.bm-pd #booking-modal .ext-tbl table{width: 100%; border-collapse: collapse; font-size: 11.5px;}
@@ -5705,28 +5769,6 @@ body.bm-pd #booking-modal .ext-tbl td.m{text-align: right; padding-right: 2px; w
 body.bm-pd #booking-modal .ext-tbl tfoot td{border-top: 2px solid rgb(207, 224, 220); font-weight: 800; padding: 7px 4px; white-space: normal;}
 body.bm-pd #booking-modal .ext-tbl tfoot td.s{text-align: right;}
 body.bm-pd #booking-modal .ext-row-menu{width: 26px; height: 24px; border: 1px solid rgb(203, 213, 225); border-radius: 7px; background: rgb(255, 255, 255); color: rgb(71, 85, 105); font: 800 13px / 1 Verdana, sans-serif; padding: 0px 0px 4px; cursor: pointer;}
-body.bm-pd #booking-modal #bm-ext-fields.ext-fields-block:not([style*="none"]){margin-top: 16px; background: rgb(255, 247, 237) !important; border: 1px solid rgb(246, 211, 174) !important; border-radius: 12px !important; padding: 16px 10px 10px !important;}
-body.bm-pd #booking-modal #bm-pickup-row.ext-styled,body.bm-pd #booking-modal #bm-return-row.ext-styled{position: relative; grid-template-columns: 98px 52px minmax(0px, 1fr) 54px; gap: 6px 5px; align-items: center; display: grid !important; padding: 8px 10px !important; margin: 0px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; border-radius: 10px !important;}
-body.bm-pd #booking-modal #bm-return-row.ext-styled{margin-top: 10px !important;}
-body.bm-pd #booking-modal #bm-pickup-row.ext-styled .lr-label,body.bm-pd #booking-modal #bm-return-row.ext-styled .lr-label{grid-area: 1 / 1; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; align-self: center !important; position: static !important; margin: 0px !important; padding: 0px !important; background: none !important; font: 800 10.5px Verdana, sans-serif !important; color: rgb(255, 255, 255) !important;}
-body.bm-pd #booking-modal #bm-pickup-row.ext-styled .lr-inputs,body.bm-pd #booking-modal #bm-return-row.ext-styled .lr-inputs{display: contents !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date{grid-area: 1 / 3; position: relative; appearance: none; z-index: 1; width: 100% !important; min-width: 0px !important; height: 34px !important; border-width: 1px medium 1px 1px !important; border-style: solid none solid solid !important; border-color: rgba(255, 255, 255, 0.35) currentcolor rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.35) !important; border-image: none !important; border-radius: 8px 0px 0px 8px !important; background: rgba(255, 255, 255, 0.14) !important; color: transparent !important; padding: 0px !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date::-webkit-datetime-edit{opacity: 0;}
-body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date::-webkit-calendar-picker-indicator{opacity: 0; position: absolute; inset: 0px; width: 100%; height: 100%;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .lr-date-display{display: none !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .bm-wd{display: block; grid-area: 1 / 3; place-self: center start; margin-left: 10px; font: 700 12.5px Verdana, sans-serif; color: rgb(255, 255, 255); pointer-events: none; white-space: nowrap; position: relative; z-index: 2;}
-body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{grid-area: 1 / 4; box-sizing: border-box; appearance: none; width: 100% !important; height: 34px !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; border-radius: 0px 8px 8px 0px !important; background: rgba(255, 255, 255, 0.14) !important; color: rgb(255, 255, 255) !important; padding: 0px 2px 0px 8px !important; font: 700 12.5px Verdana, sans-serif !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time option{color: rgb(15, 23, 42);}
-body.bm-pd #booking-modal .logistics-row.ext-styled .bm-loc-chip{display: flex; grid-area: 1 / 2; align-items: center; justify-content: center; height: 34px; padding: 0px 5px; border: 1.5px dashed rgba(255, 255, 255, 0.55); border-radius: 8px; background: transparent; color: rgb(255, 255, 255); font: 700 11.5px Verdana, sans-serif; white-space: nowrap; cursor: pointer;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .lr-loc{display: none !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .svc-strip{grid-column: 1 / -1;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .svc-toks,body.bm-pd #booking-modal .logistics-row.ext-styled .svc-plus{display: none !important;}
-body.bm-pd #booking-modal #bm-pickup-row.ext-styled,body.bm-pd #booking-modal #bm-return-row.ext-styled{justify-content: normal; grid-template-columns: 103px minmax(0px, 1fr) 102px 54px !important; column-gap: 0px !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{border-left: 1px solid rgba(255, 255, 255, 0.3) !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date,body.bm-pd #booking-modal .logistics-row.ext-styled select.lr-time{height: 34px !important; min-height: 34px !important; max-height: 34px !important;}
-body.bm-pd #booking-modal .logistics-row:not(.ext-styled) input[type="date"].lr-date,body.bm-pd #booking-modal .logistics-row.ext-styled input[type="date"].lr-date{justify-self: end !important; width: 100% !important; user-select: none !important;}
-body.bm-pd #booking-modal .logistics-row.ext-styled .bm-wd{justify-self: end !important; margin-left: 0px !important; margin-right: 9px !important; user-select: none !important;}
-body.bm-pd #booking-modal #bm-order-details > #bm-block-ext-section,body.bm-pd #booking-modal #bm-order-details > #bm-substitute-section,body.bm-pd #booking-modal #bm-order-details > #bm-fines-section,body.bm-pd #booking-modal #bm-order-details > #bm-repair-section,body.bm-pd #booking-modal #bm-order-details > #bm-block-5,body.bm-pd #booking-modal #bm-order-details > #bm-early-return-section,body.bm-pd #booking-modal #bm-order-details > #bm-notes-section,body.bm-pd #booking-modal #bm-order-details > #bm-return-row,body.bm-pd #booking-modal #bm-order-details > #bm-block-4{margin-left: 14px !important; margin-right: 14px !important;}
 body.bm-pd #booking-modal .sub-it{flex-wrap: wrap;}
 body.bm-pd #booking-modal .sub-cm{flex-basis: 100%;}
 body.bm-pd #booking-modal #bm-substitute-list .sub-ac button:not(.row-more){display: none !important;}
@@ -5754,9 +5796,12 @@ body.bm-pd #booking-modal #bm-repair-active-view .sub-ac{grid-area: 1 / 3;}
 body.bm-pd #booking-modal #bm-repair-active-view .rep-dur{grid-area: 2 / 1; height: 22px; font-size: 10.5px;}
 body.bm-pd #booking-modal #bm-repair-active-view .sub-cm{grid-area: 2 / 2 / auto / 4; flex-basis: auto; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px;}
 body.bm-pd #booking-modal.modal-overlay{padding:16px !important;height:auto !important;align-items:center !important;justify-content:center !important}
-body.bm-pd #booking-modal .modal{width:560px !important;max-width:calc(100vw - 32px) !important;height:auto !important;max-height:calc(100vh - 32px) !important;border-radius:14px !important;overflow:hidden !important}
+body.bm-pd #booking-modal .modal{width:440px !important;max-width:calc(100vw - 32px) !important;height:auto !important;max-height:calc(100vh - 32px) !important;border-radius:14px !important;overflow:hidden !important}
 }
 /* ===== BM-PD:END ===== */
+
+/* Порожній вибір авто в шапці форми замовлення: зрозуміло, що це випадаючий список */
+#booking-modal .bm-plate-show.is-empty{font:700 14px Verdana,sans-serif !important;border:1px dashed rgba(255,255,255,.75);border-radius:9px;padding:7px 12px;background:rgba(255,255,255,.14);letter-spacing:0 !important}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -11104,7 +11149,9 @@ function syncBmPlateShow(){
   const sel=document.getElementById('bm-vehicle'), out=document.getElementById('bm-plate-show');
   if(!sel||!out) return;
   const t=sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].text : 'Авто';
-  out.textContent = t.split(' · ')[0];
+  const empty = !sel.value;
+  out.textContent = empty ? 'Оберіть авто ▾' : t.split(' · ')[0];
+  out.classList.toggle('is-empty', empty);
 }
 (function(){
   function init(){
