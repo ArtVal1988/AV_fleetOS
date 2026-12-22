@@ -4800,7 +4800,7 @@ input.dm-pf-val.tel{font-size:14px;}
 /* phones: no sideways rubber-band / page drift on the schedule */
 html,body{overscroll-behavior-x:none;}
 .calendar-scroll,.main{overscroll-behavior-x:none;}
-@media (max-width:640px){html,body{overflow-x:hidden;max-width:100%;}.calendar-scroll{overscroll-behavior:contain;}}
+@media (max-width:640px){html,body{overflow-x:hidden;max-width:100%;overscroll-behavior:none;}.calendar-scroll,.main{overscroll-behavior:none!important;-webkit-overflow-scrolling:auto;}}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10091,6 +10091,12 @@ document.addEventListener('dblclick', e => {
     sc.dataset.edgeGuard='1';
     let x0=0,y0=0;
     sc.addEventListener('touchstart',e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+    // iOS reports negative scroll offsets during a rubber-band pull — snap straight back
+    sc.addEventListener('scroll',()=>{
+      if(!isMobileViewport()) return;
+      if(sc.scrollLeft<0) sc.scrollLeft=0;
+      if(sc.scrollTop<0) sc.scrollTop=0;
+    },{passive:true});
     sc.addEventListener('touchmove',e=>{
       if(!isMobileViewport()) return;
       const t=e.touches[0], dx=t.clientX-x0, dy=t.clientY-y0;
