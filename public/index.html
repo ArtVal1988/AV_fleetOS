@@ -648,8 +648,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .tt-m-er{background:#4f46e514;border-radius:6px;padding:8px 10px;}
 .tt-m-rep{margin-top:10px;background:#fff1e6;border-radius:10px;padding:9px 12px;}
 .tt-m-rep-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;}
-.tt-m-rep-l{display:flex;align-items:center;gap:7px;font-weight:800;color:#9a3412;}
-.tt-m-rep-r{font-weight:700;text-align:right;color:#1a1d26;}
+.tt-m-rep-l{display:flex;align-items:center;gap:7px;font-weight:800;color:#9a3412;white-space:nowrap;flex:none;}
+.tt-m-rep-dur{font-size:10.5px;font-weight:800;color:#9a3412;background:rgba(154,52,18,.12);border-radius:10px;padding:2px 9px;white-space:nowrap;}
+.tt-m-rep-per{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:5px;font-weight:700;color:#1a1d26;font-size:12.5px;}
+.tt-m-rep-dt{white-space:nowrap;}.tt-m-rep-dt small{font-size:11px;font-weight:600;color:#7c4a2a;}.tt-m-rep-dash{color:#9a3412;}
 .tt-m-rep-why{font-size:11.5px;color:#7c4a2a;margin-top:4px;}
 .tooltip.mobile-tap .tt-m-bar{flex-wrap:wrap;align-items:center;gap:3px 8px;padding:8px 12px;border-radius:8px;}
 .tooltip.mobile-tap .tt-m-bar .lb{white-space:nowrap;font-size:12px;}
@@ -8977,7 +8979,11 @@ function showTooltip(e,bid,subContext){
       const byC={}; uf.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
       return `<div class="tt-m-fine"><span>🚔 Штраф${uf.length>1?' ('+uf.length+')':''}</span><b>${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</b></div>`; })();
     // repair: ONE line in two columns — «В ремонті» left, dates right (reason below, small)
-    const repairM = (b.repairPause && b.repairPause.fromDate && b.repairPause.toDate) ? `<div class="tt-m-rep"><div class="tt-m-rep-row"><span class="tt-m-rep-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>В ремонті</span><span class="tt-m-rep-r">${repairPeriodText(b.repairPause)}${repairPauseDuration(b.repairPause) ? ' ('+repairPauseDuration(b.repairPause)+')' : ''}</span></div>${b.repairPause.reason?`<div class="tt-m-rep-why">${b.repairPause.reason}</div>`:''}</div>` : '';
+    const repairM = (b.repairPause && b.repairPause.fromDate && b.repairPause.toDate) ? (()=>{
+      const rp=b.repairPause, dur=repairPauseDuration(rp);
+      const side=(d,t)=>`<span class="tt-m-rep-dt">${fmt(d)}${t?' <small>'+t+'</small>':''}</span>`;
+      return `<div class="tt-m-rep"><div class="tt-m-rep-row"><span class="tt-m-rep-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>В ремонті</span>${dur?`<span class="tt-m-rep-dur">${dur}</span>`:''}</div><div class="tt-m-rep-per">${side(rp.fromDate,rp.fromTime)}<span class="tt-m-rep-dash">–</span>${side(rp.toDate,rp.toTime)}</div>${rp.reason?`<div class="tt-m-rep-why">${rp.reason}</div>`:''}</div>`;
+    })() : '';
     // early return: a block in the style of «Підмінне авто»
     const erM = (earlyReturnEnabled()&&b.earlyReturn&&b.earlyReturn.active) ? (()=>{
       const er = b.earlyReturn, r = er.refund || {type:'none'};
