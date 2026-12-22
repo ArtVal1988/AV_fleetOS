@@ -4801,6 +4801,44 @@ input.dm-pf-val.tel{font-size:14px;}
 html,body{overscroll-behavior-x:none;}
 .calendar-scroll,.main{overscroll-behavior-x:none;}
 @media (max-width:640px){.calendar-scroll{overscroll-behavior:none;}}
+
+/* ── phones: Підмінне / Штрафи / Ремонт / Утримання — compact cards (variant Б) ── */
+.row-more{display:none!important;}
+@media (max-width:640px){
+  #bm-substitute-list .sub-ac button:not(.row-more),#bm-fines-list .sub-ac button:not(.row-more),#bm-repair-active-view .sub-ac button:not(.row-more),#bm-ded-view .sub-ac button:not(.row-more){display:none!important;}
+  .sub-ac .row-more{display:inline-flex!important;align-items:center;justify-content:center;width:26px;height:24px!important;border:1px solid #cbd5e1!important;border-radius:7px;background:#fff;color:#475569!important;font:800 13px/1 Verdana,sans-serif;padding:0 0 4px!important;cursor:pointer;}
+  /* substitute */
+  #bm-substitute-list .sub-it{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;gap:3px 8px;align-items:center;border-left:4px solid #8b5cf6!important;padding:7px 8px 7px 10px!important;margin-bottom:7px;}
+  #bm-substitute-list .sub-pl{grid-column:1;grid-row:1;}
+  #bm-substitute-list .sub-md{grid-column:2/4;grid-row:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#64748b;}
+  #bm-substitute-list .sub-ac{grid-column:4;grid-row:1;}
+  #bm-substitute-list .sub-dt{grid-column:1/3;grid-row:2;font-weight:700;font-size:11.5px;white-space:nowrap;color:#0f172a!important;}
+  #bm-substitute-list .sub-pr{grid-column:3/5;grid-row:2;justify-self:end;font-size:11.5px;white-space:nowrap;}
+  #bm-substitute-list .sub-cm{grid-column:1/-1;grid-row:3;flex-basis:auto;font-size:10.5px;}
+  #bm-substitute-list .sub-cm:empty{display:none;}
+  /* fines */
+  #bm-fines-list .fine-it .fine-line{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:center;}
+  #bm-fines-list .fine-it .fine-line > :nth-child(2){grid-column:1;grid-row:1;order:0;font-weight:800;font-size:11.5px!important;margin:0!important;}
+  #bm-fines-list .fine-it .fine-line > :nth-child(3){grid-column:2;grid-row:1;order:0;flex:none!important;min-width:0;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11px!important;}
+  #bm-fines-list .fine-it .fine-line > :nth-child(4){grid-column:3;grid-row:1;order:0;margin:0!important;white-space:nowrap;}
+  #bm-fines-list .fine-it .fine-line > :nth-child(1){grid-column:1/3;grid-row:2;order:0;justify-self:start;}
+  #bm-fines-list .fine-it .fine-line > :nth-child(5){grid-column:3;grid-row:2;order:0;justify-self:end;margin:0!important;}
+  #bm-fines-list .fine-line > span:last-child button.row-more{width:26px!important;height:24px!important;}
+  #bm-fines-list .fine-chip{height:24px!important;font-size:10.5px!important;padding:0 9px!important;}
+  /* repair */
+  #bm-repair-active-view .sub-it{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:center;border-left:4px solid #f59e0b!important;padding:7px 8px 7px 10px!important;}
+  #bm-repair-active-view .sub-it > span:first-child{display:none;}
+  #bm-repair-active-view .sub-it > b{grid-column:1/3;grid-row:1;}
+  #bm-repair-active-view .sub-ac{grid-column:3;grid-row:1;}
+  #bm-repair-active-view .rep-dur{grid-column:1;grid-row:2;height:22px;font-size:10.5px;}
+  #bm-repair-active-view .sub-cm{grid-column:2/4;grid-row:2;flex-basis:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;}
+  /* deductions */
+  #bm-ded-view{display:block!important;}
+  #bm-ded-view .ded-vcol{background:#fff;border:1px solid #f6caca;border-radius:10px;padding:2px 8px;gap:0;}
+  #bm-ded-view .ded-v-it{background:none!important;border:none!important;border-bottom:1px dashed #f0bcbc!important;border-radius:0!important;height:38px;min-height:38px!important;padding:0!important;gap:8px;}
+  #bm-ded-view .ded-v-it:last-child{border-bottom:none!important;}
+  #bm-ded-view .ded-v-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -12342,7 +12380,7 @@ function renderDedView(){
   const wrap = document.getElementById('bm-ded-view'); if(!wrap) return;
   const dis = (typeof IS_ACCOUNTANT_ROLE!=='undefined' && IS_ACCOUNTANT_ROLE) ? ' disabled' : '';
   const money = (amt,cur)=> amt>0 ? `<span class="ded-v-sum" style="color:${curColor(cur)}">${amt.toLocaleString('uk-UA')} ${cur}</span>` : `<span class="ded-v-sum" style="color:#9ca3af">—</span>`;
-  const row = (icon,name,amt,cur,del)=>`<div class="sub-it ded-v-it"><span class="ded-icon">${icon}</span><span class="ded-v-name">${esc(name)}</span>${money(amt,cur)}<span class="sub-ac"><button type="button" onclick="openDedForm()" title="Редагувати"${dis}>✏️</button><button type="button" class="del" onclick="${del}" title="Видалити"${dis}>✕</button></span></div>`;
+  const row = (icon,name,amt,cur,del)=>`<div class="sub-it ded-v-it"><span class="ded-icon">${icon}</span><span class="ded-v-name">${esc(name)}</span>${money(amt,cur)}<span class="sub-ac"><button type="button" onclick="openDedForm()" title="Редагувати"${dis}>✏️</button><button type="button" class="del" onclick="${del}" title="Видалити"${dis}>✕</button><button type="button" class="row-more" onclick="openExtRowMenu(0,event,'ded',this.dataset.del)" data-del="${String(del).replace(/"/g,'&quot;')}" aria-label="Дії"${dis}>⋯</button></span></div>`;
   const icons={wash:'🚿',fuel:'⛽',mileage:'🛣️'}, names={wash:'Мийка авто',fuel:'Дозаправка',mileage:'Перепробіг'};
   // two columns, same split as the form: left = Мийка/Дозаправка, right = Перепробіг/Пошкодження; extra items go to the shorter column
   const L=[], R=[];
@@ -12359,7 +12397,7 @@ function renderDedView(){
     const cur=document.getElementById('ded-cust-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
     (L.length<=R.length?L:R).push(row('📝',name,amt,cur,`removeDedCustomRow(${id})`));
   });
-  const h = (L.length||R.length) ? `<div class="ded-vcol">${L.join('')}</div><div class="ded-vcol">${R.join('')}</div>` : '';
+  const h = (L.length||R.length) ? (isMobileViewport() ? `<div class="ded-vcol">${[...L,...R].join('')}</div>` : `<div class="ded-vcol">${L.join('')}</div><div class="ded-vcol">${R.join('')}</div>`) : '';
   wrap.innerHTML = h;
 }
 function removeDedStd(k){
@@ -14322,6 +14360,7 @@ function renderFinesList(){
         <span class="sub-ac">
           <button type="button" onclick="editFineEntry(${i})" title="Редагувати">✏️</button>
           <button type="button" onclick="deleteFineEntry(${i})" title="Видалити" class="del">✕</button>
+          <button type="button" class="row-more" onclick="openExtRowMenu(${i},event,'fine')" aria-label="Дії">⋯</button>
         </span>
       </div>
       ${isEditing?'<div style="font-size:10px;color:#a16207;font-weight:700">редагується…</div>':''}
@@ -14421,6 +14460,10 @@ function deleteRepairPause(){
   currentRepairPause = null;
   renderRepairView();
 }
+function repairPeriodShort(p){
+  const f = d => { const v=String(d||''); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(8,10)+'.'+v.slice(5,7)+'.'+v.slice(2,4) : (v||'—'); };
+  return `${f(p.fromDate)}${p.fromTime?' '+p.fromTime:''} → ${f(p.toDate)}${p.toTime?' '+p.toTime:''}`;
+}
 function renderRepairView(){
   const view = document.getElementById('bm-repair-active-view');
   const addBtn = document.getElementById('bm-repair-add-btn');
@@ -14436,7 +14479,7 @@ function renderRepairView(){
   const esc = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   if(view){
     view.style.display = 'flex';
-    view.innerHTML = `<div class="sub-it"><span style="font-size:15px">🔧</span><b style="font-size:12px;white-space:nowrap">${repairPeriodText(p)}</b>${dur ? `<span class="rep-dur">${dur}</span>` : ''}<span class="sub-cm">${esc(p.reason)}</span><span class="sub-ac"><button type="button" onclick="editRepairPause()" title="Редагувати">✏️</button><button type="button" onclick="deleteRepairPause()" title="Видалити" class="del">✕</button></span></div>`;
+    view.innerHTML = `<div class="sub-it"><span style="font-size:15px">🔧</span><b style="font-size:12px;white-space:nowrap">${isMobileViewport() ? repairPeriodShort(p) : repairPeriodText(p)}</b>${dur ? `<span class="rep-dur">${dur}</span>` : ''}<span class="sub-cm">${esc(p.reason)}</span><span class="sub-ac"><button type="button" onclick="editRepairPause()" title="Редагувати">✏️</button><button type="button" onclick="deleteRepairPause()" title="Видалити" class="del">✕</button><button type="button" class="row-more" onclick="openExtRowMenu(0,event,'rep')" aria-label="Дії">⋯</button></span></div>`;
   }
   if(addBtn) addBtn.style.display = 'none';
   if(summaryEl) summaryEl.textContent = `— ${fmt(p.fromDate)}–${fmt(p.toDate)}`;
@@ -14471,6 +14514,7 @@ function renderSubstituteList(){
       <span class="sub-ac">
         <button type="button" onclick="editSubstitutePeriod(${i})" title="Редагувати">✏️</button>
         <button type="button" onclick="deleteSubstitutePeriod(${i})" title="Видалити" class="del">✕</button>
+        <button type="button" class="row-more" onclick="openExtRowMenu(${i},event,'sub')" aria-label="Дії">⋯</button>
       </span>
     </div>`;
   }).join('');
@@ -15595,14 +15639,20 @@ function closeAndStartNewExtension(){
 }
 
 function closeExtRowMenu(){ document.getElementById('ext-row-menu')?.remove(); document.removeEventListener('click', closeExtRowMenu, true); }
-function openExtRowMenu(i, ev, kind){
+function openExtRowMenu(i, ev, kind, extra){
   ev && ev.stopPropagation();
   closeExtRowMenu();
   const m = document.createElement('div'); m.id = 'ext-row-menu';
-  const items = kind === 'main'
+  const MENUS = {
+    sub:  [['✎','Редагувати',`editSubstitutePeriod(${i})`],['✕','Видалити',`deleteSubstitutePeriod(${i})`,true]],
+    fine: [['✎','Редагувати',`editFineEntry(${i})`],['✕','Видалити',`deleteFineEntry(${i})`,true]],
+    rep:  [['✎','Редагувати','editRepairPause()'],['✕','Видалити','deleteRepairPause()',true]],
+    ded:  [['✎','Редагувати','openDedForm()'],['✕','Видалити',extra||'',true]]
+  };
+  const items = MENUS[kind] ? MENUS[kind] : kind === 'main'
     ? [['🖨️','Акт',`generateMainPaymentAct(${i}, null)`],['✎','Редагувати',`editMainPayment(${i})`],['✕','Видалити',`deleteMainPayment(${i})`,true]]
     : [['🖨️','Акт продовження',`generateExtHistoryAct(${i})`],['✎','Редагувати',`editExtHistoryEntry(${i})`],['✕','Видалити',`deleteExtHistoryEntry(${i})`,true]];
-  m.innerHTML = items.map(([ic,t,fn,red]) => `<button type="button" class="${red?'red':''}" data-fn="${fn}"><span>${ic}</span>${t}</button>`).join('');
+  m.innerHTML = items.map(([ic,t,fn,red]) => `<button type="button" class="${red?'red':''}" data-fn="${String(fn).replace(/"/g,'&quot;')}"><span>${ic}</span>${t}</button>`).join('');
   document.body.appendChild(m);
   const r = ev.currentTarget.getBoundingClientRect();
   m.style.top = Math.min(window.innerHeight - m.offsetHeight - 8, r.bottom + 4) + 'px';
