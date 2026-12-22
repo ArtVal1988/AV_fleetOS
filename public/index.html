@@ -4649,6 +4649,19 @@ input.dm-pf-val.tel{font-size:14px;}
   #booking-modal #bm-block-4 .km-compact-label{top:-7px!important;left:9px!important;font-size:9.5px!important;font-weight:600!important;color:#475569!important;text-transform:uppercase;letter-spacing:.3px;background:linear-gradient(to bottom,transparent 7px,#fff 7px)!important;padding:0 4px!important;line-height:1.2;}
   #booking-modal #bm-block-4 .km-compact-field input{font-size:17px!important;height:100%!important;}
 }
+
+/* ── phones: «Дашборд» in the corner, «Сьогодні» between the week arrows (the date picker opens with ▾) ── */
+.mn-ph{display:none;}
+@media (max-width:640px), (max-height:500px) and (orientation:landscape){
+  #tb-today-btn,.month-nav #mn-label{display:none!important;}
+  .mn-ph.tb-dash{display:inline-flex!important;}
+  .month-nav .mn-ph{display:block!important;}
+  .month-nav .mn-today{background:none;border:none;border-left:1px solid #3857b5;color:#fff;font:700 12px var(--font-head),Verdana,sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
+  .month-nav .mn-pick{background:none;border:none;border-right:1px solid #3857b5;border-left:1px solid #3857b5;color:#9fb5ee;font-size:12px;padding:0 9px;cursor:pointer;}
+  .month-nav .mn-pick{border-left:none;}
+  /* date / month picker: a centred sheet that never leaves the screen */
+  .nav-picker{position:fixed!important;left:8px!important;right:8px!important;margin:0 auto!important;width:min(340px,calc(100vw - 16px))!important;min-width:0!important;box-sizing:border-box;transform:none!important;animation:none!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -5873,11 +5886,13 @@ input.dm-pf-val.tel{font-size:14px;}
 <main class="main">
   <div class="topbar">
     <div style="position:relative;display:flex;align-items:center;gap:8px">
-      <button class="btn btn-primary" onclick="goToday()">Сьогодні</button>
+      <button class="btn btn-primary" id="tb-today-btn" onclick="goToday()">Сьогодні</button>
+      <button class="btn btn-primary mn-ph tb-dash" type="button" onclick="openDashboard()">Дашборд</button>
       <div id="month-nav-anchor-normal"></div>
       <div class="month-nav">
         <button class="mn-btn" id="mn-btn-prev-week" onclick="shiftWindow(-7)" title="Назад на тиждень">«</button>
         <div class="mn-label" id="mn-label" onclick="toggleNavPicker()" title="Оберіть місяць або дату ▾" style="cursor:pointer;user-select:none"></div>
+        <button type="button" class="mn-ph mn-today" onclick="goToday()">Сьогодні</button><button type="button" class="mn-ph mn-pick" onclick="toggleNavPicker()" title="Обрати місяць або дату" aria-label="Обрати місяць або дату">▾</button>
         <button class="mn-btn" id="mn-btn-next-week" onclick="shiftWindow(7)" title="Вперед на тиждень">»</button>
       </div>
       <!-- NAV PICKER POPUP -->
@@ -10683,16 +10698,16 @@ function toggleNavPicker(){
     el.style.display = 'block';
     if(isMobileViewport()){
       el.style.position = 'fixed';
-      el.style.left = '50%';
-      el.style.transform = 'translateX(-50%)';
-      const monthNav = document.querySelector('.month-nav');
+      el.style.left = ''; el.style.transform = '';
+      const monthNav = document.getElementById('mn-label').closest('.month-nav');
       const topPos = monthNav ? monthNav.getBoundingClientRect().bottom + 8 : 70;
       el.style.top = topPos + 'px';
+      el.style.maxHeight = Math.max(160, window.innerHeight - topPos - 8) + 'px';
     } else {
       el.style.position = 'absolute';
       el.style.top = '';
       el.style.transform = '';
-      const monthNav = document.querySelector('.month-nav');
+      const monthNav = document.getElementById('mn-label').closest('.month-nav');
       if(monthNav) el.style.left = monthNav.offsetLeft + 'px';
     }
     const td = new Date();
@@ -10763,7 +10778,7 @@ function jumpToDate(dateStr){
 
 // Close picker on outside click
 document.addEventListener('click', e => {
-  if(navPickerOpen && !e.target.closest('#nav-picker') && !e.target.closest('#mn-label')){
+  if(navPickerOpen && !e.target.closest('#nav-picker') && !e.target.closest('#mn-label') && !e.target.closest('.mn-pick')){
     closeNavPicker();
   }
   if(repNavPickerOpen && !e.target.closest('#rep-nav-picker') && !e.target.closest('#rep-month-label')){
