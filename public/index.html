@@ -4758,6 +4758,45 @@ input.dm-pf-val.tel{font-size:14px;}
   #booking-modal #ext-rem-col .ext-remaining-display{justify-content:flex-start!important;align-items:flex-start!important;font-size:17px!important;height:auto!important;border:none!important;background:none!important;}
 }
 @media (max-width:340px){#booking-modal #bm-ext-fields .ext-compact-label{font-size:7px!important;letter-spacing:0!important;}}
+
+/* ── phones: extended order — pickup / return as one-line dark bars; main-period payments as a table ── */
+@media (max-width:640px){
+  #booking-modal #bm-pickup-row.ext-styled,#booking-modal #bm-return-row.ext-styled{position:relative;display:grid!important;grid-template-columns:auto minmax(0,1fr) 58px auto;column-gap:7px;row-gap:6px;align-items:center;padding:8px 10px!important;margin:0!important;border:none!important;border-radius:10px!important;}
+  #booking-modal #bm-return-row.ext-styled{margin-top:10px!important;}
+  #booking-modal #bm-pickup-row.ext-styled .lr-label,#booking-modal #bm-return-row.ext-styled .lr-label{grid-column:1;grid-row:1;align-self:center!important;position:static!important;margin:0!important;padding:0!important;background:none!important;font:800 9.5px Verdana,sans-serif!important;letter-spacing:.6px;text-transform:uppercase;color:#fff!important;white-space:nowrap;}
+  #booking-modal #bm-pickup-row.ext-styled .lr-inputs,#booking-modal #bm-return-row.ext-styled .lr-inputs{display:contents!important;}
+  #booking-modal .logistics-row.ext-styled input[type=date].lr-date{grid-column:2;grid-row:1;width:100%!important;min-width:0!important;height:34px!important;border:none!important;background:transparent!important;color:transparent!important;padding:0!important;position:relative;-webkit-appearance:none;appearance:none;z-index:1;}
+  #booking-modal .logistics-row.ext-styled input[type=date].lr-date::-webkit-datetime-edit{opacity:0;}
+  #booking-modal .logistics-row.ext-styled input[type=date].lr-date::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;}
+  #booking-modal .logistics-row.ext-styled .lr-date-display{display:none!important;}
+  #booking-modal .logistics-row.ext-styled .bm-wd{display:block;grid-column:2;grid-row:1;align-self:center;justify-self:start;font:700 12.5px Verdana,sans-serif;color:#fff;pointer-events:none;white-space:nowrap;position:relative;z-index:2;}
+  #booking-modal .logistics-row.ext-styled select.lr-time{grid-column:3;grid-row:1;width:100%!important;height:34px!important;box-sizing:border-box;border:1px solid rgba(255,255,255,.35)!important;border-radius:8px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;padding:0 2px 0 8px!important;font:700 12.5px Verdana,sans-serif!important;-webkit-appearance:none;appearance:none;}
+  #booking-modal .logistics-row.ext-styled select.lr-time option{color:#0f172a;}
+  #booking-modal .logistics-row.ext-styled .bm-loc-chip{display:flex;grid-column:4;grid-row:1;align-items:center;justify-content:center;height:34px;padding:0 8px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:transparent;color:#fff;font:700 11.5px Verdana,sans-serif;white-space:nowrap;cursor:pointer;}
+  #booking-modal .logistics-row.ext-styled .bm-loc-chip.on{background:rgba(255,255,255,.22);}
+  #booking-modal .logistics-row.ext-styled .lr-loc{display:none!important;}
+  #booking-modal .logistics-row.bm-loc-open.ext-styled .lr-loc{display:block!important;grid-column:1/-1;grid-row:2;width:100%!important;height:38px;box-sizing:border-box;border:none!important;border-radius:9px!important;background:#fff;padding:0 10px;font:12.5px Verdana,sans-serif;}
+  #booking-modal .logistics-row.ext-styled .svc-strip{grid-column:1/-1;}
+  #booking-modal .logistics-row.ext-styled .svc-toks,#booking-modal .logistics-row.ext-styled .svc-plus{display:none!important;}
+  /* main-period payments */
+  #bm-main-payments-wrap > div{grid-template-columns:minmax(0,1fr)!important;}
+  #bm-main-payments-wrap .ext-compact-box{display:none!important;}
+  .mpt{margin-top:6px;}
+  .mpt table{width:100%;border-collapse:collapse;font-size:12px;}
+  .mpt th{font:700 8.5px Verdana,sans-serif;color:#64748b;letter-spacing:.5px;text-transform:uppercase;text-align:left;padding:0 4px 3px;}
+  .mpt th:nth-child(3){text-align:right;}
+  .mpt td{padding:7px 4px;border-top:1px solid #f3d9b8;white-space:nowrap;}
+  .mpt td.a{text-align:right;font-weight:700;color:#1d4ed8;}
+  .mpt td.a small,.mpt td small{display:block;font-size:9.5px;font-weight:700;color:#64748b;}
+  .mpt td.m{text-align:right;width:34px;padding-right:0;}
+  .mpt tr.edit td{background:#eff6ff;}
+  .mpt tfoot td{font-weight:800;border-top:2px solid #f3d9b8;}
+  .mpt tfoot tr.rem td{border-top:none;color:#b91c1c;font-size:13px;}
+  .mpt tfoot tr.rem td small{color:#166534;display:inline;margin-left:6px;font-size:11px;}
+  .mpt tfoot tr.rem td.a{color:#b91c1c!important;font-size:15px;}
+  #bm-main-payments-block.paid .mpt tfoot tr.rem td{color:#166534;}
+}
+@media (max-width:640px){#booking-modal #bm-deposit-mobile-row #bm-deposit{flex:1 1 44px!important;min-width:40px!important;width:auto!important;padding:0 2px!important;font-size:13.5px!important;}}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -14951,7 +14990,21 @@ function renderMainPaymentsList(){
     </div>`;
     return;
   }
-  const list = currentMainPayments.map((p,i) => {
+  let phoneTbl = '';
+  if(isMobileViewport() && currentMainPayments.length){
+    const exr = parseFloat((document.getElementById('bm-exchange-rate')?.value||'').replace(',','.')) || 0;
+    const rem = Math.max(0, total - sum);
+    const sd = d => { const v=String(d||''); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(8,10)+'.'+v.slice(5,7)+'.'+v.slice(2,4) : ''; };
+    const rows = currentMainPayments.map((p,i) => {
+      const amt = (p.currency && p.currency!==cur && p.rate>0)
+        ? `${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}<small>≈ ${fmtSmart(p.amount)} ${cur}</small>`
+        : `${fmtSmart(p.amount)} ${cur}`;
+      return `<tr class="${i===mainEditingPaymentIndex?'edit':''}"><td>${sd(p.date)}</td><td>${p.method==='cash'?'готівка':(p.method?'картка':'')}</td><td class="a">${amt}</td><td class="m"><button type="button" class="ext-row-menu" onclick="openExtRowMenu(${i},event,'main')" aria-label="Дії">⋯</button></td></tr>`;
+    }).join('');
+    const uah = (cur==='$' && exr>0 && rem>0) ? `<small>≈ ${Math.round(rem*exr).toLocaleString('uk-UA')} ₴</small>` : '';
+    phoneTbl = `<div class="mpt"><table><thead><tr><th>Дата</th><th>Спосіб</th><th>Сума</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="2">Сплачено</td><td class="a" style="color:${curColor(cur)}">${fmtSmart(sum)} ${cur}</td><td></td></tr><tr class="rem"><td colspan="2">Залишок${uah}</td><td class="a">${fmtSmart(rem)} ${cur}</td><td></td></tr></tfoot></table></div>`;
+  }
+  const list = isMobileViewport() && phoneTbl ? '' : currentMainPayments.map((p,i) => {
     return `
     <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px${i===mainEditingPaymentIndex?';background:#eff6ff':''}">
       ${(p.currency && p.currency!==cur && p.rate>0)
@@ -14971,6 +15024,7 @@ function renderMainPaymentsList(){
       <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі основного періоду</span>
       ${isFullyPaid?'':`<button type="button" onclick="toggleMainPaymentForm()" title="${showForm?'Сховати форму':'Додати платіж'}" style="background:${showForm?'#374151':'#f7f8fb'};color:${showForm?'#fff':'#374151'};border:1px solid #d8dbe2;border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex-shrink:0">+</button>`}
     </div>
+    ${phoneTbl}
     ${list?`<div class="mpay-list" style="max-height:160px;overflow-y:auto">${list}</div>`:''}
     ${showForm?`
     <div class="epf-row mpf-row" style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin-top:8px">
@@ -15536,11 +15590,13 @@ function closeAndStartNewExtension(){
 }
 
 function closeExtRowMenu(){ document.getElementById('ext-row-menu')?.remove(); document.removeEventListener('click', closeExtRowMenu, true); }
-function openExtRowMenu(i, ev){
+function openExtRowMenu(i, ev, kind){
   ev && ev.stopPropagation();
   closeExtRowMenu();
   const m = document.createElement('div'); m.id = 'ext-row-menu';
-  const items = [['🖨️','Акт продовження',`generateExtHistoryAct(${i})`],['✎','Редагувати',`editExtHistoryEntry(${i})`],['✕','Видалити',`deleteExtHistoryEntry(${i})`,true]];
+  const items = kind === 'main'
+    ? [['🖨️','Акт',`generateMainPaymentAct(${i}, null)`],['✎','Редагувати',`editMainPayment(${i})`],['✕','Видалити',`deleteMainPayment(${i})`,true]]
+    : [['🖨️','Акт продовження',`generateExtHistoryAct(${i})`],['✎','Редагувати',`editExtHistoryEntry(${i})`],['✕','Видалити',`deleteExtHistoryEntry(${i})`,true]];
   m.innerHTML = items.map(([ic,t,fn,red]) => `<button type="button" class="${red?'red':''}" data-fn="${fn}"><span>${ic}</span>${t}</button>`).join('');
   document.body.appendChild(m);
   const r = ev.currentTarget.getBoundingClientRect();
