@@ -1468,6 +1468,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .bm-period-tl{display:none}
 /* PAY2: «Вартість» і «Депозит» двома картками (десктоп). На мобільному — стара розкладка. */
 .fin-lbl-full{display:none}
+.fin-lbl-days{display:none}
 .fin-legend-only{display:none!important}
 #bm-svc-chip-field{display:none}
 .svc-chip{height:30px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:6px;background:#fff;border:1px solid #bfdbfe;font-size:12px;font-weight:700;color:#1d4ed8;white-space:nowrap}
@@ -4942,6 +4943,7 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal #bm-block-extras .case-add-btn{height:36px;border:1.5px dashed #9db3e6!important;border-radius:10px!important;background:#fff!important;color:#1d4ed8!important;font:700 11.5px Verdana,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin-top:16px!important;}
 }
 
+@media (max-width:640px){ #booking-modal #bm-block-3 .fin-days .fin-lbl-qty{display:none!important;} #booking-modal #bm-block-3 .fin-days .fin-lbl-days{display:inline!important;} }
 /* ── phones: finance block — no «Оренда» title; «Загалом» + formula on the border of the total box; taller payment-method buttons ── */
 @media (max-width:640px){
   #booking-modal #bm-rent-hd{display:none!important;}
@@ -6507,7 +6509,7 @@ html,body{overscroll-behavior-x:none;}
       <div class="pay2-main" id="bm-pay2-main">
       <div class="fin-row" id="bm-fin-main-row" style="justify-content:space-between">
         <div class="fin-field fin-days fin-label-style" style="flex:0 0 38px;min-width:38px">
-          <label style="white-space:nowrap;text-align:center;width:100%">Кільк<span class="fin-lbl-full">ість</span><span class="fin-lbl-short">.</span></label>
+          <label style="white-space:nowrap;text-align:center;width:100%"><span class="fin-lbl-qty">Кільк<span class="fin-lbl-full">ість</span><span class="fin-lbl-short">.</span></span><span class="fin-lbl-days">Діб</span></label>
           <input type="number" id="bm-days-override" min="0.5" step="0.5" oninput="daysOverrideTouched=true;updateVatPreview()"
             style="text-align:center;font-family:var(--font-mono);width:38px;font-size:14px">
           <span class="er-fv" id="er-fv-days" style="width:38px"></span>
