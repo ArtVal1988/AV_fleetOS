@@ -4839,6 +4839,60 @@ html,body{overscroll-behavior-x:none;}
   #bm-ded-view .ded-v-it:last-child{border-bottom:none!important;}
   #bm-ded-view .ded-v-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;}
 }
+
+/* ── phones: client (name / phone boxed, labels on the border) + finance rows (variant А) ── */
+@media (max-width:640px){
+  #booking-modal #bm-name-label{display:block!important;position:absolute;top:-7px;left:9px;z-index:3;background:#fff;padding:0 4px;font:600 8.5px Verdana,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#64748b;}
+  #booking-modal .bm-name-wrap{position:relative;}
+  #booking-modal .bm-name-wrap{gap:0!important;flex:1 1 auto!important;}
+  #booking-modal #bm-name{flex:none!important;width:100%!important;height:42px!important;box-sizing:border-box;border:1px solid #c3d0ee!important;border-radius:9px!important;background:#fff!important;padding:0 40px 0 10px!important;font:800 14.5px Verdana,sans-serif!important;}
+  #booking-modal #bm-name::placeholder{font-size:13px;}
+  #booking-modal .bm-cl-client .fg.fin-label-style > div:first-child{position:relative;}
+  #booking-modal #bm-add-client-btn,#booking-modal #bm-goto-client-btn{position:absolute!important;right:7px;top:8px;width:26px!important;height:26px!important;z-index:4;}
+  #booking-modal #bm-goto-client-btn{right:38px;}
+  #booking-modal .bm-cl-client > .fg-pair:first-of-type{margin-top:14px!important;}
+  #booking-modal .bm-cl-contacts{margin-top:14px!important;}
+  #booking-modal .bm-cl-contacts .fg{position:relative;}
+  #booking-modal .bm-cl-contacts .fg>label{display:block!important;position:absolute;top:-7px;left:9px;z-index:3;background:#fff;padding:0 4px;font:600 8.5px Verdana,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#64748b;width:auto;}
+  #booking-modal .phone-messenger-row{gap:6px!important;}
+  #booking-modal #bm-phone{height:42px!important;box-sizing:border-box;border:1px solid #c3d0ee!important;border-radius:9px!important;background:#fff!important;padding:0 8px!important;font:800 13.5px var(--font-mono),monospace!important;}
+  #booking-modal #bm-block-1 .msg-btn{width:32px!important;height:32px!important;border-radius:9px!important;flex:none;}
+  /* finance */
+  #booking-modal #bm-pay2{padding:18px 10px 10px!important;}
+  #booking-modal #bm-fin-main-row,#booking-modal #bm-deposit-mobile-row{gap:8px!important;align-items:flex-end!important;}
+  #booking-modal #bm-deposit-mobile-row{margin-top:16px!important;}
+  #booking-modal #bm-block-3 .fin-field{position:relative;}
+  #booking-modal #bm-block-3 .fin-field > label{position:absolute!important;top:-7px!important;left:8px!important;z-index:3;background:#fff;padding:0 4px!important;width:auto!important;justify-content:flex-start!important;text-align:left!important;font:600 8.5px Verdana,sans-serif!important;letter-spacing:.4px!important;color:#64748b!important;}
+  #booking-modal #bm-block-3 #bm-rate-label span{font-size:8.5px;}
+  #booking-modal #bm-rate-comment-btn{display:none!important;}
+  #booking-modal .fin-days{flex:0 0 56px!important;min-width:56px!important;}
+  #booking-modal #bm-days-override{width:56px!important;height:38px!important;}
+  #booking-modal #bm-rate-wrap,#booking-modal #bm-deposit-field .dep-inline-wrap{height:38px!important;}
+  #booking-modal #bm-rate,#booking-modal #bm-deposit{height:36px!important;font-size:15px!important;}
+  #booking-modal #bm-rate-row{flex:0 0 56px!important;min-width:56px!important;}
+  #booking-modal #bm-exchange-rate{width:56px!important;height:38px!important;}
+  #booking-modal #bm-deposit-field{flex:1 1 0!important;min-width:0;}
+  #booking-modal #bm-paymethod-icons-wrap,#booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{height:38px!important;}
+  #booking-modal #bm-deposit-mobile-row #bm-deposit-paymethod-field{margin-left:0;}
+  #booking-modal #bm-pay2,#booking-modal #bm-pay2-cost,#booking-modal #bm-pay2-main,#booking-modal #bm-fin-main-row,#booking-modal #bm-deposit-mobile-row{overflow:visible!important;}
+  #booking-modal #bm-paymethod-field,#booking-modal #bm-deposit-paymethod-field{flex:0 0 94px!important;width:94px;display:flex;justify-content:center;}
+  #booking-modal #bm-deposit-mobile-row #bm-deposit-paymethod-field .dep-cur-pill{width:26px!important;min-width:26px!important;}
+  #booking-modal #bm-paymethod-field,#booking-modal #bm-deposit-paymethod-field{justify-content:flex-end;}
+  #booking-modal #bm-svc-row{margin-top:14px;}
+  #booking-modal #bm-svc-row #extras-toggle-btn{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;height:40px!important;box-sizing:border-box;padding:0 12px!important;margin:0!important;border:1.5px dashed #93b4f0!important;border-radius:10px!important;background:#f5f9ff!important;color:#1d4ed8!important;font:700 12.5px Verdana,sans-serif!important;white-space:nowrap;}
+  #booking-modal #bm-svc-row #extras-toggle-btn span{font-size:inherit;}
+  #booking-modal #bm-svc-row #extras-toggle-icon{display:inline!important;font-size:15px;}
+  #booking-modal #bm-svc-row #extras-toggle-btn .extras-toggle-chevron{display:inline!important;font-size:10px;margin-left:2px;}
+  #booking-modal #bm-svc-row #extras-toggle-btn.open,#booking-modal #bm-svc-row #extras-toggle-btn.active{border-style:solid!important;background:#e8f0ff!important;}
+}
+
+@media (max-width:640px){
+  #booking-modal #bm-company-row,#booking-modal #bm-edrpou-row{position:relative;margin-top:14px;}
+  #booking-modal #bm-company-row > label,#booking-modal #bm-edrpou-row > label{position:absolute!important;top:-7px;left:9px;z-index:3;background:#fff;padding:0 4px;font:600 8.5px Verdana,sans-serif!important;letter-spacing:.4px;text-transform:uppercase;color:#64748b!important;width:auto!important;}
+  #booking-modal #bm-company,#booking-modal #bm-edrpou{height:42px!important;box-sizing:border-box;border:1px solid #c3d0ee!important;border-radius:9px!important;background:#fff!important;padding:0 10px!important;font:700 13px Verdana,sans-serif!important;width:100%!important;}
+  #booking-modal #bm-base-rate-excel{height:38px!important;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:8px!important;}
+  #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){align-items:flex-end!important;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7592,13 +7646,15 @@ function arrangeFinRowForViewport(){
       mobileRow.style.cssText = 'justify-content:space-between;flex-wrap:nowrap;gap:8px;margin-top:8px';
       mainRow.parentNode.insertBefore(mobileRow, mainRow.nextSibling);
     }
-    // Phones: row 1 = Діб · Ціна · Курс · Оплата; then «Послуги»; then Депозит · його оплата
-    if(rateField && rateField.parentElement !== mainRow) mainRow.appendChild(rateField);
+    // Phones: row 1 = Діб · Ціна · Оплата; row 2 = Курс · Депозит · Оплата депозиту; row 3 = «Послуги та обладнання» (full width)
+    if(rateField) mobileRow.insertBefore(rateField, mobileRow.firstChild);
+    let svcRow = document.getElementById('bm-svc-row');
+    if(!svcRow){ svcRow = document.createElement('div'); svcRow.id = 'bm-svc-row'; mobileRow.parentNode.insertBefore(svcRow, mobileRow.nextSibling); }
     if(extras){
       if(!extrasHome){ extrasHome = document.createElement('span'); extrasHome.id = 'bm-extras-home'; extrasHome.hidden = true; extras.parentNode.insertBefore(extrasHome, extras); }
-      mobileRow.parentNode.insertBefore(extras, mobileRow.nextSibling); // the panel / chips open under the row
+      svcRow.parentNode.insertBefore(extras, svcRow.nextSibling); // the panel / chips open under the button
       const tg = document.getElementById('extras-toggle-btn');
-      if(tg) mobileRow.insertBefore(tg, mobileRow.firstChild); // «Послуги та обладнання» shares the line with the deposit
+      if(tg) svcRow.appendChild(tg);
       const tgTxt = tg && tg.querySelector(':scope > span:nth-child(2)'); if(tgTxt) tgTxt.textContent = 'Послуги та обладнання';
     }
     mobileRow.appendChild(depositField);
@@ -7610,6 +7666,7 @@ function arrangeFinRowForViewport(){
     if(extras && extrasHome) extrasHome.parentNode.insertBefore(extras, extrasHome.nextSibling);
     const tg2 = document.getElementById('extras-toggle-btn');
     if(tg2 && extras){ extras.insertBefore(tg2, extras.firstChild); const t2 = tg2.querySelector(':scope > span:nth-child(2)'); if(t2) t2.textContent = 'Додаткові послуги / обладнання'; }
+    document.getElementById('bm-svc-row')?.remove();
     mobileRow.remove();
   }
 }
