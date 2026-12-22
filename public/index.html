@@ -4654,13 +4654,21 @@ input.dm-pf-val.tel{font-size:14px;}
 .mn-ph{display:none;}
 @media (max-width:640px), (max-height:500px) and (orientation:landscape){
   #tb-today-btn,.month-nav #mn-label{display:none!important;}
-  .mn-ph.tb-dash{display:inline-flex!important;}
+  .mn-ph.tb-dash{display:inline-flex!important;align-items:center;justify-content:center;}
   .month-nav .mn-ph{display:block!important;}
-  .month-nav .mn-today{background:none;border:none;border-left:1px solid #3857b5;color:#fff;font:700 12px var(--font-head),Verdana,sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
-  .month-nav .mn-pick{background:none;border:none;border-right:1px solid #3857b5;border-left:1px solid #3857b5;color:#9fb5ee;font-size:12px;padding:0 9px;cursor:pointer;}
-  .month-nav .mn-pick{border-left:none;}
+  .month-nav .mn-today{background:none;border:none;border-left:1px solid #3857b5;color:#fff;font:700 13px var(--font-head),Verdana,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
+  .month-nav .mn-today{border-right:1px solid #3857b5;}
+  .np-today-btn{display:block!important;width:100%;height:40px;margin:0 0 12px;border:1px solid #bfd0f5;border-radius:10px;background:#eef3ff;color:#1e3a8a;font:800 12px Verdana,sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;}
   /* date / month picker: a centred sheet that never leaves the screen */
   .nav-picker{position:fixed!important;left:8px!important;right:8px!important;margin:0 auto!important;width:min(340px,calc(100vw - 16px))!important;min-width:0!important;box-sizing:border-box;transform:none!important;animation:none!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;}
+}
+@media (max-width:640px){
+  /* taller header */
+  .topbar{padding:14px 10px 12px!important;}
+  .topbar .btn,.topbar #return-banner,.topbar .month-nav{min-height:46px;}
+  .topbar .month-nav{align-items:stretch;}
+  .topbar .mn-btn{padding:0 14px!important;font-size:15px!important;}
+  .month-nav .mn-today{font-size:14px;padding:0 16px;}
 }
 </style>
 </head>
@@ -5892,12 +5900,13 @@ input.dm-pf-val.tel{font-size:14px;}
       <div class="month-nav">
         <button class="mn-btn" id="mn-btn-prev-week" onclick="shiftWindow(-7)" title="Назад на тиждень">«</button>
         <div class="mn-label" id="mn-label" onclick="toggleNavPicker()" title="Оберіть місяць або дату ▾" style="cursor:pointer;user-select:none"></div>
-        <button type="button" class="mn-ph mn-today" onclick="goToday()">Сьогодні</button><button type="button" class="mn-ph mn-pick" onclick="toggleNavPicker()" title="Обрати місяць або дату" aria-label="Обрати місяць або дату">▾</button>
+        <button type="button" class="mn-ph mn-today" onclick="toggleNavPicker()" title="Обрати місяць або дату">Сьогодні</button>
         <button class="mn-btn" id="mn-btn-next-week" onclick="shiftWindow(7)" title="Вперед на тиждень">»</button>
       </div>
       <!-- NAV PICKER POPUP -->
       <div class="nav-picker" id="nav-picker" style="display:none">
       <div class="np-section">
+        <button type="button" class="mn-ph np-today-btn" onclick="goToday();closeNavPicker()">Перейти на сьогодні</button>
         <div class="np-label">З дати</div>
         <input type="date" id="np-date" class="np-date-input custom-dp-trigger" onchange="jumpToDate(this.value)" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}">
       </div>
@@ -8681,6 +8690,7 @@ function showTooltip(e,bid,subContext){
 
   // extension info
   let extBlock='';
+  let extDebtTodayM = null; // phones: the active extension's debt as of TODAY (not the whole period)
   let periodsBlock=''; // set for bookings with extensions (see below)
   let firstPeriodBlock=''; // the original period — shown right under the pickup bar
   if(b.isExtension){
@@ -8741,8 +8751,14 @@ function showTooltip(e,bid,subContext){
       activeRow = perRow(`${fmtShortYear(ext.fromDate)}–${fmtShortYear(ext.toDate)}`, '', '', actRight, 'cur');
       if(st !== 'paid'){
         const actDebt = (ext.cost||0)-(ext.amountPaid||0);
+        if(ext.fromDate && ext.toDate && ext.cost>0){
+          const _t0 = new Date(); _t0.setHours(0,0,0,0);
+          const _ts = dStr(_t0.getFullYear(), _t0.getMonth(), _t0.getDate());
+          const _cl = _ts < ext.fromDate ? ext.fromDate : (_ts > ext.toDate ? ext.toDate : _ts);
+          extDebtTodayM = calcDebtAtDate(_cl, ext.fromDate, actDays, ext.cost, ext.amountPaid||0);
+        }
         activeRow += mobT
-          ? `<div class="tt-m-dbt"><span>${(ext.amountPaid||0)>0 ? 'сплачено частково' : 'не сплачено'}</span><b>борг ${fmtSmart(actDebt)} ${extCurTxt}</b></div>`
+          ? `<div class="tt-m-dbt"><span>${(ext.amountPaid||0)>0 ? 'сплачено частково' : 'не сплачено'}</span><b>${extDebtTodayM!==null ? 'борг на сьогодні '+fmtSmart(extDebtTodayM) : 'борг '+fmtSmart(actDebt)} ${extCurTxt}</b></div>`
           : `<div class="tt-debt-strip"><span>${(ext.amountPaid||0)>0 ? 'Сплачено частково' : 'Не сплачено'}</span><span>борг ${fmtSmart(actDebt)} ${extCurTxt} ⚠</span></div>`;
       }
 
@@ -8884,10 +8900,11 @@ function showTooltip(e,bid,subContext){
     const totalForPartialM = cur==='₴' ? (totalUah||0) : (total||0);
     const mainRemM = b.partialPaymentActive ? Math.max(0, totalForPartialM - (b.amountPaid||0)) : 0;
     const hasActiveExtM = b.extension && b.extension.active && getExtStatus(b.extension)!=='paid';
-    const extRemM = hasActiveExtM ? Math.max(0, (b.extension.cost||0) - (b.extension.amountPaid||0)) : 0;
+    const extRemM = hasActiveExtM ? (extDebtTodayM!==null ? extDebtTodayM : Math.max(0, (b.extension.cost||0) - (b.extension.amountPaid||0))) : 0; // debt as of today
+    const extFullRemM = hasActiveExtM ? Math.max(0, (b.extension.cost||0) - (b.extension.amountPaid||0)) : 0;
     const remM = mainRemM + extRemM;
     const debtCurM = hasActiveExtM && !b.partialPaymentActive ? (b.extension.currency||b.currency||'$') : cur;
-    const paidFullM = (b.partialPaymentActive || hasActiveExtM) && remM <= 0.009;
+    const paidFullM = (b.partialPaymentActive || hasActiveExtM) && (mainRemM + extFullRemM) <= 0.009;
     const compChip = b.orderCompany==='toprent' ? '<span class="tt-m-chip" style="background:#187361">TR</span>'
                    : b.orderCompany==='rentplus' ? '<span class="tt-m-chip" style="background:#0955a3">R+</span>' : '';
     const debtChip = remM>0.009 ? `<span class="tt-m-chip" style="background:#dc2626">${ICON_WARN} ${fmtSmart(remM)} ${debtCurM}</span>` : '';
@@ -10778,7 +10795,7 @@ function jumpToDate(dateStr){
 
 // Close picker on outside click
 document.addEventListener('click', e => {
-  if(navPickerOpen && !e.target.closest('#nav-picker') && !e.target.closest('#mn-label') && !e.target.closest('.mn-pick')){
+  if(navPickerOpen && !e.target.closest('#nav-picker') && !e.target.closest('#mn-label') && !e.target.closest('.mn-today')){
     closeNavPicker();
   }
   if(repNavPickerOpen && !e.target.closest('#rep-nav-picker') && !e.target.closest('#rep-month-label')){
