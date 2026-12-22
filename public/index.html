@@ -5122,6 +5122,70 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal #bm-order-details > #bm-block-ext-section,#booking-modal #bm-order-details > #bm-substitute-section,#booking-modal #bm-order-details > #bm-fines-section,#booking-modal #bm-order-details > #bm-repair-section,#booking-modal #bm-order-details > #bm-block-5,#booking-modal #bm-order-details > #bm-early-return-section,#booking-modal #bm-order-details > #bm-notes-section,#booking-modal #bm-order-details > #bm-return-row,#booking-modal #bm-order-details > #bm-block-4{margin-left:14px!important;margin-right:14px!important;}
   #booking-modal #bm-order-details > #bm-block-4{border-radius:12px!important;padding-left:12px!important;padding-right:12px!important;}
 }
+@media (min-width:641px) and (min-height:501px){
+  /* ── Client form (ЮР): same look as ФІЗ — dossier head, section cards, labels on the border ── */
+  #client-form-overlay.cfz-co > div{width:880px!important;max-width:calc(100vw - 24px)!important}
+  #client-form-overlay.cfz-co > div > div[style*="padding:16px 24px 12px"]{padding:10px 18px!important}
+  #client-form-overlay.cfz-co > div > div[style*="padding:16px 24px;"]{padding:14px 18px 12px!important}
+  #client-form-overlay.cfz-co #cfz-layout{display:block}
+  #client-form-overlay.cfz-co .cfz-cols{display:none}
+  #client-form-overlay.cfz-co #cf-block-main{background:none!important;border:none!important;border-left:none!important;padding:0!important;margin:0 0 14px!important;border-radius:0!important}
+  #client-form-overlay.cfz-co .client-type-switcher{margin-bottom:12px!important}
+  #client-form-overlay.cfz-co .ct-btn{padding:7px 8px!important}
+  #client-form-overlay.cfz-co #cfz-head{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:8px 12px;margin:0}
+  #client-form-overlay.cfz-co #cf-block-main{display:grid!important;grid-template-columns:1.5fr 1fr 1.5fr;gap:12px 10px;align-items:start}
+  #client-form-overlay.cfz-co #cf-block-main > *{grid-column:1 / -1;min-width:0}
+  #client-form-overlay.cfz-co #cf-block-main > .cf-row{display:contents!important}
+  #client-form-overlay.cfz-co #cf-name-wrap{grid-column:1!important;grid-row:3;min-width:0}
+  #client-form-overlay.cfz-co #cf-tier-wrap{grid-column:2!important;grid-row:3;min-width:0}
+  #client-form-overlay.cfz-co #cf-block-main > .cf-innphone{grid-column:3!important;grid-row:3;margin:0!important}
+  #client-form-overlay.cfz-co #cf-block-main > #cfz-head{margin:0!important}
+  #client-form-overlay.cfz-co #cf-block-main .messenger-icons{display:flex;gap:4px;margin-top:6px}
+  #client-form-overlay.cfz-co #cf-block-main .msg-btn{width:30px;height:30px;border-radius:7px;flex:1 1 0;min-width:0}
+  #client-form-overlay.cfz-co #cf-block-main .msg-btn img{width:18px;height:18px}
+  #client-form-overlay.cfz-co #cf-birthdate-wrap{display:none}
+  #client-form-overlay.cfz-co .cf-innphone{margin-bottom:12px!important}
+  #client-form-overlay.cfz-co #cf-phone-row{margin:0!important}
+  /* labels on the field border */
+  #client-form-overlay.cfz-co div:has(> .vf-lbl){position:relative}
+  #client-form-overlay.cfz-co .vf-lbl{position:absolute!important;top:-6px;left:9px;z-index:2;font-size:9px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#6b7280!important;background:#fff;padding:0 3px!important;line-height:11px!important;margin:0!important;pointer-events:none;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #client-form-overlay.cfz-co .vf-inp{height:36px!important;box-sizing:border-box;border:1px solid #a0b4dd!important;border-radius:6px!important;font-size:13px!important;background:#fff;padding:0 10px!important;width:100%;min-width:0}
+  #client-form-overlay.cfz-co select.vf-inp{padding:0 6px!important}
+  #client-form-overlay.cfz-co textarea.vf-inp{height:auto!important;padding:8px 10px!important}
+  /* section cards */
+  #client-form-overlay.cfz-co #cf-company-rep-fields,#client-form-overlay.cfz-co #cf-company-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin:0 0 10px}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec,#client-form-overlay.cfz-co #cf-company-extra > .msec{background:#fff!important;border:1px solid #c7d2e8!important;border-left:1px solid #c7d2e8!important;border-radius:10px!important;padding:12px 10px 0!important;margin:0!important;overflow:hidden;gap:11px 8px!important;min-width:0}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec::before{grid-column:1 / -1;display:block;margin:-12px -10px 0;background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b1::before{content:"Суб'єкт господарювання"}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b2::before{content:"Представник"}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b3::before{content:"Адреса та оподаткування"}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec-b4::before{content:"Банківські реквізити"}
+  #client-form-overlay.cfz-co #cf-company-rep-fields > .msec > div{margin-bottom:0}
+  #client-form-overlay.cfz-co #cf-company-extra > .cf-block-title{grid-column:1 / -1;margin:6px 0 0!important;font-size:11px!important;color:#64748b}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec > .cf-block-title{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;margin:-12px -10px 0!important;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px;text-transform:none;cursor:pointer;display:flex;align-items:center}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec > .cf-block-title::after{content:'▾';margin-left:auto;font-size:10px;color:#64748b;transition:transform .15s}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec > div{gap:11px 8px!important;margin:12px 0 0!important}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec > div:last-child{margin-bottom:12px!important}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec.cfz-closed{padding-bottom:0!important}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec.cfz-closed > :not(.cf-block-title){display:none!important}
+  #client-form-overlay.cfz-co #cf-company-extra > .msec.cfz-closed > .cf-block-title::after{transform:rotate(-90deg)}
+  /* remaining blocks as cards */
+  #client-form-overlay.cfz-co .cf-block.cf-b3,#client-form-overlay.cfz-co #cf-history-section{background:#fff!important;border:1px solid #c7d2e8!important;border-left:1px solid #c7d2e8!important;border-radius:10px!important;padding:0 12px 2px!important;margin:0 0 10px!important;overflow:hidden}
+  #client-form-overlay.cfz-co .cf-block.cf-b3 > .cf-block-title,#client-form-overlay.cfz-co #cf-history-section > .cf-block-title{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;margin:0 -12px 12px!important;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px;text-transform:none}
+  #client-form-overlay.cfz-co .cf-block.cf-b3::before{content:"Файли";display:block;background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;margin:0 -12px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
+  #client-form-overlay.cfz-co #cf-extra-contacts-section{background:#f8fafc!important;border:1px dashed #cbd5e1!important;border-radius:6px!important;padding:4px 10px!important;margin:0 0 4px!important}
+  #client-form-overlay.cfz-co #cf-block-main{margin-bottom:10px!important}
+  #client-form-overlay.cfz-co #cf-company-fields{margin:0}
+  #client-form-overlay.cfz-co #cf-docs-company{margin-bottom:10px!important}
+}
+@media (max-width:640px){
+  #client-form-overlay #cf-company-extra .msec > div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
+  #client-form-overlay #cf-company-extra .msec > div:has(> div:only-child){grid-template-columns:minmax(0,1fr)!important;}
+  #client-form-overlay #cf-company-extra .vf-inp,#client-form-overlay #cf-company-rep-fields .vf-inp{min-width:0!important;width:100%!important;box-sizing:border-box;}
+}
+@media (min-width:641px) and (min-height:501px){
+  #booking-modal #bm-block-1 #bm-company,#booking-modal #bm-block-1 #bm-edrpou{height:37px!important;font-size:14px!important;box-sizing:border-box;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -22588,7 +22652,7 @@ function openClientForm(id, defaultCategory){
     if(el) el.value = rf[f.id] || '';
   });
   document.getElementById('cf-name').value = c?.name || '';
-  if(cfCurrentCategory !== 'individual') loadCfCompanyExtra(c?.legalExtra);
+  if(cfCurrentCategory !== 'individual'){ loadCfCompanyExtra(c?.legalExtra); cfzCoCollapse(); }
   document.getElementById('cf-tier').innerHTML = CLIENT_TIERS.map(t=>`<option value="${t.key}">${t.icon} ${t.label}</option>`).join('');
   document.getElementById('cf-tier').value = c?.tier || 'new';
   document.getElementById('cf-phone').value = c?.phone || '';
@@ -22797,6 +22861,8 @@ function setClientFormCategory(cat){
   document.querySelectorAll('.cf-individual-only').forEach(el => { el.style.display = isCompany ? 'none' : ''; });
   const companyFields = document.getElementById('cf-company-fields');
   if(companyFields) companyFields.style.display = isCompany ? 'block' : 'none';
+  document.getElementById('client-form-overlay')?.classList.toggle('cfz-co', isCompany);
+  if(isCompany && typeof cfzUpdateHead === 'function') setTimeout(()=>{ cfzUpdateHead(); cfzCoCollapse(); }, 0);
   if(isCompany) renderCfCompanyExtra();
   const docsInd = document.getElementById('cf-docs-individual'), docsCmp = document.getElementById('cf-docs-company');
   if(docsInd) docsInd.style.display = isCompany ? 'none' : 'grid';
@@ -22935,8 +23001,34 @@ function cfzSync(){
   cfzApply(CFZ_MQ.matches && cfCurrentCategory === 'individual');
   cfzVis();
 }
+// ЮР: the «Додатково» cards are folded unless they already hold data (click the title bar to open / close)
+function cfzCoCollapse(){
+  document.querySelectorAll('#cf-company-extra > .msec').forEach(m => {
+    const has = [...m.querySelectorAll('input[type=text],input[type=date]')].some(i => i.value.trim());
+    m.classList.toggle('cfz-closed', !has);
+  });
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('#cf-company-extra > .msec > .cf-block-title');
+  if(t) t.parentElement.classList.toggle('cfz-closed');
+});
+function cfzUpdateHeadCompany(){
+  const h = document.getElementById('cfz-head');
+  if(!h) return;
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const t = CTM[v('cf-tier')] || CLIENT_TIERS[0];
+  const name = v('cf-rep-name') || v('cf-name');
+  const catLbl = cfCurrentCategory === 'fop_no_vat' ? 'ФОП / ТОВ без ПДВ' : 'ФОП / ТОВ з ПДВ';
+  const chips = ['<span class="cfz-chip">🏢 '+catLbl+'</span>'];
+  if(v('cf-rep-edrpou')) chips.push('<span class="cfz-chip">ЄДРПОУ '+escHtml(v('cf-rep-edrpou'))+'</span>');
+  if(v('cf-phone')) chips.push('<span class="cfz-chip">📞 '+escHtml(v('cf-phone'))+'</span>');
+  if(v('cf-name') && v('cf-name') !== name) chips.push('<span class="cfz-chip">👤 '+escHtml(v('cf-name'))+'</span>');
+  if(v('cf-rep-position')) chips.push('<span class="cfz-chip">'+escHtml(v('cf-rep-position'))+'</span>');
+  h.innerHTML = '<div class="cfz-av" title="'+escAttr(t.label)+'" style="background:'+t.color+'1a;border:2px solid '+t.color+'66">'+t.icon+'</div><div><div class="cfz-nm'+(name?'':' empty')+'">'+(name ? escHtml(name) : 'Новий клієнт (юр. особа)')+'</div><div class="cfz-chips">'+chips.join('')+'</div></div>';
+}
 function cfzUpdateHead(){
   const h = document.getElementById('cfz-head');
+  if(h && !_cfzOn && cfCurrentCategory !== 'individual'){ cfzUpdateHeadCompany(); return; }
   if(!h || !_cfzOn) return;
   cfzAddrVis();
   const v = id => (document.getElementById(id)?.value || '').trim();
@@ -22956,8 +23048,8 @@ function cfzUpdateHead(){
   else if(v('cf-idcard-num')) chips.push('<span class="cfz-chip">ID '+escHtml(v('cf-idcard-num'))+'</span>');
   h.innerHTML = '<div class="cfz-av" title="'+escAttr(t.label)+'" style="background:'+t.color+'1a;border:2px solid '+t.color+'66">'+t.icon+'</div><div><div class="cfz-nm'+(name?'':' empty')+'">'+(name ? escHtml(name) : 'Новий клієнт')+'</div><div class="cfz-chips">'+chips.join('')+'</div></div>';
 }
-document.addEventListener('input', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')){ if(e.target.id === 'cf-address') cfzMirrorAddr(e.target); cfzUpdateHead(); } });
-document.addEventListener('change', e => { if(_cfzOn && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
+document.addEventListener('input', e => { if((_cfzOn || cfCurrentCategory !== 'individual') && e.target.closest && e.target.closest('#client-form-overlay')){ if(e.target.id === 'cf-address') cfzMirrorAddr(e.target); cfzUpdateHead(); } });
+document.addEventListener('change', e => { if((_cfzOn || cfCurrentCategory !== 'individual') && e.target.closest && e.target.closest('#client-form-overlay')) cfzUpdateHead(); });
 if(CFZ_MQ.addEventListener) CFZ_MQ.addEventListener('change', cfzSync);
 document.addEventListener('click', e => {
   if(!_cfzOn || !e.target.closest) return;
