@@ -4903,6 +4903,9 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal .logistics-row:not(.ext-styled) select.lr-time{border-left:1px solid #d9e1f3!important;}
   #booking-modal .logistics-row.ext-styled select.lr-time{border-left:1px solid rgba(255,255,255,.3)!important;}
   #booking-modal .logistics-row.ext-styled input[type=date].lr-date,#booking-modal .logistics-row.ext-styled select.lr-time{height:34px!important;min-height:34px!important;max-height:34px!important;}
+  /* date field ~25% narrower, kept against the time (right edge), text right-aligned; no text selection handles on long-press */
+  #booking-modal .logistics-row:not(.ext-styled) input[type=date].lr-date,#booking-modal .logistics-row.ext-styled input[type=date].lr-date{justify-self:end!important;width:min(100%,93px)!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}
+  #booking-modal .logistics-row:not(.ext-styled) .bm-wd,#booking-modal .logistics-row.ext-styled .bm-wd{justify-self:end!important;margin-left:0!important;margin-right:9px!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}
   /* client: tighter between name and phone, a bit more air under the title */
   #booking-modal .bm-cl-client > .fg-pair:has(#bm-name){margin-top:17px!important;margin-bottom:0!important;}
   #booking-modal .bm-cl-client > .fg-pair:has(#bm-name) .fg{margin-bottom:0!important;}
