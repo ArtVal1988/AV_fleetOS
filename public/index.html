@@ -4897,7 +4897,12 @@ html,body{overscroll-behavior-x:none;}
 
 @media (max-width:640px){
   /* dates: narrower date field */
-  #booking-modal #bm-pickup-row:not(.ext-styled),#booking-modal #bm-return-row:not(.ext-styled),#booking-modal #bm-pickup-row.ext-styled,#booking-modal #bm-return-row.ext-styled{grid-template-columns:98px 52px minmax(0,124px) 54px!important;justify-content:space-between;}
+  #booking-modal #bm-pickup-row:not(.ext-styled),#booking-modal #bm-return-row:not(.ext-styled),#booking-modal #bm-pickup-row.ext-styled,#booking-modal #bm-return-row.ext-styled{grid-template-columns:103px 57px minmax(0,1fr) 54px!important;column-gap:0!important;justify-content:normal;}
+  /* date + time = one capsule: joined segments with a thin divider */
+  #booking-modal #bm-pickup-row .bm-loc-chip,#booking-modal #bm-return-row .bm-loc-chip{margin-right:5px;}
+  #booking-modal .logistics-row:not(.ext-styled) select.lr-time{border-left:1px solid #d9e1f3!important;}
+  #booking-modal .logistics-row.ext-styled select.lr-time{border-left:1px solid rgba(255,255,255,.3)!important;}
+  #booking-modal .logistics-row.ext-styled input[type=date].lr-date,#booking-modal .logistics-row.ext-styled select.lr-time{height:34px!important;min-height:34px!important;max-height:34px!important;}
   /* client: tighter between name and phone, a bit more air under the title */
   #booking-modal .bm-cl-client > .fg-pair:has(#bm-name){margin-top:17px!important;margin-bottom:0!important;}
   #booking-modal .bm-cl-client > .fg-pair:has(#bm-name) .fg{margin-bottom:0!important;}
