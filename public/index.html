@@ -3191,7 +3191,7 @@ input.dm-pf-val.tel{font-size:14px;}
 /* ── Client form (ФІЗ): dossier header + two asymmetric columns, labels on the border (desktop only) ── */
 #cfz-layout{display:none}
 @media (min-width:641px) and (min-height:501px){
-  #client-form-overlay.cfz-on > div{width:1000px!important;max-width:calc(100vw - 24px)!important}
+  #client-form-overlay.cfz-on > div{width:520px!important;max-width:calc(100vw - 24px)!important}
   #client-form-overlay.cfz-on > div > div[style*="padding:16px 24px 12px"]{padding:10px 18px!important}
   #client-form-overlay.cfz-on > div > div[style*="padding:16px 24px;"]{padding:14px 18px 12px!important}
   #client-form-overlay.cfz-on #cfz-layout{display:block}
@@ -3199,21 +3199,22 @@ input.dm-pf-val.tel{font-size:14px;}
   #client-form-overlay.cfz-on #cf-block-passport{display:none}
   #client-form-overlay.cfz-on .client-type-switcher{margin-bottom:12px!important}
   #client-form-overlay.cfz-on .ct-btn{padding:7px 8px!important}
-  #cfz-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:12px 16px;margin:0 0 14px}
-  .cfz-av{width:44px;height:44px;box-sizing:border-box;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+  #cfz-head{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:6px 12px;margin:0 0 8px}
+  .cfz-av{width:38px;height:38px;box-sizing:border-box;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
   .cfz-nm{font-size:16px;font-weight:800;color:#0f172a;line-height:1.2}
   .cfz-nm.empty{color:#94a3b8;font-weight:600}
-  .cfz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .cfz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
   .cfz-chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #c7d2e8;color:#334155}
-  .cfz-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
-  .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .cfz-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+  .cfz-col{display:contents}
+  #cfz-g-person{order:1}#cfz-g-contacts{order:2}#cfz-g-passport{order:3}#cfz-g-nr{order:3}#cfz-g-idcard{order:4}#cfz-g-files{order:5}#cfz-g-notes{order:6}#cfz-g-history #cf-history-section{order:7}
   #cfz-g-history{display:contents}
   #cfz-g-history #cf-history-section{background:#fff!important;border:1px solid #c7d2e8!important;border-left:1px solid #c7d2e8!important;border-radius:10px!important;padding:0 0 12px!important;margin:0!important;overflow:hidden}
   #cfz-g-history .cf-block-title{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;margin:0 0 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px;text-transform:none}
   #cfz-g-history #cf-history-list{padding:0 12px}
   .cfz-g{background:#fff;border:1px solid #c7d2e8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
   .cfz-h{background:#eef3fb;border-bottom:1px solid #c7d2e8;padding:7px 12px;font-size:11px;font-weight:700;color:#1e3a8a;letter-spacing:.2px}
-  .cfz-b{padding:14px 12px 2px;flex:1}
+  .cfz-b{padding:12px 10px 0;flex:1}
   .cfz-h,#cfz-g-history .cf-block-title{display:flex!important;align-items:center;cursor:pointer;user-select:none}
   .cfz-h::after,#cfz-g-history .cf-block-title::after{content:'▾';margin-left:auto;font-size:10px;color:#64748b;transition:transform .15s}
   .cfz-g.cfz-closed > .cfz-h::after,#cf-history-section.cfz-closed .cf-block-title::after{transform:rotate(-90deg)}
@@ -3222,7 +3223,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #cf-history-section.cfz-closed .cf-block-title{margin-bottom:0!important}
   #cf-history-section.cfz-closed #cf-history-list{display:none}
   #cfz-g-history #cf-history-section.cfz-closed{padding-bottom:0!important}
-  .cfz-row{display:flex;gap:10px;margin-bottom:12px}
+  .cfz-row{display:flex;gap:8px;margin-bottom:10px}
   .cfz-g .extras-toggle{width:100%;border:none;border-radius:0;background:#eef3fb;color:#1e3a8a;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.2px;padding:7px 12px;border-bottom:1px solid transparent}
   .cfz-g .extras-toggle:hover{background:#e3ebf8}
   .cfz-g:has(.extras-panel:not([style*="display: none"]):not([style*="display:none"])) .extras-toggle,#cfz-g-passport .extras-toggle,#cfz-g-idcard .extras-toggle{border-bottom-color:#c7d2e8}
@@ -5633,13 +5634,13 @@ html,body{overscroll-behavior-x:none;}
             <div class="cfz-g" id="cfz-g-person"><div class="cfz-h">Особа</div><div class="cfz-b"><div class="cfz-row" id="cfz-row-a"></div><div class="cfz-row" id="cfz-row-b"></div></div></div>
             <div class="cfz-g" id="cfz-g-passport"><div id="cfz-top-passport"></div><div class="cfz-addr" id="cfz-addr-passport"></div></div>
             <div class="cfz-g" id="cfz-g-nr"><div class="cfz-h">Закордонний паспорт</div><div class="cfz-b" id="cfz-b-nr"></div></div>
+            <div class="cfz-g" id="cfz-g-notes"></div>
             <div id="cfz-g-history"></div>
           </div>
           <div class="cfz-col">
             <div class="cfz-g" id="cfz-g-contacts"><div class="cfz-h">Контакти</div><div class="cfz-b" id="cfz-b-contacts"></div></div>
             <div class="cfz-g" id="cfz-g-idcard"><div id="cfz-top-idcard"></div><div class="cfz-addr" id="cfz-addr-idcard"><div><label class="vf-lbl">Місце проживання/прописки</label><input id="cf-address-2" type="text" class="vf-inp" placeholder="м. Київ, вул. ..." style="width:100%" oninput="cfzMirrorAddr(this)"></div></div></div>
             <div class="cfz-g" id="cfz-g-files"><div class="cfz-h">Файли</div><div class="cfz-b" id="cfz-b-files"></div></div>
-            <div class="cfz-g" id="cfz-g-notes"></div>
           </div>
         </div>
       </div>
@@ -22987,7 +22988,7 @@ function cfzAddrVis(){
   const pOpen = open('passport'), iOpen = open('idcard');
   const pa = document.getElementById('cfz-addr-passport'), ia = document.getElementById('cfz-addr-idcard');
   if(pa) pa.style.display = (iOpen && !pOpen) ? 'none' : '';
-  if(ia) ia.style.display = (pOpen && !iOpen) ? 'none' : '';
+  if(ia) ia.style.display = (iOpen && !pOpen) ? '' : 'none';
 }
 function cfzVis(){
   if(!_cfzOn) return;
