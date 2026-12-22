@@ -9474,9 +9474,8 @@ function renderCalendar(){
     const defaultPalette = ['#a78bfa','#60a5fa','#4ade80','#fbbf24','#f87171','#9ca3af'];
     if(!cat.colorHex) cat.colorHex = defaultPalette[catIdx % defaultPalette.length];
     const tdVehStyle = 'background:'+mixWithWhite(cat.colorHex,.09)+'!important;box-shadow:inset 3px 0 0 '+cat.colorHex+';';
-    const catHdStyle = 'background:'+mixWithWhite(cat.colorHex,.32)+'!important;color:'+mixWithBlack(cat.colorHex,.55)+';box-shadow:inset 3px 0 0 '+cat.colorHex+';font-weight:700;';
     html+=`<tr class="cat-row">
-      <td colspan="${total+1}" style="${catHdStyle}"><span class="cat-row-chevron">▾</span>${cat.name}<span class="cat-row-count">${cat.vehicles.length}</span></td></tr>`;
+      <td colspan="${total+1}"><span class="cat-row-chevron">▾</span>${cat.name}<span class="cat-row-count">${cat.vehicles.length}</span></td></tr>`;
     cat.vehicles.forEach(v=>{
       const cells=days.map(d=>{
         const k=cellKey(v.id,d);
