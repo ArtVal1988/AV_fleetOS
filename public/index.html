@@ -4970,6 +4970,46 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal #dp-total-row #dp-total .cur,#booking-modal #dp-total-row #dp-total small{font-size:14px;}
   #booking-modal #bm-paymethod-field .dep-inline-wrap,#booking-modal #bm-deposit-paymethod-field .dep-inline-wrap{align-items:stretch;}
 }
+
+/* ── phones: «Картка авто» (variant В) — hero + sticky chips, section dividers, fields with the name on the border, one-line footer ── */
+#vf-hero,#vf-chips{display:none;}
+@media (max-width:640px){
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box{background:#fff;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:nth-child(2){padding:0 14px 16px!important;gap:0!important;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-hero{display:flex;align-items:center;gap:10px;padding:14px 0 12px;min-height:44px;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-chips{display:flex;gap:6px;position:sticky;top:54px;z-index:4;background:#fff;margin:0 -14px 4px;padding:6px 14px 10px;box-shadow:0 6px 10px -8px rgba(15,23,42,.25);}
+  #vf-hero .vfh-plate{font:800 15px Verdana,sans-serif;letter-spacing:.5px;color:#1e3a8a;border:2px solid #1e3a8a;border-radius:8px;padding:5px 9px;background:#f4f7ff;white-space:nowrap;}
+  #vf-hero .vfh-meta{font:600 11.5px/1.35 Verdana,sans-serif;color:#64748b;min-width:0;}
+  #vf-chips button{flex:1;height:30px;border:1px solid #c7d4f0;border-radius:15px;background:#f4f7ff;color:#1e3a8a;font:700 10.5px Verdana,sans-serif;padding:0;cursor:pointer;}
+  #vf-chips button.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff;}
+  /* sections: plain blocks separated by a titled divider */
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1,#vehicle-form-overlay:not(.vfz-on) .msec-b2,#vehicle-form-overlay:not(.vfz-on) .msec-b3,#vehicle-form-overlay:not(.vfz-on) .msec-b4{background:none!important;border:none!important;border-radius:0!important;padding:0!important;margin:18px 0 0!important;scroll-margin-top:112px;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1{margin-top:6px!important;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 > div:first-child,#vehicle-form-overlay:not(.vfz-on) .msec-b4 > div:first-child,#vehicle-form-overlay:not(.vfz-on) #vf-opts-block > div:first-child,#vehicle-form-overlay:not(.vfz-on) .vf-docs-title,#vehicle-form-overlay:not(.vfz-on) #vf-trusted-sec .voi-title{display:flex!important;align-items:center;gap:8px;font:800 11px Verdana,sans-serif!important;letter-spacing:.7px;text-transform:uppercase;color:#1e3a8a!important;margin:0 0 4px!important;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 > div:first-child::after,#vehicle-form-overlay:not(.vfz-on) .msec-b4 > div:first-child::after,#vehicle-form-overlay:not(.vfz-on) #vf-opts-block > div:first-child::after,#vehicle-form-overlay:not(.vfz-on) .vf-docs-title::after{content:"";flex:1;height:1px;background:#d6e0f5;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 > div[style*="letter-spacing:1.5px"]{margin:18px 0 0!important;font:800 10px Verdana,sans-serif!important;letter-spacing:.6px!important;color:#64748b!important;}
+  /* fields: name on the border */
+  #vehicle-form-overlay:not(.vfz-on) div:has(> .vf-lbl){position:relative;}
+  #vehicle-form-overlay:not(.vfz-on) .vf-lbl{position:absolute!important;top:-7px;left:9px;z-index:2;margin:0!important;padding:0 4px;background:#fff;font:700 9px/12px Verdana,sans-serif!important;letter-spacing:.3px!important;text-transform:uppercase;color:#64748b!important;}
+  #vehicle-form-overlay:not(.vfz-on) .vf-inp,#vehicle-form-overlay:not(.vfz-on) select.vf-inp{height:40px!important;box-sizing:border-box;border:1px solid #b8c6ea!important;border-radius:9px!important;padding:0 10px!important;font-size:14px!important;font-weight:600;background:#fff;color:#0f172a;}
+  #vehicle-form-overlay:not(.vfz-on) .vf-inp::placeholder{color:#9aa6bf;font-weight:500;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 [style*="margin-bottom:10px"],#vehicle-form-overlay:not(.vfz-on) .msec-b4 [style*="margin-bottom:10px"]{margin-bottom:0!important;}
+  #vehicle-form-overlay:not(.vfz-on) .vf-basic-fields,#vehicle-form-overlay:not(.vfz-on) .vf-tech-fields{gap:14px 8px!important;margin-top:14px;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 > div:not(:first-child),#vehicle-form-overlay:not(.vfz-on) .msec-b4 > div:not(:first-child){margin-top:14px;}
+  #vehicle-form-overlay:not(.vfz-on) .msec-b1 > .vf-basic-fields{margin-top:14px;}
+  #vehicle-form-overlay:not(.vfz-on) .vf-keep-2col{gap:8px!important;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-update-specs-btn,#vehicle-form-overlay:not(.vfz-on) #vf-update-specs-btn2{height:40px;width:44px;padding:0!important;border-radius:9px!important;}
+  /* footer: one line, icon-only archive button */
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child{padding:10px 12px!important;gap:8px!important;flex-wrap:nowrap;z-index:6;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child > div{flex:1;margin-left:0!important;gap:8px!important;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child .btn{height:42px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;padding:0 8px;display:flex;align-items:center;justify-content:center;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-archive-btn{flex:0 0 44px;width:44px;padding:0!important;border:1px solid #cbd5e1;background:#fff;font-size:17px;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-archive-btn .vf-ab-t{display:none;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-archive-btn.is-arch{flex:0 0 auto;width:auto;padding:0 10px!important;font-size:12px;}
+  #vehicle-form-overlay:not(.vfz-on) #vf-archive-btn.is-arch .vf-ab-t{display:inline;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child > div .btn-ghost{flex:1;background:#de7b0c!important;border-color:#de7b0c!important;color:#fff!important;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child > div .btn-primary{flex:1.6;background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -25242,6 +25282,42 @@ function vtiRemove(){
   renderDocsModalBody(v);
   render();
 }
+
+// ── Phones: vehicle card — hero strip (plate + make/model) and sticky section chips ──
+function vfPhoneHero(reset){
+  const box = document.getElementById('vehicle-form-box');
+  const body = document.getElementById('vf-id')?.parentElement;
+  if(!box || !body) return;
+  let h = document.getElementById('vf-hero');
+  if(!h){
+    h = document.createElement('div'); h.id = 'vf-hero';
+    h.innerHTML = '<span class="vfh-plate" id="vfh-plate">—</span><span class="vfh-meta" id="vfh-meta"></span>';
+    const ch = document.createElement('div'); ch.id = 'vf-chips';
+    ch.innerHTML = '<button type="button" data-t=".msec-b1" class="on">Основне</button><button type="button" data-t=".msec-b4">Техніка</button><button type="button" data-t="#vf-opts-block">Опції</button><button type="button" data-t="#vf-docs-sec">Докум.</button>';
+    body.insertBefore(ch, body.firstChild); body.insertBefore(h, body.firstChild);
+    ch.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const t = body.querySelector(b.dataset.t); if(t) t.scrollIntoView({block:'start', behavior:'smooth'});
+    }));
+    let raf = 0;
+    box.addEventListener('scroll', () => {
+      if(raf) return; raf = requestAnimationFrame(() => {
+        raf = 0;
+        const top = box.getBoundingClientRect().top + 130;
+        let cur = ch.querySelector('button');
+        ch.querySelectorAll('button').forEach(b => { const t = body.querySelector(b.dataset.t); if(t && t.getBoundingClientRect().top <= top) cur = b; });
+        ch.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === cur));
+      });
+    }, {passive:true});
+  }
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  document.getElementById('vfh-plate').textContent = val('vf-plate').toUpperCase() || '—';
+  const l1 = [val('vf-brand'), val('vf-model'), val('vf-year')].filter(Boolean).join(' ');
+  const eng = val('vf-engine'); const l2 = [val('vf-fuel'), eng ? eng + ' л' : ''].filter(Boolean).join(' · ');
+  document.getElementById('vfh-meta').innerHTML = (l1 || 'Нове авто') + (l1 && l2 ? '<br>' + l2 : '');
+  if(reset){ box.scrollTop = 0; document.querySelectorAll('#vf-chips button').forEach((b,i) => b.classList.toggle('on', i === 0)); }
+}
+document.addEventListener('input', e => { if(e.target && e.target.closest && e.target.closest('#vehicle-form-box') && document.getElementById('vf-hero')) vfPhoneHero(); });
+document.addEventListener('change', e => { if(e.target && e.target.closest && e.target.closest('#vehicle-form-box') && document.getElementById('vf-hero')) vfPhoneHero(); });
 function openVehicleForm(vehicleId){
   document.getElementById('vf-error').style.display='none';
   document.getElementById('vf-id').value = vehicleId || '';
@@ -25287,11 +25363,13 @@ function openVehicleForm(vehicleId){
   if(ab){
     const inArch = !!v && !!CATEGORIES.find(c=>c.name==='Архів')?.vehicles.includes(v);
     ab.style.display = v ? '' : 'none';
-    ab.innerHTML = inArch ? '↩ Відновити з архіву' : '📦 В архів';
+    ab.innerHTML = inArch ? '<span class="vf-ab-i">↩</span><span class="vf-ab-t"> Відновити з архіву</span>' : '<span class="vf-ab-i">📦</span><span class="vf-ab-t"> В архів</span>';
+    ab.classList.toggle('is-arch', inArch); ab.title = inArch ? 'Відновити з архіву' : 'В архів';
   }
   document.getElementById('vehicle-form-overlay').style.display = 'flex';
   vfzTab('data');
   vfzSync();
+  try{ vfPhoneHero(true); }catch(e){ console.error(e); }
   // Блок «Документи» (у картці існуючого авто; для нового — після збереження)
   const dmb = document.getElementById('dm-body');
   if(v){
