@@ -4658,6 +4658,7 @@ input.dm-pf-val.tel{font-size:14px;}
 @media (max-width:640px), (max-height:500px) and (orientation:landscape){
   #tb-today-btn,.month-nav #mn-label{display:none!important;}
   .mn-ph.tb-dash{display:inline-flex!important;align-items:center;justify-content:center;}
+  .app:not(.sb-hidden-mobile) .mn-ph.tb-dash{display:none!important;} /* menu open → «Дашборд» lives in the menu, not in the header */
   .month-nav .mn-ph{display:block!important;}
   .month-nav .mn-today{background:none;border:none;border-left:1px solid #3857b5;color:#fff;font:700 13px var(--font-head),Verdana,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;}
   .month-nav .mn-today{border-right:1px solid #3857b5;}
