@@ -5813,6 +5813,17 @@ html body #booking-modal.modal-overlay #bm-block-1 .msg-btn{width:30px !importan
 html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field{height:38px !important}
 html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field input{font-size:15px !important}
 html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;padding-bottom:8px !important}
+
+/* «Безкоштовно» біля суми послуги */
+.ex-free-chip{display:none;position:absolute !important;top:auto !important;bottom:-7px !important;right:10px !important;z-index:6;align-items:center;gap:4px;background:#fff !important;border:1px solid #b8c6ea !important;border-radius:8px;padding:0 7px !important;font:700 9.5px/15px Verdana,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;color:#475569 !important;cursor:pointer;height:16px;width:auto !important;user-select:none;pointer-events:auto !important}
+.ex-free-chip input{margin:0 !important;width:11px !important;height:11px !important;flex:none}
+.ex-free-chip span{font:inherit !important;text-transform:none !important;letter-spacing:0 !important;color:inherit !important;white-space:nowrap}
+.extra-item{position:relative}
+.extra-item.active .ex-free-chip{display:inline-flex}
+.extras-panel:has(.extra-item.active) .extra-pair-item{margin-bottom:10px}
+.extra-item.active{z-index:2}
+.extra-item.is-free .ex-free-chip{background:#dcfce7 !important;border-color:#86d3a3 !important;color:#166534 !important}
+.extra-item.is-free .extra-price-input{color:#166534 !important;font-weight:700 !important;font-size:12px !important}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7300,6 +7311,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
                 <input type="text" inputmode="numeric" class="extra-price-input" id="ex-price-pickup_address" placeholder="0" oninput="formatExtraPriceInput(this)">
                 <span class="extras-cur-toggle"><button type="button" class="extras-cur-btn active" id="ex-cur-btn-orig-pickup_address" onclick="setExtraCur('pickup_address','orig')">$</button><button type="button" class="extras-cur-btn" id="ex-cur-btn-uah-pickup_address" onclick="setExtraCur('pickup_address','uah')">₴</button></span>
               </div>
+              <label class="ex-free-chip" onclick="event.stopPropagation()"><input type="checkbox" id="ex-free-pickup_address" onchange="setExtraFree('pickup_address',this.checked)"><span>Безкоштовно</span></label>
             </div>
             <div class="extra-item extra-pair-item" data-key="pickup_offhours" onclick="toggleExtra('pickup_offhours')" style="cursor:pointer">
               <button type="button" class="extra-toggle-btn" onclick="event.stopPropagation();toggleExtra('pickup_offhours')">
@@ -7311,6 +7323,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
                 <input type="text" inputmode="numeric" class="extra-price-input" id="ex-price-pickup_offhours" placeholder="0" oninput="formatExtraPriceInput(this)">
                 <span class="extras-cur-toggle"><button type="button" class="extras-cur-btn active" id="ex-cur-btn-orig-pickup_offhours" onclick="setExtraCur('pickup_offhours','orig')">$</button><button type="button" class="extras-cur-btn" id="ex-cur-btn-uah-pickup_offhours" onclick="setExtraCur('pickup_offhours','uah')">₴</button></span>
               </div>
+              <label class="ex-free-chip" onclick="event.stopPropagation()"><input type="checkbox" id="ex-free-pickup_offhours" onchange="setExtraFree('pickup_offhours',this.checked)"><span>Безкоштовно</span></label>
             </div>
           </div>
           </div>
@@ -7328,6 +7341,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
                 <input type="text" inputmode="numeric" class="extra-price-input" id="ex-price-return_address" placeholder="0" oninput="formatExtraPriceInput(this)">
                 <span class="extras-cur-toggle"><button type="button" class="extras-cur-btn active" id="ex-cur-btn-orig-return_address" onclick="setExtraCur('return_address','orig')">$</button><button type="button" class="extras-cur-btn" id="ex-cur-btn-uah-return_address" onclick="setExtraCur('return_address','uah')">₴</button></span>
               </div>
+              <label class="ex-free-chip" onclick="event.stopPropagation()"><input type="checkbox" id="ex-free-return_address" onchange="setExtraFree('return_address',this.checked)"><span>Безкоштовно</span></label>
             </div>
             <div class="extra-item extra-pair-item" data-key="return_offhours" onclick="toggleExtra('return_offhours')" style="cursor:pointer">
               <button type="button" class="extra-toggle-btn" onclick="event.stopPropagation();toggleExtra('return_offhours')">
@@ -7339,6 +7353,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
                 <input type="text" inputmode="numeric" class="extra-price-input" id="ex-price-return_offhours" placeholder="0" oninput="formatExtraPriceInput(this)">
                 <span class="extras-cur-toggle"><button type="button" class="extras-cur-btn active" id="ex-cur-btn-orig-return_offhours" onclick="setExtraCur('return_offhours','orig')">$</button><button type="button" class="extras-cur-btn" id="ex-cur-btn-uah-return_offhours" onclick="setExtraCur('return_offhours','uah')">₴</button></span>
               </div>
+              <label class="ex-free-chip" onclick="event.stopPropagation()"><input type="checkbox" id="ex-free-return_offhours" onchange="setExtraFree('return_offhours',this.checked)"><span>Безкоштовно</span></label>
             </div>
           </div>
           </div>
@@ -10889,8 +10904,8 @@ function openBookingModal(vid=null,start=null,end=null){
   updateClientLinkButton();
   setTimeSelectValue('bm-pickup-time','09:00');
   setTimeSelectValue('bm-return-time','09:00');
-  document.getElementById('bm-pickup-loc').value='Офіс, вул. Антоновича, 112';
-  document.getElementById('bm-return-loc').value='Офіс, вул. Антоновича, 112';
+  document.getElementById('bm-pickup-loc').value=BM_DEFAULT_ADDRESS;
+  document.getElementById('bm-return-loc').value=BM_DEFAULT_ADDRESS;
   document.getElementById('bm-rate').value='';
   document.getElementById('bm-currency').value='$';
   rateCurrencyAnchor = '$';
@@ -11519,9 +11534,9 @@ function saveBooking(){
 
   for(const e of EXTRAS_CONFIG){
     if(!currentStatusIsBooking) break; // «Лише статус» has no order details to check
-    if(!extrasActive[e.key]) continue;
+    if(!extrasActive[e.key] || extrasFree[e.key]) continue;
     const rawVal = (document.getElementById('ex-price-' + e.key)?.value || '').trim();
-    if(!rawVal) errors.push({fields:'ex-price-' + e.key, message:'Вкажіть суму для послуги «' + e.label + '» (можна 0, якщо безкоштовно)'});
+    if(!rawVal) errors.push({fields:'ex-price-' + e.key, message:'Вкажіть суму для послуги «' + e.label + '» або позначте «Безкоштовно»', before:() => { const pn = document.getElementById('extras-panel'); if(pn && pn.style.display === 'none') toggleExtrasPanel(); }});
   }
 
   const isCompanyClient = document.getElementById('bm-client-type').value !== 'individual';
@@ -11549,6 +11564,23 @@ function saveBooking(){
         return;
       }
     }
+  }
+
+  // Адреса поза офісом / неробочий час: послуга має або суму, або «Безкоштовно» — інакше доставку легко забути оформити
+  if(currentStatusIsBooking){
+    const ob = editBid ? bookings.find(x => x.id === editBid) : null;
+    [['pickup','bm-pickup','Отримання',ob?.pickup],['return','bm-return','Повернення',ob?.ret]].forEach(([leg,pre,title,orig]) => {
+      if(leg === 'return' && typeof isEarlyReturnActive === 'function' && isEarlyReturnActive()) return;
+      const loc = (document.getElementById(pre+'-loc')?.value || '').trim();
+      const d = document.getElementById(pre+'-date')?.value || '', t = document.getElementById(pre+'-time')?.value || '';
+      const touched = !ob || (orig?.loc || '') !== loc || (orig?.date || '') !== d || (orig?.time || '') !== t; // old orders stay saveable until their address/time is changed
+      [[leg+'_address', !!loc && loc !== BM_DEFAULT_ADDRESS, 'за адресою'],[leg+'_offhours', isOffHoursTime(d,t), 'у неробочий час']].forEach(([k,need,nm]) => {
+        if(!need || svcEff(k)) return;
+        if(!touched && !extrasActive[k]) return;
+        if(extrasActive[k] && !(document.getElementById('ex-price-'+k)?.value || '').trim()) return; // an empty amount is reported by the check above
+        errors.push({fields:'ex-price-'+k, message:title+' '+nm+': вкажіть суму або позначте «Безкоштовно»', before:() => { const pn = document.getElementById('extras-panel'); if(pn && pn.style.display === 'none') toggleExtrasPanel(); }});
+      });
+    });
   }
 
   if(errors.length){
@@ -21041,7 +21073,26 @@ function renderExtrasChips(){
   }).join('');
   row.innerHTML = fixedHtml + equipHtml;
 }
+// ── «Без оплати» для адреси / неробочого часу: перемикач у панелі послуг (телефон, десктоп, продовження) ──
+function setExtraFree(key, on){
+  if(on){
+    if(!extrasActive[key]) setExtraActive(key, true);
+    extrasFree[key] = true;
+    const h = document.getElementById('ex-price-' + key); if(h) h.value = '';
+  } else delete extrasFree[key];
+  updateExtrasTotal(); updateExtrasCount();
+}
+function syncAllExtraFreeUi(){
+  SVC_ADDR_KEYS.forEach(k => {
+    const on = !!extrasActive[k] && !!extrasFree[k];
+    const cb = document.getElementById('ex-free-' + k); if(cb && cb.checked !== on) cb.checked = on;
+    const inp = document.getElementById('ex-price-' + k);
+    if(inp){ if(inp.disabled !== on) inp.disabled = on; inp.placeholder = on ? 'безкоштовно' : '0'; }
+    document.querySelector(`.extra-item[data-key="${k}"]`)?.classList.toggle('is-free', on);
+  });
+}
 function updateExtrasTotal(){
+  try{ syncAllExtraFreeUi(); }catch(e){}
   try{ renderSvcStrips(); }catch(e){ console.error(e); }
   renderExtrasChips();
   updateVatPreview();
