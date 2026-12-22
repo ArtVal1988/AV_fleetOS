@@ -4655,6 +4655,7 @@ input.dm-pf-val.tel{font-size:14px;}
 
 /* ── phones: «Дашборд» in the corner, «Сьогодні» between the week arrows (the date picker opens with ▾) ── */
 .mn-ph{display:none;}
+.tb-logo{display:none;}
 @media (max-width:640px), (max-height:500px) and (orientation:landscape){
   #tb-today-btn,.month-nav #mn-label{display:none!important;}
   .mn-ph.tb-dash{display:inline-flex!important;align-items:center;justify-content:center;}
@@ -4674,8 +4675,11 @@ input.dm-pf-val.tel{font-size:14px;}
   .topbar #return-banner{z-index:3;margin-right:5px;}
   .topbar #return-banner .rb-count{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;font-size:9.5px;line-height:1;border:1.5px solid #1e3a8a;box-sizing:border-box;border-radius:8px;}
   .topbar .month-nav{min-height:36px;align-items:stretch;align-self:center;}
-  .topbar .mn-btn{padding:0 9px!important;font-size:12px!important;}
-  .month-nav .mn-today{font-size:12px;padding:0 11px;}
+  .topbar .mn-btn{padding:5px 3px!important;font-size:11px!important;letter-spacing:-.5px;}
+  .month-nav .mn-today{font-size:10px;padding:0 5px;letter-spacing:0;}
+  .topbar > div:first-child{gap:5px!important;}
+  .tb-logo{display:block;width:30px;height:30px;flex:none;object-fit:contain;}
+  .topbar .btn.tb-dash{min-height:34px!important;height:34px;padding:0 5px!important;font-size:10px!important;letter-spacing:0!important;}
 }
 
 /* ── phones: «Продовження» block ── */
@@ -6270,6 +6274,7 @@ html,body{overscroll-behavior-x:none;}
 <main class="main">
   <div class="topbar">
     <div style="position:relative;display:flex;align-items:center;gap:8px">
+      <img class="tb-logo" src="/logo-sq-white.png" alt="AV-FCS" onclick="location.reload()">
       <button class="btn btn-primary" id="tb-today-btn" onclick="goToday()">Сьогодні</button>
       <button class="btn btn-primary mn-ph tb-dash" type="button" onclick="openDashboard()">Дашборд</button>
       <div id="month-nav-anchor-normal"></div>
