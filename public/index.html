@@ -4893,6 +4893,18 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal #bm-base-rate-excel{height:38px!important;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:8px!important;}
   #booking-modal #bm-fin-main-row:has(#bm-base-rate-field:not([style*="none"])){align-items:flex-end!important;}
 }
+
+@media (max-width:640px){
+  /* dates: narrower date field */
+  #booking-modal #bm-pickup-row:not(.ext-styled),#booking-modal #bm-return-row:not(.ext-styled),#booking-modal #bm-pickup-row.ext-styled,#booking-modal #bm-return-row.ext-styled{grid-template-columns:98px 52px minmax(0,124px) 54px!important;justify-content:space-between;}
+  /* client: tighter between name and phone, a bit more air under the title */
+  #booking-modal .bm-cl-client > .fg-pair:has(#bm-name){margin-top:17px!important;margin-bottom:0!important;}
+  #booking-modal .bm-cl-client > .fg-pair:has(#bm-name) .fg{margin-bottom:0!important;}
+  #booking-modal .bm-cl-client > .fg-pair:has(#bm-company-row[style*="none"]):has(#bm-edrpou-row[style*="none"]){display:none!important;}
+  #booking-modal .bm-cl-contacts{margin-top:0!important;}
+  #booking-modal .bm-cl-contacts .fg-pair{margin-top:12px!important;margin-bottom:0!important;}
+  #booking-modal .bm-cl-contacts .fg{margin:0!important;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
