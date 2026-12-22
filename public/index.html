@@ -4718,9 +4718,31 @@ input.dm-pf-val.tel{font-size:14px;}
   #booking-modal #bm-ext-fields .ext-fin-row > .ext-compact-box > input,#booking-modal #bm-ext-fields .ext-cur-inline-wrap{height:38px!important;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#fff!important;text-align:center!important;font:700 13.5px Verdana,sans-serif!important;}
   #booking-modal #bm-ext-fields .ext-cur-inline-wrap{display:flex;align-items:center;padding:0 3px;}
   #booking-modal #bm-ext-fields .ext-cur-inline-wrap input{border:none!important;background:transparent!important;height:100%!important;font:700 13.5px Verdana,sans-serif!important;text-align:right!important;}
-  #booking-modal #bm-ext-fields input[type=date]{color:transparent!important;}
-  #booking-modal #bm-ext-fields input[type=date]::-webkit-datetime-edit{opacity:0;}
-  #booking-modal #bm-ext-fields input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;}
+  /* dates: the box draws the frame + text, the native input is an invisible tap layer (no intrinsic iOS width) */
+  #booking-modal #bm-ext-fields .ext-compact-box:has(> input[type=date]){height:38px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;min-width:0;overflow:visible;}
+  #booking-modal #bm-ext-fields .ext-fin-row > .ext-compact-box > input[type=date]{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;border:none!important;-webkit-appearance:none;appearance:none;z-index:2;}
+  #booking-modal #bm-ext-fields .bm-ext-dt{height:100%!important;}
+  /* remaining debt: amount and ≈ ₴ on one line */
+  #booking-modal #bm-ext-remaining{flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:10px!important;flex-wrap:nowrap;white-space:nowrap;}
+  #booking-modal #bm-ext-remaining > span:nth-child(2){font-size:14px!important;margin-top:0!important;}
+  /* debt on date: same compact 3-line card as on desktop */
+  #booking-modal #ext-debt-at-date-widget{margin-top:6px!important;}
+  #booking-modal #ext-debt-toggle-btn{height:40px!important;width:100%!important;font-size:12px!important;border:1px solid #fbe0c0!important;border-radius:10px!important;justify-content:space-between!important;padding:0 12px!important;}
+  #booking-modal #ext-debt-panel{position:static!important;width:100%!important;margin:6px 0 0!important;padding:4px 12px!important;background:#fff!important;border:1px solid #fbe0c0!important;border-radius:12px!important;box-shadow:none!important;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(-n+2){display:none!important;}
+  #booking-modal #ext-debt-panel > div{gap:0!important;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3){display:grid!important;grid-template-columns:auto 1fr auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;row-gap:0!important;column-gap:0!important;border:none!important;padding:0!important;background:none!important;align-items:center;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div{height:40px;box-sizing:border-box;display:flex!important;align-items:center;padding:0!important;border-bottom:1px dashed #f0c896;text-align:left!important;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(3n){border-bottom:none;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(-n+3){font-size:12px!important;color:#1f2937!important;font-weight:500!important;white-space:nowrap;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+4):nth-child(-n+6){font-size:12px!important;color:#6b7280!important;font-family:inherit!important;font-weight:400!important;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(-n+6){padding-right:10px!important;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7){text-align:right!important;justify-content:flex-end;white-space:nowrap;}
+  #booking-modal #ext-debt-panel > div > div:nth-child(3) > div:nth-child(n+7) span{font-size:13px!important;font-weight:700!important;white-space:nowrap;}
+  #booking-modal #ext-debt-panel #ext-debt-date-picked{border:none!important;border-bottom:1px solid #6b7280!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;padding:0 2px!important;width:92px!important;height:22px!important;color:#1d4ed8!important;text-align:left!important;}
+  #booking-modal #bm-ext-fields input[type=date]:not(#ext-debt-date-picked){color:transparent!important;}
+  #booking-modal #bm-ext-fields .ext-fin-row input[type=date]::-webkit-datetime-edit{opacity:0;}
+  #booking-modal #bm-ext-fields .ext-fin-row input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;}
   #booking-modal #bm-ext-fields .bm-ext-dt{display:flex!important;position:absolute;left:0;right:0;top:0;height:38px;display:flex;align-items:center;justify-content:center;font:700 13.5px Verdana,sans-serif;color:#0f172a;pointer-events:none;}
   /* payments + remaining debt */
   #booking-modal #bm-ext-payments-column{border:1px solid #ecd9c3!important;background:#fff!important;border-radius:10px!important;padding:8px 9px!important;margin-top:4px;}
