@@ -5010,6 +5010,35 @@ html,body{overscroll-behavior-x:none;}
   #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child > div .btn-ghost{flex:1;background:#de7b0c!important;border-color:#de7b0c!important;color:#fff!important;}
   #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:last-child > div .btn-primary{flex:1.6;background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;}
 }
+
+/* ── «Потрібно оновити статус замовлень» ── */
+.rr-head{padding:14px 22px;background:#1e3a8a;}
+.rr-title{display:flex;align-items:center;gap:8px;font:700 16px Verdana,sans-serif;color:#fff;}
+.rr-count{margin-left:auto;min-width:24px;height:24px;padding:0 8px;border-radius:12px;background:#ef4444;color:#fff;font:800 12px/24px Verdana,sans-serif;text-align:center;flex:none;}
+.rr-sub{font:400 11px/1.4 Verdana,sans-serif;color:#b6c6f2;margin-top:4px;}
+.rr-card{display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border:1px solid #dbe4f5;border-left:5px solid var(--rr-c,#f06060);border-radius:11px;margin-bottom:9px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.rr-card:active,.rr-card:hover{background:#f3f7ff;}
+.rr-main{flex:1;min-width:0;}
+.rr-who{font:700 13.5px Verdana,sans-serif;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rr-car{display:flex;align-items:center;gap:8px;margin-top:5px;min-width:0;}
+.rr-plate{font:800 11.5px Verdana,sans-serif;letter-spacing:.4px;color:#1e3a8a;border:1.5px solid #1e3a8a;border-radius:6px;padding:1px 6px;background:#f4f7ff;white-space:nowrap;flex:none;}
+.rr-name{font:600 11.5px Verdana,sans-serif;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:7px;font:600 10.5px Verdana,sans-serif;color:#64748b;}
+.rr-late{border-radius:8px;padding:2px 8px;font-weight:800;}
+.rr-late.hi{background:#fee2e2;color:#b91c1c;}.rr-late.mid{background:#ffedd5;color:#c2410c;}.rr-late.lo{background:#fef3c7;color:#a16207;}
+.rr-st{border-radius:8px;padding:2px 8px;background:#eef2f7;color:#475569;}
+.rr-go{flex:none;font:800 11px Verdana,sans-serif;color:#fff;background:#2563eb;border-radius:8px;padding:8px 12px;white-space:nowrap;}
+@media (max-width:640px){
+  #return-reminder-overlay{align-items:flex-end!important;}
+  #return-reminder-overlay > div{width:100%!important;max-width:100%!important;max-height:90dvh!important;border-radius:18px 18px 0 0!important;}
+  .rr-head{padding:16px 16px 12px;}
+  .rr-title{font-size:15px;}
+  .rr-list{padding:12px 12px 4px!important;}
+  .rr-go{padding:0;width:26px;height:26px;border-radius:50%;background:#eef3ff;color:#2563eb;font-size:0;display:flex;align-items:center;justify-content:center;}
+  .rr-go::after{content:"›";font:800 20px/1 Verdana,sans-serif;margin-top:-2px;}
+  .rr-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;}
+  .rr-close{width:100%;height:44px;background:#de7b0c!important;border-color:#de7b0c!important;color:#fff!important;border-radius:10px!important;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -5977,13 +6006,13 @@ html,body{overscroll-behavior-x:none;}
 </div>
 <div id="return-reminder-overlay" onmousedown="if(event.target===this)closeReturnReminder()" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.6);z-index:940;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div style="background:#fff;border-radius:14px;background:#f9fbff;width:720px;max-width:calc(100vw - 24px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden">
-    <div style="padding:14px 22px;background:#1e3a8a">
-      <div style="font-size:16px;font-weight:700;color:#fff">⏰ Потрібно оновити статус замовлень</div>
-      <div style="font-size:11px;color:#b6c6f2;margin-top:3px">Оренда за цими замовленнями вже закінчилась, але статус не змінено на «Повернено з оренди». Відкрийте замовлення, внесіть пробіг при поверненні та змініть статус.</div>
+    <div class="rr-head">
+      <div class="rr-title"><span class="rr-ic">⏰</span><span>Потрібно оновити статус замовлень</span><span class="rr-count" id="return-reminder-count"></span></div>
+      <div class="rr-sub">Оренда вже закінчилась, але статус не змінено на «Повернено з оренди». Відкрийте замовлення, внесіть пробіг при поверненні та змініть статус.</div>
     </div>
-    <div id="return-reminder-list" style="padding:14px 22px;overflow-y:auto;flex:1"></div>
-    <div style="padding:12px 22px;border-top:1px solid #e3e9f6;background:#f2f6ff;display:flex;justify-content:flex-end">
-      <button onclick="closeReturnReminder()" style="background:#fff;border:1px solid #cbd5e8;color:#334155;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Закрити</button>
+    <div id="return-reminder-list" class="rr-list" style="padding:14px 22px;overflow-y:auto;flex:1"></div>
+    <div class="rr-foot" style="padding:12px 22px;border-top:1px solid #e3e9f6;background:#f2f6ff;display:flex;justify-content:flex-end">
+      <button class="rr-close" onclick="closeReturnReminder()" style="background:#fff;border:1px solid #cbd5e8;color:#334155;border-radius:8px;padding:10px 18px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Закрити</button>
     </div>
   </div>
 </div>
@@ -24188,15 +24217,17 @@ function showReturnReminder(){
     const v = getVehicle(b.vehicleId);
     const days = Math.round((new Date(todayYmd) - new Date(end)) / 86400000);
     const who = _delEsc((b.customer && (b.customer.company || b.customer.name)) || '—');
-    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e5e7eb;border-left:4px solid ${(SM[b.status]||{}).color||'#f06060'};border-radius:8px;margin-bottom:8px;background:#fff;flex-wrap:wrap">
-      <div style="flex:1;min-width:180px">
-        <div style="font-size:13px;font-weight:600;color:#1a1d26">${who}</div>
-        <div style="font-size:11px;color:#6b7280;margin-top:2px"><b>${_delEsc(v ? v.plate : '—')}</b> ${_delEsc(v ? (v.name||'') : '')}</div>
-        <div style="font-size:11px;color:#b45309;margin-top:2px">Оренда закінчилась ${fmt(end)} · ${days} дн. тому · статус: ${_delEsc((SM[b.status]||{}).label||b.status)}</div>
+    const sev = days >= 5 ? 'hi' : (days >= 2 ? 'mid' : 'lo');
+    return `<div class="rr-card" role="button" tabindex="0" onclick="openBookingFromReminder(${b.id})" style="--rr-c:${(SM[b.status]||{}).color||'#f06060'}">
+      <div class="rr-main">
+        <div class="rr-who">${who}</div>
+        <div class="rr-car"><span class="rr-plate">${_delEsc(v ? v.plate : '—')}</span><span class="rr-name">${_delEsc(v ? (v.name||'') : '')}</span></div>
+        <div class="rr-meta"><span class="rr-late ${sev}">${days} дн. тому</span><span class="rr-end">до ${fmt(end)}</span><span class="rr-st">${_delEsc((SM[b.status]||{}).label||b.status)}</span></div>
       </div>
-      <button onclick="openBookingFromReminder(${b.id})" style="font-size:11px;padding:7px 14px;border-radius:6px;cursor:pointer;border:none;background:#2563eb;color:#fff;font-family:inherit;font-weight:700;flex-shrink:0">Відкрити</button>
+      <span class="rr-go">Відкрити ›</span>
     </div>`;
   }).join('');
+  const cnt = document.getElementById('return-reminder-count'); if(cnt) cnt.textContent = rows.length;
   overlay.style.display = 'flex';
 }
 function closeReturnReminder(){
