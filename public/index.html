@@ -4974,7 +4974,10 @@ html,body{overscroll-behavior-x:none;}
 /* ── phones: «Картка авто» (variant В) — hero + sticky chips, section dividers, fields with the name on the border, one-line footer ── */
 #vf-hero,#vf-chips{display:none;}
 @media (max-width:640px){
-  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box{background:#fff;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box{background:#fff;overflow-x:hidden!important;overscroll-behavior:none;touch-action:pan-y;max-width:calc(100vw - 24px);}
+  #vehicle-form-overlay:not(.vfz-on){overscroll-behavior:none;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:nth-child(2){min-width:0;max-width:100%;box-sizing:border-box;}
+  #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box input,#vehicle-form-overlay:not(.vfz-on) #vehicle-form-box select{min-width:0;max-width:100%;}
   #vehicle-form-overlay:not(.vfz-on) #vehicle-form-box > div:nth-child(2){padding:0 14px 16px!important;gap:0!important;}
   #vehicle-form-overlay:not(.vfz-on) #vf-hero{display:flex;align-items:center;gap:10px;padding:14px 0 12px;min-height:44px;}
   #vehicle-form-overlay:not(.vfz-on) #vf-chips{display:flex;gap:6px;position:sticky;top:54px;z-index:4;background:#fff;margin:0 -14px 4px;padding:6px 14px 10px;box-shadow:0 6px 10px -8px rgba(15,23,42,.25);}
