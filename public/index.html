@@ -5802,6 +5802,17 @@ body.bm-pd #booking-modal .modal{width:440px !important;max-width:calc(100vw - 3
 
 /* Порожній вибір авто в шапці форми замовлення: зрозуміло, що це випадаючий список */
 #booking-modal .bm-plate-show.is-empty{font:700 14px Verdana,sans-serif !important;border:1px dashed rgba(255,255,255,.75);border-radius:9px;padding:7px 12px;background:rgba(255,255,255,.14);letter-spacing:0 !important}
+@media (max-width:640px){#booking-modal .bm-plate-show.is-empty{font-size:12px !important;padding:6px 8px;border-radius:8px}}
+
+/* ===== Форма замовлення: хедер TR | статус | R+, компактні блоки телефон і пробіг ===== */
+html body #booking-modal.modal-overlay #bm-company-toprent{order:1 !important;margin-left:auto !important}
+html body #booking-modal.modal-overlay #bm-status{order:2 !important;margin-left:0 !important}
+html body #booking-modal.modal-overlay #bm-company-rentplus{order:3 !important}
+html body #booking-modal.modal-overlay #bm-phone{height:34px !important;font-size:13px !important}
+html body #booking-modal.modal-overlay #bm-block-1 .msg-btn{width:30px !important;height:30px !important}
+html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field{height:38px !important}
+html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field input{font-size:15px !important}
+html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;padding-bottom:8px !important}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -18729,7 +18740,8 @@ function updateBookingDetailsVisibility(){
   wrap.style.display = 'flex'; // block 2 (dates) always stays visible
   ['bm-block-1','bm-block-extras','bm-block-3','bm-sections-nav-row','bm-block-4'].forEach(id=>{
     const el=document.getElementById(id);
-    if(el) el.style.display = hide ? 'none' : '';
+    // mileage block only when the order is (or was) actually rented out: «В оренді» / «Повернено з оренди»
+    if(el) el.style.display = (hide || (id==='bm-block-4' && !isRentedLikeStatus(sel.value))) ? 'none' : '';
   });
   // The 4 collapsible sections (Продовження/Підмінне/Штрафи/Ремонт) and
   // Утримання (bm-block-5) have their own visibility rules based on
