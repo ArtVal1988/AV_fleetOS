@@ -4905,6 +4905,42 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal .bm-cl-contacts .fg-pair{margin-top:12px!important;margin-bottom:0!important;}
   #booking-modal .bm-cl-contacts .fg{margin:0!important;}
 }
+
+/* ── phones: «Послуги та обладнання» — amount fields with the name on the border (variant Б) ── */
+@media (max-width:640px){
+  #booking-modal #bm-block-extras,#booking-modal #extras-panel{min-width:0;max-width:100%;box-sizing:border-box;}
+  #booking-modal #extras-panel{background:none!important;border:none!important;padding:6px 0 0!important;box-shadow:none!important;}
+  #booking-modal #extras-services-list{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;width:100%;box-sizing:border-box;padding:0!important;background:none!important;border:none!important;}
+  #booking-modal #extras-tl{display:none!important;}
+  #booking-modal .extra-pair-group{display:flex!important;flex-direction:column;align-items:stretch!important;gap:16px;margin:0!important;padding:0!important;background:none!important;border:none!important;min-width:0;}
+  #booking-modal .extra-pair-label{order:-1;text-align:center;font:800 9px Verdana,sans-serif!important;letter-spacing:.6px;color:#64748b!important;margin:2px 0 0!important;position:static!important;background:none!important;padding:0!important;}
+  #booking-modal .extra-pair-row{display:contents!important;}
+  #booking-modal .extra-item.extra-pair-item{width:100%!important;min-width:0!important;max-width:100%;align-self:stretch;position:relative;height:40px;box-sizing:border-box;border:1px solid #c3d0ee!important;border-radius:9px!important;background:#f4f6fb!important;padding:0 6px 0 8px!important;gap:4px!important;pointer-events:none;}
+  #booking-modal .extra-item.extra-pair-item.active{border-color:#2563eb!important;background:#fffdf3!important;}
+  #booking-modal .extra-item.extra-pair-item .extra-toggle-btn{display:none!important;}
+  #booking-modal .extra-item.extra-pair-item .extra-icon,#booking-modal .extra-item.extra-pair-item .extra-name{position:absolute;top:-7px;z-index:2;background:#fff;font:600 9px Verdana,sans-serif!important;letter-spacing:.2px;color:#64748b!important;line-height:12px;white-space:nowrap;}
+  #booking-modal .extra-item.extra-pair-item .extra-icon{left:8px;padding:0 0 0 4px;}
+  #booking-modal .extra-item.extra-pair-item .extra-name{left:24px;padding:0 4px 0 2px;}
+  #booking-modal .extra-item.extra-pair-item.active .extra-name{color:#1d4ed8!important;}
+  #booking-modal .extra-item.extra-pair-item .extra-price-wrap{display:flex!important;flex:1;min-width:0;align-items:center;gap:4px;pointer-events:auto;padding:0!important;}
+  #booking-modal .extra-item.extra-pair-item .extra-price-input{flex:1 1 0;min-width:0;width:auto!important;height:36px!important;border:none!important;background:transparent!important;box-shadow:none!important;text-align:right;font:800 14px Verdana,sans-serif!important;color:#a7b1c6;padding:0 4px 0 0!important;}
+  #booking-modal .extra-item.extra-pair-item.active .extra-price-input{color:#1d4ed8;}
+  #booking-modal .extra-item.extra-pair-item .extras-cur-toggle{border:none!important;gap:1px;background:none;}
+  #booking-modal .extra-item.extra-pair-item .extras-cur-btn{width:21px;height:22px;padding:0!important;border-radius:6px!important;background:none!important;color:#94a3b8!important;font:800 11px Verdana,sans-serif;}
+  #booking-modal .extra-item.extra-pair-item .extras-cur-btn.active{background:#dbe7ff!important;color:#1d4ed8!important;}
+  /* equipment */
+  #booking-modal #equipment-list{margin-top:16px;display:flex;flex-direction:column;gap:16px;}
+  #booking-modal .equip-row.eq-m{display:grid!important;grid-template-columns:minmax(0,1fr) 128px 26px;gap:6px;align-items:center;background:none!important;border:none!important;padding:0!important;margin:0!important;}
+  #booking-modal .eq-f{position:relative;height:40px;box-sizing:border-box;border:1px solid #2563eb;border-radius:9px;background:#fffdf3;display:flex;align-items:center;padding:0 6px 0 8px;gap:4px;}
+  #booking-modal .eq-f > i{position:absolute;top:-7px;left:8px;background:#fff;padding:0 4px;font:600 9px Verdana,sans-serif;color:#1d4ed8;font-style:normal;}
+  #booking-modal .eq-f input{flex:1;min-width:0;width:auto!important;height:36px!important;border:none!important;background:transparent!important;box-shadow:none!important;padding:0!important;font:700 13px Verdana,sans-serif!important;}
+  #booking-modal .eq-sum input{text-align:right;color:#1d4ed8;font-weight:800!important;font-size:14px!important;}
+  #booking-modal .eq-f .extras-cur-toggle{border:none!important;gap:1px;}
+  #booking-modal .eq-f .extras-cur-btn{width:21px;height:22px;padding:0!important;border-radius:6px!important;background:none!important;color:#94a3b8!important;font:800 11px Verdana,sans-serif;}
+  #booking-modal .eq-f .extras-cur-btn.active{background:#dbe7ff!important;color:#1d4ed8!important;}
+  #booking-modal .equip-row.eq-m .equip-del{width:26px;height:26px;padding:0;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#dc2626;}
+  #booking-modal #bm-block-extras .case-add-btn{height:36px;border:1.5px dashed #9db3e6!important;border-radius:10px!important;background:#fff!important;color:#1d4ed8!important;font:700 11.5px Verdana,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin-top:16px!important;}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -19714,6 +19750,19 @@ function renderEquipmentList(){
   if(!wrap) return;
   const cur = (document.getElementById('bm-currency')?.value || '$') === '₴' ? '$' : (document.getElementById('bm-currency')?.value || '$');
   if(!customEquipment.length){ wrap.innerHTML = ''; return; }
+  if(isMobileViewport()){
+    wrap.innerHTML = customEquipment.map(item => `
+    <div class="equip-row eq-m" data-id="${item.id}">
+      <div class="eq-f eq-name"><i>Назва</i><input type="text" class="equip-name-input" placeholder="Обладнання / доплата" value="${(item.name||'').replace(/"/g,'&quot;')}" oninput="updateEquipField(${item.id},'name',this.value)"></div>
+      <div class="eq-f eq-sum"><i>Сума</i><input type="number" inputmode="decimal" class="equip-price-input" placeholder="0" value="${item.price||''}" oninput="updateEquipField(${item.id},'price',this.value)">
+        <span class="extras-cur-toggle">
+          <button type="button" class="extras-cur-btn${item.cur!=='uah'?' active':''}" id="equip-cur-btn-orig-${item.id}" onclick="setEquipCur(${item.id},'orig')">${cur}</button>
+          <button type="button" class="extras-cur-btn${item.cur==='uah'?' active':''}" id="equip-cur-btn-uah-${item.id}" onclick="setEquipCur(${item.id},'uah')">₴</button>
+        </span></div>
+      <button type="button" class="equip-del" onclick="removeEquipmentRow(${item.id})" title="Видалити">✕</button>
+    </div>`).join('');
+    return;
+  }
   wrap.innerHTML = customEquipment.map(item => `
     <div class="equip-row" data-id="${item.id}">
       <input type="text" class="equip-name-input" placeholder="Назва обладнання" value="${(item.name||'').replace(/"/g,'&quot;')}"
@@ -19859,6 +19908,15 @@ function autoDetectExtras(which){
     setExtraActive('return_offhours', isOffHoursTime(document.getElementById('bm-return-date')?.value, document.getElementById('bm-return-time')?.value));
   }
 }
+
+// Phones: «За адресою / Неробоча» are plain amount fields — typing an amount switches the service on, clearing it switches it off
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(!t || !t.id || t.id.indexOf('ex-price-') !== 0 || !isMobileViewport()) return;
+  const key = t.id.slice(9);
+  const has = /\d/.test(t.value || '');
+  if(has !== !!extrasActive[key]) toggleExtra(key);
+});
 function toggleExtra(key){
   extrasActive[key] = !extrasActive[key];
   const radio   = document.getElementById('ex-radio-' + key);
