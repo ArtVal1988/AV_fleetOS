@@ -2135,7 +2135,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .msec-ext{background:#e8f3f1;border-left-color:#1f6357;}
 /* Orders with extensions: pickup/return styled like the tooltip bars, periods on a rail */
 #bm-pickup-row.ext-styled,#bm-return-row.ext-styled{border:none;border-radius:8px;padding:22px 12px 10px;}
-#bm-pickup-row.ext-styled{background:#14532d;}
+#bm-pickup-row.ext-styled{background:#0b463b;}
 #bm-return-row.ext-styled{background:#0f172a;}
 #bm-pickup-row.ext-styled .lr-label,#bm-return-row.ext-styled .lr-label{color:#fff;font-size:11px;letter-spacing:.3px;top:5px;left:12px;text-transform:none;font-weight:600;}
 #bm-pickup-row.ext-styled input,#bm-pickup-row.ext-styled select,#bm-return-row.ext-styled input,#bm-return-row.ext-styled select{border-color:transparent!important;}
@@ -3020,7 +3020,7 @@ input.dm-pf-val.tel{font-size:14px;}
   /* dates block in extension mode: pickup / return are dark bars (the existing .ext-styled look), timeline badge next to «Повернення» */
   #bm-normal-dates-wrap.ext-on .bm-period-tl .tl-badge{top:auto;bottom:12px;transform:translateX(-50%)}
   #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{display:block;border:none;border-radius:8px;padding:19px 10px 9px;margin-bottom:0}
-  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled{background:#14532d}
+  #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled{background:#0b463b}
   #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{background:#0f172a}
   #bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled{margin-top:12px}
   #bm-normal-dates-wrap.ext-on #bm-pickup-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on #bm-return-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-pickup-row.ext-styled > .lr-label,#bm-normal-dates-wrap.ext-on:has(#bm-return-row) #bm-return-row.ext-styled > .lr-label{top:3px;left:12px;font-size:10px;letter-spacing:.04em;color:#fff;background:none;padding:0;font-weight:600}
@@ -4277,7 +4277,7 @@ input.dm-pf-val.tel{font-size:14px;}
 .fine-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;font-family:inherit;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid transparent;cursor:pointer;}
 .fine-chip.wait{background:#fff7ed;color:#c2410c;border-color:#fdba74;}
 .fine-chip.wait:hover{background:#ffedd5;}
-.fine-chip.ok{background:#dcfce7;color:#166534;border-color:#86efac;}
+.fine-chip.ok{height:25px!important;background:#dcfce7;color:#166534;border-color:#86efac;}
 .fine-chip.ok:hover{background:#bbf7d0;}
 /* «Ремонт»: orange card, same layout as «Підмінне» / «Штрафи» */
 #bm-repair-section{--sub-bg:#fffaf0;--sub-bd:#f3c98b;--sub-ac:#d97706;--sub-ring:rgba(217,119,6,.15);--sub-it:#fde4b8;--sub-title:#b45309;background:var(--sub-bg)!important;border:1px solid #fde4b8;border-left:3px solid #fb923c!important;border-radius:12px;padding:10px 12px;}
@@ -4649,7 +4649,7 @@ input.dm-pf-val.tel{font-size:14px;}
   #booking-modal #bm-sec-btn-er > span:last-child::after{content:"Достр.";}
   /* mileage: taller fields, captions on the border */
   #booking-modal #bm-block-4 .km-compact-field{height:50px!important;box-sizing:border-box;padding:0 10px!important;align-items:center!important;border:1px solid #8fa3cc!important;border-radius:9px!important;background:#fff!important;overflow:visible;}
-  #booking-modal #bm-block-4 .km-compact-label{top:-7px!important;left:9px!important;font-size:9.5px!important;font-weight:600!important;color:#475569!important;text-transform:uppercase;letter-spacing:.3px;background:linear-gradient(to bottom,transparent 7px,#fff 7px)!important;padding:0 4px!important;line-height:1.2;}
+  #booking-modal #bm-block-4 .km-compact-label{top:-6px!important;left:9px!important;z-index:3;line-height:12px!important;height:12px;font-size:9.5px!important;font-weight:600!important;color:#475569!important;text-transform:uppercase;letter-spacing:.3px;background:linear-gradient(to bottom,#f1f5f9 6px,#fff 6px)!important;padding:0 4px!important;}
   #booking-modal #bm-block-4 .km-compact-field input{font-size:17px!important;height:100%!important;}
 }
 
@@ -4839,6 +4839,7 @@ html,body{overscroll-behavior-x:none;}
   #bm-fines-list .fine-it .fine-line > :nth-child(5){grid-column:3;grid-row:2;order:0;justify-self:end;margin:0!important;}
   #bm-fines-list .fine-line > span:last-child button.row-more{width:26px!important;height:24px!important;}
   #bm-fines-list .fine-chip{height:24px!important;font-size:10.5px!important;padding:0 9px!important;}
+  #bm-fines-list .fine-chip.ok{height:25px!important;}
   /* repair */
   #bm-repair-active-view .sub-it{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px;align-items:center;border-left:4px solid #f59e0b!important;padding:7px 8px 7px 10px!important;}
   #bm-repair-active-view .sub-it > span:first-child{display:none;}
