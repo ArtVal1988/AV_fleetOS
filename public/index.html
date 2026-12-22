@@ -8788,6 +8788,7 @@ function showTooltip(e,bid,subContext){
           const dayRemaining = Math.round((dailyRate - paidTowardDay)*100)/100;
           const _dr = Math.round(dailyRate*100)/100;
           const _rem = paidTowardDay>0.005 ? dayRemaining : _dr;
+          var paidTowardDayM = paidTowardDay>0.005 ? paidTowardDay : 0, dayRateM = _dr, dayRemM = _rem;
           mobBoundary = {date: boundaryStr, html: `опл. <span style="color:#1d4ed8;font-weight:600">${fmtSmart(paidTowardDay>0.005?paidTowardDay:0)} ${extCur}</span> з <b style="color:#b91c1c">${fmtSmart(_dr)} ${extCur}</b> = <b style="color:#b91c1c">−${fmtSmart(_rem)} ${extCur}</b>`};
           boundaryLine = paidTowardDay>0.005
             ? `<span style="color:var(--text)">на ${dateSpan} борг ${amtSpan(dayRemaining)} (опл. ${amtSpan(paidTowardDay)} з ${amtSpan(Math.round(dailyRate*100)/100)}.)</span>`
@@ -8799,12 +8800,17 @@ function showTooltip(e,bid,subContext){
         const debtToday = calcDebtAtDate(clampedToday, ext.fromDate, totalDays, ext.cost, paid);
         const debtEnd = calcDebtAtDate(ext.toDate, ext.fromDate, totalDays, ext.cost, paid);
         const _cellLbl = 'font-size:8.5px;letter-spacing:.6px;color:#9a6b3c;font-weight:700;text-transform:uppercase;white-space:nowrap';
-        if(mobT && mobBoundary){
-          debtAtDateWidget = `<div style="display:grid;grid-template-columns:auto 1fr 1fr;margin-top:4px;background:#fdf1e4;border-radius:8px;overflow:hidden;text-align:center">
-            <div style="padding:5px 8px"><div style="${_cellLbl}">на ${mobBoundary.date}</div><div style="font-size:11px;white-space:nowrap;padding-top:1px">${mobBoundary.html}</div></div>
-            <div style="padding:5px 4px;border-left:1px solid #ecd2b6"><div style="${_cellLbl}">на сьогодні ${String(today.getDate()).padStart(2,'0')}.${String(today.getMonth()+1).padStart(2,'0')}</div><div style="font-size:12.5px;font-weight:800;color:#b91c1c;white-space:nowrap">${debtToday>0?fmtSmart(debtToday)+' '+extCur:'0'}</div></div>
-            <div style="padding:5px 4px;border-left:1px solid #ecd2b6"><div style="${_cellLbl}">на ${fmtShortYear(ext.toDate).slice(0,5)}</div><div style="font-size:12.5px;font-weight:800;color:#b91c1c;white-space:nowrap">${debtEnd>0?fmtSmart(debtEnd)+' '+extCur:'0'}</div></div>
-          </div>`;
+        if(mobT){
+          const _d5 = x => (fmtShortYear(x)||'').slice(0,5);
+          const _tdy = String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
+          const _row = (dot, left, right, big) => `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:${big?12.5:11.5}px;padding:3px 0;white-space:nowrap">${dot}<span>${left}</span><b style="color:#b91c1c;font-size:${big?14:11.5}px">${right}</b></div>`;
+          const _dotS = c => `<i style="position:absolute;left:-19px;top:7px;width:8px;height:8px;border-radius:50%;background:${c}"></i>`;
+          const _mut = 'color:#64748b';
+          const rows = [];
+          if(mobBoundary) rows.push(_row(_dotS('#2F6364'), `<b>${mobBoundary.date.slice(0,5)}</b> <span style="${_mut}">опл.</span> <span style="color:#1d4ed8;font-weight:600">${fmtSmart(paidTowardDayM)} ${extCur}</span> <span style="${_mut}">з</span> <b style="color:#b91c1c">${fmtSmart(dayRateM)} ${extCur}</b>`, `−${fmtSmart(dayRemM)} ${extCur}`, false));
+          rows.push(_row(`<i style="position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:#1d4ed8;box-shadow:0 0 0 3px #fdf1e4"></i>`, `<b>${_tdy}</b> <span style="${_mut}">· сьогодні</span>`, debtToday>0 ? fmtSmart(debtToday)+' '+extCur : '0', true));
+          rows.push(_row(_dotS('#b91c1c'), `<b>${_d5(ext.toDate)}</b> <span style="${_mut}">· кінець періоду</span>`, debtEnd>0 ? fmtSmart(debtEnd)+' '+extCur : '0', false));
+          debtAtDateWidget = `<div style="margin-top:6px;padding:8px 10px;background:#fdf1e4;border-radius:10px"><div style="position:relative;padding-left:20px"><div style="position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#e3c7a8"></div>${rows.join('')}</div></div>`;
         } else
         debtAtDateWidget = `
           <div style="margin-top:4px;padding:5px 6px;background:rgba(194,97,13,.08);border-radius:6px;display:flex;flex-direction:column;gap:3px">
