@@ -4797,6 +4797,10 @@ input.dm-pf-val.tel{font-size:14px;}
   #bm-main-payments-block.paid .mpt tfoot tr.rem td{color:#166534;}
 }
 @media (max-width:640px){#booking-modal #bm-deposit-mobile-row #bm-deposit{flex:1 1 44px!important;min-width:40px!important;width:auto!important;padding:0 2px!important;font-size:13.5px!important;}}
+/* phones: no sideways rubber-band / page drift on the schedule */
+html,body{overscroll-behavior-x:none;}
+.calendar-scroll,.main{overscroll-behavior-x:none;}
+@media (max-width:640px){html,body{overflow-x:hidden;max-width:100%;}.calendar-scroll{overscroll-behavior:contain;}}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10079,6 +10083,24 @@ document.addEventListener('mouseup', () => {
 document.addEventListener('dblclick', e => {
   if(e.target.closest('#booking-modal .modal-head') && !e.target.closest('button, select, input, textarea, a, label')) bmResetDrag();
 });
+
+// Schedule on phones: stop the grid from «bouncing» sideways past its first / last column (iOS rubber-band)
+(function(){
+  function init(){
+    const sc=document.querySelector('.calendar-scroll'); if(!sc||sc.dataset.edgeGuard) return;
+    sc.dataset.edgeGuard='1';
+    let x0=0,y0=0;
+    sc.addEventListener('touchstart',e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+    sc.addEventListener('touchmove',e=>{
+      if(!isMobileViewport()) return;
+      const t=e.touches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+      if(Math.abs(dx)<=Math.abs(dy)) return;
+      const max=sc.scrollWidth-sc.clientWidth;
+      if((dx>0 && sc.scrollLeft<=0) || (dx<0 && sc.scrollLeft>=max-1)) e.preventDefault();
+    },{passive:false});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 // ── Order form (phones): plate label in the header + «⋯» menu (history / contract / act / delete) ──
 function syncBmPlateShow(){
   const sel=document.getElementById('bm-vehicle'), out=document.getElementById('bm-plate-show');
