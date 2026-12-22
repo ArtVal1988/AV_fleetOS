@@ -8788,7 +8788,7 @@ function showTooltip(e,bid,subContext){
           const dayRemaining = Math.round((dailyRate - paidTowardDay)*100)/100;
           const _dr = Math.round(dailyRate*100)/100;
           const _rem = paidTowardDay>0.005 ? dayRemaining : _dr;
-          mobBoundary = {date: boundaryStr, html: `опл. <span style="color:#1d4ed8;font-weight:600">${fmtSmart(paidTowardDay>0.005?paidTowardDay:0)} ${extCur}</span> з <b style="color:#ea580c">${fmtSmart(_dr)} ${extCur}</b> = <b style="color:#ea580c">−${fmtSmart(_rem)} ${extCur}</b>`};
+          mobBoundary = {date: boundaryStr, html: `опл. <span style="color:#1d4ed8;font-weight:600">${fmtSmart(paidTowardDay>0.005?paidTowardDay:0)} ${extCur}</span> з <b style="color:#b91c1c">${fmtSmart(_dr)} ${extCur}</b> = <b style="color:#b91c1c">−${fmtSmart(_rem)} ${extCur}</b>`};
           boundaryLine = paidTowardDay>0.005
             ? `<span style="color:var(--text)">на ${dateSpan} борг ${amtSpan(dayRemaining)} (опл. ${amtSpan(paidTowardDay)} з ${amtSpan(Math.round(dailyRate*100)/100)}.)</span>`
             : `<span style="color:var(--text)">на ${dateSpan} борг ${amtSpan(Math.round(dailyRate*100)/100)}</span>`;
@@ -8802,7 +8802,7 @@ function showTooltip(e,bid,subContext){
         if(mobT && mobBoundary){
           debtAtDateWidget = `<div style="display:grid;grid-template-columns:auto 1fr 1fr;margin-top:4px;background:#fdf1e4;border-radius:8px;overflow:hidden;text-align:center">
             <div style="padding:5px 8px"><div style="${_cellLbl}">на ${mobBoundary.date}</div><div style="font-size:11px;white-space:nowrap;padding-top:1px">${mobBoundary.html}</div></div>
-            <div style="padding:5px 4px;border-left:1px solid #ecd2b6"><div style="${_cellLbl}">сьогодні</div><div style="font-size:12.5px;font-weight:800;color:${extCurColor};white-space:nowrap">${debtToday>0?fmtSmart(debtToday)+' '+extCur:'0'}</div></div>
+            <div style="padding:5px 4px;border-left:1px solid #ecd2b6"><div style="${_cellLbl}">на сьогодні ${String(today.getDate()).padStart(2,'0')}.${String(today.getMonth()+1).padStart(2,'0')}</div><div style="font-size:12.5px;font-weight:800;color:#b91c1c;white-space:nowrap">${debtToday>0?fmtSmart(debtToday)+' '+extCur:'0'}</div></div>
             <div style="padding:5px 4px;border-left:1px solid #ecd2b6"><div style="${_cellLbl}">на ${fmtShortYear(ext.toDate).slice(0,5)}</div><div style="font-size:12.5px;font-weight:800;color:#b91c1c;white-space:nowrap">${debtEnd>0?fmtSmart(debtEnd)+' '+extCur:'0'}</div></div>
           </div>`;
         } else
