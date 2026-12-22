@@ -4973,7 +4973,7 @@ html,body{overscroll-behavior-x:none;}
   #booking-modal #bm-dual-total #dp-total-row{position:relative;display:flex!important;align-items:center!important;justify-content:space-between;margin:14px 8px 8px!important;padding:0 12px!important;min-height:46px;gap:8px!important;}
   #booking-modal #bm-dual-total #dp-total-row .dp-total-lcell{margin-right:auto!important;align-self:center!important;flex-wrap:nowrap!important;}
   #booking-modal #bm-dual-total #dp-total-row #dp-total-label{position:absolute;top:-8px;left:12px;padding:0 5px;font:800 11px/15px Verdana,sans-serif!important;letter-spacing:.4px;text-transform:uppercase;background:linear-gradient(to bottom,#fff 8px,#f5fbf7 8px);}
-  #booking-modal #bm-dual-total #dp-total-row #bm-rent-calc{position:absolute;top:-8px;right:12px;padding:0 5px;font:700 11px/15px var(--font-mono),monospace;color:#0f172a;background:linear-gradient(to bottom,#fff 8px,#f5fbf7 8px);}
+  #booking-modal #bm-dual-total #dp-total-row #bm-rent-calc{position:absolute;top:-8px;right:12px;max-width:calc(100% - 118px);overflow:hidden;text-overflow:ellipsis;padding:0 5px;font:700 11px/15px var(--font-mono),monospace;color:#0f172a;background:linear-gradient(to bottom,#fff 8px,#f5fbf7 8px);}
   #booking-modal #dp-total-row #dp-total{margin-left:auto;text-align:right;}
   #booking-modal #bm-paymethod-field .dep-cur-pill,#booking-modal #bm-deposit-paymethod-field .dep-cur-pill{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px;border-radius:9px!important;}
   #booking-modal #bm-paymethod-field,#booking-modal #bm-deposit-paymethod-field{flex:0 0 auto!important;width:auto!important;}
@@ -10425,7 +10425,9 @@ function syncBmPlateShow(){
       const num=x=>parseFloat(String(x||'').replace(/[\s\u00a0]/g,'').replace(',','.'));
       const days=num(document.getElementById('bm-days-override')?.value), rate=num(document.getElementById('bm-rate')?.value);
       const cur=document.getElementById('bm-currency')?.value||'$';
-      const t=(days>0&&rate>0) ? `${fmtSmart(days)} діб × ${fmtSmart(rate)} ${cur} = ${fmtSmart(days*rate)} ${cur}` : '';
+      let ext=0; try{ ext = (typeof getExtrasTotalAmount==='function') ? (getExtrasTotalAmount()||0) : 0; }catch(e){}
+      // with services the border line explains the total: rent + services (so «350 $» next to a «380 $» total is not a puzzle)
+      const t=(days>0&&rate>0) ? (ext>0 ? `оренда ${fmtSmart(days*rate)} ${cur} + послуги ${fmtSmart(ext)} ${cur}` : `${fmtSmart(days)} діб × ${fmtSmart(rate)} ${cur} = ${fmtSmart(days*rate)} ${cur}`) : '';
       if(calc.textContent!==t) calc.textContent=t;
     }
   };
