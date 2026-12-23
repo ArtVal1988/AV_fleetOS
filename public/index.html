@@ -5978,6 +5978,16 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
 /* підсвітка рядка при першому дотику (телефон) */
 .clz-row.tap-sel,.vlp-row.tap-sel{background:#eaf1ff!important;outline:2px solid #2563eb;outline-offset:-2px}
 .daz-r.tap-sel{background:#eaf1ff!important;box-shadow:inset 0 0 0 2px #2563eb}
+/* вікно порожньої клітинки графіка: синя «пігулка» */
+#mini-picker.mp-v2{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;overflow:visible}
+#mini-picker .mp-pill{position:relative;display:flex;align-items:center;gap:12px;width:236px;box-sizing:border-box;background:#2563eb;color:#fff;border:0;border-radius:12px;padding:10px 16px;text-align:left;cursor:pointer;font-family:Verdana,sans-serif;box-shadow:0 12px 30px rgba(37,99,235,.5)}
+#mini-picker .mp-pill::before{content:"";position:absolute;top:-5px;left:30px;width:12px;height:12px;background:#2563eb;transform:rotate(45deg);border-radius:2px}
+#mini-picker .mp-pill:hover{background:#1d4ed8}
+#mini-picker .mp-pill:hover::before{background:#1d4ed8}
+#mini-picker .mp-plus{font:800 26px/1 Verdana,sans-serif}
+#mini-picker .mp-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+#mini-picker .mp-tx b{font:800 13px Verdana,sans-serif;letter-spacing:.3px}
+#mini-picker .mp-tx small{font:11px Verdana,sans-serif;color:#cfe0ff;white-space:nowrap}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -11034,19 +11044,20 @@ function openEmptyCellPicker(e,vid,d){
   const ds=colDateStr(d);
   const cdt=colDate(d);
   const mp=document.getElementById('mini-picker');
-  mp.innerHTML=`
-    <div class="mp-title">${String(cdt.getDate()).padStart(2,'0')}.${String(cdt.getMonth()+1).padStart(2,'0')}.${cdt.getFullYear()}</div>
-    <button class="mp-book-btn" onclick="closeMiniPicker();openBookingModal(${vid},'${ds}','${ds}')">📋 Створити замовлення</button>`;
-  let x=e.clientX+8, y=e.clientY-8;
-  if(x+215>window.innerWidth)x=window.innerWidth-220;
-  if(y+120>window.innerHeight)y=window.innerHeight-125;
+  const dtxt=String(cdt.getDate()).padStart(2,'0')+'.'+String(cdt.getMonth()+1).padStart(2,'0')+'.'+cdt.getFullYear();
+  const veh=getVehicle(vid);
+  mp.classList.add('mp-v2');
+  mp.innerHTML=`<button type="button" class="mp-pill" onclick="closeMiniPicker();openBookingModal(${vid},'${ds}','${ds}')"><span class="mp-plus">＋</span><span class="mp-tx"><b>Нове замовлення</b><small>${dtxt}${veh&&veh.plate?' · '+escHtml(veh.plate):''}</small></span></button>`;
+  let x=e.clientX+8, y=e.clientY+6;
+  if(x+250>window.innerWidth)x=Math.max(8,window.innerWidth-258);
+  if(y+70>window.innerHeight)y=window.innerHeight-76;
   mp.style.left=x+'px'; mp.style.top=y+'px'; mp.style.display='block';
 }
 function quickSetStatus(status,vid,date){
   addB({vehicleId:vid,status,start:date,end:date,customer:{name:'',phone:''},pickup:{date,time:'',loc:''},ret:{date,time:'',loc:''},rate:0,currency:'$',deposit:0,discount:0,manager:'',notes:''});
   closeMiniPicker(); render();
 }
-function closeMiniPicker(){document.getElementById('mini-picker').style.display='none';}
+function closeMiniPicker(){const m=document.getElementById('mini-picker');m.style.display='none';m.classList.remove('mp-v2');}
 document.addEventListener('click',e=>{
   if(!e.target.closest('#mini-picker')&&!e.target.closest('.td-day[data-empty]')){
     closeMiniPicker();
