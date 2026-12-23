@@ -5942,6 +5942,39 @@ html body #booking-modal.modal-overlay #bm-name.no-add{padding-right:10px!import
 html body #booking-modal.modal-overlay{overflow-x:hidden!important;max-width:100vw!important}
 html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-width:0!important;box-sizing:border-box}
 }
+/* ===== Телефон: списки «Клієнти» і «Автомобілі» — шапка з пошуком закріплена, знизу «Назад» і «Додати» ===== */
+.lp-bar{display:none}
+@media (max-width:640px){
+html body #clients-panel-overlay,html body #vehicles-panel-overlay{padding:0!important;align-items:stretch!important}
+html body #clients-panel-overlay #clients-panel-box,html body #vehicles-panel-overlay #vehicles-panel-box{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:0!important}
+.lp-ic{display:none}
+html body #clients-panel-header button[onclick^="closeClientsPanel"],html body #clients-panel-header #add-client-btn,html body #veh-panel-header button[onclick^="closeVehiclesPanel"],html body #veh-panel-header button[onclick^="openVehicleForm"]{display:none!important}
+html body #clients-panel-header,html body #veh-panel-header{flex:none!important;position:relative!important;top:auto!important;padding:18px 16px 14px!important;background:#1e3a8a!important;border:0!important}
+html body #clients-panel-overlay #clp-side,html body #clients-panel-overlay .clz-g.clz-main{width:100%!important;max-width:100%!important;box-sizing:border-box}
+html body #clients-panel-overlay #clp-body > #clp-side{padding:16px 14px 12px!important}
+html body #clients-panel-overlay #clp-side .clz-g{overflow:visible!important}
+html body #clients-panel-overlay #clients-panel-header.clz-head{padding:18px 14px 0!important;background:#1e3a8a!important;border:0!important}
+html body #clients-panel-header > div{padding:0!important;margin:0!important}
+html body #vehicles-panel-overlay #veh-panel-header{padding:18px 14px 14px!important}
+/* клієнти: лишається тільки пошук, під шапкою; список прокручується */
+html body #clients-panel-overlay #clp-body{display:flex!important;flex-direction:column!important;flex:1 1 auto;min-height:0;padding:0!important;gap:0!important;overflow:hidden!important;background:#f9fbff}
+html body #clients-panel-overlay #clp-side{flex:none!important;position:static!important;max-height:none!important;overflow:visible!important;background:#1e3a8a!important;padding:0 14px 12px!important;gap:0!important;margin:0!important;border:0!important}
+html body #clients-panel-overlay #clp-side-dyn{display:none!important}
+html body #clients-panel-overlay #clp-side .clz-g{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+html body #clients-panel-overlay #clp-side .clz-g .clz-h{display:none!important}
+html body #clients-panel-overlay #clp-side .clz-pb{padding:0!important;background:transparent!important;border:0!important}
+html body #clients-panel-overlay .clz-g.clz-main{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;border:0!important;border-radius:0!important;background:#f9fbff!important;padding:10px 14px 14px!important;margin:0!important}
+html body #clients-panel-overlay .clz-g.clz-main > .clz-h{display:none!important}
+/* автомобілі: без чіпів-фільтрів */
+html body #vehicles-panel-overlay #vlp-side{display:none!important}
+html body #vehicles-panel-overlay #vlp-body{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body #vehicles-panel-overlay #vehicles-panel-list{flex:1 1 auto;min-height:0;overflow-y:auto!important}
+/* нижня панель */
+html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-bar{display:flex;flex:none;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dbe3f5;box-shadow:0 -4px 14px rgba(15,23,42,.08)}
+.lp-bar button{height:50px;border-radius:11px;font:800 14px Verdana,sans-serif;letter-spacing:.6px;cursor:pointer;white-space:nowrap}
+.lp-bar .lp-back{flex:0 0 38%;background:#fff;color:#de7b0c;border:2px solid #de7b0c}
+.lp-bar .lp-add{flex:1;background:#2563eb;color:#fff;border:0}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6114,7 +6147,7 @@ html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-widt
 <div id="vehicles-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div id="vehicles-panel-box" style="background:#fff;border-radius:16px;width:1180px;max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="veh-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0">🚗 Автомобілі <span id="vlp-count" class="clp-count"></span></div>
+      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0"><span class="lp-ic">🚗</span> Автомобілі <span id="vlp-count" class="clp-count"></span></div>
       <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Номер, марка, модель, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
       <button onclick="openVehicleForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Додати автомобіль</button>
       
@@ -6130,6 +6163,7 @@ html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-widt
       <div id="vlp-side"></div>
       <div id="vehicles-panel-list"></div>
     </div>
+    <div class="lp-bar" id="vlp-bar"><button type="button" class="lp-back" onclick="closeVehiclesPanel()">← НАЗАД</button><button type="button" class="lp-add" onclick="openVehicleForm(null)">+ ДОДАТИ АВТО</button></div>
   </div>
 </div>
 
@@ -6347,7 +6381,7 @@ html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-widt
 <div id="clients-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div id="clients-panel-box">
     <div id="clients-panel-header" class="clz-head">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex:1">👤 Клієнти <span id="clp-count" class="clp-count"></span></div>
+      <div style="font-size:16px;font-weight:700;color:#1a1d26;flex:1"><span class="lp-ic">👤</span> Клієнти <span id="clp-count" class="clp-count"></span></div>
       <button onclick="openClientForm(null)" id="add-client-btn" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="acb-icon">+</span><span class="acb-text"> Додати клієнта</span></button>
       <button onclick="closeClientsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
@@ -6362,6 +6396,7 @@ html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-widt
         <div id="clients-panel-list"></div>
       </div>
     </div>
+    <div class="lp-bar" id="clp-bar"><button type="button" class="lp-back" onclick="closeClientsPanel()">← НАЗАД</button><button type="button" class="lp-add" onclick="openClientForm(null)">+ ДОДАТИ КЛІЄНТА</button></div>
   </div>
 </div>
 
