@@ -206,7 +206,7 @@ const VEHICLE_LABELS = {
   poaExpiry: 'Довіреність: діє до', trusted: 'Довірена особа', 'trusted.name': 'Довірена особа (ПІБ)',
   'trusted.phone': 'Довірена особа: телефон', docs: 'Документи (чекліст)',
 };
-const STICKER_LABELS = { title: 'Заголовок', text: 'Текст', color: 'Колір', pinned: 'Закріплено', due: 'Термін', vehicleId: 'Авто', done: 'Виконано', comments: 'Коментарі' };
+const STICKER_LABELS = { title: 'Заголовок', text: 'Текст', color: 'Колір', pinned: 'Закріплено', due: 'Термін', vehicleId: 'Авто', done: 'Виконано', comments: 'Коментарі', assigneeName: 'Кому' };
 
 // Maintenance (ТО) works, stored in vehicle.works
 const WORK_TYPE_LABELS = { planned: 'Планове ТО', unplanned: 'Позапланове / Ремонт', parts_purchase: 'Закупка запчастин' };

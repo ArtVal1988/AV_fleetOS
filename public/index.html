@@ -5988,6 +5988,30 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
 #mini-picker .mp-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 #mini-picker .mp-tx b{font:800 13px Verdana,sans-serif;letter-spacing:.3px}
 #mini-picker .mp-tx small{font:11px Verdana,sans-serif;color:#cfe0ff;white-space:nowrap}
+/* нагадування: кому призначено + перший рядок тексту + кнопка «+» на телефоні */
+.stk-add-l{display:none}
+.stk-sc-ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px;min-height:0}
+.stk-sc-who{display:inline-flex;align-items:center;gap:4px;font:700 10px Verdana,sans-serif;color:#1e3a8a;background:#e0e7ff;border-radius:99px;padding:2px 7px;max-width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.stk-sc-who i{width:10px;height:10px;border-radius:50%;background:#94a3b8;display:block;flex:none}
+.stk-sc-who.me{background:#2563eb;color:#fff}.stk-sc-who.me i{background:#fff}
+.stk-sc.late .stk-sc-who:not(.me){background:#fee2e2;color:#991b1b}
+.stk-hint{font-size:10.5px;color:#64748b;margin:-4px 0 8px;line-height:1.35}
+@media (max-width:640px){
+  #stk-strip{padding:8px 0 4px 10px!important}
+  #stk-strip .stk-add{order:-1;width:50px;margin:0 8px 6px 0;border-radius:12px;background:#2563eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:22px;line-height:1;box-shadow:0 4px 10px rgba(37,99,235,.4);padding:0}
+  #stk-strip .stk-add .stk-add-l{display:block;font:800 8px Verdana,sans-serif;letter-spacing:.4px}
+  #stk-strip .stk-row{align-items:stretch}
+  .stk-sc{width:196px!important}
+  .stk-sc-x{display:-webkit-box!important;-webkit-line-clamp:1!important;font-size:11px;color:#64748b;margin:2px 0 0;line-height:1.3}
+  .stk-sc .stk-sc-t{font-size:12px!important;font-weight:800!important}
+  .stk-sc-main .stk-sc-b{padding:5px 3px 6px 9px!important}
+  .stk-sc-due{display:block}
+  .stk-sc-ft{margin-top:4px}
+}
+#stk-banners{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;gap:8px;width:min(92vw,380px);pointer-events:none}
+.stk-banner{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 10px 28px rgba(15,23,42,.4);border-left:5px solid #ffb347;font-family:Verdana,sans-serif;cursor:pointer}
+.stk-bn-ic{font-size:22px}.stk-bn-t{flex:1;min-width:0}.stk-bn-t b{display:block;font-size:13px}.stk-bn-t small{display:block;font-size:11px;color:#cfdcff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-banner button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7266,6 +7290,8 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
       <div class="nm-body"><div class="nm-card purple"><div class="nm-ch">Стікер</div><div class="nm-cb"><input type="text" id="sticker-title" class="sticker-author-input" placeholder="Короткий заголовок (видно всім)" maxlength="40" style="margin-bottom:8px;font-weight:700;opacity:1;color:#000">
       <textarea id="sticker-text" class="sticker-textarea" placeholder="Опис (відкривається по кліку)..." maxlength="1000"></textarea>
       <div class="stk-frow"><div><label>Термін</label><input type="date" id="sticker-due" class="custom-dp-trigger" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div><div><label>Час (необов'язково)</label><input type="time" id="sticker-time"></div></div>
+      <label class="stk-lbl">Кому нагадати</label><select id="sticker-assignee" onchange="stkAssigneeHint()"></select>
+      <div class="stk-hint" id="sticker-assignee-hint"></div>
       <label class="stk-lbl">Авто (необов'язково)</label><select id="sticker-veh"></select>
       <div class="sticker-color-row">
         <button type="button" class="sticker-color-btn active" id="sc-btn-red" style="background:#fee2e2;border-color:#f87171" onclick="setStickerColor('red')" title="Червоний"></button>
@@ -9629,6 +9655,7 @@ function stkCardHtml(s){
       <div class="stk-t">${escHtml(s.title||s.author||'')}</div>
       <div class="stk-x">${escHtml(s.text||'')}</div>
       ${meta ? `<div class="stk-meta">${meta}</div>` : ''}
+      ${stkAssigneeShort(s) ? `<div class="stk-by">Кому: <b>${escHtml(s.assignee==='all'?'усім':s.assigneeName)}</b></div>` : ''}
       ${s.author ? `<div class="stk-by">Додав(ла): ${escHtml(s.author)}</div>` : ''}
     </div>
     <div class="stk-acts">
@@ -9639,7 +9666,7 @@ function stkCardHtml(s){
   </div>`;
 }
 function stkFilterList(list, me){
-  if(stkFilter==='mine') return list.filter(s=>s.author===me);
+  if(stkFilter==='mine') return list.filter(s=>stkIsMine(s) || s.author===me);
   if(stkFilter==='today') return list.filter(s=>{const d=stkDays(s); return !s.done && d!==null && d<=0;});
   if(stkFilter==='late') return list.filter(s=>{const i=stkDueInfo(s); return !s.done && i && i.cls==='late';});
   return list;
@@ -9653,7 +9680,7 @@ function stkStripCard(s){
       <div class="stk-sc-b">
         <div class="stk-sc-top"><b class="stk-sc-t">${escHtml(s.title||s.author||'')}</b></div>
         <div class="stk-sc-x">${escHtml(s.text||'')}</div>
-        ${info?`<div class="stk-sc-due${late?' late':''}">${escHtml(info.text.replace('Прострочено ','−').replace(' дн.',' дн'))}</div>`:''}
+        <div class="stk-sc-ft">${stkAssigneeShort(s)?`<span class="stk-sc-who${stkIsMineAssigned(s)?' me':''}"><i></i>${escHtml(stkAssigneeShort(s))}</span>`:''}${info?`<span class="stk-sc-due${late?' late':''}">${escHtml(info.text.replace('Прострочено ','−').replace(' дн.',' дн'))}</span>`:''}</div>
       </div>
       <div class="stk-acts">
         <button class="stk-chk" onclick="toggleStickerDone(${s.id})" title="Позначити виконаним"></button>
@@ -9735,7 +9762,7 @@ function renderStickers(){
   let me = ''; try{ me = _currentUser?.name || ''; }catch(e){}  // _currentUser is declared further down; first render happens before that
   const active = stickers.filter(s=>!s.done);
   const cntAll = active.length;
-  const cntMine = active.filter(s=>s.author===me).length;
+  const cntMine = active.filter(s=>stkIsMine(s) || s.author===me).length;
   const cntToday = active.filter(s=>{const d=stkDays(s); return d!==null && d<=0;}).length;
   // strip above the schedule
   const strip = document.getElementById('stk-strip');
@@ -9745,7 +9772,7 @@ function renderStickers(){
     const stripList = stkSorted(active);
     strip.classList.remove('min');
     strip.innerHTML = `<div class="stk-row"><div class="stk-scroll">${stripList.length ? stripList.map(stkStripCard).join('') : '<div class="stk-empty-row">'+(stickers.length?'Активних нагадувань немає':'Нагадувань поки немає — натисніть «+»')+'</div>'}</div>
-      <button class="stk-add" onclick="openStickerForm()" title="Нове нагадування" aria-label="Нове нагадування">+</button></div>`;
+      <button class="stk-add" onclick="openStickerForm()" title="Нове нагадування" aria-label="Нове нагадування"><span class="stk-add-p">+</span><span class="stk-add-l">НОВЕ</span></button></div>`;
   }
   stkInitDrag();
   // drawer
@@ -9805,6 +9832,7 @@ function openStickerForm(editId){
   const vsel = document.getElementById('sticker-veh');
   vsel.innerHTML = '<option value="">Без прив\'язки до авто</option>' + ALL_VEHICLES.map(v=>`<option value="${v.id}">${escHtml(v.plate)} · ${escHtml(stripYear(v.name))}</option>`).join('');
   vsel.value = s && s.vehicleId ? String(s.vehicleId) : '';
+  stkFillAssignee(s);
   document.getElementById('sticker-popup-title').textContent = s ? '✎ Редагувати стікер' : '+ Новий стікер';
   document.getElementById('sticker-save-btn').textContent = s ? 'Зберегти' : 'Додати';
   document.getElementById('sticker-popup-overlay').classList.add('open');
@@ -9821,12 +9849,89 @@ function setStickerColor(color){
   });
 }
 // due date / time / vehicle from the form; null (after an alert) when the combination is invalid
+let STK_USERS = null;
+async function stkLoadUsers(){
+  if(STK_USERS) return STK_USERS;
+  try{ const r = await apiFetch('GET','/auth/users-lite'); if(Array.isArray(r)) STK_USERS = r; }catch(e){}
+  return STK_USERS || [];
+}
+function stkIsMine(s){
+  const me = _currentUser;
+  if(!me) return false;
+  return s.author === me.name || (s.assignee !== undefined && s.assignee !== '' && (s.assignee === 'all' || Number(s.assignee) === Number(me.id)));
+}
+function stkIsMineAssigned(s){ const me=_currentUser; return !!me && s.assignee!==undefined && s.assignee!=='' && s.assignee!==null && (s.assignee==='all' || Number(s.assignee)===Number(me.id)); }
+function stkAssigneeShort(s){
+  if(s.assignee === undefined || s.assignee === null || s.assignee === '') return '';
+  if(s.assignee === 'all') return 'Усі';
+  return String(s.assigneeName || '').split(' ')[0];
+}
+async function stkFillAssignee(s){
+  const sel = document.getElementById('sticker-assignee'); if(!sel) return;
+  const me = _currentUser || {};
+  const cur = s ? (s.assignee === undefined || s.assignee === null ? '' : String(s.assignee)) : String(me.id || '');
+  sel.innerHTML = '<option value="">Нікому (лише в додатку)</option>';
+  sel.value = cur;
+  const users = await stkLoadUsers();
+  const opt = (v,t) => `<option value="${v}">${escHtml(t)}</option>`;
+  sel.innerHTML = '<option value="">Нікому (лише в додатку)</option>'
+    + users.map(u => opt(u.id, (u.id === me.id ? 'Мені — ' : '') + u.name + (u.tg ? '' : ' (без Telegram)'))).join('')
+    + opt('all','Усім користувачам');
+  sel.value = cur;
+  if(sel.value !== cur) sel.value = '';
+  stkAssigneeHint();
+}
+function stkAssigneeHint(){
+  const sel = document.getElementById('sticker-assignee'), h = document.getElementById('sticker-assignee-hint');
+  if(!sel || !h) return;
+  const hasDue = !!document.getElementById('sticker-due')?.value;
+  const txt = sel.options[sel.selectedIndex]?.text || '';
+  if(!sel.value){ h.textContent = ''; return; }
+  if(!hasDue){ h.textContent = 'Вкажіть термін — у цей час прийде нагадування в Telegram.'; return; }
+  h.textContent = /без Telegram/.test(txt) ? 'У цього користувача не прив\'язано Telegram — побачить лише в додатку.' : 'У вказаний термін прийде повідомлення в Telegram (без часу — о 09:00).';
+}
+// In-app reminder: when the deadline of a reminder assigned to me (or to everybody) arrives and the app is open, a banner appears once
+function stkDueMs(s){
+  const d = String(s.due||''); if(d.length < 10) return null;
+  const [y,m,dd] = d.slice(0,10).split('-').map(Number);
+  const hh = d.length > 10 ? parseInt(d.slice(11,13)) : 9, mm = d.length > 10 ? parseInt(d.slice(14,16)) : 0;
+  return new Date(y, m-1, dd, hh, mm).getTime();
+}
+function stkCheckDue(){
+  try{
+    if(!_currentUser || !Array.isArray(stickers)) return;
+    let seen = {}; try{ seen = JSON.parse(localStorage.getItem('fleet_stk_seen')||'{}'); }catch(e){}
+    const now = Date.now(); let changed = false;
+    stickers.forEach(s => {
+      if(s.done || !stkIsMineAssigned(s)) return;
+      const t = stkDueMs(s); if(t === null || t > now) return;
+      const key = s.id+'|'+s.due; if(seen[key]) return;
+      seen[key] = now; changed = true;
+      if(now - t < 24*3600*1000) stkShowDueBanner(s);
+    });
+    if(changed){ Object.keys(seen).forEach(k => { if(now - seen[k] > 14*86400000) delete seen[k]; }); try{ localStorage.setItem('fleet_stk_seen', JSON.stringify(seen)); }catch(e){} }
+  }catch(e){ console.error(e); }
+}
+function stkShowDueBanner(s){
+  let host = document.getElementById('stk-banners');
+  if(!host){ host = document.createElement('div'); host.id = 'stk-banners'; document.body.appendChild(host); }
+  const el = document.createElement('div');
+  el.className = 'stk-banner';
+  el.innerHTML = '<span class="stk-bn-ic">⏰</span><div class="stk-bn-t"><b>'+escHtml(s.title||'Нагадування')+'</b><small>'+escHtml(String(s.text||'').split('\n')[0])+'</small></div><button type="button" aria-label="Закрити">✕</button>';
+  el.querySelector('button').onclick = e => { e.stopPropagation(); el.remove(); };
+  el.onclick = () => { el.remove(); try{ showStickerFullText({currentTarget:el,target:el,clientX:20,clientY:80,stopPropagation(){},preventDefault(){}}, s.id); }catch(e){} };
+  host.appendChild(el);
+  setTimeout(() => el.remove(), 20000);
+}
+setInterval(stkCheckDue, 30000);
+setTimeout(stkCheckDue, 4000);
 function stkFormExtra(){
   const d = document.getElementById('sticker-due').value;
   const t = document.getElementById('sticker-time').value;
   if(t && !d){ alert('Щоб вказати час, оберіть дату терміну'); return null; }
   const vid = parseInt(document.getElementById('sticker-veh').value);
-  return {due: d ? (t ? d+'T'+t : d) : '', vehicleId: vid || null};
+  const asg = document.getElementById('sticker-assignee')?.value || '';
+  return {due: d ? (t ? d+'T'+t : d) : '', vehicleId: vid || null, assignee: asg === 'all' ? 'all' : (asg ? parseInt(asg) : '')};
 }
 function saveSticker(){
   const title = document.getElementById('sticker-title').value.trim();
@@ -27412,16 +27517,19 @@ window.saveSticker = async function(){
     if(s){
       if(s.title!==title || s.text!==text || s.color!==color){ s.editedBy = me; s.editedAt = new Date().toISOString(); }
       s.title = title; s.text = text; s.color = color; s.due = ex.due; s.vehicleId = ex.vehicleId;
-      if(_token) apiFetch('PUT','/stickers/'+editId, stickerPayload(s));
+      if(String(s.assignee ?? '') !== String(ex.assignee ?? '') || s.due !== ex.due){ delete s.notifiedAt; }
+      s.assignee = ex.assignee; if(ex.assignee === '' ) delete s.assignee;
+      if(ex.assignee === 'all') s.assigneeName = 'Усі'; else if(ex.assignee){ const u=(STK_USERS||[]).find(x=>x.id===ex.assignee); if(u) s.assigneeName = u.name; } else delete s.assigneeName;
+      if(_token){ const r = await apiFetch('PUT','/stickers/'+editId, stickerPayload(s)); if(r?.sticker){ s.assignee = r.sticker.assignee; s.assigneeName = r.sticker.assigneeName; if(s.assignee === undefined){ delete s.assignee; delete s.assigneeName; } } }
     }
   } else if(_token){
     // The server stamps the author (logged-in user) and the time itself.
-    const r = await apiFetch('POST','/stickers', {title, text, color, due:ex.due, vehicleId:ex.vehicleId, comments:[]});
-    const base = {title, text, color, due:ex.due, vehicleId:ex.vehicleId, author: r?.author || me, createdAt: r?.createdAt || new Date().toISOString(), comments:[]};
+    const r = await apiFetch('POST','/stickers', {title, text, color, due:ex.due, vehicleId:ex.vehicleId, assignee:ex.assignee, comments:[]});
+    const base = {title, text, color, due:ex.due, vehicleId:ex.vehicleId, assignee:r?.assignee, assigneeName:r?.assigneeName, author: r?.author || me, createdAt: r?.createdAt || new Date().toISOString(), comments:[]};
     addSticker(r?.id ? {...base, id:r.id} : base);
     if(r?.id) nextStickerId = Math.max(nextStickerId, r.id+1);
   } else {
-    addSticker({title, text, color, due:ex.due, vehicleId:ex.vehicleId, author: me, createdAt: new Date().toISOString(), comments:[]});
+    addSticker({title, text, color, due:ex.due, vehicleId:ex.vehicleId, assignee:ex.assignee||undefined, author: me, createdAt: new Date().toISOString(), comments:[]});
   }
   renderStickers();
 };

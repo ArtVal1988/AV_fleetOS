@@ -14,6 +14,19 @@ const userLabel = (req) => req.user?.name || req.user?.username || '';
 const nowIso = () => new Date().toISOString();
 const sqliteToIso = (v) => (v ? String(v).replace(' ', 'T') + 'Z' : null);
 
+// «Кому»: assignee is a user id or 'all'. The name is stamped from the users table, not taken from the client.
+function applyAssignee(data) {
+  const a = data.assignee;
+  delete data.assigneeName;
+  if (a === 'all') { data.assigneeName = 'Усі'; return; }
+  const id = Number(a);
+  if (a !== '' && a != null && Number.isInteger(id)) {
+    const u = db.prepare('SELECT id, name, username FROM users WHERE id = ? AND active = 1').get(id);
+    if (u) { data.assignee = u.id; data.assigneeName = u.name || u.username; return; }
+  }
+  delete data.assignee;
+}
+
 function stampNewComments(comments, user, now) {
   return (Array.isArray(comments) ? comments : []).map(c => ({
     text: c.text, author: user, date: now,
@@ -28,8 +41,13 @@ function stampUpdate(body, before, user, now) {
   data.createdAt = before.createdAt || now;
   if (before.createdBy !== undefined) data.createdBy = before.createdBy;
   const changed = ['title', 'text', 'color', 'due', 'vehicleId'].some(k => (body[k] ?? '') !== (before[k] ?? ''));
-  data.editedBy = changed ? user : before.editedBy;
-  data.editedAt = changed ? now : before.editedAt;
+  applyAssignee(data);
+  // a changed deadline or assignee means the reminder must fire again
+  const reNotify = (body.due ?? '') !== (before.due ?? '') || String(data.assignee ?? '') !== String(before.assignee ?? '');
+  if (reNotify) delete data.notifiedAt; else if (before.notifiedAt) data.notifiedAt = before.notifiedAt; else delete data.notifiedAt;
+  const changed2 = changed || String(data.assignee ?? '') !== String(before.assignee ?? '');
+  data.editedBy = changed2 ? user : before.editedBy;
+  data.editedAt = changed2 ? now : before.editedAt;
 
   // «Done» mark: who and when is stamped here, not taken from the client.
   if (body.done) {
@@ -64,14 +82,15 @@ router.post('/', auth, (req, res) => {
   const user = userLabel(req);
   const data = { ...req.body, author: user, createdBy: req.user?.id ?? null, createdAt: now,
     comments: stampNewComments(req.body.comments, user, now) };
-  delete data.id;
+  delete data.id; delete data.notifiedAt;
+  applyAssignee(data);
   const result = db.prepare('INSERT INTO stickers (data) VALUES (?)').run(JSON.stringify(data));
   logReq(req, {
     action: 'create', entityType: 'sticker', entityId: result.lastInsertRowid,
     summary: stickerSummary(data), snapshot: { ...data, id: result.lastInsertRowid },
     userName: user,
   });
-  res.status(201).json({ id: result.lastInsertRowid, author: data.author, createdAt: data.createdAt });
+  res.status(201).json({ id: result.lastInsertRowid, author: data.author, createdAt: data.createdAt, assignee: data.assignee, assigneeName: data.assigneeName });
 });
 
 router.put('/:id', auth, (req, res) => {

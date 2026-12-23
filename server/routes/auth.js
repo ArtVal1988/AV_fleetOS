@@ -276,6 +276,12 @@ router.get('/telegram/status', auth, (req, res) => {
 
 // ── User management (admin only) ─────────────────────────────────
 
+// GET /api/auth/users-lite — active users for pickers (e.g. «Кому» in reminders); no admin rights needed
+router.get('/users-lite', auth, (req, res) => {
+  const rows = db.prepare('SELECT id, name, username, tg_chat_id FROM users WHERE active = 1 ORDER BY name').all();
+  res.json(rows.map(u => ({ id: u.id, name: u.name || u.username, tg: !!u.tg_chat_id })));
+});
+
 // GET /api/auth/users
 router.get('/users', auth, adminOnly, (req, res) => {
   const users = db.prepare('SELECT id, username, name, role, active, created_at, tg_chat_id, tg_username FROM users').all()
