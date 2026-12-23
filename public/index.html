@@ -5824,6 +5824,75 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
 .extra-item.active{z-index:2}
 .extra-item.is-free .ex-free-chip{background:#dcfce7 !important;border-color:#86d3a3 !important;color:#166534 !important}
 .extra-item.is-free .extra-price-input{color:#166534 !important;font-weight:700 !important;font-size:12px !important}
+/* ===== BM-V2: нова шапка, смужка авто, блок «Клієнт», покрокове заповнення ===== */
+#booking-modal{--bm-bg:#fff}
+#booking-modal.bm-prog{--bm-bg:#eceff5}
+html body #booking-modal.modal-overlay .modal-head{flex-wrap:wrap!important;justify-content:center!important;padding:0!important;gap:0 10px!important;row-gap:0!important;align-items:center!important}
+html body #booking-modal.modal-overlay #bm-head-band{display:flex!important;flex:0 0 100%!important;order:0!important;position:static!important;align-items:center!important;justify-content:space-between!important;gap:8px;padding:7px 16px!important;margin:0!important;background:#162d6e;color:#cfdcff;font:700 11px Verdana,sans-serif;letter-spacing:1.2px;min-width:0}
+html body #booking-modal.modal-overlay #bm-head-band em{font-style:normal;color:#ffb347;letter-spacing:.4px;white-space:nowrap}
+html body #booking-modal.modal-overlay #bm-company-toprent{order:1!important;margin:11px 0!important}
+html body #booking-modal.modal-overlay #bm-status{order:2!important;margin:11px 0!important;height:30px!important;min-width:118px;max-width:150px!important;text-align:center}
+html body #booking-modal.modal-overlay #bm-company-rentplus{order:3!important;margin:11px 0!important}
+html body #booking-modal.modal-overlay #bm-more-btn{position:absolute!important;right:12px;top:42px;order:5}
+html body #booking-modal.modal-overlay #bm-head-prog{display:block!important;flex:0 0 100%!important;order:9!important;height:4px;background:rgba(255,255,255,.18);margin:0}
+#bm-head-prog i{display:block;height:100%;width:0;background:#ffb347;transition:width .3s}
+@keyframes bmPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,179,71,.0)}50%{box-shadow:0 0 0 3px rgba(255,179,71,.95)}}
+html body #booking-modal .bm-pulse{animation:bmPulse 1.4s ease-in-out infinite}
+
+/* смужка авто */
+html body #booking-modal .bm-auto-strip{position:relative;display:flex;align-items:center;gap:8px;height:32px;min-height:32px;flex:0 0 auto;padding:0 6px 0 10px;border-radius:8px;background:#eef3fd;margin:12px 12px 0}
+html body #booking-modal .bm-auto-strip .bm-plate-show{display:block!important;font:700 14px var(--font-mono),monospace!important;color:#0f172a!important;letter-spacing:.2px;white-space:nowrap;border:0!important;background:none!important;padding:0!important;border-radius:0!important}
+html body #booking-modal .bm-auto-strip .bm-plate-show.is-empty{font:700 12px Verdana,sans-serif!important;color:#2563eb!important;border:0!important;background:none!important;padding:0!important}
+html body #booking-modal .bm-auto-strip .bm-auto-model{flex:1;min-width:0;font-size:12px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #booking-modal .bm-auto-strip #bm-vehicle{position:absolute!important;left:0;top:0;width:100%!important;max-width:none!important;height:100%!important;opacity:0;z-index:2;padding:0!important;border:0!important}
+html body #booking-modal .bm-auto-strip #bm-veh-info{position:relative;z-index:3;width:18px!important;height:18px!important;min-width:18px;padding:0!important;border-radius:50%!important;background:transparent!important;color:#2563eb!important;border:1.5px solid #2563eb!important;display:flex!important;align-items:center;justify-content:center}
+html body #booking-modal .bm-auto-strip #bm-veh-info svg{width:10px;height:10px}
+html body #booking-modal .bm-auto-strip .bm-auto-ar{color:#2563eb;font-size:12px;padding:0 4px;pointer-events:none}
+html body #booking-modal .bm-auto-strip:has(.is-empty){background:none;border:1.5px dashed #2563eb}
+html body #booking-modal .bm-auto-strip:has(.is-empty) .bm-plate-show{flex:1;text-align:center}
+
+/* блок «Клієнт» */
+html body #booking-modal #bm-block-1 .bm-cl-cols{position:relative;display:block!important;border:1.5px solid rgba(30,58,138,.26);border-radius:10px;padding:16px 10px 10px!important;margin-top:8px}
+html body #booking-modal.bm-prog #bm-block-1 .bm-cl-cols{background:#fff}
+html body #booking-modal #bm-block-1 .bm-cl-cols::before{content:'КЛІЄНТ';position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--bm-bg);padding:0 8px;font:700 10px Verdana,sans-serif;color:rgba(30,58,138,.62);letter-spacing:.6px;z-index:1}
+html body #booking-modal #bm-block-1 .bm-cl-client .bm-cl-cap{display:none!important}
+html body #booking-modal #bm-block-1 #client-type-switcher{display:none!important}
+html body #booking-modal #bm-block-1{padding-top:6px!important}
+.bm-ct2{margin:0 0 8px;flex:0 0 100%;order:0;width:100%}
+.bm-ct2-seg{display:flex;border:1.5px solid #2563eb;border-radius:8px;overflow:hidden}
+.bm-ct2-seg button{flex:1;border:0;background:#fff;color:#2563eb;font:700 12px Verdana,sans-serif;padding:8px 4px;cursor:pointer;transition:background .15s,opacity .15s}
+.bm-ct2-seg button.on{background:#2563eb;color:#fff}
+.bm-ct2-seg button.dim{opacity:.4;filter:grayscale(1)}
+.bm-ct2-vat{display:flex;gap:8px;margin-top:8px}
+.bm-ct2-vat button{flex:1;border:1.5px dashed #de7b0c;background:#fff;color:#de7b0c;font:700 12px Verdana,sans-serif;padding:8px 4px;border-radius:8px;cursor:pointer}
+.bm-ct2-vat button:hover{background:#fff6ea}
+
+/* покрокове заповнення */
+html body #booking-modal.bm-prog .modal-body{background:var(--bm-bg)}
+html body #booking-modal.bm-prog .modal-footer{background:var(--bm-bg)}
+html body #booking-modal.bm-save-hidden .bmf-save{display:none!important}
+html body #booking-modal .bm-lk{opacity:.42!important;filter:grayscale(1)!important;pointer-events:none!important;user-select:none;transition:opacity .25s}
+#booking-modal .bm-ok,#booking-modal .bm-now{position:relative}
+#booking-modal #bm-block-3[data-bmbadge]::after{display:none}
+#booking-modal [data-bmbadge]::after{content:attr(data-bmbadge);position:absolute;top:-9px;right:12px;z-index:5;background:#16a34a;color:#fff;font:700 10px Verdana,sans-serif;padding:2px 9px;border-radius:9px;pointer-events:none}
+#booking-modal .bm-now[data-bmbadge]::after{background:#2563eb}
+#booking-modal #bm-block-1,#booking-modal .bm-auto-strip,#booking-modal #bm-order-b2,#booking-modal #bm-block-3,#booking-modal #bm-block-extras{position:relative}
+#booking-modal .bm-now{box-shadow:0 0 0 3px rgba(37,99,235,.18);border-radius:11px}
+#booking-modal #bm-block-1.bm-sublock .bm-cl-cols .fg-pair{opacity:.42;filter:grayscale(1);pointer-events:none}
+#booking-modal .bm-order-details-wrap{gap:9px}
+html body #booking-modal.bm-prog #bm-more-btn{display:none!important}
+html body #booking-modal.bm-prog #bm-block-1,html body #booking-modal.bm-prog #bm-sections-nav-row{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+
+/* фінанси: суми по центру поля, «діб»/«курс» і валюти трохи ширші (ПК) */
+@media (min-width:641px){
+html body #booking-modal #bm-block-3:not(.fin-company) .fin-days,html body #booking-modal #bm-block-3:not(.fin-company) #bm-rate-row{flex:0 0 66px!important;min-width:66px!important;width:66px!important}
+html body #booking-modal #bm-block-3:not(.fin-company) #bm-days-override,html body #booking-modal #bm-block-3:not(.fin-company) #bm-exchange-rate{width:66px!important;max-width:66px!important;text-align:center!important}
+html body #booking-modal #bm-block-3:not(.fin-company) #bm-rate-wrap .dep-cur-pill,html body #booking-modal #bm-block-3:not(.fin-company) #bm-deposit-wrap .dep-cur-pill{min-width:27px;width:27px!important;height:26px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;font-size:13px;flex:0 0 27px}
+html body #booking-modal #bm-block-3:not(.fin-company) #bm-rate-wrap,html body #booking-modal #bm-block-3:not(.fin-company) #bm-deposit-wrap{gap:3px}
+html body #booking-modal #bm-block-3:not(.fin-company) #bm-rate-wrap::after{content:'';flex:0 0 27px}
+html body #booking-modal #bm-block-3:not(.fin-company) #bm-rate,html body #booking-modal #bm-block-3:not(.fin-company) #bm-deposit{text-align:center!important;flex:1 1 0!important;width:auto!important;min-width:0}
+}
+html body #booking-modal.modal-overlay:not(.bm-prog) #bm-head-prog{display:none!important}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7151,11 +7220,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
 <div class="modal-overlay" id="booking-modal">
 <div class="modal">
   <div class="modal-head">
-    <div style="display:flex;align-items:center;gap:6px;min-width:0">
-      <span class="bm-plate-show" id="bm-plate-show"></span>
-      <select id="bm-vehicle" class="bm-head-select veh-plate-badge" onchange="updateKmDiff();updatePartnerPercentVisibility()"></select>
-      <button type="button" id="bm-veh-info" class="veh-act-btn" title="Характеристики авто" onclick="openVehicleSpecsFromBooking(event)" style="color:#9ca3af;border-color:#9ca3af;flex-shrink:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
-    </div>
+    <div class="bm-head-band" id="bm-head-band"><span id="bm-head-title">НОВЕ ЗАМОВЛЕННЯ</span><em id="bm-head-step"></em></div>
     <div style="display:flex;align-items:center;gap:8px">
       <button type="button" id="bm-company-toprent" onclick="setOrderCompany('toprent')" style="border:1px solid #e5e7eb;border-radius:5px;padding:4px 8px;font-family:inherit;font-size:9px;font-weight:700;letter-spacing:.3px;cursor:pointer;background:#f7f8fb;color:#9ca3af"><span class="bmc-full">TopRent</span><span class="bmc-short">TR</span></button>
       <div class="modal-title" id="bm-title">Замовлення</div>
@@ -7166,11 +7231,17 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
       <button class="modal-x" onclick="closeBookingModal()">✕</button>
     </div>
     <button type="button" class="bm-more-btn" id="bm-more-btn" onclick="toggleBmMoreMenu(event)" title="Ще" aria-label="Ще">⋯</button>
+    <div class="bm-head-prog" id="bm-head-prog"><i></i></div>
   </div>
   <div class="modal-body">
     <input type="hidden" id="bm-start">
     <input type="hidden" id="bm-end">
 
+    <div class="bm-auto-strip" id="bm-auto-strip">
+      <span class="bm-plate-show" id="bm-plate-show"></span><span class="bm-auto-model" id="bm-auto-model"></span>
+      <select id="bm-vehicle" class="bm-head-select veh-plate-badge" onchange="updateKmDiff();updatePartnerPercentVisibility()"></select>
+      <button type="button" id="bm-veh-info" class="veh-act-btn" title="Характеристики авто" onclick="openVehicleSpecsFromBooking(event)" style="color:#9ca3af;border-color:#9ca3af;flex-shrink:0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+    <span class="bm-auto-ar" aria-hidden="true">▾</span></div>
     <div id="bm-order-details" class="bm-order-details-wrap">
     <!-- Customer + Status/Manager combined -->
     <div class="msec msec-b1" id="bm-block-1">
@@ -7193,7 +7264,17 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
           <div id="client-suggest-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;margin-top:3px;background:#fff;border:1px solid #dbeafe;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:40;max-height:220px;overflow-y:auto"></div>
         </div>
       </div>
-      <!-- Client type switcher -->
+      <!-- Client type: Фізична / Юридична (+ з ПДВ / без ПДВ) -->
+      <div class="bm-ct2" id="bm-ct2">
+        <div class="bm-ct2-seg">
+          <button type="button" id="bm-ct2-ind" onclick="bmCtPick('individual')">Фізична особа</button>
+          <button type="button" id="bm-ct2-leg" onclick="bmCtPick('legal')">Юридична особа</button>
+        </div>
+        <div class="bm-ct2-vat" id="bm-ct2-vat" style="display:none">
+          <button type="button" onclick="bmCtPick('fop')">з ПДВ</button>
+          <button type="button" onclick="bmCtPick('fop_no_vat')">без ПДВ</button>
+        </div>
+      </div>
       <div class="client-type-switcher" id="client-type-switcher" style="margin-bottom:12px">
         <button type="button" class="ct-btn active" data-type="individual" onclick="setClientType('individual')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Фізична особа</span></button>
         <button type="button" class="ct-btn" data-type="fop_no_vat" onclick="setClientType('fop_no_vat')"><span class="ct-ic"><svg class="bmf-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span>ЮР без ПДВ</span></button>
@@ -7238,7 +7319,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
       </div>
       <input type="hidden" id="bm-client-type" value="individual">
     </div>
-    <div class="msec msec-b2">
+    <div class="msec msec-b2" id="bm-order-b2">
       <div class="msec-title" id="bm-b2-title"></div>
       <div class="logistics-row" id="bm-period-row" style="display:none;align-items:center;gap:8px">
         <div class="lr-label" style="width:auto;flex-shrink:0">Період:</div>
@@ -8557,6 +8638,89 @@ function bmPdPatchCss(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+// ── Покрокове заповнення нового замовлення ──
+// Нове замовлення відкривається «сірим»: поля відкриваються по черзі (статус і компанія → авто → тип клієнта →
+// ПІБ і телефон → період → тариф). «Зберегти» з'являється, коли обов'язкове заповнено. Для вже збережених замовлень — усе відкрито.
+let bmProgMode = false, bmProgTimer = null;
+function bmProgStart(on){
+  const m = document.getElementById('booking-modal'); if(!m) return;
+  bmProgMode = !!on;
+  m.classList.toggle('bm-prog', bmProgMode);
+  clearInterval(bmProgTimer); bmProgTimer = null;
+  if(bmProgMode){ bmProgTimer = setInterval(bmProgUpdate, 250); }
+  bmProgUpdate();
+}
+function bmProgState(){
+  const v = id => document.getElementById(id)?.value || '';
+  const st = v('bm-status');
+  const sm = SM[st];
+  const hideDetails = st ? (sm ? sm.isBooking === false : STATUSES_WITHOUT_ORDER_DETAILS.includes(st)) : false;
+  const needsCompany = !!st && isCompanyRequiredStatus(st);
+  const done = [];
+  done[1] = !!st && (!needsCompany || !!currentOrderCompany);
+  done[2] = !!v('bm-vehicle');
+  if(hideDetails){
+    return {total:2, done, hideDetails, needsCompany, st};
+  }
+  done[3] = bmCtChosen && !bmCtPending;
+  const legal = v('bm-client-type') !== 'individual';
+  done[4] = !!v('bm-name').trim() && !!v('bm-phone').replace(/\D/g,'') && (!legal || !!v('bm-company').trim());
+  done[5] = !!v('bm-pickup-date') && !!v('bm-return-date');
+  done[6] = (parseThousands(v('bm-rate')) > 0) && v('bm-deposit').trim() !== '';
+  return {total:6, done, hideDetails, needsCompany, st};
+}
+function bmProgUpdate(){
+  const m = document.getElementById('booking-modal'); if(!m) return;
+  const band = document.getElementById('bm-head-band'), stepEl = document.getElementById('bm-head-step'), bar = document.querySelector('#bm-head-prog i');
+  const titleEl = document.getElementById('bm-head-title');
+  if(titleEl) titleEl.textContent = editBid ? ('ЗАМОВЛЕННЯ №' + editBid) : 'НОВЕ ЗАМОВЛЕННЯ';
+  const lockables = ['bm-auto-strip','bm-block-1','bm-order-b2','bm-block-extras','bm-block-3','bm-sections-nav-row'];
+  if(!bmProgMode){
+    if(stepEl) stepEl.textContent = '';
+    if(bar) bar.parentElement.style.display = 'none';
+    lockables.forEach(id => { const el = document.getElementById(id); if(el){ el.inert = false; el.classList.remove('bm-lk','bm-ok','bm-now'); el.removeAttribute('data-bmbadge'); } });
+    m.classList.remove('bm-save-hidden');
+    document.getElementById('bm-block-1')?.classList.remove('bm-sublock');
+    ['bm-company-toprent','bm-status','bm-company-rentplus'].forEach(id => document.getElementById(id)?.classList.remove('bm-pulse'));
+    return;
+  }
+  const S = bmProgState();
+  const n = S.total;
+  let active = 0;
+  for(let i=1;i<=n;i++){ if(!S.done[i]){ active = i; break; } }
+  const ready = active === 0;
+  const doneCount = ready ? n : active - 1;
+  const unlocked = i => { for(let k=1;k<i;k++) if(!S.done[k]) return false; return true; };
+  const setCard = (id, lockedFlag, okFlag, nowStep) => {
+    const el = document.getElementById(id); if(!el) return;
+    el.classList.toggle('bm-lk', lockedFlag);
+    el.classList.toggle('bm-ok', !lockedFlag && okFlag);
+    el.classList.toggle('bm-now', !lockedFlag && !okFlag);
+    el.inert = lockedFlag;
+    if(lockedFlag) el.removeAttribute('data-bmbadge');
+    else el.setAttribute('data-bmbadge', okFlag ? '✓' : ('Крок ' + nowStep));
+  };
+  setCard('bm-auto-strip', !unlocked(2), !!S.done[2], 2);
+  if(!S.hideDetails){
+    setCard('bm-block-1', !unlocked(3), !!(S.done[3] && S.done[4]), S.done[3] ? 4 : 3);
+    document.getElementById('bm-block-1')?.classList.toggle('bm-sublock', !S.done[3]);
+    setCard('bm-order-b2', !unlocked(5), !!S.done[5] && !!S.done[4], 5);
+    setCard('bm-block-extras', !unlocked(6), !!S.done[6], 6);
+    setCard('bm-block-3', !unlocked(6), !!S.done[6], 6);
+    const nav = document.getElementById('bm-sections-nav-row');
+    if(nav){ nav.classList.toggle('bm-lk', !S.done[6]); nav.inert = !S.done[6]; nav.classList.remove('bm-ok','bm-now'); nav.removeAttribute('data-bmbadge'); }
+  } else {
+    setCard('bm-order-b2', !S.done[2], false, 3);
+    document.getElementById('bm-order-b2')?.removeAttribute('data-bmbadge');
+  }
+  m.classList.toggle('bm-save-hidden', !ready);
+  if(stepEl) stepEl.textContent = ready ? 'Готово до збереження' : ('Крок ' + active + ' з ' + n);
+  if(bar){ bar.parentElement.style.display = ''; bar.style.width = Math.round(doneCount / n * 100) + '%'; }
+  const pulse1 = active === 1;
+  const stOn = pulse1 && !S.st;
+  document.getElementById('bm-status')?.classList.toggle('bm-pulse', stOn);
+  ['bm-company-toprent','bm-company-rentplus'].forEach(id => document.getElementById(id)?.classList.toggle('bm-pulse', pulse1 && (!S.st || (S.needsCompany && !currentOrderCompany))));
+}
 function bmSetPd(on){
   if(on){ try{ bmPdPatchCss(); }catch(e){ console.warn('bmPdPatchCss',e); } }
   const was = document.body.classList.contains('bm-pd');
@@ -10939,6 +11103,7 @@ function openBookingModal(vid=null,start=null,end=null){
   document.getElementById('notes-active-count').style.display='none';
   // Reset extras
   setClientType('individual');
+  bmCtChosen = false; bmCtPending = false; bmCtSync(); // new order: type is picked explicitly
   updateClientTypeLock(false); // new booking — all client types selectable
   document.getElementById('bm-company').value='';
   document.getElementById('bm-edrpou').value='';
@@ -10980,6 +11145,7 @@ function openBookingModal(vid=null,start=null,end=null){
   updateAllMsgIconStates();
   updateBmSectionButtons();
   document.getElementById('booking-modal').classList.add('open');
+  bmProgStart(true);
 }
 function editBooking(bid){
   bmSetPd(!isMobileViewport());
@@ -11132,6 +11298,7 @@ function editBooking(bid){
   updateBmSectionButtons();
   applyAccountantBookingFormRestrictions();
   document.getElementById('booking-modal').classList.add('open');
+  bmProgStart(false);
 }
 /* ── Booking window: drag it by the header (desktop). Double-click the header to put it back. ── */
 let bmDrag = null, bmDragX = 0, bmDragY = 0;
@@ -11176,8 +11343,9 @@ function syncBmPlateShow(){
   if(!sel||!out) return;
   const t=sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].text : 'Авто';
   const empty = !sel.value;
-  out.textContent = empty ? 'Оберіть авто ▾' : t.split(' · ')[0];
+  out.textContent = empty ? 'Оберіть авто' : t.split(' · ')[0];
   out.classList.toggle('is-empty', empty);
+  const md = document.getElementById('bm-auto-model'); if(md) md.textContent = empty ? '' : t.split(' · ').slice(1).join(' · ');
 }
 (function(){
   function init(){
@@ -11274,6 +11442,7 @@ function toggleBmMoreMenu(e){
 }
 function closeBookingModal(){
   document.getElementById('booking-modal').classList.remove('open');
+  bmProgStart(false);
   bmSetPd(false);
   bmResetDrag();
   editBid=null;
@@ -11539,6 +11708,7 @@ function saveBooking(){
     if(!rawVal) errors.push({fields:'ex-price-' + e.key, message:'Вкажіть суму для послуги «' + e.label + '» або позначте «Безкоштовно»', before:() => { const pn = document.getElementById('extras-panel'); if(pn && pn.style.display === 'none') toggleExtrasPanel(); }});
   }
 
+  if(currentStatusIsBooking && bmCtPending) errors.push({fields:'bm-ct2', message:'Оберіть: юридична особа з ПДВ чи без ПДВ'});
   const isCompanyClient = document.getElementById('bm-client-type').value !== 'individual';
   if(currentStatusIsBooking && isCompanyClient && document.getElementById('bm-ext-active')?.checked){
     const extRate2 = (document.getElementById('bm-ext-rate2')?.value || '').trim();
@@ -18846,8 +19016,32 @@ function updatePartnerPercentVisibility(){
   const field = document.getElementById('bm-company-percent-field');
   if(field) field.style.display = (isIndividual && isPartnerVehicle) ? '' : 'none';
 }
+// ── Тип клієнта у формі замовлення: Фізична / Юридична (+ з ПДВ / без ПДВ) ──
+let bmCtChosen = false;   // тип клієнта вже обрано (для нового замовлення — спочатку ні)
+let bmCtPending = false;  // натиснули «Юридична особа», але ПДВ ще не обрано
+function bmCtPick(k){
+  if(k === 'legal'){ bmCtPending = true; bmCtSync(); return; }
+  bmCtPending = false;
+  setClientType(k);
+}
+function bmCtSync(){
+  const ind = document.getElementById('bm-ct2-ind'), leg = document.getElementById('bm-ct2-leg'), vat = document.getElementById('bm-ct2-vat');
+  if(!ind || !leg) return;
+  const type = document.getElementById('bm-client-type')?.value || 'individual';
+  const legalType = type !== 'individual';
+  const indOn = bmCtChosen && !bmCtPending && !legalType;
+  const legOn = bmCtPending || (bmCtChosen && legalType);
+  ind.classList.toggle('on', indOn);  ind.classList.toggle('dim', bmCtChosen && !indOn);
+  leg.classList.toggle('on', legOn);  leg.classList.toggle('dim', bmCtChosen && !legOn);
+  let lbl = 'Юридична особа';
+  if(!bmCtPending && bmCtChosen && legalType) lbl += (type === 'fop_no_vat') ? ' без ПДВ' : ' з ПДВ';
+  leg.textContent = lbl;
+  if(vat) vat.style.display = bmCtPending ? '' : 'none';
+}
 function setClientType(type, isUserAction = true){
+  bmCtChosen = true; bmCtPending = false;
   document.getElementById('bm-client-type').value = type;
+  try{ bmCtSync(); }catch(e){}
   // 'tov' still exists as a legacy stored value on old bookings — the
   // merged button (data-type="fop") should show active for both.
   document.querySelectorAll('.ct-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type || (b.dataset.type==='fop' && type==='tov')));
