@@ -5923,6 +5923,19 @@ html body #booking-modal.modal-overlay #bm-goto-client-btn{position:static!impor
 /* продовження: числа по центру поля */
 html body #booking-modal #bm-ext-fields #bm-ext-rate,html body #booking-modal #bm-ext-fields #bm-ext-total,html body #booking-modal #bm-ext-fields #bm-ext-paid{text-align:center!important}
 html body #booking-modal #bm-ext-fields #bm-ext-total,html body #booking-modal #bm-ext-fields #bm-ext-paid{padding-left:15px!important}
+/* ===== Шапка замовлення: TopRent / RentPlus повними назвами, у своїх кольорах ===== */
+html body #booking-modal.modal-overlay .modal-head .bmc-full{display:inline!important}
+html body #booking-modal.modal-overlay .modal-head .bmc-short{display:none!important}
+html body #booking-modal.modal-overlay #bm-company-toprent,html body #booking-modal.modal-overlay #bm-company-rentplus{--cc:#187361;font:800 11.5px Verdana,sans-serif!important;letter-spacing:0!important;padding:7px 9px!important;border-radius:8px!important;background:#fff!important;color:var(--cc)!important;border:1.5px solid var(--cc)!important;opacity:1!important;white-space:nowrap;line-height:1.1;transition:background .15s,color .15s,border-color .15s}
+html body #booking-modal.modal-overlay #bm-company-rentplus{--cc:#0955a3}
+html body #booking-modal.modal-overlay #bm-company-toprent[data-st=on],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=on]{background:var(--cc)!important;color:#fff!important;box-shadow:0 2px 6px rgba(15,23,42,.28)}
+html body #booking-modal.modal-overlay #bm-company-toprent[data-st=on]::before,html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=on]::before{content:"\2713\00a0"}
+html body #booking-modal.modal-overlay #bm-company-toprent[data-st=dim],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=dim]{background:#f3f4f6!important;color:#b4bccb!important;border:1.5px dashed #cbd2e0!important}
+@media (max-width:640px){
+html body #booking-modal.modal-overlay #bm-company-toprent,html body #booking-modal.modal-overlay #bm-company-rentplus{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.75)!important}
+html body #booking-modal.modal-overlay #bm-company-toprent[data-st=on],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=on]{background:#fff!important;color:var(--cc)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+html body #booking-modal.modal-overlay #bm-company-toprent[data-st=dim],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=dim]{background:transparent!important;color:rgba(255,255,255,.5)!important;border:1.5px dashed rgba(255,255,255,.35)!important}
+}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
