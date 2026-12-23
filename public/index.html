@@ -5840,19 +5840,18 @@ html body #booking-modal.modal-overlay #bm-head-prog{display:block!important;fle
 html body #booking-modal .bm-pulse{animation:bmPulse 1.4s ease-in-out infinite}
 
 /* смужка авто */
-html body #booking-modal .bm-auto-strip{position:relative;display:flex;align-items:center;gap:8px;height:32px;min-height:32px;flex:0 0 auto;padding:0 6px 0 10px;border-radius:8px;background:#eef3fd;margin:12px 12px 0}
-html body #booking-modal .bm-auto-strip .bm-plate-show{display:block!important;font:700 14px var(--font-mono),monospace!important;color:#0f172a!important;letter-spacing:.2px;white-space:nowrap;border:0!important;background:none!important;padding:0!important;border-radius:0!important}
-html body #booking-modal .bm-auto-strip .bm-plate-show.is-empty{font:700 12px Verdana,sans-serif!important;color:#2563eb!important;border:0!important;background:none!important;padding:0!important}
-html body #booking-modal .bm-auto-strip .bm-auto-model{flex:1;min-width:0;font-size:12px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #booking-modal .bm-auto-strip{position:relative;display:grid;grid-template-columns:30px 1fr 30px;grid-template-rows:auto auto;align-items:center;min-height:58px;flex:0 0 auto;padding:7px 8px;border-radius:9px;background:#eef3fd;margin:12px 16px 0;cursor:pointer;row-gap:3px}
+html body #booking-modal .bm-auto-strip .bm-plate-show{grid-column:2;grid-row:1;justify-self:center;display:block!important;font:700 19px var(--font-mono),monospace!important;color:#0f172a!important;letter-spacing:.3px;white-space:nowrap;border:1.5px solid #1e3a8a!important;background:#fff!important;padding:2px 12px!important;border-radius:7px!important}
+html body #booking-modal .bm-auto-strip .bm-plate-show.is-empty{grid-row:1 / span 2;font:700 14px Verdana,sans-serif!important;color:#2563eb!important;border:0!important;background:none!important;padding:0!important}
+html body #booking-modal .bm-auto-strip .bm-auto-model{grid-column:2;grid-row:2;justify-self:center;max-width:100%;font-size:13px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #booking-modal .bm-auto-strip #bm-vehicle{position:absolute!important;left:0;top:0;width:100%!important;max-width:none!important;height:100%!important;opacity:0;z-index:2;padding:0!important;border:0!important}
-html body #booking-modal .bm-auto-strip #bm-veh-info{position:relative;z-index:3;width:18px!important;height:18px!important;min-width:18px;padding:0!important;border-radius:50%!important;background:transparent!important;color:#2563eb!important;border:1.5px solid #2563eb!important;display:flex!important;align-items:center;justify-content:center}
-html body #booking-modal .bm-auto-strip #bm-veh-info svg{width:10px;height:10px}
-html body #booking-modal .bm-auto-strip .bm-auto-ar{color:#2563eb;font-size:12px;padding:0 4px;pointer-events:none}
-html body #booking-modal .bm-auto-strip:has(.is-empty){background:none;border:1.5px dashed #2563eb}
-html body #booking-modal .bm-auto-strip:has(.is-empty) .bm-plate-show{flex:1;text-align:center}
+html body #booking-modal .bm-auto-strip #bm-veh-info{grid-column:1;grid-row:1 / span 2;justify-self:start;position:relative;z-index:3;width:22px!important;height:22px!important;min-width:22px;padding:0!important;border-radius:50%!important;background:transparent!important;color:#2563eb!important;border:1.5px solid #2563eb!important;display:flex!important;align-items:center;justify-content:center}
+html body #booking-modal .bm-auto-strip #bm-veh-info svg{width:11px;height:11px}
+html body #booking-modal .bm-auto-strip .bm-auto-ar{grid-column:3;grid-row:1 / span 2;justify-self:end;color:#2563eb;font-size:13px;padding:0 4px;pointer-events:none}
+html body #booking-modal .bm-auto-strip:has(.is-empty){background:none;border:1.5px dashed #2563eb;min-height:46px}
 
 /* блок «Клієнт» */
-html body #booking-modal #bm-block-1 .bm-cl-cols{position:relative;display:block!important;border:1.5px solid rgba(30,58,138,.26);border-radius:10px;padding:16px 10px 10px!important;margin-top:8px}
+html body #booking-modal #bm-block-1 .bm-cl-cols{position:relative;display:block!important;border:1.5px solid rgba(30,58,138,.26);border-radius:10px;padding:16px 10px 10px!important;margin:8px 2px 0}
 html body #booking-modal.bm-prog #bm-block-1 .bm-cl-cols{background:#fff}
 html body #booking-modal #bm-block-1 .bm-cl-cols::before{content:'КЛІЄНТ';position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--bm-bg);padding:0 8px;font:700 10px Verdana,sans-serif;color:rgba(30,58,138,.62);letter-spacing:.6px;z-index:1}
 html body #booking-modal #bm-block-1 .bm-cl-client .bm-cl-cap{display:none!important}
@@ -5914,6 +5913,12 @@ html body #booking-modal.modal-overlay .bm-status-wrap #bm-status{margin:0!impor
 .bm-st-item em{font-style:normal;color:#16a34a;font-size:15px}
 .bm-st-item:hover{background:color-mix(in srgb,var(--c) 26%,#fff)}
 .bm-st-item.sel{background:color-mix(in srgb,var(--c) 30%,#fff)}
+
+/* відступи від країв вікна: 16 пікс для всіх блоків */
+html body #booking-modal #bm-order-b2{padding-left:2px!important;padding-right:2px!important}
+html body #booking-modal #bm-sections-nav-row{margin-left:2px!important;margin-right:2px!important}
+/* картка клієнта — праворуч від поля ПІБ, а не всередині */
+html body #booking-modal.modal-overlay #bm-goto-client-btn{position:static!important;right:auto!important;top:auto!important;width:34px!important;height:34px!important;flex:none;margin-left:6px}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
