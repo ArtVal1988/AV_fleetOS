@@ -5904,6 +5904,16 @@ html body #booking-modal .bm-auto-strip{cursor:pointer}
 .bm-veh-item span{font-size:12px;color:#64748b;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bm-veh-item:hover,.bm-veh-item:active{background:#eef3fd}
 .bm-veh-item.sel{background:#dbe6fb}
+
+html body #booking-modal.modal-overlay .bm-status-wrap{position:relative;display:inline-flex;order:2;margin:11px 0;flex:0 1 auto;cursor:pointer}
+html body #booking-modal.modal-overlay .bm-status-wrap #bm-status{margin:0!important;order:0!important;pointer-events:none!important}
+.bm-veh-pop.bm-st-pop{left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:80;padding:6px;max-height:min(70vh,480px)}
+.bm-st-item{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:2px 0;border-radius:8px;cursor:pointer;background:color-mix(in srgb,var(--c) 14%,#fff);border-left:5px solid var(--c);font:700 13px Verdana,sans-serif;color:#0f172a;white-space:nowrap}
+.bm-st-item i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.bm-st-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bm-st-item em{font-style:normal;color:#16a34a;font-size:15px}
+.bm-st-item:hover{background:color-mix(in srgb,var(--c) 26%,#fff)}
+.bm-st-item.sel{background:color-mix(in srgb,var(--c) 30%,#fff)}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7238,7 +7248,7 @@ html body #booking-modal .bm-auto-strip{cursor:pointer}
       <button type="button" id="bm-company-rentplus" onclick="setOrderCompany('rentplus')" style="border:1px solid #e5e7eb;border-radius:5px;padding:4px 8px;font-family:inherit;font-size:9px;font-weight:700;letter-spacing:.3px;cursor:pointer;background:#f7f8fb;color:#9ca3af"><span class="bmc-full">RentPlus</span><span class="bmc-short">R+</span></button>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-      <select id="bm-status" class="bm-head-select" onchange="updateStatusSelectColor(true);updateCompanyToggleVisibility()"></select>
+      <span class="bm-status-wrap" id="bm-status-wrap"><select id="bm-status" class="bm-head-select" onchange="updateStatusSelectColor(true);updateCompanyToggleVisibility()"></select></span>
       <button class="modal-x" onclick="closeBookingModal()">✕</button>
     </div>
     <button type="button" class="bm-more-btn" id="bm-more-btn" onclick="toggleBmMoreMenu(event)" title="Ще" aria-label="Ще">⋯</button>
@@ -8733,7 +8743,7 @@ function bmProgUpdate(){
   ['bm-company-toprent','bm-company-rentplus'].forEach(id => document.getElementById(id)?.classList.toggle('bm-pulse', pulse1 && (!S.st || (S.needsCompany && !currentOrderCompany))));
 }
 // ── Вибір авто у формі замовлення: свій список (75% ширини вікна, у один рядок) замість вузького системного ──
-function bmVehPickerClose(){ document.getElementById('bm-veh-pop')?.remove(); }
+function bmVehPickerClose(){ document.getElementById('bm-veh-pop')?.remove(); document.getElementById('bm-status-pop')?.remove(); }
 function bmVehPickerOpen(){
   const strip = document.getElementById('bm-auto-strip'), sel = document.getElementById('bm-vehicle');
   if(!strip || !sel) return;
@@ -8756,10 +8766,10 @@ function bmVehPickerOpen(){
   setTimeout(() => document.addEventListener('click', bmVehPickerOutside, true), 0);
 }
 function bmVehPickerOutside(e){
-  if(e.target.closest && e.target.closest('#bm-veh-pop')) return;
+  if(e.target.closest && e.target.closest('#bm-veh-pop,#bm-status-pop')) return;
   document.removeEventListener('click', bmVehPickerOutside, true);
   bmVehPickerClose();
-  if(e.target.closest && e.target.closest('#bm-auto-strip')) e.stopPropagation();
+  if(e.target.closest && e.target.closest('#bm-auto-strip,#bm-status-wrap')) e.stopPropagation();
 }
 document.addEventListener('click', e => {
   const strip = e.target.closest && e.target.closest('#bm-auto-strip');
@@ -8767,6 +8777,34 @@ document.addEventListener('click', e => {
   bmVehPickerOpen();
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') bmVehPickerClose(); });
+// ── Вибір статусу: свій кольоровий список по центру під полем статусу ──
+function bmStatusPickerOpen(){
+  const wrap = document.getElementById('bm-status-wrap'), sel = document.getElementById('bm-status');
+  if(!wrap || !sel || sel.disabled) return;
+  if(document.getElementById('bm-status-pop')){ bmVehPickerClose(); return; }
+  bmVehPickerClose();
+  const w = Math.max(Math.round(wrap.getBoundingClientRect().width), 240);
+  const pop = document.createElement('div');
+  pop.id = 'bm-status-pop'; pop.className = 'bm-veh-pop bm-st-pop'; pop.style.width = w + 'px';
+  [...sel.options].forEach(o => {
+    if(!o.value || o.disabled) return;
+    const st = STATUSES.find(x => x.key === o.value);
+    const col = (st && st.color) || '#64748b';
+    const it = document.createElement('div');
+    it.className = 'bm-st-item' + (o.value === sel.value ? ' sel' : '');
+    it.style.setProperty('--c', col);
+    it.innerHTML = '<i></i><span>' + escHtml(st ? st.label : o.text.replace(/^\W+/, '')) + '</span>' + (o.value === sel.value ? '<em>✓</em>' : '');
+    it.addEventListener('click', e => { e.stopPropagation(); sel.value = o.value; sel.dispatchEvent(new Event('change', {bubbles:true})); bmVehPickerClose(); });
+    pop.appendChild(it);
+  });
+  wrap.appendChild(pop);
+  setTimeout(() => document.addEventListener('click', bmVehPickerOutside, true), 0);
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest && e.target.closest('#bm-status-wrap');
+  if(!w || e.target.closest('#bm-status-pop')) return;
+  bmStatusPickerOpen();
+});
 function bmSetPd(on){
   if(on){ try{ bmPdPatchCss(); }catch(e){ console.warn('bmPdPatchCss',e); } }
   const was = document.body.classList.contains('bm-pd');
