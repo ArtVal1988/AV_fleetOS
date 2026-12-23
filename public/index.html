@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>AV - Fleet Control System</title>
 <meta name="description" content="AV_FCS — Fleet Control System — система керування автопарком: графік бронювань, документи, ТО, страхування та фінанси в одному місці.">
 <meta property="og:type" content="website">
@@ -5935,6 +5935,12 @@ html body #booking-modal.modal-overlay #bm-company-toprent[data-st=dim],html bod
 html body #booking-modal.modal-overlay #bm-company-toprent,html body #booking-modal.modal-overlay #bm-company-rentplus{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.75)!important}
 html body #booking-modal.modal-overlay #bm-company-toprent[data-st=on],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=on]{background:#fff!important;color:var(--cc)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
 html body #booking-modal.modal-overlay #bm-company-toprent[data-st=dim],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=dim]{background:transparent!important;color:rgba(255,255,255,.5)!important;border:1.5px dashed rgba(255,255,255,.35)!important}
+}
+/* ПІБ: коли «+» у полі не показується — текст до краю поля; вікно не виходить за екран */
+html body #booking-modal.modal-overlay #bm-name.no-add{padding-right:10px!important}
+@media (max-width:640px){
+html body #booking-modal.modal-overlay{overflow-x:hidden!important;max-width:100vw!important}
+html body #booking-modal.modal-overlay .modal{max-width:100vw!important;min-width:0!important;box-sizing:border-box}
 }
 </style>
 </head>
@@ -19648,6 +19654,7 @@ function updateClientLinkButton(){
   btn.style.display = clientId ? 'flex' : 'none';
   const addBtn = document.getElementById('bm-add-client-btn'); // «+» only for a client who is not in the list yet
   if(addBtn) addBtn.style.display = clientId ? 'none' : 'flex';
+  document.getElementById('bm-name')?.classList.toggle('no-add', !!clientId); // no «+» inside the field → the name may use the full width
   const tierIcon = document.getElementById('bm-client-tier-icon');
   if(tierIcon) tierIcon.innerHTML = clientTierIconHtml(clientId);
   // desktop: the tier shows as a coloured legend on the name field's border (icon + tier name)
