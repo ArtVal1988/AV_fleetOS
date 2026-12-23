@@ -5975,6 +5975,9 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
 .lp-bar .lp-back{flex:0 0 38%;background:#fff;color:#de7b0c;border:2px solid #de7b0c}
 .lp-bar .lp-add{flex:1;background:#2563eb;color:#fff;border:0}
 }
+/* підсвітка рядка при першому дотику (телефон) */
+.clz-row.tap-sel,.vlp-row.tap-sel{background:#eaf1ff!important;outline:2px solid #2563eb;outline-offset:-2px}
+.daz-r.tap-sel{background:#eaf1ff!important;box-shadow:inset 0 0 0 2px #2563eb}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -23699,7 +23702,7 @@ function renderClientsPanelList(){
     const tierInfo = CTM[c.tier || 'new'] || CTM.new;
     const created = c.createdAt ? fmtCaseDate(parseUtcTimestamp(c.createdAt)) : '';
     const o = ordStat.get(c.id);
-    return `<div class="clz-row" style="border-left-color:${tierInfo.color}">
+    return `<div class="clz-row" data-cid="${c.id}" style="border-left-color:${tierInfo.color}">
       <div class="clz-num">${chronoOrder.get(c.id)}</div>
       <div class="clz-ti" title="${tierInfo.label}" style="background:${tierInfo.color}18;border:1.5px solid ${tierInfo.color}44">${tierInfo.icon}</div>
       <div style="min-width:0">
@@ -23713,6 +23716,23 @@ function renderClientsPanelList(){
     </div>`;
   }).join('');
 }
+
+// Phone: tap a client / vehicle / document row = highlight it, tap it again = open (protects against accidental opens while scrolling)
+document.addEventListener('click', function(e){
+  if(!isMobileViewport()) return;
+  const row = e.target.closest && e.target.closest('#clients-panel-list .clz-row, #vehicles-panel-list .vlp-row, #docarchive-list .daz-r');
+  if(!row) return;
+  if(e.target.closest('button, a, input, select, textarea, .vlp-grab')) return; // explicit controls work at once
+  if(row.classList.contains('tap-sel')){
+    // second tap: open
+    if(row.matches('.clz-row') && row.dataset.cid){ e.stopPropagation(); e.preventDefault(); openClientForm(parseInt(row.dataset.cid)); }
+    else if(row.matches('.vlp-row') && !e.target.closest('.vlp-plate') && row.dataset.vid){ e.stopPropagation(); e.preventDefault(); openVehicleForm(parseInt(row.dataset.vid)); }
+    return; // plate and document rows keep their own action
+  }
+  e.stopPropagation(); e.preventDefault();
+  document.querySelectorAll('.tap-sel').forEach(r => r.classList.remove('tap-sel'));
+  row.classList.add('tap-sel');
+}, true);
 function openClientForm(id, defaultCategory){
   cfLinkToBooking = false;
   clearCfPendingDocs();
@@ -25819,7 +25839,7 @@ function renderVehiclesPanelList(){
         const brandModel = (v.specs?.brand || v.specs?.model) ? `${v.specs.brand||''} ${v.specs.model||''}`.trim() : v.name;
         const sub = [v.specs?.year, v.specs?.color].filter(Boolean).join(' · ') || '—';
         return `
-        <div class="veh-row vlp-row" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
+        <div class="veh-row vlp-row" data-vid="${v.id}" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
           ${q?'':'ondragstart="vehRowDragStart(event)" ondragover="vehRowDragOver(event)" ondrop="vehRowDrop(event)" ondragend="vehRowDragEnd(event)"'}>
           <div class="veh-row-line1 vlp-l1">
             <span class="vlp-plate" onclick="openDocsModal(${v.id})" title="Відкрити документи"><i>UA</i><b>${escHtml(v.plate)}</b></span>
