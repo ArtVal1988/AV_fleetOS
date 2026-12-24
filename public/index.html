@@ -5811,6 +5811,8 @@ body.bm-pd #booking-modal .modal{width:440px !important;max-width:calc(100vw - 3
 }
 /* ===== BM-PD:END ===== */
 
+/* Desktop shows the classic order form; the phone-style header/strip/step-by-step rules below apply to phones only */
+@media (max-width:640px){
 /* Порожній вибір авто в шапці форми замовлення: зрозуміло, що це випадаючий список */
 #booking-modal .bm-plate-show.is-empty{font:700 14px Verdana,sans-serif !important;border:1px dashed rgba(255,255,255,.75);border-radius:9px;padding:7px 12px;background:rgba(255,255,255,.14);letter-spacing:0 !important}
 @media (max-width:640px){#booking-modal .bm-plate-show.is-empty{font-size:12px !important;padding:6px 8px;border-radius:8px}}
@@ -5825,6 +5827,7 @@ html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field{height:38px
 html body #booking-modal.modal-overlay #bm-block-4 .km-compact-field input{font-size:15px !important}
 html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;padding-bottom:8px !important}
 
+}
 /* «Безкоштовно» біля суми послуги */
 .ex-free-chip{display:none;position:absolute !important;top:auto !important;bottom:-7px !important;right:10px !important;z-index:6;align-items:center;gap:4px;background:#fff !important;border:1px solid #b8c6ea !important;border-radius:8px;padding:0 7px !important;font:700 9.5px/15px Verdana,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;color:#475569 !important;cursor:pointer;height:16px;width:auto !important;user-select:none;pointer-events:auto !important}
 .ex-free-chip input{margin:0 !important;width:11px !important;height:11px !important;flex:none}
@@ -5835,6 +5838,7 @@ html body #booking-modal.modal-overlay #bm-block-4{padding-top:8px !important;pa
 .extra-item.active{z-index:2}
 .extra-item.is-free .ex-free-chip{background:#dcfce7 !important;border-color:#86d3a3 !important;color:#166534 !important}
 .extra-item.is-free .extra-price-input{color:#166534 !important;font-weight:700 !important;font-size:12px !important}
+@media (max-width:640px){
 /* ===== BM-V2: нова шапка, смужка авто, блок «Клієнт», покрокове заповнення ===== */
 #booking-modal{--bm-bg:#fff}
 #booking-modal.bm-prog{--bm-bg:#eceff5}
@@ -5947,6 +5951,7 @@ html body #booking-modal.modal-overlay #bm-company-toprent,html body #booking-mo
 html body #booking-modal.modal-overlay #bm-company-toprent[data-st=on],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=on]{background:#fff!important;color:var(--cc)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
 html body #booking-modal.modal-overlay #bm-company-toprent[data-st=dim],html body #booking-modal.modal-overlay #bm-company-rentplus[data-st=dim]{background:transparent!important;color:rgba(255,255,255,.5)!important;border:1.5px dashed rgba(255,255,255,.35)!important}
 }
+}
 /* ПІБ: коли «+» у полі не показується — текст до краю поля; вікно не виходить за екран */
 html body #booking-modal.modal-overlay #bm-name.no-add{padding-right:10px!important}
 @media (max-width:640px){
@@ -6052,10 +6057,12 @@ html{color-scheme:only light}
 :root{--hd-grad:linear-gradient(115deg,#162c6e 0%,#1e3a8a 45%,#3b74e6 100%)}
 .rpz-head,.ordz-head,.daz-head,.alz-head,.spz-head,.mnz-head,.inz-head,.clz-head,.spz-fhead,#veh-panel-header,#clients-panel-header,
 .stg-hd,.rr-head,.stk-hd,.sticker-popup-head,.split-modal-head,.to-modal-top,.docs-modal-head,.ins-modal-head,
-body.bm-pd #booking-modal .modal-head,html body #booking-modal.modal-overlay .modal-head,
 #client-form-overlay > div > div:first-child,#deleted-bookings-overlay > div > div:first-child,#al-snapshot-overlay > div > div:first-child,#vehicle-form-box > div:first-child,
 html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:var(--hd-grad)!important}
+@media (max-width:640px){html body #booking-modal.modal-overlay .modal-head{background:var(--hd-grad)!important}}
 @media (max-width:640px){html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:linear-gradient(90deg,#162c6e 0%,#1e3a8a 45%,#3b74e6 100%)!important}}
+#booking-modal.bm-classic #bm-head-band,#booking-modal.bm-classic #bm-head-prog,#booking-modal.bm-classic #bm-ct2,#booking-modal.bm-classic #bm-auto-strip{display:none!important}
+#booking-modal.bm-classic #bm-head-veh{display:flex;align-items:center;gap:6px;min-width:0}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -8811,6 +8818,7 @@ function bmPdPatchCss(){
 let bmProgMode = false, bmProgTimer = null;
 function bmProgStart(on){
   const m = document.getElementById('booking-modal'); if(!m) return;
+  if(on && !bmPhoneUi()) on = false; // step-by-step fill is phone-only; desktop keeps the classic form
   bmProgMode = !!on;
   m.classList.toggle('bm-prog', bmProgMode);
   clearInterval(bmProgTimer); bmProgTimer = null;
@@ -8891,6 +8899,7 @@ function bmProgUpdate(){
 // ── Вибір авто у формі замовлення: свій список (75% ширини вікна, у один рядок) замість вузького системного ──
 function bmVehPickerClose(){ document.getElementById('bm-veh-pop')?.remove(); document.getElementById('bm-status-pop')?.remove(); }
 function bmVehPickerOpen(){
+  if(!bmPhoneUi()) return;
   const strip = document.getElementById('bm-auto-strip'), sel = document.getElementById('bm-vehicle');
   if(!strip || !sel) return;
   if(document.getElementById('bm-veh-pop')){ bmVehPickerClose(); return; }
@@ -8925,6 +8934,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') bmVehPickerClose(); });
 // ── Вибір статусу: свій кольоровий список по центру під полем статусу ──
 function bmStatusPickerOpen(){
+  if(!bmPhoneUi()) return;
   const wrap = document.getElementById('bm-status-wrap'), sel = document.getElementById('bm-status');
   if(!wrap || !sel || sel.disabled) return;
   if(document.getElementById('bm-status-pop')){ bmVehPickerClose(); return; }
@@ -8951,10 +8961,33 @@ document.addEventListener('click', e => {
   if(!w || e.target.closest('#bm-status-pop')) return;
   bmStatusPickerOpen();
 });
+// Desktop shows the classic wide order form. Set to true to bring back the phone-style narrow form on desktop.
+const BM_DESKTOP_PHONE_LOOK = false;
+// Classic desktop order form: the vehicle picker lives in the header (as before); on phones it sits in the strip under the header.
+function bmArrangeHead(){
+  const m = document.getElementById('booking-modal'); if(!m) return;
+  const phone = bmPhoneUi();
+  m.classList.toggle('bm-classic', !phone);
+  const head = m.querySelector('.modal-head'), strip = document.getElementById('bm-auto-strip');
+  const plate = document.getElementById('bm-plate-show'), sel = document.getElementById('bm-vehicle'), info = document.getElementById('bm-veh-info');
+  if(!head || !strip || !plate || !sel || !info) return;
+  let hv = document.getElementById('bm-head-veh');
+  if(!phone){
+    if(!hv){ hv = document.createElement('div'); hv.id = 'bm-head-veh'; head.insertBefore(hv, head.firstChild); }
+    [plate, sel, info].forEach(el => { if(el.parentElement !== hv) hv.appendChild(el); });
+  } else if(hv && plate.parentElement === hv){
+    const model = document.getElementById('bm-auto-model'), ar = strip.querySelector('.bm-auto-ar');
+    strip.insertBefore(plate, model || strip.firstChild);
+    strip.insertBefore(sel, ar); strip.insertBefore(info, ar);
+    hv.remove();
+  }
+}
 function bmSetPd(on){
+  if(!BM_DESKTOP_PHONE_LOOK) on = false;
   if(on){ try{ bmPdPatchCss(); }catch(e){ console.warn('bmPdPatchCss',e); } }
   const was = document.body.classList.contains('bm-pd');
   document.body.classList.toggle('bm-pd', !!on);
+  try{ bmArrangeHead(); }catch(e){ console.warn('bmArrangeHead', e); }
   if(was !== !!on){ try{ syncDateFieldsReadonlyForViewport(); }catch(e){} try{ arrangeFinRowForViewport(); }catch(e){} try{ placePayColumn(); }catch(e){} try{ placeExtSection(); }catch(e){} }
 }
 function isMobileViewport(){
