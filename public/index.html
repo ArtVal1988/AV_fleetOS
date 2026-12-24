@@ -6028,13 +6028,13 @@ html{color-scheme:only light}
 .tt-sp-st i{width:10px;height:10px;border-radius:50%;background:var(--sc);display:block;flex:none}
 .tt-sp-model{font:800 17px Verdana,sans-serif;color:#0f172a}
 .tt-sp-row{display:flex;align-items:stretch;margin-top:14px}
-.tt-sp-days{flex:1.05;background:color-mix(in srgb,var(--sc) 20%,#fff);border-radius:14px 0 0 14px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:0}
+.tt-sp-days{flex:1.05;background:color-mix(in srgb,var(--sc) 20%,#fff);border-radius:0 14px 14px 0;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:0}
 .tt-sp-days b{font:800 34px/1 Verdana,sans-serif;color:color-mix(in srgb,var(--sc) 62%,#000)}
 .tt-sp-days div{line-height:1.25}
 .tt-sp-days u{display:block;text-decoration:none;font:800 13px Verdana,sans-serif;color:color-mix(in srgb,var(--sc) 55%,#000)}
 .tt-sp-days span{display:block;font:700 9px Verdana,sans-serif;letter-spacing:.6px;color:color-mix(in srgb,var(--sc) 45%,#475569)}
 .tt-sp-vl{display:block;width:0;border-left:2px dashed #b7c6e8;margin:6px 0}
-.tt-sp-date{flex:1;background:#f3f6fd;border-radius:0 14px 14px 0;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.tt-sp-date{flex:1;background:#f3f6fd;border-radius:14px 0 0 14px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .tt-sp-row.solo .tt-sp-date{border-radius:14px}
 .tt-sp-date span{font:700 9px Verdana,sans-serif;letter-spacing:.7px;color:#64748b}
 .tt-sp-date b{margin-top:4px;font:800 17px Verdana,sans-serif;color:#0f172a}
@@ -10681,8 +10681,7 @@ function showTooltip(e,bid,subContext){
       const nDays = started ? countDays(startD, upTo) : 0;
       const fFull = d0 => { if(!d0) return '—'; const [y0,m0,dd0]=d0.split('-'); return dd0+'.'+m0+'.'+y0; };
       cliUse = `<div class="tt-sp-model">${v?escHtml(v.name):''}</div>`
-        + `<div class="tt-sp-row${started?'':' solo'}" style="--sc:${sc}">${started ? `<div class="tt-sp-days"><b>${nDays}</b><div><u>${pluralDoba(nDays)}</u><span>НА СЬОГОДНІ</span></div></div><i class="tt-sp-vl"></i>` : ''}`
-        + `<div class="tt-sp-date"><span>З ДАТИ</span><b>${fFull(startD)}</b></div></div>`
+        + `<div class="tt-sp-row${started?'':' solo'}" style="--sc:${sc}"><div class="tt-sp-date"><span>З ДАТИ</span><b>${fFull(startD)}</b></div>${started ? `<i class="tt-sp-vl"></i><div class="tt-sp-days"><b>${nDays}</b><div><u>${pluralDoba(nDays)}</u><span>НА СЬОГОДНІ</span></div></div>` : ''}</div>`
         + ((hasCustomer||hasCompany) ? cliM : '');
     }
     tt.classList.toggle('tt-dm', deskM);
