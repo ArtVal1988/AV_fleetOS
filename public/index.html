@@ -5976,6 +5976,8 @@ html body #clients-panel-overlay #clp-side .clz-g .clz-h{display:none!important}
 html body #clients-panel-overlay #clp-side .clz-pb{padding:0!important;background:transparent!important;border:0!important}
 html body #clients-panel-overlay .clz-g.clz-main{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;border:0!important;border-radius:0!important;background:#f9fbff!important;padding:10px 14px 14px!important;margin:0!important}
 html body #clients-panel-overlay .clz-g.clz-main > .clz-h{display:none!important}
+html body #clients-panel-overlay .clz-g.clz-main,html body #vehicles-panel-overlay #vehicles-panel-list{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+html body #clients-panel-overlay #clients-panel-list{overflow:visible!important;touch-action:pan-y}
 /* автомобілі: без чіпів-фільтрів */
 html body #vehicles-panel-overlay #vlp-side{display:none!important}
 html body #vehicles-panel-overlay #vlp-body{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column!important;overflow:hidden!important}
@@ -11930,14 +11932,15 @@ function autoRegularSweep(){
     if(['reserved','res-docs'].includes(x.status)) return;
     cnt.set(cid, (cnt.get(cid)||0) + 1);
   });
+  let changed = false;
   CLIENTS.forEach(c=>{
     if((c.tier && c.tier !== 'new') || _autoTierTried.has(c.id) || (cnt.get(c.id)||0) < 2) return;
-    _autoTierTried.add(c.id);
+    _autoTierTried.add(c.id); changed = true;
     c.tier = 'regular';
     const {id, ...data} = c;
     apiFetch('PUT', '/clients/'+c.id, data);
   });
-  try{ if(document.getElementById('clients-panel-overlay')?.style.display !== 'none') renderClientsPanelList(); }catch(e){}
+  try{ if(changed && document.getElementById('clients-panel-overlay')?.style.display !== 'none') renderClientsPanelList(); }catch(e){}
 }
 function saveBooking(){
   const isAdmin = _currentUser && _currentUser.role === 'admin';
