@@ -6012,6 +6012,11 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
 .stk-banner{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 10px 28px rgba(15,23,42,.4);border-left:5px solid #ffb347;font-family:Verdana,sans-serif;cursor:pointer}
 .stk-bn-ic{font-size:22px}.stk-bn-t{flex:1;min-width:0}.stk-bn-t b{display:block;font-size:13px}.stk-bn-t small{display:block;font-size:11px;color:#cfdcff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stk-banner button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer}
+/* стікер: поля «Термін» і «Час» не виходять за картку (iPhone) */
+.stk-frow{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stk-frow>div{min-width:0;max-width:100%}
+.stk-frow input{display:block;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;-webkit-appearance:none;appearance:none;margin:0;text-align:left}
+.stk-frow input::-webkit-date-and-time-value{text-align:left;min-width:0}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
