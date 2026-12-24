@@ -6046,6 +6046,14 @@ html{color-scheme:only light}
 .tt-sp-row.solo .tt-sp-date{border-radius:14px}
 .tt-sp-date span{font:700 9px Verdana,sans-serif;letter-spacing:.7px;color:#64748b}
 .tt-sp-date b{margin-top:4px;font:800 17px Verdana,sans-serif;color:#0f172a}
+/* window headers: blue gradient (same as the order tooltip header) */
+:root{--hd-grad:linear-gradient(115deg,#162c6e 0%,#1e3a8a 45%,#3b74e6 100%)}
+.rpz-head,.ordz-head,.daz-head,.alz-head,.spz-head,.mnz-head,.inz-head,.clz-head,.spz-fhead,#veh-panel-header,#clients-panel-header,
+.stg-hd,.rr-head,.stk-hd,.sticker-popup-head,.split-modal-head,.to-modal-top,.docs-modal-head,.ins-modal-head,
+body.bm-pd #booking-modal .modal-head,html body #booking-modal.modal-overlay .modal-head,
+#client-form-overlay > div > div:first-child,#deleted-bookings-overlay > div > div:first-child,#al-snapshot-overlay > div > div:first-child,#vehicle-form-box > div:first-child,
+html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:var(--hd-grad)!important}
+@media (max-width:640px){html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:linear-gradient(90deg,#162c6e 0%,#1e3a8a 45%,#3b74e6 100%)!important}}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
