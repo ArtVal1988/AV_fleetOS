@@ -6021,6 +6021,19 @@ html body #clients-panel-overlay .lp-bar,html body #vehicles-panel-overlay .lp-b
 .stk-frow input{display:block;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;-webkit-appearance:none;appearance:none;margin:0;text-align:left}
 .stk-frow input::-webkit-date-and-time-value{text-align:left;min-width:0}
 html{color-scheme:only light}
+/* підказка для статусів без замовлення */
+.tt-sp-hd{background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 74%,#000))!important;justify-content:space-between!important;flex-wrap:nowrap!important;padding:13px 14px!important}
+.tt-sp-plate{background:#fff;color:#0f172a;border:2px solid #1e3a8a;border-radius:8px;padding:3px 11px;font:800 18px/1.2 var(--font-mono);letter-spacing:.5px;white-space:nowrap}
+.tt-sp-st{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:6px 13px;font:800 12px Verdana,sans-serif;color:color-mix(in srgb,var(--sc) 45%,#000);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tt-sp-st i{width:10px;height:10px;border-radius:50%;background:var(--sc);display:block;flex:none}
+.tt-sp-model{font:800 17px Verdana,sans-serif;color:#0f172a}
+.tt-sp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.tt-sp-days{text-align:center;min-width:70px}
+.tt-sp-days b{display:block;font:800 36px/1 Verdana,sans-serif;color:color-mix(in srgb,var(--sc) 62%,#000)}
+.tt-sp-days span{display:block;font:800 11px Verdana,sans-serif;color:#475569;letter-spacing:.5px;margin-top:4px}
+.tt-sp-date{position:relative;border:1.5px solid #c3d0ee;border-radius:10px;padding:11px 16px 9px;min-width:138px;text-align:center}
+.tt-sp-date em{position:absolute;top:-7px;left:10px;background:#fff;padding:0 5px;font:700 9px Verdana,sans-serif;font-style:normal;letter-spacing:.5px;color:#64748b}
+.tt-sp-date b{font:800 17px Verdana,sans-serif;color:#0f172a}
 </style>
 </head>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10649,8 +10662,27 @@ function showTooltip(e,bid,subContext){
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px"><span>план до <b>${fy(er.plannedEnd)}</b></span><span>повернув <b>${fy(b.ret?.date||b.end)}</b>${b.ret?.time?' '+b.ret.time:''}</span></div>
         <div style="font-size:10.5px;font-style:italic;color:var(--muted);margin-top:3px">${earlyRefundLabel(b)}</div></div>`;
     })() : '';
+    // Statuses without an order (repair, storage, «На Ямській»…): plate left + status right on a status-coloured header,
+    // model, big «days up to today» number on the left and the start date in a bordered box on the right
+    let hdUse = hdM, cliUse = cliM;
+    if(isSpecialStatus){
+      const sc = st.color || '#64748b';
+      hdUse = `<div class="tt-m-hd tt-sp-hd" style="--sc:${sc}"><span class="tt-sp-plate">${v?escHtml(v.plate):'—'}</span><span class="tt-sp-st"><i></i>${escHtml(st.label)}</span></div>`;
+      const startD = b.start || '';
+      const endD = b.end || startD;
+      const pad2 = n => String(n).padStart(2,'0');
+      const isoOf = d0 => d0.getFullYear()+'-'+pad2(d0.getMonth()+1)+'-'+pad2(d0.getDate());
+      const started = !!startD && startD <= isoOf(today);
+      const upTo = endD && endD < isoOf(today) ? endD : isoOf(today);   // days counted up to today, even if the status is planned further ahead
+      const nDays = started ? countDays(startD, upTo) : 0;
+      const fFull = d0 => { if(!d0) return '—'; const [y0,m0,dd0]=d0.split('-'); return dd0+'.'+m0+'.'+y0; };
+      cliUse = `<div class="tt-sp-model">${v?escHtml(v.name):''}</div>`
+        + `<div class="tt-sp-row">${started ? `<div class="tt-sp-days" style="--sc:${sc}"><b>${nDays}</b><span>${pluralDoba(nDays).toUpperCase()}</span></div>` : '<div></div>'}`
+        + `<div class="tt-sp-date"><em>З</em><b>${fFull(startD)}</b></div></div>`
+        + ((hasCustomer||hasCompany) ? cliM : '');
+    }
     tt.classList.toggle('tt-dm', deskM);
-    tt.innerHTML = hdM + `<div class="tt-m-body">${cliM}
+    tt.innerHTML = hdUse + `<div class="tt-m-body">${cliUse}
       ${!isSpecialStatus ? (hasExtPeriods ? `${pickupBarHtml}<div class="tt-divider" style="margin:8px 0 6px"></div>${periodsBlock}${retBarHtml}` : rentTableM) : ''}
       ${svcLineM}${kpiM}${finesM}${erM}${substituteBlock}${repairM}${notesBlock}
       <div class="tt-mobile-edit-row tt-m-ft"><button type="button" class="btn tt-m-close" onclick="closeMobileTooltip()">Закрити</button><button type="button" class="btn btn-primary tt-m-edit" onclick="editBooking(${bid})">✏ Редагувати замовлення</button></div></div>`;
