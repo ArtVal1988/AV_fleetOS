@@ -3327,8 +3327,15 @@ input.dm-pf-val.tel{font-size:14px;}
 #clients-panel-overlay .clz-lf.on i{background:#dbe7ff;color:#1d4ed8}
 #clients-panel-overlay .clz-lf .d{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 #clients-panel-overlay #clients-panel-list{padding:0;overflow:visible}
-#clients-panel-overlay .clz-row{display:grid;grid-template-columns:34px 38px minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.1fr) 84px 34px;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af}
+#clients-panel-overlay .clz-row{display:grid;grid-template-columns:34px 38px minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.9fr) 84px 34px;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af}
 #clients-panel-overlay .clz-row:hover{background:#f6f9ff}
+#clients-panel-overlay .clz-cols{display:grid;grid-template-columns:34px 38px minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.9fr) 84px 34px;gap:14px;align-items:center;padding:7px 14px;border-left:4px solid transparent;background:#f8fafd;border-bottom:1px solid #e6ecf5;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#64748b}
+#clients-panel-overlay .clz-cols .cs{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#clients-panel-overlay .clz-cols .cs:hover{color:#1d4ed8}
+#clients-panel-overlay .clz-cols .cs.on{color:#1d4ed8}
+#clients-panel-overlay .clz-cols .cs i{font-style:normal;font-size:11px;opacity:.45}
+#clients-panel-overlay .clz-cols .cs.on i{opacity:1}
+#clients-panel-overlay .clz-cols .r{text-align:right}
 #clients-panel-overlay .clz-num{font-size:11px;font-weight:700;color:#2563eb;font-family:var(--font-mono);text-align:right}
 #clients-panel-overlay .clz-ti{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;box-sizing:border-box}
 #clients-panel-overlay .clz-nm{font-size:13px;font-weight:700;color:#1a1d26;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3344,7 +3351,8 @@ input.dm-pf-val.tel{font-size:14px;}
   #clients-panel-overlay #clp-side{flex-wrap:nowrap;align-items:stretch}
   #clients-panel-overlay #clp-side .clz-g{width:auto}
   #clients-panel-overlay .clz-row{grid-template-columns:38px minmax(0,1fr) 34px;gap:10px;padding:8px 10px}
-  #clients-panel-overlay .clz-row > :nth-child(1),#clients-panel-overlay .clz-row > :nth-child(4),#clients-panel-overlay .clz-row > :nth-child(5),#clients-panel-overlay .clz-row > :nth-child(6){display:none}
+  #clients-panel-overlay .clz-row > :nth-child(1),#clients-panel-overlay .clz-row > :nth-child(4),#clients-panel-overlay .clz-row > :nth-child(5),#clients-panel-overlay .clz-row > :nth-child(6),#clients-panel-overlay .clz-row > :nth-child(7){display:none}
+  #clients-panel-overlay .clz-cols{display:none}
 }
 /* left filter column stays in view while the list scrolls */
 #report-panel-overlay .rpz-side > *,#orders-panel-overlay .ordz-side > *,#docarchive-panel-overlay .daz-side > *,#activitylog-panel-overlay .alz-side > *,#maintenance-panel-overlay .mnz-side > *,#insurance-overview-panel-overlay .inz-side > *,#spare-parts-panel-overlay .spz-side > *,#clients-panel-overlay #clp-side > *{flex:none}
@@ -6456,6 +6464,7 @@ html{color-scheme:only light}
         <div id="clp-side-dyn" style="display:contents"></div>
       </div>
       <div class="clz-g clz-main"><div class="clz-h te"><span>👤 Клієнти</span><span id="clp-found"></span></div>
+        <div id="clp-cols" class="clz-cols"></div>
         <div id="clients-panel-list"></div>
       </div>
     </div>
@@ -23808,6 +23817,10 @@ function openClientsPanel(){
 function closeClientsPanel(){
   document.getElementById('clients-panel-overlay').style.display='none';
 }
+function clpSortCol(key){ // click on a column header: first desc, then asc
+  _clpSort = (_clpSort === key+'D') ? key+'A' : key+'D';
+  renderClientsPanelList();
+}
 function clpSet(kind, v){
   if(kind === 'status') _clpStatus = v; else if(kind === 'cat') _clpCat = v; else _clpSort = v;
   renderClientsPanelList();
@@ -23841,7 +23854,22 @@ function renderClientsPanelList(){
   let items = base.filter(c => inCat(c) && inStatus(c));
   const chronoOrder = new Map();
   CLIENTS.slice().sort((a,b)=>a.id-b.id).forEach((c,i)=>chronoOrder.set(c.id, i+1));
-  if(_clpSort === 'old') items.sort((a,b)=>a.id-b.id);
+  // orders count, latest order and total rental days per client (days = rented / returned / extension, not reservations or non-rental statuses)
+  const ordStat = new Map();
+  bookings.forEach(b => {
+    const id = b.customer?.clientId; if(id == null) return;
+    const o = ordStat.get(id) || {n:0, last:'', days:0};
+    o.n++; if((b.start||'') > o.last) o.last = b.start||'';
+    const real = !(SM[b.status] && SM[b.status].isBooking === false) && !['reserved','res-docs'].includes(b.status);
+    if(real && b.start && b.end) o.days += countDays(b.start, b.end);
+    ordStat.set(id, o);
+  });
+  const nOf = c => ordStat.get(c.id)?.n || 0, dOf = c => ordStat.get(c.id)?.days || 0;
+  if(_clpSort === 'ordD') items.sort((a,b)=>nOf(b)-nOf(a)||b.id-a.id);
+  else if(_clpSort === 'ordA') items.sort((a,b)=>nOf(a)-nOf(b)||b.id-a.id);
+  else if(_clpSort === 'daysD') items.sort((a,b)=>dOf(b)-dOf(a)||b.id-a.id);
+  else if(_clpSort === 'daysA') items.sort((a,b)=>dOf(a)-dOf(b)||b.id-a.id);
+  else if(_clpSort === 'old') items.sort((a,b)=>a.id-b.id);
   else if(_clpSort === 'name') items.sort((a,b)=>String(clpIsCompany(a)?(a.companyName||a.name):a.name||'').localeCompare(String(clpIsCompany(b)?(b.companyName||b.name):b.name||''),'uk'));
   else items.sort((a,b)=>b.id-a.id);
   // sidebar (filters with counts)
@@ -23859,7 +23887,7 @@ function renderClientsPanelList(){
         lf(_clpCat==='individual', "clpSet('cat','individual')", clpTrident(11) + ' Фізичні особи', cnt(byStatus, c => !clpIsCompany(c))) +
         lf(_clpCat==='company', "clpSet('cat','company')", clpCompanyIcon(14) + ' Юридичні особи', cnt(byStatus, clpIsCompany)) +
         lf(_clpCat==='nonres', "clpSet('cat','nonres')", '🌍 Нерезиденти', cnt(byStatus, clpIsNonres)) + '</div>' +
-      `<div class="clz-g"><div class="clz-h sl">↕ Сортування</div><div class="clz-pb"><div class="clz-f"><label>Порядок</label><select onchange="clpSet('sort',this.value)"><option value="new"${_clpSort==='new'?' selected':''}>Спочатку нові</option><option value="old"${_clpSort==='old'?' selected':''}>Спочатку старі</option><option value="name"${_clpSort==='name'?' selected':''}>За ім'ям (А–Я)</option></select></div></div></div>`;
+      `<div class="clz-g"><div class="clz-h sl">↕ Сортування</div><div class="clz-pb"><div class="clz-f"><label>Порядок</label><select onchange="clpSet('sort',this.value)"><option value="new"${_clpSort==='new'?' selected':''}>Спочатку нові</option><option value="old"${_clpSort==='old'?' selected':''}>Спочатку старі</option><option value="name"${_clpSort==='name'?' selected':''}>За ім'ям (А–Я)</option><option value="ordD"${_clpSort==='ordD'?' selected':''}>Більше замовлень</option><option value="ordA"${_clpSort==='ordA'?' selected':''}>Менше замовлень</option><option value="daysD"${_clpSort==='daysD'?' selected':''}>Більше діб оренди</option><option value="daysA"${_clpSort==='daysA'?' selected':''}>Менше діб оренди</option></select></div></div></div>`;
   }
   const cntEl = document.getElementById('clp-count');
   if(cntEl) cntEl.textContent = items.length === CLIENTS.length ? CLIENTS.length : items.length + ' / ' + CLIENTS.length;
@@ -23869,14 +23897,14 @@ function renderClientsPanelList(){
     list.innerHTML = '<div class="clz-empty">' + (CLIENTS.length ? 'Нічого не знайдено.' : 'Немає клієнтів. Натисніть "+ Додати клієнта".') + '</div>';
     return;
   }
-  // number of orders and the latest order per client
-  const ordStat = new Map();
-  bookings.forEach(b => {
-    const id = b.customer?.clientId; if(id == null) return;
-    const o = ordStat.get(id) || {n:0, last:''};
-    o.n++; if((b.start||'') > o.last) o.last = b.start||'';
-    ordStat.set(id, o);
-  });
+  const colsEl = document.getElementById('clp-cols');
+  if(colsEl){
+    const arrow = k => _clpSort===k+'D' ? '↓' : _clpSort===k+'A' ? '↑' : '⇅';
+    colsEl.innerHTML = `<span></span><span></span><span>Клієнт</span><span>Категорія</span>`
+      + `<span class="cs${_clpSort.startsWith('ord')?' on':''}" onclick="clpSortCol('ord')">Замовлення <i>${arrow('ord')}</i></span>`
+      + `<span class="cs${_clpSort.startsWith('days')?' on':''}" onclick="clpSortCol('days')">Діб оренди <i>${arrow('days')}</i></span>`
+      + `<span class="r">Додано</span><span></span>`;
+  }
   const dmy = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : ''; };
   list.innerHTML = items.map(c => {
     const activeMsgs = Object.entries(c.messengers||{}).filter(([,m])=>m.active&&m.contact);
@@ -23893,6 +23921,7 @@ function renderClientsPanelList(){
       </div>
       <div>${clpCatTag(c)}</div>
       <div>${o ? `<div class="clz-ord"><b>${o.n}</b> <span>${(o.n%10>=1&&o.n%10<=4&&(o.n%100<11||o.n%100>14))?'замовлення':'замовлень'}</span></div><div class="clz-sub">останнє ${dmy(o.last)}</div>` : '<div class="clz-sub">замовлень ще не було</div>'}</div>
+      <div>${o && o.days ? `<div class="clz-ord"><b>${o.days}</b> <span>${pluralDoba(o.days)}</span></div>` : '<div class="clz-sub">—</div>'}</div>
       <div class="clz-dt">${created}</div>
       <div><button onclick="openClientForm(${c.id})" class="clz-ib" title="Редагувати">✎</button></div>
     </div>`;
