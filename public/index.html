@@ -11899,6 +11899,29 @@ function autoRegularClientTier(b){
   apiFetch('PUT', '/clients/'+cid, data);
   try{ updateClientLinkButton(); }catch(e){}
 }
+// Backfill of the same rule for existing clients: a client still marked «Новий» who has 2+ real rentals
+// (rented / returned — not reservations, extensions or non-booking statuses) becomes «Постійний» without any manager action.
+// Runs after every data sync; each client is tried once per page load (so a refused PUT is not repeated every refresh).
+const _autoTierTried = new Set();
+function autoRegularSweep(){
+  if(!CTM.regular || !Array.isArray(CLIENTS) || !CLIENTS.length) return;
+  const cnt = new Map();
+  bookings.forEach(x=>{
+    const cid = x.customer?.clientId;
+    if(!cid || x.isExtension || x.status==='extension') return;
+    if(SM[x.status] && SM[x.status].isBooking === false) return;
+    if(['reserved','res-docs'].includes(x.status)) return;
+    cnt.set(cid, (cnt.get(cid)||0) + 1);
+  });
+  CLIENTS.forEach(c=>{
+    if((c.tier && c.tier !== 'new') || _autoTierTried.has(c.id) || (cnt.get(c.id)||0) < 2) return;
+    _autoTierTried.add(c.id);
+    c.tier = 'regular';
+    const {id, ...data} = c;
+    apiFetch('PUT', '/clients/'+c.id, data);
+  });
+  try{ if(document.getElementById('clients-panel-overlay')?.style.display !== 'none') renderClientsPanelList(); }catch(e){}
+}
 function saveBooking(){
   const isAdmin = _currentUser && _currentUser.role === 'admin';
   if(bookingWasClosedOnOpen && !isAdmin){
@@ -27488,6 +27511,7 @@ async function syncFromServer(){
   ALL_VEHICLES.forEach(v => { if(v.service) v.service.status = computeServiceStatus(v); });
   renderStickers(); render();
   try{ checkReturnReminder(false); }catch(e){}
+  try{ autoRegularSweep(); }catch(e){ console.warn('auto tier sweep failed', e); }
 }
 
 // Auto-save bookings to server
