@@ -1947,6 +1947,7 @@ input[type=number]{-moz-appearance:textfield;}
 .spz-thead{display:grid;grid-template-columns:16px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) 80px 66px 66px;gap:12px;align-items:center;padding:0 14px;height:36px;box-sizing:border-box;position:sticky;top:0;z-index:6}
 .spz-thead .spz-th{display:inline-flex;align-items:center;gap:6px;min-width:0;background:none;border:0;padding:0;margin:0;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:inherit;cursor:pointer;text-align:left;white-space:nowrap}
 .spz-thead .spz-th:hover{color:#0b4f49}
+.spz-thead .spz-th.r{justify-self:end}
 .spz-thead .spz-th i{font-style:normal;opacity:.35;font-size:9px}
 .spz-thead .spz-th i::after{content:"\21C5"}
 .spz-thead .spz-th.on i{opacity:1}
@@ -6537,8 +6538,8 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
           <button type="button" class="spz-th" data-k="name" onclick="spSortBy('name')">Назва<i></i><b id="sp-count" title="Знайдено"></b></button>
           <span class="spz-th2">Виробник</span>
           <button type="button" class="spz-th" data-k="veh" onclick="spSortBy('veh')">Марка та модель авто<i></i></button>
-          <span class="spz-th2 r">Ціна</span>
-          <span class="spz-th2">К-сть</span>
+          <button type="button" class="spz-th r" data-k="price" onclick="spSortBy('price')">Ціна<i></i></button>
+          <button type="button" class="spz-th" data-k="qty" onclick="spSortBy('qty')">К-сть<i></i></button>
           <span></span>
         </div>
         <div id="spare-parts-list"></div>
@@ -23861,6 +23862,10 @@ function spCmp(a, b){
   const k = _spSort.key; if(!k) return 0;
   const col = (x, y) => String(x).localeCompare(String(y), 'uk', {numeric:true, sensitivity:'base'});
   if(k === 'name') return _spSort.dir * col(a.name||'', b.name||'');
+  if(k === 'price' || k === 'qty'){
+    const f = k === 'price' ? 'price' : 'quantity';
+    return _spSort.dir * ((Number(a[f])||0) - (Number(b[f])||0)) || col(a.name||'', b.name||'');
+  }
   const va = spVehList(a).slice().sort(col).join(', '), vb = spVehList(b).slice().sort(col).join(', ');
   if(!va && !vb) return col(a.name||'', b.name||'');
   if(!va) return 1;            // parts without a car always go last
