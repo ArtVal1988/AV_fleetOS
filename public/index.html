@@ -6108,7 +6108,7 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
   .nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
   .nav-item .nav-icon{color:#fff}
   .nav-item.active{background:#edf2ff;font-weight:800}
-  .nav-item.active{color:var(--accent)}
+  .nav-item.active{color:var(--ic,var(--accent))}   /* selected item: icon and text in the item's own colour on the light tab */
   .nav-item.active .nav-icon{color:var(--ic,var(--accent))}   /* selected item keeps its own icon colour on the light tab */
   .nav-item.active::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;
     background:radial-gradient(circle at 0 0,transparent 17.5px,#edf2ff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#edf2ff 18px) bottom/18px 18px no-repeat}
@@ -22097,7 +22097,25 @@ function refreshNavSections(){
   });
   flush();
 }
+// The menu highlights the section that is open now: a panel's own item while the panel is on screen, «Графік зайнятості» otherwise
+const NAV_PANELS = {'Дашборд':'dashboard-panel-overlay','Автомобілі':'vehicles-panel-overlay','Клієнти':'clients-panel-overlay','Запчастини':'spare-parts-panel-overlay','Обслуговування':'maintenance-panel-overlay','Страхування':'insurance-overview-panel-overlay','Звіти':'report-panel-overlay','База замовлень':'orders-panel-overlay','База договорів':'docarchive-panel-overlay','Журнал дій':'activitylog-panel-overlay','Налаштування':'settings-hub-panel-overlay'};
+let _navOpenOrder = [];
+function syncNavActive(){
+  const open = [];
+  Object.entries(NAV_PANELS).forEach(([label, id]) => {
+    const el = document.getElementById(id);
+    if(el && getComputedStyle(el).display !== 'none') open.push(label);
+  });
+  _navOpenOrder = _navOpenOrder.filter(l => open.includes(l)).concat(open.filter(l => !_navOpenOrder.includes(l)));
+  const cur = _navOpenOrder.length ? _navOpenOrder[_navOpenOrder.length-1] : 'Графік зайнятості';
+  document.querySelectorAll('.sidebar nav .nav-item').forEach(it => it.classList.toggle('active', it.dataset.label === cur));
+}
 document.addEventListener('DOMContentLoaded', () => {
+  if(window.MutationObserver){
+    const mo = new MutationObserver(syncNavActive);
+    Object.values(NAV_PANELS).forEach(id => { const el = document.getElementById(id); if(el) mo.observe(el, {attributes:true, attributeFilter:['style','class']}); });
+  }
+  syncNavActive();
   refreshNavSections();
   const nav = document.querySelector('.sidebar nav');
   if(nav && window.MutationObserver) new MutationObserver(refreshNavSections).observe(nav, {attributes:true, attributeFilter:['style'], subtree:true});
