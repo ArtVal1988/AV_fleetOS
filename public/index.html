@@ -6364,6 +6364,14 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   #clients-panel-header .tpl-hs{padding-bottom:12px!important}
   html body #clients-panel-overlay #clp-side{display:none!important}
 }
+
+@media (min-width:901px){
+  html body #clients-panel-overlay #clients-panel-box{isolation:isolate;position:relative!important}
+  html body #clients-panel-overlay #clients-panel-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:none!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
