@@ -6319,6 +6319,52 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #spare-parts-panel-overlay .spz-side .spz-kv b{font-size:12.5px;color:#fff!important;white-space:nowrap}
 }
 @media (max-width:900px){#sp-panel-header > div:first-child{white-space:nowrap}#sp-panel-header{flex-wrap:wrap}#sp-panel-header .spz-hsearch{order:5;flex:1 1 100%;max-width:none}}
+/* ── Clients window in the unified template (like «Запчастини») ── */
+/* ── Unified section window (template = «Запчастини»): 1240 wide, fixed height, full-width header, left column up to the top with the title, search in the header (desktop) ── */
+@media (min-width:901px){
+  html body #clients-panel-overlay #clients-panel-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:min(720px,90vh);max-height:none!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #clients-panel-overlay #clients-panel-header{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #clients-panel-overlay #clients-panel-header > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #clients-panel-overlay #clp-body{display:contents}
+  html body #clients-panel-overlay #clp-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:none!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #clients-panel-overlay #clp-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #clients-panel-overlay #clp-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #clients-panel-overlay #clp-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #clients-panel-overlay #clp-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #clients-panel-overlay #clp-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #clients-panel-overlay #clp-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #clients-panel-overlay .clz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(100% - 17px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #clients-panel-overlay .clz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #orders-panel-overlay .ordz-mon,html body #docarchive-panel-overlay .daz-mon,html body #activitylog-panel-overlay .alz-day,html body #maintenance-panel-overlay .mnz-sec,html body #insurance-overview-panel-overlay .inz-colh,html body #clients-panel-overlay .clz-cols{top:36px!important}
+  html body #insurance-overview-panel-overlay .inz-sec{top:67px!important}
+  html body #clients-panel-overlay .clz-cols{position:sticky;z-index:5}
+  html body .tpl-hs{position:absolute;left:calc(50% - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px}
+  html body .tpl-hs > [class*="z-f"]{position:relative;margin:0}
+  html body .tpl-hs label{display:none!important}
+  html body .tpl-hs input{width:100%;height:36px;box-sizing:border-box;border-radius:12px;border:1px solid #a9bfec!important;background:#fff!important;color:#111!important;padding:0 16px;font-size:13px;outline:none}
+  html body .tpl-hs input::placeholder{color:#8b93a1}
+  html body #clients-panel-overlay #clp-bar{display:none!important}
+}
+@media (min-width:901px){
+  html body #clients-panel-overlay .clz-main > .clz-h.te{display:none!important}
+  html body #clients-panel-overlay #clp-cols{display:grid!important;position:sticky;top:0!important;z-index:6;height:36px;box-sizing:border-box;padding:0 14px!important;background:#e3f6f3!important;color:#0f766e;border-bottom:1px solid #cfeee9!important}
+  #clp-cols .cs.r{justify-self:end}
+  #clp-cols .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px!important}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2) .clz-h{grid-column:1/3;padding:6px 10px 2px!important}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2) .clz-lf{margin:0!important;height:36px;border-radius:10px!important;background:rgba(255,255,255,.1)!important;padding:0 10px!important;font-size:11.5px}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2) .clz-lf i{display:none}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2) .clz-lf.on{background:#fff!important;color:#1e3a8a!important}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(2) .clz-lf.on::before{display:none!important}
+  html body #clients-panel-overlay #clp-side-dyn .clz-g:nth-child(3){display:none!important}
+}
+@media (max-width:900px){
+  #clients-panel-header .tpl-hs{order:5;flex:1 1 100%;position:static;width:auto;height:auto;transform:none}
+  #clients-panel-header .tpl-hs input{width:100%;height:38px;box-sizing:border-box;border:1px solid #a0b4dd;border-radius:8px;padding:0 10px;font-size:13px;background:#fff}
+  #clients-panel-header .tpl-hs label{display:none}
+  #clients-panel-header .tpl-hs{padding-bottom:12px!important}
+  html body #clients-panel-overlay #clp-side{display:none!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6738,14 +6784,12 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   <div id="clients-panel-box">
     <div id="clients-panel-header" class="clz-head">
       <div style="font-size:16px;font-weight:700;color:#1a1d26;flex:1"><span class="lp-ic">👤</span> Клієнти <span id="clp-count" class="clp-count"></span></div>
+      <div class="tpl-hs"><div class="clz-f"><label>Пошук</label><input id="cl-search" type="text" placeholder="Пошук: ПІБ, телефон, паспорт, ID, ІНН…" oninput="renderClientsPanelList()" autocomplete="off"></div></div>
       <button onclick="openClientForm(null)" id="add-client-btn" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap"><span class="acb-icon">+</span><span class="acb-text"> Додати клієнта</span></button>
       <button onclick="closeClientsPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div id="clp-body">
       <div id="clp-side">
-        <div class="clz-g"><div class="clz-h">🔎 Пошук</div>
-          <div class="clz-pb"><div class="clz-f"><label>ПІБ, телефон, паспорт, ID, ІНН…</label><input id="cl-search" type="text" placeholder="Почніть вводити…" oninput="renderClientsPanelList()" autocomplete="off"></div></div>
-        </div>
         <div id="clp-side-dyn" style="display:contents"></div>
       </div>
       <div class="clz-g clz-main"><div class="clz-h te"><span>👤 Клієнти</span><span id="clp-found"></span></div>
@@ -24279,8 +24323,10 @@ function openClientsPanel(){
 function closeClientsPanel(){
   document.getElementById('clients-panel-overlay').style.display='none';
 }
-function clpSortCol(key){ // click on a column header: first desc, then asc
-  _clpSort = (_clpSort === key+'D') ? key+'A' : key+'D';
+function clpSortCol(key){ // click on a column header: numbers first desc then asc; name A→Я then Я→А; date new→old
+  if(key === 'name') _clpSort = (_clpSort === 'nameA') ? 'nameD' : 'nameA';
+  else if(key === 'date') _clpSort = (_clpSort === 'new') ? 'old' : 'new';
+  else _clpSort = (_clpSort === key+'D') ? key+'A' : key+'D';
   renderClientsPanelList();
 }
 function clpSet(kind, v){
@@ -24336,7 +24382,8 @@ function renderClientsPanelList(){
   else if(_clpSort === 'daysD') items.sort((a,b)=>dOf(b)-dOf(a)||b.id-a.id);
   else if(_clpSort === 'daysA') items.sort((a,b)=>dOf(a)-dOf(b)||b.id-a.id);
   else if(_clpSort === 'old') items.sort((a,b)=>a.id-b.id);
-  else if(_clpSort === 'name') items.sort((a,b)=>String(clpIsCompany(a)?(a.companyName||a.name):a.name||'').localeCompare(String(clpIsCompany(b)?(b.companyName||b.name):b.name||''),'uk'));
+  else if(_clpSort === 'nameD') items.sort((a,b)=>String(clpIsCompany(b)?(b.companyName||b.name):b.name||'').localeCompare(String(clpIsCompany(a)?(a.companyName||a.name):a.name||''),'uk'));
+  else if(_clpSort === 'name' || _clpSort === 'nameA') items.sort((a,b)=>String(clpIsCompany(a)?(a.companyName||a.name):a.name||'').localeCompare(String(clpIsCompany(b)?(b.companyName||b.name):b.name||''),'uk'));
   else items.sort((a,b)=>b.id-a.id);
   // sidebar (filters with counts)
   const cnt = (arr, f) => arr.filter(f).length;
@@ -24365,11 +24412,11 @@ function renderClientsPanelList(){
   }
   const colsEl = document.getElementById('clp-cols');
   if(colsEl){
-    const arrow = k => _clpSort===k+'D' ? '↓' : _clpSort===k+'A' ? '↑' : '⇅';
-    colsEl.innerHTML = `<span></span><span></span><span>Клієнт</span><span>Категорія</span>`
+    const arrow = k => k==='date' ? (_clpSort==='new' ? '↓' : _clpSort==='old' ? '↑' : '⇅') : (_clpSort===k+'D' ? '↓' : _clpSort===k+'A' ? '↑' : '⇅');
+    colsEl.innerHTML = `<span></span><span></span><span class="cs${/^name/.test(_clpSort)?' on':''}" onclick="clpSortCol('name')">Клієнт <i>${arrow('name')}</i><b class="cap">${items.length}</b></span><span>Категорія</span>`
       + (clpAdm ? `<span class="cs${_clpSort.startsWith('ord')?' on':''}" onclick="clpSortCol('ord')">Замовлення <i>${arrow('ord')}</i></span>`
       + `<span class="cs${_clpSort.startsWith('days')?' on':''}" onclick="clpSortCol('days')">Діб оренди <i>${arrow('days')}</i></span>` : '')
-      + `<span class="r">Додано</span><span></span>`;
+      + `<span class="cs r${/^(new|old)$/.test(_clpSort)?' on':''}" onclick="clpSortCol('date')">Додано <i>${arrow('date')}</i></span><span></span>`;
   }
   const dmy = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1] : ''; };
   list.innerHTML = items.map(c => {
