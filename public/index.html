@@ -6165,6 +6165,13 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
   .app.sb-collapsed .sidebar-legend-title{display:none}
   .app.sb-collapsed .sb-toggle-bottom .nav-label,.app.sb-collapsed .sb-toggle-bottom span{display:none}
 }
+/* panels cover the page but start to the right of the menu (screens ≥1280px): the menu stays bright and the selected item is not hidden */
+:root{--sbw:206px}
+:root:has(.app.sb-collapsed){--sbw:56px}
+@media (min-width:1280px) and (min-height:501px){
+html body #dashboard-panel-overlay,html body #vehicles-panel-overlay,html body #clients-panel-overlay,html body #spare-parts-panel-overlay,html body #maintenance-panel-overlay,html body #insurance-overview-panel-overlay,html body #report-panel-overlay,html body #orders-panel-overlay,html body #docarchive-panel-overlay,html body #activitylog-panel-overlay,html body #settings-hub-panel-overlay{left:var(--sbw)!important}
+html body #dashboard-panel-overlay > *,html body #vehicles-panel-overlay > *,html body #clients-panel-overlay > *,html body #spare-parts-panel-overlay > *,html body #maintenance-panel-overlay > *,html body #insurance-overview-panel-overlay > *,html body #report-panel-overlay > *,html body #orders-panel-overlay > *,html body #docarchive-panel-overlay > *,html body #activitylog-panel-overlay > *,html body #settings-hub-panel-overlay > *{max-width:calc(100vw - var(--sbw) - 24px)!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
