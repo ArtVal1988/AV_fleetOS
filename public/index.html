@@ -6156,13 +6156,14 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
 
 .sb-toggle-top{display:none}
 @media (min-width:641px) and (min-height:501px){
-  .sb-toggle-bottom{display:none!important}
-  .sb-toggle-top{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 12px 4px;height:30px;flex-shrink:0;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:800 10.5px Verdana,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;overflow:hidden}
-  .sb-toggle-top:hover{background:rgba(255,255,255,.26);border-color:#fff}
-  .sb-toggle-top svg{transition:transform .25s;flex-shrink:0}
-  .app.sb-collapsed .sb-toggle-top{margin:2px 8px 4px}
-  .app.sb-collapsed .sb-toggle-top span{display:none}
-  .app.sb-collapsed .sb-toggle-top svg{transform:rotate(180deg)}
+  .sb-toggle-bottom{display:flex!important;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px)!important;box-sizing:border-box;margin:2px 12px 12px;height:32px!important;padding:0 12px!important;flex-shrink:0;border:1px solid rgba(255,255,255,.35)!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;box-shadow:none!important;color:#fff!important;font:800 10.5px Verdana,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;overflow:hidden}
+  html.is-test .sb-toggle-bottom{height:32px!important;padding:0 12px!important}
+  .sb-toggle-bottom:hover{background:rgba(255,255,255,.26)!important;border-color:#fff!important}
+  .sb-toggle-bottom svg{flex-shrink:0}
+  .app.sb-collapsed .sb-toggle-bottom{margin:2px 8px 10px;padding:0!important;width:calc(100% - 16px)!important}
+  .app.sb-collapsed .sidebar-legend-section{background:none}
+  .app.sb-collapsed .sidebar-legend-title{display:none}
+  .app.sb-collapsed .sb-toggle-bottom .nav-label,.app.sb-collapsed .sb-toggle-bottom span{display:none}
 }
 </style>
 </head>
@@ -7350,7 +7351,6 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
     <img class="logo-full" src="/logo-dark.png" alt="AV-FCS" style="width:100%;height:auto;display:block">
     <img class="logo-sq" src="/logo-sq.png" alt="AV-FCS">
   </div>
-  <button type="button" class="sb-toggle-top" onclick="toggleSidebar()" title="Згорнути / розгорнути меню"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span>Згорнути меню</span></button>
   <div class="sidebar-scroll">
   <nav>
     <div class="nav-sec">Огляд</div>
