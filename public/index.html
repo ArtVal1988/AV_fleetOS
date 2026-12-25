@@ -3186,6 +3186,14 @@ input.dm-pf-val.tel{font-size:14px;}
   .fx-f{position:relative;flex:1 1 0;min-width:0;border:1px solid #a0b4dd;border-radius:6px;background:#fff;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}
   .fx-f>label{position:absolute;top:-6px;left:6px;font-size:9px;font-weight:400;color:#6b7280;background:#fff;padding:0 3px;line-height:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
   .fx-w2{flex:2 1 0}.fx-l{justify-content:flex-start}.fx-n{flex:.6 1 0}
+  /* first row of the whole-period finance: fixed room for the maximum values (tariff 9 999, period 30.12.2026 → 30.12.2026, 999 days, services 9 999) */
+  .fx-row:has(#pw-period) > .fx-f{flex:0 0 auto}
+  .fx-row:has(#pw-period) > .fx-f{padding:0 8px}
+  .fx-row:has(#pw-period) > .fx-base{flex:0 0 100px;min-width:100px}
+  .fx-row:has(#pw-period) > .fx-base input{width:0}
+  .fx-row:has(#pw-period) > .fx-w2{flex:1 1 auto;min-width:198px}
+  .fx-row:has(#pw-period) > .fx-n{min-width:58px}
+  .fx-row:has(#pw-period) > .fx-f:last-child{min-width:104px}
   .fx-big{height:100%;border:1.5px solid #2563eb;background:#f0f7f2;justify-content:space-between;gap:10px}
   .fx-big .pw-desc{font-size:11px;font-weight:400;color:#64748b;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .fx-big .pw-sum{font-size:22px;color:#166534;flex:0 0 auto}
