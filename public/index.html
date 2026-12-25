@@ -6290,13 +6290,11 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 #sp-panel-header .spz-hsearch{flex:0 1 320px;max-width:320px}
 @media (min-width:901px){
   #sp-panel-header{position:sticky}
-  #sp-panel-header .spz-hsearch{position:absolute;left:50%;top:23px;transform:translateX(-50%);width:320px;flex:none}
-  #sp-panel-header .spz-hsearch > input{height:34px;border-radius:12px;border-color:#a9bfec}
-  /* the label is a small tab raised above the field, its outline flows into the field border */
-  #sp-panel-header .spz-hsearch > label{top:-17px;left:16px;height:18px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;margin:0;line-height:1;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;background:#fff;border:1px solid #a9bfec;border-bottom:0;border-radius:8px 8px 0 0;z-index:3}
-  #sp-panel-header .spz-hsearch > label::before,#sp-panel-header .spz-hsearch > label::after{content:"";position:absolute;bottom:0;width:8px;height:8px;pointer-events:none}
-  #sp-panel-header .spz-hsearch > label::before{left:-9px;background:radial-gradient(circle at 0 0,transparent 7px,#a9bfec 7px,#a9bfec 8px,#fff 8.5px)}
-  #sp-panel-header .spz-hsearch > label::after{right:-9px;background:radial-gradient(circle at 100% 0,transparent 7px,#a9bfec 7px,#a9bfec 8px,#fff 8.5px)}
+  /* one outline for the raised «tab» label and the field (inline SVG, fixed 320x51) */
+  #sp-panel-header .spz-hsearch{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:320px;height:51px;max-width:none;flex:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='51' viewBox='0 0 320 51'><path d='M0.5 29.5A12 12 0 0 1 12.5 17.5H9.5A7 7 0 0 0 16.5 10.5V8.5A8 8 0 0 1 24.5 0.5H84.5A8 8 0 0 1 92.5 8.5V10.5A7 7 0 0 0 99.5 17.5H307.5A12 12 0 0 1 319.5 29.5V38.5A12 12 0 0 1 307.5 50.5H12.5A12 12 0 0 1 0.5 38.5Z' fill='white' stroke='%23a9bfec' stroke-width='1'/></svg>") no-repeat 0 0}
+  #sp-panel-header .spz-hsearch:focus-within{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='51' viewBox='0 0 320 51'><path d='M0.5 29.5A12 12 0 0 1 12.5 17.5H9.5A7 7 0 0 0 16.5 10.5V8.5A8 8 0 0 1 24.5 0.5H84.5A8 8 0 0 1 92.5 8.5V10.5A7 7 0 0 0 99.5 17.5H307.5A12 12 0 0 1 319.5 29.5V38.5A12 12 0 0 1 307.5 50.5H12.5A12 12 0 0 1 0.5 38.5Z' fill='white' stroke='%236d96ee' stroke-width='1'/></svg>")}
+  #sp-panel-header .spz-hsearch > input{position:absolute;left:0;right:0;top:17px;width:100%;height:34px;background:transparent!important;border:0!important;box-shadow:none!important;outline:none;border-radius:12px;padding:0 16px}
+  #sp-panel-header .spz-hsearch > label{position:absolute;left:17px;top:1px;width:75px;height:17px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;line-height:1;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;background:transparent;border:0;z-index:2;pointer-events:none}
   html body #spare-parts-panel-overlay .spz-g:last-child #sp-sum{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px!important}
   html body #spare-parts-panel-overlay .spz-side .spz-kv{border:0!important;padding:8px 11px!important;border-radius:9px;background:rgba(255,255,255,.1);border-left:3px solid #fff!important;font-size:11.5px}
   html body #spare-parts-panel-overlay .spz-side .spz-kv:nth-child(2){border-left-color:#fbbf24!important}
