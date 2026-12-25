@@ -1944,6 +1944,9 @@ input[type=number]{-moz-appearance:textfield;}
 .spz-it{border-bottom:1px solid #f0f3f9;border-left:4px solid #22c55e}
 .spz-it.lo{border-left-color:#f59e0b}.spz-it.no{border-left-color:#ef4444}
 .spz-chev{color:#94a3b8;font-size:11px}
+.spz-vcs{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
+.spz-vc{display:inline-block;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;color:#5b21b6;background:#efe9fd;border-radius:6px;padding:2px 8px}
+.spz-vc.more{color:#475569;background:#eef2f7}
 .spz-nm{font-size:13px;font-weight:700;color:#1a1d26;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spz-num{font-family:var(--font-mono);font-size:11px;color:#9ca3af;margin-top:1px}
 .spz-sub{font-size:11px;color:#9ca3af}
@@ -6672,11 +6675,14 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
       <div class="spz-g"><div class="spz-h pu">🚗 Підходить до авто</div>
         <div class="spz-pb" style="gap:8px">
           <div id="sp-form-veh-sel" class="sp-veh-sel"></div>
-          <div style="display:flex;gap:6px">
-            <div class="spz-f" style="flex:1"><label>Пошук моделі зі списку</label><input id="sp-veh-search" type="text" placeholder="🔍 Toyota…" oninput="renderSpFormVeh()" autocomplete="off"></div>
-            <div class="spz-f" style="flex:1"><label>Вручну: марка модель</label><input id="sp-veh-manual" type="text" placeholder="Marka Model" onkeydown="if(event.key==='Enter'){event.preventDefault();spAddManualVeh();}" autocomplete="off"></div>
-            <button type="button" onclick="spAddManualVeh()" title="Додати авто" style="background:#2563eb;color:#fff;border:none;border-radius:7px;width:36px;font-size:18px;cursor:pointer;line-height:1">+</button>
+          <div style="display:flex;gap:6px;align-items:flex-end">
+            <div class="spz-f" style="flex:1"><label>Марка *</label><select id="sp-fb" onchange="spFormBrandChanged()"></select></div>
+            <div class="spz-f" style="flex:1"><label>Модель *</label><select id="sp-fm" onchange="spFormModelChanged()" disabled></select></div>
+            <button type="button" onclick="spAddBrandModel()" title="Додати авто" style="background:#2563eb;color:#fff;border:none;border-radius:7px;width:36px;height:36px;font-size:18px;cursor:pointer;line-height:1">+</button>
           </div>
+          <div class="spz-f" id="sp-fm-new-wrap" style="display:none"><label>Нова модель</label><input id="sp-fm-new" type="text" placeholder="Наприклад: Camry" onkeydown="if(event.key==='Enter'){event.preventDefault();spAddBrandModel();}" autocomplete="off"></div>
+          <div style="font-size:10.5px;color:#6b7280;line-height:1.4">Авто задається парою «марка + модель»: оберіть марку зі списку, потім модель. Якщо моделі ще немає — оберіть «Нова модель…» (вона запишеться під цією маркою).</div>
+          <div class="spz-f" style="margin-top:6px"><label>Швидкий вибір з авто парку</label><input id="sp-veh-search" type="text" placeholder="🔍 Toyota…" oninput="renderSpFormVeh()" autocomplete="off"></div>
           <div id="sp-form-veh" class="sp-veh-chips"></div>
         </div>
       </div>
@@ -23822,14 +23828,14 @@ function spCardHtml(p){
   const cls = p.quantity <= 0 ? 'no' : (p.quantity <= 2 ? 'lo' : '');
   const qcls = p.quantity <= 0 ? 'no' : (p.quantity <= 2 ? 'lo' : 'ok');
   const veh = spVehList(p);
-  const tags = (info.used ? `<span class="spz-tg u">🔧 Використано ${spNum(info.used)} шт</span>` : '')
-    + (info.sold ? `<span class="spz-tg s">💵 Продано ${spNum(info.sold)} шт · ${spNum(info.soldSum)} ₴</span>` : '')
-    + (!info.used && !info.sold ? '<span class="spz-sub">руху ще не було</span>' : '');
+  const vshow = veh.slice(0,2).map(x => `<span class="spz-vc" title="${escAttr(x)}">${escHtml(x)}</span>`).join('')
+    + (veh.length > 2 ? `<span class="spz-vc more" title="${escAttr(veh.slice(2).join(', '))}">+${veh.length-2}</span>` : '');
+  const tags = vshow || '<span class="spz-sub">—</span>';
   return `<div class="spz-it ${cls}"><div class="spz-row" onclick="spToggle(${p.id})">
       <span class="spz-chev">${open?'▾':'▸'}</span>
       <div style="min-width:0"><div class="spz-nm" title="${escAttr(p.name)}">${escHtml(p.name)}</div><div class="spz-num">${escHtml(p.part_number||'без номера')}</div></div>
       <div style="font-size:11.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.manufacturer?escHtml(p.manufacturer):'<span class="spz-sub">—</span>'}<div class="spz-sub">${p.supplier?escHtml(p.supplier):''}</div></div>
-      <div style="display:flex;flex-direction:column;gap:3px;align-items:flex-start">${tags}</div>
+      <div class="spz-vcs">${tags}</div>
       <div style="text-align:right;font-size:12px"><b>${p.price?spNum(p.price)+' ₴':'—'}</b></div>
       <div><span class="spz-q ${qcls}">${spNum(p.quantity)} шт</span></div>
       <div style="display:flex;gap:6px"><button class="spz-ib" onclick="event.stopPropagation();openSparePartForm(${p.id})" title="Редагувати">✎</button><button class="spz-ib d" onclick="event.stopPropagation();deleteSparePart(${p.id})" title="Видалити">✕</button></div>
@@ -24009,7 +24015,8 @@ function openSparePartForm(id){
   document.getElementById('sp-form-supplier').value = p?.supplier || '';
   document.getElementById('sp-form-manufacturer').value = p?.manufacturer || '';
   spFormVeh = new Set(spVehList(p));
-  { const a = document.getElementById('sp-veh-search'), b = document.getElementById('sp-veh-manual'); if(a) a.value = ''; if(b) b.value = ''; }
+  { const a = document.getElementById('sp-veh-search'); if(a) a.value = ''; const bs = document.getElementById('sp-fb'); if(bs) bs.value = ''; }
+  spFillBrandSelect();
   renderSpFormVeh();
   document.getElementById('spare-part-form-overlay').style.display='flex';
   spFormCheckDup();
@@ -24022,17 +24029,70 @@ function renderSpFormVeh(){
   const q = (document.getElementById('sp-veh-search')?.value || '').trim().toLowerCase();
   const models = spFleetModels([...spFormVeh]).filter(m => !spFormVeh.has(m) && (!q || m.toLowerCase().includes(q)));
   el.innerHTML = models.length ? models.map(m => `<button type="button" class="sp-veh-chip" data-m="${escAttr(m)}" onclick="spToggleVeh(this.dataset.m)">${escHtml(m)}</button>`).join('')
-    : `<span style="font-size:11px;color:#9ca3af">${q ? 'Серед авто парку такої моделі немає — внесіть її вручну праворуч' : 'Усі моделі вже обрано'}</span>`;
+    : `<span style="font-size:11px;color:#9ca3af">${q ? 'Серед авто парку такої моделі немає — додайте її через «Марка» і «Модель» вище' : 'Усі моделі вже обрано'}</span>`;
 }
-// manual entry: a model that is not in the fleet list (or not yet); matches an existing model case-insensitively
-function spAddManualVeh(){
-  const inp = document.getElementById('sp-veh-manual'); if(!inp) return;
-  const v = inp.value.trim().replace(/\s+/g,' ');
-  if(!v) return;
-  const existing = spFleetModels([...spFormVeh]).find(m => m.toLowerCase() === v.toLowerCase());
-  spFormVeh.add(existing || v);
-  inp.value = '';
+// ── standardized vehicle entry: brand (from a list) + model (from the list of that brand, or a new one) ──
+const SP_BRANDS = ['Acura','Alfa Romeo','Audi','BMW','BYD','Cadillac','Chery','Chevrolet','Chrysler','Citroen','Dacia','Daewoo','Dodge','Fiat','Ford','Geely','Honda','Hyundai','Infiniti','Jaguar','Jeep','Kia','Lada','Land Rover','Lexus','Mazda','Mercedes-Benz','Mini','Mitsubishi','Nissan','Opel','Peugeot','Porsche','Renault','Seat','Skoda','SsangYong','Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo','ZAZ'];
+let _spBrandMap = null;
+// Map brand -> Set(models): built-in brands + fleet specs + vehicles already used in parts (+ those picked in the open form)
+function spBuildBrandMap(extra){
+  const map = new Map(), lower = new Map();
+  const brand = b => { const k = b.toLowerCase(); if(!lower.has(k)){ lower.set(k, b); map.set(b, new Set()); } return lower.get(k); };
+  SP_BRANDS.forEach(brand);
+  const fleetB = new Set();
+  ALL_VEHICLES.forEach(v => { const b = String(v.specs?.brand||'').trim().replace(/\s+/g,' '), m = String(v.specs?.model||'').trim().replace(/\s+/g,' '); if(!b) return; const cb = brand(b); fleetB.add(cb); if(m) map.get(cb).add(m); });
+  const sorted = [...map.keys()].sort((a,b) => b.length - a.length);
+  const feed = str => { const low = String(str).toLowerCase(); const cb = sorted.find(b => low.startsWith(b.toLowerCase()+' ')); if(cb){ const m = String(str).slice(cb.length+1).trim(); if(m) map.get(cb).add(m); } };
+  SPARE_PARTS.forEach(p => spVehList(p).forEach(feed));
+  (extra||[]).forEach(feed);
+  map._fleet = fleetB;
+  return map;
+}
+function spFillBrandSelect(){
+  const bs = document.getElementById('sp-fb'); if(!bs) return;
+  _spBrandMap = spBuildBrandMap([...spFormVeh]);
+  const cur = bs.value;
+  const all = [...(_spBrandMap.keys())].sort((a,b)=>a.localeCompare(b,'uk'));
+  const fleet = all.filter(b => _spBrandMap._fleet.has(b));
+  const opt = b => `<option value="${escAttr(b)}">${escHtml(b)}</option>`;
+  bs.innerHTML = '<option value="">— оберіть марку —</option>'
+    + (fleet.length ? `<optgroup label="З авто парку">${fleet.map(opt).join('')}</optgroup>` : '')
+    + `<optgroup label="Усі марки">${all.map(opt).join('')}</optgroup>`;
+  if(cur) bs.value = cur;
+  spFormBrandChanged();
+}
+function spFormBrandChanged(){
+  const bs = document.getElementById('sp-fb'), ms = document.getElementById('sp-fm'); if(!bs || !ms) return;
+  const b = bs.value;
+  ms.disabled = !b;
+  if(!b){ ms.innerHTML = '<option value="">— спочатку марка —</option>'; }
+  else {
+    const models = [...(_spBrandMap?.get(b) || [])].sort((a,c)=>a.localeCompare(c,'uk'));
+    ms.innerHTML = '<option value="">— оберіть модель —</option>' + models.map(m => `<option value="${escAttr(m)}">${escHtml(m)}</option>`).join('') + '<option value="__new__">＋ Нова модель…</option>';
+  }
+  spFormModelChanged();
+}
+function spFormModelChanged(){
+  const ms = document.getElementById('sp-fm'), w = document.getElementById('sp-fm-new-wrap'); if(!ms || !w) return;
+  const isNew = ms.value === '__new__';
+  w.style.display = isNew ? '' : 'none';
+  if(isNew){ const i = document.getElementById('sp-fm-new'); if(i){ i.value = ''; setTimeout(()=>i.focus(), 0); } }
+}
+// adds «Brand Model» when both are chosen; returns true (added), false (nothing chosen) or null (incomplete → message shown)
+function spAddBrandModel(silentIfEmpty){
+  const bs = document.getElementById('sp-fb'), ms = document.getElementById('sp-fm'); if(!bs || !ms) return false;
+  const b = bs.value;
+  let m = ms.value;
+  if(m === '__new__') m = (document.getElementById('sp-fm-new')?.value || '').trim().replace(/\s+/g,' ');
+  if(!b && !m) return false;
+  if(!b || !m){ alert(!b ? 'Оберіть марку авто' : (ms.value === '__new__' ? 'Впишіть назву нової моделі' : 'Оберіть модель авто')); return null; }
+  if(m.toLowerCase().startsWith(b.toLowerCase()+' ')) m = m.slice(b.length+1).trim();   // «Toyota Camry» typed as a model → «Camry»
+  const known = [...(_spBrandMap?.get(b) || [])].find(x => x.toLowerCase() === m.toLowerCase());
+  spFormVeh.add(b + ' ' + (known || m));
+  ms.value = ''; spFormModelChanged();
+  spFillBrandSelect();
   renderSpFormVeh();
+  return true;
 }
 function spToggleVeh(m){ if(spFormVeh.has(m)) spFormVeh.delete(m); else spFormVeh.add(m); renderSpFormVeh(); }
 function closeSparePartForm(){
@@ -24083,6 +24143,8 @@ async function saveSparePartForm(){
   const id = document.getElementById('sp-form-id').value;
   const name = document.getElementById('sp-form-name').value.trim();
   if(!name){ alert('Вкажіть назву запчастини'); return; }
+  if(spAddBrandModel() === null) return;   // a half-filled brand/model pair
+  if(!spFormVeh.size){ alert('Вкажіть авто, до якого підходить запчастина: оберіть марку і модель та натисніть «+»'); return; }
   if(!id){
     // a NEW card with a part number that already exists → offer to increase the existing card instead
     const partNumber = document.getElementById('sp-form-partnum').value.trim();
