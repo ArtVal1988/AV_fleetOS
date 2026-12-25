@@ -6113,6 +6113,9 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
   .nav-item.active .nav-icon{color:var(--ic,var(--accent))}   /* selected item keeps its own icon colour on the light tab */
   .nav-item.active::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;
     background:radial-gradient(circle at 0 0,transparent 17.5px,#edf2ff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#edf2ff 18px) bottom/18px 18px no-repeat}
+  .nav-sec:first-child{height:0;margin:0}
+  .nav-sec:first-child + .nav-item{margin-top:2px}   /* first item sits right under the header line, so its tab is flush with the header */
+  .nav-sec:first-child + .nav-item.active::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#edf2ff 18px) bottom/18px 18px no-repeat}
   .sidebar-legend-section{margin:8px 12px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.08)}
   .sidebar-legend-title{color:rgba(255,255,255,.85)!important;padding:8px 14px}
   .sidebar-legend-section .legend-item{color:rgba(255,255,255,.85)}
