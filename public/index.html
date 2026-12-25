@@ -6210,6 +6210,25 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 #vlp-side .clp-it.on i{background:#dbe7ff;color:#1d4ed8!important}
 #vlp-side .clp-add,#vlp-side [onclick*="newcat"],#vlp-side [onclick*="Category"]{color:#fff!important}
 }
+/* ── Автомобілі: the column goes up to the very top (title inside it), menu items and collapse button like on the main page ── */
+@media (min-width:901px){
+  html body #veh-panel-header{background:linear-gradient(90deg,#10286f 0,#10286f 215px,#1e3a8a calc(215px + 28%),#3b74e6 100%)!important}
+  #veh-panel-header > div:first-child{width:187px;flex:none}
+  #vehicles-panel-box{min-height:min(640px,90vh)}
+  #vlp-side{display:flex;flex-direction:column;padding:8px 0 0!important}
+  #vlp-side .clp-grp{order:1}
+  #vlp-side .clp-grp h6{display:none!important}
+  #vlp-side .clp-it{position:relative;height:36px;box-sizing:border-box;margin:2px 0 2px 10px!important;padding:0 14px 0 12px!important;border-radius:14px 0 0 14px!important;font-size:12.5px;color:rgba(255,255,255,.88)!important}
+  #vlp-side .clp-it.on{background:#fff!important;color:#1e3a8a!important;font-weight:800;box-shadow:none!important}
+  #vlp-side .clp-it.on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;
+    background:radial-gradient(circle at 0 0,transparent 17.5px,#fff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#fff 18px) bottom/18px 18px no-repeat}
+  .vlp-toggle{order:2;margin:auto 12px 12px!important;height:32px;box-sizing:border-box;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.12);color:#fff!important;font:800 10.5px Verdana,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  .vlp-toggle:hover{background:rgba(255,255,255,.26)!important;border-color:#fff}
+  #vlp-side.vlp-collapsed{padding:8px 0 0!important}
+  #vlp-side.vlp-collapsed .vlp-toggle{margin:auto 8px 12px!important}
+  #vlp-side.vlp-collapsed .clp-it{padding:0!important;margin:2px 6px!important;border-radius:10px!important}
+  #vlp-side.vlp-collapsed .clp-it.on::before{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -26247,7 +26266,7 @@ function renderVehiclesPanelList(){
   if(side){
     const it = (on, onclick, inner, n, tip) => `<div class="clp-it${on?' on':''}" onclick="${onclick}" title="${escAttr(tip||'')}">${inner}<i>${n}</i></div>`;
     side.classList.toggle('vlp-collapsed', _vlpCollapsed);
-    side.innerHTML = '<div class="vlp-toggle" onclick="vlpToggleSide()" title="'+(_vlpCollapsed?'Розгорнути меню':'Звернути меню')+'"><span>'+(_vlpCollapsed?'»':'«')+'</span><b>Звернути</b></div>'
+    side.innerHTML = '<div class="vlp-toggle" onclick="vlpToggleSide()" title="'+(_vlpCollapsed?'Розгорнути меню':'Згорнути меню')+'"><span>'+(_vlpCollapsed?'»':'«')+'</span><b>Згорнути</b></div>'
       + '<div class="clp-grp"><h6>Розділи</h6>'
       + it(_vlpCat==='all', 'vlpSetCat(-1)', '<span>Усі</span>', q ? foundActive : totalActive, 'Усі')
       + activeCats.map(c => it(_vlpCat===c.name, `vlpSetCat(${CATEGORIES.indexOf(c)})`, `<span class="vlp-dot" style="background:${c.colorHex}"></span><span class="vlp-lbl">${escHtml(c.name)}</span>`, q ? q2(c) : c.vehicles.length, c.name)).join('')
