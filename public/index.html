@@ -22203,6 +22203,18 @@ function refreshNavSections(){
 // The menu highlights the section that is open now: a panel's own item while the panel is on screen, «Графік зайнятості» otherwise
 const NAV_PANELS = {'Дашборд':'dashboard-panel-overlay','Автомобілі':'vehicles-panel-overlay','Клієнти':'clients-panel-overlay','Запчастини':'spare-parts-panel-overlay','Обслуговування':'maintenance-panel-overlay','Страхування':'insurance-overview-panel-overlay','Звіти':'report-panel-overlay','База замовлень':'orders-panel-overlay','База договорів':'docarchive-panel-overlay','Журнал дій':'activitylog-panel-overlay','Налаштування':'settings-hub-panel-overlay'};
 let _navOpenOrder = [];
+const NAV_CLOSERS = {'dashboard-panel-overlay':'closeDashboard','vehicles-panel-overlay':'closeVehiclesPanel','clients-panel-overlay':'closeClientsPanel','spare-parts-panel-overlay':'closeSparePartsPanel','maintenance-panel-overlay':'closeMaintenancePanel','insurance-overview-panel-overlay':'closeInsuranceOverviewPanel','report-panel-overlay':'closeReportPanel','orders-panel-overlay':'closeOrdersPanel','docarchive-panel-overlay':'closeDocArchivePanel','activitylog-panel-overlay':'closeActivityLogPanel','settings-hub-panel-overlay':'closeSettingsHubPanel'};
+// a click on a main-menu item first closes the section that is open (panels no longer cover the menu on wide screens)
+document.addEventListener('click', e => {
+  const it = e.target.closest && e.target.closest('.sidebar nav .nav-item');
+  if(!it) return;
+  const mine = NAV_PANELS[it.dataset.label];
+  Object.entries(NAV_CLOSERS).forEach(([id, fn]) => {
+    if(id === mine) return;
+    const el = document.getElementById(id);
+    if(el && getComputedStyle(el).display !== 'none' && typeof window[fn] === 'function'){ try{ window[fn](); }catch(_){ el.style.display = 'none'; } }
+  });
+}, true);
 function syncNavActive(){
   const open = [];
   Object.entries(NAV_PANELS).forEach(([label, id]) => {
