@@ -6176,6 +6176,40 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
 html body #dashboard-panel-overlay,html body #vehicles-panel-overlay,html body #clients-panel-overlay,html body #spare-parts-panel-overlay,html body #maintenance-panel-overlay,html body #insurance-overview-panel-overlay,html body #report-panel-overlay,html body #orders-panel-overlay,html body #docarchive-panel-overlay,html body #activitylog-panel-overlay,html body #settings-hub-panel-overlay{left:var(--sbw)!important}
 html body #dashboard-panel-overlay > *,html body #vehicles-panel-overlay > *,html body #clients-panel-overlay > *,html body #spare-parts-panel-overlay > *,html body #maintenance-panel-overlay > *,html body #insurance-overview-panel-overlay > *,html body #report-panel-overlay > *,html body #orders-panel-overlay > *,html body #docarchive-panel-overlay > *,html body #activitylog-panel-overlay > *,html body #settings-hub-panel-overlay > *{max-width:calc(100vw - var(--sbw) - 24px)!important}
 }
+/* ── Panel side columns in the main-menu style (desktop) ── */
+@media (min-width:901px){
+:root{--pn-g:linear-gradient(180deg,#10286f 0%,#1c3a8c 55%,#2750c0 100%)}
+html body :is(#report-panel-overlay .rpz-head,#orders-panel-overlay .ordz-head,#docarchive-panel-overlay .daz-head,#activitylog-panel-overlay .alz-head,#spare-parts-panel-overlay .spz-head,#clients-panel-overlay #clients-panel-header,#maintenance-panel-overlay .mnz-head,#insurance-overview-panel-overlay .inz-head,#vehicles-panel-overlay #veh-panel-header){background:linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side){background:var(--pn-g)!important;border-radius:14px;padding:12px 12px 14px;box-sizing:border-box;align-self:start}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-g"]{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-h"]{background:transparent!important;border:0!important;color:rgba(255,255,255,.55)!important;padding:10px 6px 6px!important;height:auto!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-pb"]{padding:0 0 4px!important;background:transparent!important;border:0!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-lf"]{color:rgba(255,255,255,.92)!important;border:0!important;border-radius:10px;padding:8px 10px!important;margin:1px 0;background:transparent}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-lf"]:hover{background:rgba(255,255,255,.12)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-lf"] i{background:rgba(255,255,255,.16)!important;color:rgba(255,255,255,.85)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-lf"].on{background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-lf"].on i{background:#dbe7ff!important;color:#1d4ed8!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) label{background:#16348a!important;padding:0 5px!important;color:rgba(255,255,255,.85)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) :is(input,select,textarea){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) input::placeholder{color:rgba(255,255,255,.6)}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) option{color:#0f172a}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-g"]{color:rgba(255,255,255,.92)}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-g"] *:not(i):not([class*="z-h"]):not(label):not(input):not(select):not(option):not(button):not([class*="daz-ch"]):not(.daz-ch small){color:inherit}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [style*="color"]:not(i):not(button){color:rgba(255,255,255,.92)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) [class*="z-g"] [style*="border-bottom"]{border-color:rgba(255,255,255,.22)!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important}
+html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.mn-label){color:#fff!important;border-color:rgba(255,255,255,.3)!important;background:transparent!important}
+/* Автомобілі: flat column under the header */
+#vlp-side{background:var(--pn-g)!important;border-right:0!important}
+.vlp-toggle{color:rgba(255,255,255,.85)!important}.vlp-toggle:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+#vlp-side .clp-grp h6{color:rgba(255,255,255,.5)!important}
+#vlp-side .clp-it{color:rgba(255,255,255,.9)!important;padding:8px 10px!important;border-radius:10px!important;margin-bottom:3px!important}
+#vlp-side .clp-it:hover{background:rgba(255,255,255,.12)!important}
+#vlp-side .clp-it i{color:rgba(255,255,255,.75)!important;background:rgba(255,255,255,.14);padding:1px 8px;border-radius:8px}
+#vlp-side .clp-it.on{background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#vlp-side .clp-it.on i{background:#dbe7ff;color:#1d4ed8!important}
+#vlp-side .clp-add,#vlp-side [onclick*="newcat"],#vlp-side [onclick*="Category"]{color:#fff!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
