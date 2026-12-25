@@ -15330,6 +15330,7 @@ function refreshWholeFin(){
   const rent = Math.max(0, (bf.grandTotal||0) - (bf.extrasTotal||0));
   set('pw-desc', 'оренда '+fmtSmart(rent)+' '+cur+((bf.extrasTotal>0)?' + послуги '+fmtSmart(bf.extrasTotal):'')+' + '+extN+' '+extPlural(extN)+' '+txt(extSums));
   set('pw-total', txt(sums));
+  { const tEl = document.getElementById('pw-total'), ks = Object.keys(sums); if(tEl) tEl.style.color = curColor(ks.length===1 ? ks[0] : '$'); }  // same colour rule as the normal «Загалом»: ₴ green, $ blue
 }
 EXT_DESK_MQ.addEventListener && EXT_DESK_MQ.addEventListener('change', () => { try{ moveReturnRow(false); extChainRefresh(); updateBmSectionButtons(); }catch(e){} });
 
