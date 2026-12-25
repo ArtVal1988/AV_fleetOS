@@ -10722,7 +10722,6 @@ function showTooltip(e,bid,subContext){
     const kpis = [];
     if(b.rate) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
     if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:#b91c1c">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
-    else if(paidFullM) kpis.push(`<div class="k paid"><label>Оплата</label><b>✓ сплачено</b></div>`);
     if(b.deposit) kpis.push(`<div class="k dep"><label>Депозит</label><b><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></b></div>`);
     const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
     const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid); if(!uf.length) return '';
@@ -10795,7 +10794,7 @@ function showTooltip(e,bid,subContext){
           const extRemaining = hasActiveExt ? Math.max(0, (b.extension.cost||0) - (b.extension.amountPaid||0)) : 0;
           if(!b.partialPaymentActive && !hasActiveExt) return '';
           const isPaidFull = mainRemaining <= 0.009 && extRemaining <= 0.009;
-          if(isPaidFull) return `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:#dcfce7;color:#166534">✓ Оплачено</span>`;
+          if(isPaidFull) return '';   // fully paid → no badge; only a debt is shown
           // Show whichever debt exists; if both periods carry debt (rare —
           // partial main payment plus an unpaid extension), combine them
           // since they're assumed to share the booking's primary currency.
