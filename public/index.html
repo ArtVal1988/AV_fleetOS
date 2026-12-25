@@ -6238,12 +6238,16 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #spare-parts-panel-overlay .spz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px}
   html body #spare-parts-panel-overlay .spz-head > div:first-child{visibility:hidden}
   html body #spare-parts-panel-overlay .spz-body{display:contents}
-  html body #spare-parts-panel-overlay .spz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static;max-height:none;border-radius:0!important;padding:0!important;gap:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
-  html body #spare-parts-panel-overlay .spz-side .spz-g{overflow:visible!important}
+  html body #spare-parts-panel-overlay .spz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static;max-height:none;border-radius:0!important;padding:0!important;gap:0;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+  html body #spare-parts-panel-overlay .spz-side .spz-g{overflow:visible!important;flex:none}
   html body #spare-parts-panel-overlay .spz-ttl{display:flex;align-items:center;flex:none;height:64px;padding:0 24px;color:#fff;font-size:16px;font-weight:700}
   html body #spare-parts-panel-overlay .spz-side .spz-h{padding:0 24px!important}
   html body #spare-parts-panel-overlay .spz-side .spz-g > .spz-h:not(.or){height:0!important;min-height:0;padding:0!important;margin:4px 14px 8px;border-top:1px solid rgba(255,255,255,.22)!important;overflow:hidden;font-size:0!important}
-  html body #spare-parts-panel-overlay .spz-vlist{max-height:none;overflow:visible}
+  html body #spare-parts-panel-overlay .spz-vlist{max-height:none;overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+  html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar{width:6px}
+  html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar-track{background:transparent}
+  html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.32);border-radius:3px}
+  html body #spare-parts-panel-overlay .spz-ttl + .spz-g{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   html body #spare-parts-panel-overlay .spz-ttl + .spz-g > .spz-h{display:none!important}
   html body #spare-parts-panel-overlay .spz-ttl + .spz-g .spz-lf:first-child{margin-top:0!important}
   html body #spare-parts-panel-overlay .spz-ttl + .spz-g .spz-lf.on:first-child::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
