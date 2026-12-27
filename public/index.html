@@ -3429,7 +3429,7 @@ input.dm-pf-val.tel{font-size:14px;}
 #maintenance-panel-overlay .mnz-sec{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;position:sticky;top:55px;z-index:5}
 #maintenance-panel-overlay .mnz-sec .dt{width:10px;height:10px;border-radius:3px}
 #maintenance-panel-overlay .mnz-sec .cn{background:#fff;border-radius:8px;padding:0 8px;font-size:10px;color:#334155}
-#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,1.7fr) 140px 120px minmax(0,1.3fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
+#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,2fr) 112px 84px minmax(0,1.2fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
 #maintenance-panel-overlay .mnz-rw:hover{background:#f6f9ff}
 #maintenance-panel-overlay .mnz-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none}
 #maintenance-panel-overlay .mnz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
@@ -6430,7 +6430,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #maintenance-panel-overlay .mnz-lf:hover:not(.on){background:rgba(255,255,255,.08)!important}
   /* main: merged sticky column header instead of the teal title */
   html body #maintenance-panel-overlay .mnz-main > .mnz-h.te{display:none!important}
-  html body #maintenance-panel-overlay .mnz-cols{display:grid;position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box;grid-template-columns:minmax(0,1.7fr) 140px 120px minmax(0,1.3fr) 100px;gap:12px;align-items:center;padding:0 14px 0 18px;background:#e3f6f3;color:#0f766e;border-bottom:1px solid #cfeee9;border-radius:9px 9px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+  html body #maintenance-panel-overlay .mnz-cols{display:grid;position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box;grid-template-columns:minmax(0,2fr) 112px 84px minmax(0,1.2fr) 100px;gap:12px;align-items:center;padding:0 14px 0 18px;background:#e3f6f3;color:#0f766e;border-bottom:1px solid #cfeee9;border-radius:9px 9px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
   html body #maintenance-panel-overlay .mnz-cols .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
   html body #maintenance-panel-overlay .mnz-sec{top:36px!important}
 }
@@ -23878,11 +23878,10 @@ function renderMaintenancePanelList(){
       return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
         <div style="font-size:11.5px;color:#94a3b8;grid-column:2 / 5">Дані про ТО не внесено — вкажіть останнє ТО та інтервал у картці авто</div>${btn}</div>`;
     }
-    const kmNum = r.kmLeft <= 0 ? nf(-r.kmLeft) : nf(r.kmLeft);
-    const kmSmall = r.kmLeft <= 0 ? 'прострочено' : 'до ТО';
+    const kmNum = r.kmLeft < 0 ? '−' + nf(-r.kmLeft) : nf(r.kmLeft);
     return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
       <div><div style="font-size:10.5px;color:#64748b;margin-bottom:3px">${nf(r.used)} / ${nf(r.iv)} км</div><div class="mnz-bar"><i style="width:${r.pct}%;background:${c}"></i><span style="${r.pct>=35?'color:#fff;':`left:calc(${r.pct}% + 6px);`}">${r.pct}%</span></div></div>
-      <div style="white-space:nowrap"><b style="font-size:13px;color:${c}">${kmNum} км</b> <span class="mnz-mut">${kmSmall}</span></div>
+      <div style="white-space:nowrap"><b style="font-size:13px;color:${c}">${kmNum} км</b></div>
       <div style="font-size:11.5px"><div>Останнє ТО: <b>${dmy(r.lastDate)}</b></div><div class="mnz-sb" style="white-space:normal">На ${nf(r.last)} км · зараз ${nf(r.cur)} км</div></div>${btn}</div>`;
   };
   const titles = {danger:'⚠ Терміново', warn:'🔶 Незабаром', ok:'✓ В нормі', nodata:'∅ Немає даних ТО'};
