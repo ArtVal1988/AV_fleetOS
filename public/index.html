@@ -6604,6 +6604,60 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   #docarchive-panel-overlay .daz-main > .daz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
   #docarchive-panel-overlay .daz-main > .daz-h.te .cap:empty{display:none}
 }
+/* ── Activity log window in the unified template (like «Клієнти») ── */
+@media (min-width:901px){
+  html body #activitylog-panel-overlay .alz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #activitylog-panel-overlay .alz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #activitylog-panel-overlay .alz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #activitylog-panel-overlay .alz-body{display:contents}
+  html body #activitylog-panel-overlay .alz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #activitylog-panel-overlay .alz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #activitylog-panel-overlay .alz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #activitylog-panel-overlay .alz-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #activitylog-panel-overlay .alz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #activitylog-panel-overlay .alz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #activitylog-panel-overlay .alz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #activitylog-panel-overlay .alz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #activitylog-panel-overlay .alz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #activitylog-panel-overlay .alz-box{isolation:isolate;position:relative!important}
+  html body #activitylog-panel-overlay .alz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #activitylog-panel-overlay #al-panel-header{background:none!important;border:0!important}
+  html body #activitylog-panel-overlay .alz-head button{color:#fff!important}
+  html body #activitylog-panel-overlay .alz-side{background:none!important}
+  /* search group → centred in the header */
+  html body #activitylog-panel-overlay .alz-side > .alz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #activitylog-panel-overlay .alz-srch .alz-h,html body #activitylog-panel-overlay .alz-srch label{display:none!important}
+  html body #activitylog-panel-overlay .alz-srch .alz-pb{padding:0!important}
+  html body #activitylog-panel-overlay .alz-srch .alz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #activitylog-panel-overlay .alz-srch .alz-f input::placeholder{color:#8b93a1}
+  /* search group → centred in the header */
+  html body #activitylog-panel-overlay .alz-side > .alz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #activitylog-panel-overlay .alz-srch .alz-h,html body #activitylog-panel-overlay .alz-srch label{display:none!important}
+  html body #activitylog-panel-overlay .alz-srch .alz-pb{padding:0!important}
+  html body #activitylog-panel-overlay .alz-srch .alz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #activitylog-panel-overlay .alz-srch .alz-f input::placeholder{color:#8b93a1}
+  /* side: «Дія» as tabs without caption (first), dividers before the other groups */
+  html body #activitylog-panel-overlay .alz-side .alz-g:nth-child(2) > .alz-h{display:none!important}
+  html body #activitylog-panel-overlay #al-action-list .alz-lf:first-child{margin-top:0!important}
+  html body #activitylog-panel-overlay #al-action-list .alz-lf.on:first-child::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #activitylog-panel-overlay .alz-side .alz-g:nth-child(n+3){margin-top:8px!important;padding-top:11px!important;position:relative}
+  html body #activitylog-panel-overlay .alz-side .alz-g:nth-child(n+3)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  html body #activitylog-panel-overlay .alz-lf{color:#e6edff;font-size:12px}
+  html body #activitylog-panel-overlay .alz-lf:hover:not(.on){background:rgba(255,255,255,.08)!important}
+  html body #activitylog-panel-overlay .alz-lf .d{margin-right:8px}
+  /* main: single sticky teal header «Записи» + count */
+  html body #activitylog-panel-overlay .alz-main > .alz-h.te{display:flex!important;justify-content:flex-start;padding:0 14px 0 18px!important;border-radius:9px 9px 0 0;color:#0f766e}
+  html body #activitylog-panel-overlay .alz-main > .alz-h.te .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #activitylog-panel-overlay .alz-main > .alz-h.te .cap:empty{display:none}
+  html body #activitylog-panel-overlay .alz-day{top:36px!important}
+}
+/* Activity log: phone keeps a simple list header */
+@media (max-width:900px){
+  #activitylog-panel-overlay .alz-main > .alz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
+  #activitylog-panel-overlay .alz-main > .alz-h.te .cap:empty{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7490,14 +7544,25 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 <!-- ACTIVITY LOG PANEL -->
 <div id="activitylog-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div class="alz-box">
-    <div class="alz-head">
+    <div class="alz-head" id="al-panel-header">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">📜 Журнал дій</div>
       <button onclick="closeActivityLogPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div class="alz-body">
       <div class="alz-side">
-        <div class="alz-g alz-vis"><div class="alz-h">🔎 Пошук</div>
-          <div class="alz-pb"><div class="alz-f"><label>Опис, клієнт, номер…</label><input type="text" id="al-filter-q" placeholder="Почніть вводити…" oninput="alQueryDebounced()"></div></div>
+        <div class="alz-g alz-vis alz-srch"><div class="alz-h">🔎 Пошук</div>
+          <div class="alz-pb"><div class="alz-f"><label>Опис, клієнт, номер…</label><input type="text" id="al-filter-q" placeholder="Пошук: опис, клієнт, номер…" oninput="alQueryDebounced()"></div></div>
+        </div>
+        <div class="alz-g"><div class="alz-h pu">⚡ Дія</div>
+          <div id="al-action-list"></div>
+          <select id="al-filter-action" onchange="loadActivityLog()" style="display:none">
+            <option value="">Усі дії</option>
+            <option value="create">Створення</option>
+            <option value="update">Редагування</option>
+            <option value="delete">Видалення</option>
+            <option value="auth">Вхід / вихід</option>
+            <option value="undo">Скасування</option>
+          </select>
         </div>
         <div class="alz-g alz-vis"><div class="alz-h te">📅 Дата</div>
           <div class="alz-pb">
@@ -7527,17 +7592,6 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
             <button type="button" class="alz-reset" id="al-reset-dates" onclick="alClearDates()" style="display:none">✕ Скинути дати</button>
           </div>
         </div>
-        <div class="alz-g"><div class="alz-h pu">⚡ Дія</div>
-          <div id="al-action-list"></div>
-          <select id="al-filter-action" onchange="loadActivityLog()" style="display:none">
-            <option value="">Усі дії</option>
-            <option value="create">Створення</option>
-            <option value="update">Редагування</option>
-            <option value="delete">Видалення</option>
-            <option value="auth">Вхід / вихід</option>
-            <option value="undo">Скасування</option>
-          </select>
-        </div>
         <div class="alz-g alz-vis"><div class="alz-h sl">🗂 Розділ і автор</div>
           <div class="alz-pb">
             <div class="alz-f"><label>Розділ</label><select id="al-filter-entity" onchange="loadActivityLog()">
@@ -7563,7 +7617,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
           </div>
         </div>
       </div>
-      <div class="alz-g alz-main"><div class="alz-h te"><span>📜 Записи</span><span id="al-count"></span></div>
+      <div class="alz-g alz-main"><div class="alz-h te"><span>📜 Записи</span><span class="cap" id="al-count"></span></div>
         <div id="activitylog-list"></div>
       </div>
     </div>
@@ -26391,7 +26445,7 @@ function alRenderNavPicker(){
 function renderActivityLogList(){
   const list = document.getElementById('activitylog-list');
   const cnt = document.getElementById('al-count');
-  if(cnt) cnt.textContent = ACTIVITY_LOG.length ? 'Показано: '+ACTIVITY_LOG.length+(alHasMore?'+':'') : '';
+  if(cnt) cnt.textContent = ACTIVITY_LOG.length ? ACTIVITY_LOG.length+(alHasMore?'+':'') : '';
   if(!ACTIVITY_LOG.length){
     list.innerHTML = '<div class="alz-empty">Записів не знайдено.</div>';
     return;
