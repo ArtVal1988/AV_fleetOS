@@ -3429,7 +3429,7 @@ input.dm-pf-val.tel{font-size:14px;}
 #maintenance-panel-overlay .mnz-sec{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#eef2f7;color:#334155;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;position:sticky;top:55px;z-index:5}
 #maintenance-panel-overlay .mnz-sec .dt{width:10px;height:10px;border-radius:3px}
 #maintenance-panel-overlay .mnz-sec .cn{background:#fff;border-radius:8px;padding:0 8px;font-size:10px;color:#334155}
-#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,1.7fr) 140px 120px minmax(0,1.3fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
+#maintenance-panel-overlay .mnz-rw{display:grid;grid-template-columns:minmax(0,2fr) 112px 84px minmax(0,1.2fr) 100px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f3f9;border-left:4px solid #9ca3af;cursor:pointer}
 #maintenance-panel-overlay .mnz-rw:hover{background:#f6f9ff}
 #maintenance-panel-overlay .mnz-plate{display:inline-flex;align-items:stretch;border:1.5px solid #111;border-radius:5px;background:#fff;font-family:var(--font-mono);font-weight:800;color:#111;overflow:hidden;height:24px;flex:none}
 #maintenance-panel-overlay .mnz-plate i{background:#0057b8;color:#ffd700;font-style:normal;font-size:6px;display:flex;align-items:flex-end;justify-content:center;width:11px;padding-bottom:1px}
@@ -6389,6 +6389,54 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
     clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
   html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clients-panel-overlay #clp-side{background:none!important}
 }
+/* ── Maintenance window in the unified template (like «Клієнти») ── */
+@media (min-width:901px){
+  html body #maintenance-panel-overlay .mnz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #maintenance-panel-overlay .mnz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #maintenance-panel-overlay .mnz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #maintenance-panel-overlay .mnz-body{display:contents}
+  html body #maintenance-panel-overlay .mnz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #maintenance-panel-overlay .mnz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #maintenance-panel-overlay .mnz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #maintenance-panel-overlay .mnz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #maintenance-panel-overlay .mnz-box{isolation:isolate;position:relative!important}
+  html body #maintenance-panel-overlay .mnz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #maintenance-panel-overlay #maint-panel-header{background:none!important;border:0!important}
+  html body #maintenance-panel-overlay .mnz-head button{color:#fff!important}
+  html body #maintenance-panel-overlay .mnz-side{background:none!important}
+  /* search group → centred in the header */
+  html body #maintenance-panel-overlay .mnz-side > .mnz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #maintenance-panel-overlay .mnz-srch .mnz-h,html body #maintenance-panel-overlay .mnz-srch label{display:none!important}
+  html body #maintenance-panel-overlay .mnz-srch .mnz-pb{padding:0!important}
+  html body #maintenance-panel-overlay .mnz-srch .mnz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #maintenance-panel-overlay .mnz-srch .mnz-f input::placeholder{color:#8b93a1}
+  /* side: group captions off, divider between groups, tabs like Клієнти */
+  html body #maintenance-panel-overlay .mnz-side .mnz-g > .mnz-h{display:none!important}
+  html body #maintenance-panel-overlay .mnz-side .mnz-g:nth-child(3){margin-top:8px!important;padding-top:11px!important;position:relative}
+  html body #maintenance-panel-overlay .mnz-side .mnz-g:nth-child(3)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  html body #maintenance-panel-overlay #maint-km-list{display:block!important}
+  html body #maintenance-panel-overlay #maint-st-list .mnz-lf:first-child{margin-top:0!important}
+  html body #maintenance-panel-overlay #maint-st-list .mnz-lf.on:first-child::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #maintenance-panel-overlay .mnz-lf{color:#e6edff;font-size:12px}
+  html body #maintenance-panel-overlay .mnz-lf i{background:rgba(255,255,255,.16);color:#fff}
+  html body #maintenance-panel-overlay .mnz-lf.on i{background:#dbe7ff;color:#1d4ed8}
+  html body #maintenance-panel-overlay .mnz-lf:hover:not(.on){background:rgba(255,255,255,.08)!important}
+  /* main: merged sticky column header instead of the teal title */
+  html body #maintenance-panel-overlay .mnz-main > .mnz-h.te{display:none!important}
+  html body #maintenance-panel-overlay .mnz-cols{display:grid;position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box;grid-template-columns:minmax(0,2fr) 112px 84px minmax(0,1.2fr) 100px;gap:12px;align-items:center;padding:0 14px 0 18px;background:#e3f6f3;color:#0f766e;border-bottom:1px solid #cfeee9;border-radius:9px 9px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+  html body #maintenance-panel-overlay .mnz-cols .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #maintenance-panel-overlay .mnz-sec{top:36px!important}
+}
+@media (max-width:900px){
+  #maintenance-panel-overlay .mnz-cols{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6621,18 +6669,19 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 <div id="maintenance-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:200;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div class="mnz-box">
     <div class="mnz-head" id="maint-panel-header">
-      <div style="font-size:16px;font-weight:700;color:#1a1d26">⚙ Тех. обслуговування</div>
+      <div style="font-size:16px;font-weight:700;color:#1a1d26">⚙ Обслуговування</div>
       <button onclick="closeMaintenancePanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div class="mnz-body">
       <div class="mnz-side">
-        <div class="mnz-g"><div class="mnz-h">🔎 Пошук</div>
-          <div class="mnz-pb"><div class="mnz-f"><label>Номер, назва…</label><input id="maint-search" type="text" placeholder="Почніть вводити…" oninput="renderMaintenancePanelList()" autocomplete="off"></div></div>
+        <div class="mnz-g mnz-srch"><div class="mnz-h">🔎 Пошук</div>
+          <div class="mnz-pb"><div class="mnz-f"><label>Номер, назва…</label><input id="maint-search" type="text" placeholder="Пошук: номер, назва авто…" oninput="renderMaintenancePanelList()" autocomplete="off"></div></div>
         </div>
         <div class="mnz-g"><div class="mnz-h pu">🚦 Стан ТО</div><div id="maint-st-list"></div></div>
         <div class="mnz-g"><div class="mnz-h or" onclick="maintToggleKm()" style="cursor:pointer;user-select:none" title="Згорнути / розгорнути"><span>📏 До наступного ТО</span><span id="maint-km-chev">▾</span></div><div id="maint-km-list"></div></div>
       </div>
-      <div class="mnz-g mnz-main"><div class="mnz-h te"><span>⚙ Тех. обслуговування</span></div>
+      <div class="mnz-g mnz-main"><div class="mnz-h te"><span>⚙ Обслуговування</span></div>
+        <div class="mnz-cols"><span>Автомобіль<span class="cap" id="maint-cap"></span></span><span>Пробіг</span><span>До ТО</span><span>Останнє ТО</span><span></span></div>
         <div id="maint-panel-list"></div>
       </div>
     </div>
@@ -23796,10 +23845,10 @@ function renderMaintenancePanelList(){
   });
   // «До наступного ТО» ranges (km)
   const KM = [
-    {key:'lt2', label:'менше 2 000 км', f:r => r.kmLeft < 2000},
-    {key:'2_4', label:'2 000 – 4 000 км', f:r => r.kmLeft >= 2000 && r.kmLeft < 4000},
-    {key:'4_6', label:'4 000 – 6 000 км', f:r => r.kmLeft >= 4000 && r.kmLeft < 6000},
-    {key:'gt6', label:'понад 6 000 км', f:r => r.kmLeft >= 6000},
+    {key:'lt2', label:'до ТО менше 2 000 км', f:r => r.kmLeft < 2000},
+    {key:'2_4', label:'до ТО 2 000 – 4 000 км', f:r => r.kmLeft >= 2000 && r.kmLeft < 4000},
+    {key:'4_6', label:'до ТО 4 000 – 6 000 км', f:r => r.kmLeft >= 4000 && r.kmLeft < 6000},
+    {key:'gt6', label:'до ТО понад 6 000 км', f:r => r.kmLeft >= 6000},
   ];
   const inKm = r => _maintKm === 'all' || (r.status !== 'nodata' && KM.find(k => k.key === _maintKm).f(r));
   const inSt = r => _maintStatus === 'all' || r.status === _maintStatus;
@@ -23812,13 +23861,13 @@ function renderMaintenancePanelList(){
   // left cards (counts follow the other filter)
   const lf = (on, onclick, inner, n) => `<div class="mnz-lf${on?' on':''}" onclick="${onclick}"><span>${inner}</span><i>${n}</i></div>`;
   const stBase = all.filter(inKm);
-  document.getElementById('maint-st-list').innerHTML = lf(_maintStatus==='all', "maintSet('status','all')", 'Усі', stBase.length)
+  document.getElementById('maint-st-list').innerHTML = lf(_maintStatus==='all', "maintSet('status','all')", 'Усі стани', stBase.length)
     + ['danger','warn','ok','nodata'].map(k => lf(_maintStatus===k, `maintSet('status','${k}')`, `<span class="d" style="background:${COL[k]}"></span>${LAB[k]}`, stBase.filter(r => r.status === k).length)).join('');
   const kmBase = all.filter(inSt);
   const kmEl = document.getElementById('maint-km-list');
   kmEl.style.display = _maintKmOpen ? '' : 'none';
   document.getElementById('maint-km-chev').textContent = _maintKmOpen ? '▾' : '▸';
-  kmEl.innerHTML = lf(_maintKm==='all', "maintSet('km','all')", 'Усі', kmBase.length)
+  kmEl.innerHTML = lf(_maintKm==='all', "maintSet('km','all')", 'Усі за пробігом', kmBase.length)
     + KM.map(k => lf(_maintKm===k.key, `maintSet('km','${k.key}')`, k.label, kmBase.filter(r => r.status !== 'nodata' && k.f(r)).length)).join('');
 
   const rowHtml = r => {
@@ -23829,11 +23878,10 @@ function renderMaintenancePanelList(){
       return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
         <div style="font-size:11.5px;color:#94a3b8;grid-column:2 / 5">Дані про ТО не внесено — вкажіть останнє ТО та інтервал у картці авто</div>${btn}</div>`;
     }
-    const kmNum = r.kmLeft <= 0 ? nf(-r.kmLeft) : nf(r.kmLeft);
-    const kmSmall = r.kmLeft <= 0 ? 'прострочено' : 'до ТО';
+    const kmNum = r.kmLeft < 0 ? '−' + nf(-r.kmLeft) : nf(r.kmLeft);
     return `<div class="mnz-rw" style="border-left-color:${c}" onclick="openVehTab(${r.v.id},'rep')">${head}
       <div><div style="font-size:10.5px;color:#64748b;margin-bottom:3px">${nf(r.used)} / ${nf(r.iv)} км</div><div class="mnz-bar"><i style="width:${r.pct}%;background:${c}"></i><span style="${r.pct>=35?'color:#fff;':`left:calc(${r.pct}% + 6px);`}">${r.pct}%</span></div></div>
-      <div style="white-space:nowrap"><b style="font-size:13px;color:${c}">${kmNum} км</b> <span class="mnz-mut">${kmSmall}</span></div>
+      <div style="white-space:nowrap"><b style="font-size:13px;color:${c}">${kmNum} км</b></div>
       <div style="font-size:11.5px"><div>Останнє ТО: <b>${dmy(r.lastDate)}</b></div><div class="mnz-sb" style="white-space:normal">На ${nf(r.last)} км · зараз ${nf(r.cur)} км</div></div>${btn}</div>`;
   };
   const titles = {danger:'⚠ Терміново', warn:'🔶 Незабаром', ok:'✓ В нормі', nodata:'∅ Немає даних ТО'};
@@ -23843,6 +23891,7 @@ function renderMaintenancePanelList(){
     return `<div class="mnz-sec" style="color:${COL[k]}"><span class="dt" style="background:${COL[k]}"></span>${titles[k]}<span class="cn">${items.length}</span></div>` + items.map(rowHtml).join('');
   }).join('');
   document.getElementById('maint-panel-list').innerHTML = html || '<div class="mnz-empty">Авто не знайдено</div>';
+  const mcap = document.getElementById('maint-cap'); if(mcap) mcap.textContent = rows.length;
 }
 function plateHtml(v){ return `<span class="mnz-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span>`; }
 function spVehFilter(){
