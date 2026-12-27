@@ -6658,6 +6658,62 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   #activitylog-panel-overlay .alz-main > .alz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
   #activitylog-panel-overlay .alz-main > .alz-h.te .cap:empty{display:none}
 }
+/* ── Report window in the unified template (like «Клієнти») ── */
+@media (min-width:901px){
+  html body #report-panel-overlay .rpz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #report-panel-overlay .rpz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #report-panel-overlay .rpz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #report-panel-overlay .rpz-body{display:contents}
+  html body #report-panel-overlay .rpz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #report-panel-overlay .rpz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #report-panel-overlay .rpz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #report-panel-overlay .rpz-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #report-panel-overlay .rpz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #report-panel-overlay .rpz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #report-panel-overlay .rpz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #report-panel-overlay .rpz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #report-panel-overlay .rpz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #report-panel-overlay .rpz-box{isolation:isolate;position:relative!important}
+  html body #report-panel-overlay .rpz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #report-panel-overlay #rep-panel-header{background:none!important;border:0!important}
+  html body #report-panel-overlay .rpz-head button{color:#fff!important}
+  html body #report-panel-overlay .rpz-side{background:none!important}
+  /* search group → centred in the header */
+  html body #report-panel-overlay .rpz-side > .rpz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #report-panel-overlay .rpz-srch .rpz-h,html body #report-panel-overlay .rpz-srch label{display:none!important}
+  html body #report-panel-overlay .rpz-srch .rpz-pb{padding:0!important}
+  html body #report-panel-overlay .rpz-srch .rpz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #report-panel-overlay .rpz-srch .rpz-f input::placeholder{color:#8b93a1}
+  /* search group → centred in the header */
+  html body #report-panel-overlay .rpz-side > .rpz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #report-panel-overlay .rpz-srch .rpz-h,html body #report-panel-overlay .rpz-srch label{display:none!important}
+  html body #report-panel-overlay .rpz-srch .rpz-pb{padding:0!important}
+  html body #report-panel-overlay .rpz-srch .rpz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #report-panel-overlay .rpz-srch .rpz-f input::placeholder{color:#8b93a1}
+  /* side: dividers between the groups */
+  html body #report-panel-overlay .rpz-side .rpz-g:nth-child(n+2){margin-top:8px!important;padding-top:11px!important;position:relative}
+  html body #report-panel-overlay .rpz-side .rpz-g:nth-child(n+2)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  html body #report-panel-overlay .rpz-kv{padding:2px 24px 6px!important}
+  html body #report-panel-overlay .rpz-kv div{border-bottom-color:rgba(255,255,255,.22)!important;color:#e6edff}
+  html body #report-panel-overlay .rpz-exp{padding:4px 14px 10px!important}
+  html body #report-panel-overlay .rpz-side .rpz-go{background:#3b82f6!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 2px 8px rgba(0,0,0,.2)!important;color:#fff!important;padding:0!important;margin:0!important;height:36px;overflow:visible!important}
+  html body #report-panel-overlay .rpz-side .rpz-go:hover{background:#2f74e8!important}
+  /* main: the table head is the single sticky teal header; the title bar only shows while there is no table */
+  html body #report-panel-overlay .rpz-main:has(.rpz-tbl) > .rpz-h.te{display:none!important}
+  html body #report-panel-overlay .rpz-main > .rpz-h.te{padding:0 14px 0 18px!important;justify-content:flex-start;border-radius:9px 9px 0 0;color:#0f766e}
+  html body #report-panel-overlay .rpz-main > .rpz-h.te #rep-count{display:none}
+  html body #report-panel-overlay .rpz-tbl th.rep-th{top:0!important;height:36px;box-sizing:border-box;background:#e3f6f3!important;color:#0f766e!important;border-bottom:1px solid #cfeee9!important;padding-top:0;padding-bottom:0;vertical-align:middle;font-size:10.5px;font-weight:800}
+  html body #report-panel-overlay .rpz-tbl th.rep-th:first-child{border-radius:9px 0 0 0;padding-left:18px}
+  html body #report-panel-overlay .rpz-tbl th.rep-th:last-child{border-radius:0 9px 0 0}
+  html body #report-panel-overlay .rpz-tbl th .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #report-panel-overlay .rpz-tbl td:first-child{padding-left:18px}
+}
+/* Report: count capsule inside the table head (phone) */
+@media (max-width:900px){
+  #report-panel-overlay .rpz-tbl th .cap{margin-left:6px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 7px;text-transform:none;font-weight:800}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6774,7 +6830,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 <!-- PROFITABILITY REPORT PANEL -->
 <div id="report-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div class="rpz-box">
-    <div class="rpz-head">
+    <div class="rpz-head" id="rep-panel-header">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">📊 Звіт з дохідності</div>
       <button onclick="closeReportPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
@@ -15451,7 +15507,7 @@ function renderReportResults(rows){
     <table class="rpz-tbl">
       <thead>
         <tr>
-          <th class="rep-th">Авто</th>
+          <th class="rep-th">Авто<span class="cap">${rows.length}</span></th>
           <th class="rep-th r">Днів в оренді</th>
           <th class="rep-th r">Середня вартість</th>
           <th class="rep-th r">Валовий дохід</th>
