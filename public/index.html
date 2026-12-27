@@ -6483,6 +6483,70 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #insurance-overview-panel-overlay .inz-sec{top:36px!important}
   html body #insurance-overview-panel-overlay .inz-rw,html body #insurance-overview-panel-overlay .inz-colh{grid-template-columns:minmax(0,212px) 138px minmax(0,1fr) 34px!important;gap:10px!important}
 }
+/* ── Orders window in the unified template (like «Клієнти») ── */
+@media (min-width:901px){
+  html body #orders-panel-overlay .ordz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #orders-panel-overlay .ordz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #orders-panel-overlay .ordz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #orders-panel-overlay .ordz-body{display:contents}
+  html body #orders-panel-overlay .ordz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #orders-panel-overlay .ordz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #orders-panel-overlay .ordz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #orders-panel-overlay .ordz-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #orders-panel-overlay .ordz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #orders-panel-overlay .ordz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #orders-panel-overlay .ordz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #orders-panel-overlay .ordz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #orders-panel-overlay .ordz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #orders-panel-overlay .ordz-box{isolation:isolate;position:relative!important}
+  html body #orders-panel-overlay .ordz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #orders-panel-overlay #ord-panel-header{background:none!important;border:0!important}
+  html body #orders-panel-overlay .ordz-head button{color:#fff!important}
+  html body #orders-panel-overlay .ordz-side{background:none!important}
+  /* search group → centred in the header */
+  html body #orders-panel-overlay .ordz-side > .ordz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #orders-panel-overlay .ordz-srch .ordz-h,html body #orders-panel-overlay .ordz-srch label{display:none!important}
+  html body #orders-panel-overlay .ordz-srch .ordz-pb{padding:0!important}
+  html body #orders-panel-overlay .ordz-srch .ordz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #orders-panel-overlay .ordz-srch .ordz-f input::placeholder{color:#8b93a1}
+  /* search group → centred in the header */
+  html body #orders-panel-overlay .ordz-side > .ordz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #orders-panel-overlay .ordz-srch .ordz-h,html body #orders-panel-overlay .ordz-srch label{display:none!important}
+  html body #orders-panel-overlay .ordz-srch .ordz-pb{padding:0!important}
+  html body #orders-panel-overlay .ordz-srch .ordz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #orders-panel-overlay .ordz-srch .ordz-f input::placeholder{color:#8b93a1}
+  /* side: statuses as tabs without caption (first), divider before the period */
+  html body #orders-panel-overlay .ordz-side .ordz-g:nth-child(2) > .ordz-h{display:none!important}
+  html body #orders-panel-overlay #ord-status-list .ordz-lf:first-child{margin-top:0!important}
+  html body #orders-panel-overlay #ord-status-list .ordz-lf.on:first-child::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #orders-panel-overlay .ordz-side .ordz-g:nth-child(3){margin-top:8px!important;padding-top:11px!important;position:relative}
+  html body #orders-panel-overlay .ordz-side .ordz-g:nth-child(3)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  html body #orders-panel-overlay .ordz-lf{color:#e6edff;font-size:12px}
+  html body #orders-panel-overlay .ordz-lf i{background:rgba(255,255,255,.16);color:#fff}
+  html body #orders-panel-overlay .ordz-lf.on i{background:#dbe7ff;color:#1d4ed8}
+  html body #orders-panel-overlay .ordz-lf:hover:not(.on){background:rgba(255,255,255,.08)!important}
+  html body #orders-panel-overlay .ordz-lf .d{margin-right:8px}
+  /* main: single sticky teal column header (Клієнт | Авто | Період оренди | Статус) */
+  html body #orders-panel-overlay .ordz-main > .ordz-h.te{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr) 150px;gap:14px;padding:0 14px 0 18px!important;align-items:center;justify-content:normal;border-radius:9px 9px 0 0;color:#0f766e}
+  html body #orders-panel-overlay .ordz-main > .ordz-h.te > span:last-child{justify-self:end;text-align:right}
+  html body #orders-panel-overlay .ordz-main > .ordz-h.te .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #orders-panel-overlay .ordz-main > .ordz-h.te .cap:empty{display:none}
+  html body #orders-panel-overlay .ordz-mon{top:36px!important}
+}
+/* Orders window: phone keeps the old order and a simple list header */
+@media (max-width:900px){
+  #orders-panel-overlay .ordz-side{display:flex}
+  #orders-panel-overlay .ordz-per{order:2}
+  #orders-panel-overlay .ordz-sta{order:3}
+  #orders-panel-overlay .ordz-main > .ordz-h.te{display:flex;justify-content:space-between}
+  #orders-panel-overlay .ordz-main > .ordz-h.te > span:nth-child(n+2){display:none}
+  #orders-panel-overlay .ordz-main > .ordz-h.te .ct{font-size:0;font-weight:inherit}
+  #orders-panel-overlay .ordz-main > .ordz-h.te .ct::after{content:"📋 Замовлення";font-size:10.5px}
+  #orders-panel-overlay .ordz-main > .ordz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
+  #orders-panel-overlay .ordz-main > .ordz-h.te .cap:empty{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7252,18 +7316,22 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 <!-- ORDERS DATABASE PANEL -->
 <div id="orders-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div class="orders-panel-box ordz-box">
-    <div class="ordz-head">
+    <div class="ordz-head" id="ord-panel-header">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">📋 База замовлень</div>
       <button onclick="closeOrdersPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div class="ordz-body">
       <div class="ordz-side">
-        <div class="ordz-g ordz-vis"><div class="ordz-h">🔎 Пошук</div>
+        <div class="ordz-g ordz-vis ordz-srch"><div class="ordz-h">🔎 Пошук</div>
           <div class="ordz-pb">
-            <div class="ordz-f"><label>Клієнт, телефон, авто, номер знаку…</label><input id="ord-search" type="text" placeholder="Почніть вводити…" oninput="ordResetAndRender()"></div>
+            <div class="ordz-f"><label>Клієнт, телефон, авто, номер знаку…</label><input id="ord-search" type="text" placeholder="Пошук: клієнт, телефон, авто, номер…" oninput="ordResetAndRender()"></div>
           </div>
         </div>
-        <div class="ordz-g ordz-vis"><div class="ordz-h te">📅 Період</div>
+        <div class="ordz-g ordz-sta"><div class="ordz-h pu">🏷 Статус</div>
+          <div id="ord-status-list"></div>
+          <select id="ord-status" onchange="ordResetAndRender()" style="display:none"></select>
+        </div>
+        <div class="ordz-g ordz-vis ordz-per"><div class="ordz-h te">📅 Період</div>
           <div class="ordz-pb">
             <div class="ordz-f" style="position:relative">
               <label>Місяць</label>
@@ -7291,12 +7359,8 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
             <button type="button" class="ordz-reset" id="ord-reset-dates" onclick="ordClearDates()" style="display:none">✕ Скинути дати</button>
           </div>
         </div>
-        <div class="ordz-g"><div class="ordz-h pu">🏷 Статус</div>
-          <div id="ord-status-list"></div>
-          <select id="ord-status" onchange="ordResetAndRender()" style="display:none"></select>
-        </div>
       </div>
-      <div class="ordz-g ordz-main"><div class="ordz-h te"><span>📋 Замовлення</span><span id="ord-count"></span></div>
+      <div class="ordz-g ordz-main"><div class="ordz-h te"><span><b class="ct">Клієнт</b><span class="cap" id="ord-count"></span></span><span>Авто</span><span>Період оренди</span><span>Статус</span></div>
         <div id="orders-list"></div>
       </div>
     </div>
@@ -26099,7 +26163,7 @@ function renderOrdersList(){
   }
   const rows = base.filter(r => !stFilter || r.b.status === stFilter)
     .sort((x,y) => String(y.b.start||'').localeCompare(String(x.b.start||'')) || (y.b.id - x.b.id));
-  document.getElementById('ord-count').textContent = rows.length ? `Знайдено: ${rows.length}` : '';
+  document.getElementById('ord-count').textContent = rows.length ? String(rows.length) : '';
   if(!rows.length){
     list.innerHTML = '<div class="ordz-empty">Замовлень не знайдено.</div>';
     return;
