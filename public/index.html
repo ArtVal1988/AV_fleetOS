@@ -6714,6 +6714,22 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 @media (max-width:900px){
   #report-panel-overlay .rpz-tbl th .cap{margin-left:6px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 7px;text-transform:none;font-weight:800}
 }
+/* ── Standard header of the menu windows (desktop) ──
+   64px high · title at 24px · search 320x36 white, centred on the window · «+ Додати» button just before ✕ · ✕ at 24px from the edge */
+@media (min-width:901px){
+  html body input:is(#maint-search,#ins-ov-search,#ord-search,#da-search,#al-filter-q,#veh-search,#sp-search,#cl-search){background:#fff!important;color:#111!important;border:1px solid #a9bfec!important;border-radius:12px!important;height:36px!important;box-sizing:border-box;padding:0 16px!important;font-size:13px!important;outline:none}
+  html body input:is(#maint-search,#ins-ov-search,#ord-search,#da-search,#al-filter-q,#veh-search,#sp-search,#cl-search):focus{border-color:#6d96ee!important;box-shadow:0 0 0 3px rgba(109,150,238,.3)}
+  html body input:is(#maint-search,#ins-ov-search,#ord-search,#da-search,#al-filter-q,#veh-search,#sp-search,#cl-search)::placeholder{color:#8b93a1!important}
+  /* Автомобілі */
+  html body #vehicles-panel-overlay #veh-panel-header{height:64px!important;box-sizing:border-box;padding:0 24px!important;justify-content:flex-end!important;gap:14px!important;flex-wrap:nowrap!important}
+  html body #vehicles-panel-overlay #veh-panel-header > div:first-child{position:absolute;left:24px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap}
+  html body #vehicles-panel-overlay #veh-panel-header .clp-fld{position:absolute;left:calc(50% - 160px);top:14px;width:320px;height:36px;margin:0;max-width:none;flex:none}
+  html body #vehicles-panel-overlay #veh-panel-header .clp-fld label{display:none!important}
+  html body #vehicles-panel-overlay #veh-panel-header .clp-fld input{width:100%}
+  /* Налаштування */
+  html body .stg-hd{height:64px;box-sizing:border-box;padding:0 24px!important}
+  html body .stg-hd .stg-x{padding:0!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6887,7 +6903,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   <div id="vehicles-panel-box" style="background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="veh-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
       <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0"><span class="lp-ic">🚗</span> Автомобілі <span id="vlp-count" class="clp-count"></span></div>
-      <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Номер, марка, модель, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
+      <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Пошук: номер, марка, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
       <button onclick="openVehicleForm(null)" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Додати автомобіль</button>
       
       <button onclick="closeVehiclesPanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
