@@ -6547,6 +6547,63 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   #orders-panel-overlay .ordz-main > .ordz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
   #orders-panel-overlay .ordz-main > .ordz-h.te .cap:empty{display:none}
 }
+/* ── Contracts archive window in the unified template (like «Клієнти») ── */
+@media (min-width:901px){
+  html body #docarchive-panel-overlay .daz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #docarchive-panel-overlay .daz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
+  html body #docarchive-panel-overlay .daz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
+  html body #docarchive-panel-overlay .daz-body{display:contents}
+  html body #docarchive-panel-overlay .daz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #docarchive-panel-overlay .daz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
+  html body #docarchive-panel-overlay .daz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
+  html body #docarchive-panel-overlay .daz-side [class*="z-pb"]{padding:0 14px 8px!important}
+  html body #docarchive-panel-overlay .daz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
+  html body #docarchive-panel-overlay .daz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
+  html body #docarchive-panel-overlay .daz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
+  html body #docarchive-panel-overlay .daz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #docarchive-panel-overlay .daz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
+  html body #docarchive-panel-overlay .daz-box{isolation:isolate;position:relative!important}
+  html body #docarchive-panel-overlay .daz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(59,116,230,0) 64px,rgba(59,116,230,.5) 100%) left top/260px 100% no-repeat,linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%);
+    clip-path:polygon(0 0,100% 0,100% 64px,260px 64px,260px 100%,0 100%)}
+  html body #docarchive-panel-overlay #da-panel-header{background:none!important;border:0!important}
+  html body #docarchive-panel-overlay .daz-head button{color:#fff!important}
+  html body #docarchive-panel-overlay .daz-side{background:none!important}
+  /* search group → centred in the header */
+  html body #docarchive-panel-overlay .daz-side > .daz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #docarchive-panel-overlay .daz-srch .daz-h,html body #docarchive-panel-overlay .daz-srch label{display:none!important}
+  html body #docarchive-panel-overlay .daz-srch .daz-pb{padding:0!important}
+  html body #docarchive-panel-overlay .daz-srch .daz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #docarchive-panel-overlay .daz-srch .daz-f input::placeholder{color:#8b93a1}
+  /* search group → centred in the header */
+  html body #docarchive-panel-overlay .daz-side > .daz-srch{position:absolute!important;left:calc(260px + (100% - 260px) / 2 - 130px);top:14px;transform:translateX(-50%);width:320px;height:36px;z-index:4}
+  html body #docarchive-panel-overlay .daz-srch .daz-h,html body #docarchive-panel-overlay .daz-srch label{display:none!important}
+  html body #docarchive-panel-overlay .daz-srch .daz-pb{padding:0!important}
+  html body #docarchive-panel-overlay .daz-srch .daz-f input{height:36px;border-radius:12px;border:1px solid #a9bfec!important;padding:0 16px;font-size:13px}
+  html body #docarchive-panel-overlay .daz-srch .daz-f input::placeholder{color:#8b93a1}
+  /* side: dividers between the groups */
+  html body #docarchive-panel-overlay .daz-side .daz-g:nth-child(n+3){margin-top:8px!important;padding-top:11px!important;position:relative}
+  html body #docarchive-panel-overlay .daz-side .daz-g:nth-child(n+3)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  html body #docarchive-panel-overlay .daz-kv{padding:2px 24px 6px!important}
+  html body #docarchive-panel-overlay .daz-kv div{border-bottom-color:rgba(255,255,255,.22)!important;color:#e6edff}
+  html body #docarchive-panel-overlay .daz-leg{padding:4px 24px 8px!important}
+  html body #docarchive-panel-overlay .daz-leg div{color:#e6edff}
+  /* main: single sticky teal column header (Клієнт | Авто | Створено) */
+  html body #docarchive-panel-overlay .daz-main > .daz-h.te{display:grid!important;grid-template-columns:18px minmax(0,1.3fr) minmax(0,1fr) 130px;gap:14px;padding:0 14px 0 18px!important;align-items:center;justify-content:normal;border-radius:9px 9px 0 0;color:#0f766e}
+  html body #docarchive-panel-overlay .daz-main > .daz-h.te > span:last-child{justify-self:end;text-align:right}
+  html body #docarchive-panel-overlay .daz-main > .daz-h.te .cap{margin-left:8px;font-size:10px;letter-spacing:0;background:#c9ece6;color:#0f766e;border-radius:9px;padding:1px 8px;text-transform:none;font-weight:800}
+  html body #docarchive-panel-overlay .daz-main > .daz-h.te .cap:empty{display:none}
+  html body #docarchive-panel-overlay .daz-mon{top:36px!important}
+}
+/* Contracts archive: phone keeps a simple list header */
+@media (max-width:900px){
+  #docarchive-panel-overlay .daz-main > .daz-h.te{display:flex;justify-content:space-between}
+  #docarchive-panel-overlay .daz-main > .daz-h.te > span:nth-child(1),#docarchive-panel-overlay .daz-main > .daz-h.te > span:nth-child(n+3){display:none}
+  #docarchive-panel-overlay .daz-main > .daz-h.te .ct{font-size:0;font-weight:inherit}
+  #docarchive-panel-overlay .daz-main > .daz-h.te .ct::after{content:"🗂 Договори";font-size:10.5px}
+  #docarchive-panel-overlay .daz-main > .daz-h.te .cap{margin-left:8px;font-size:10.5px;letter-spacing:0;background:#c9ece6;border-radius:9px;padding:1px 8px}
+  #docarchive-panel-overlay .daz-main > .daz-h.te .cap:empty{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7370,15 +7427,15 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 <!-- DOCUMENT ARCHIVE PANEL -->
 <div id="docarchive-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
   <div class="daz-box">
-    <div class="daz-head">
+    <div class="daz-head" id="da-panel-header">
       <div style="font-size:16px;font-weight:700;color:#1a1d26">🗂 База договорів</div>
       <button onclick="closeDocArchivePanel()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button>
     </div>
     <div class="daz-body">
       <div class="daz-side">
-        <div class="daz-g daz-vis"><div class="daz-h">🔎 Пошук</div>
+        <div class="daz-g daz-vis daz-srch"><div class="daz-h">🔎 Пошук</div>
           <div class="daz-pb">
-            <div class="daz-f"><label>Клієнт, авто, номер знаку, № договору…</label><input id="da-search" type="text" placeholder="Почніть вводити…" oninput="renderDocArchiveList()"></div>
+            <div class="daz-f"><label>Клієнт, авто, номер знаку, № договору…</label><input id="da-search" type="text" placeholder="Пошук: клієнт, авто, номер, № договору…" oninput="renderDocArchiveList()"></div>
           </div>
         </div>
         <div class="daz-g daz-vis"><div class="daz-h te">📅 Період створення</div>
@@ -7423,7 +7480,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
           </div>
         </div>
       </div>
-      <div class="daz-g daz-main"><div class="daz-h te"><span>🗂 Договори</span><span id="da-count"></span></div>
+      <div class="daz-g daz-main"><div class="daz-h te"><span></span><span><b class="ct">Клієнт</b><span class="cap" id="da-count"></span></span><span>Авто</span><span>Створено</span></div>
         <div id="docarchive-list"></div>
       </div>
     </div>
@@ -25974,7 +26031,7 @@ function renderDocArchiveList(){
   const nActs = sortedGroups.reduce((s,g)=>s+g.filter(d=>d.doc_type==='act' || d.doc_type==='act_extension').length, 0);
   document.getElementById('da-sum-c').textContent = sortedGroups.length;
   document.getElementById('da-sum-a').textContent = nActs;
-  document.getElementById('da-count').textContent = sortedGroups.length ? `Знайдено: ${sortedGroups.length}` : '';
+  document.getElementById('da-count').textContent = sortedGroups.length ? String(sortedGroups.length) : '';
   if(!sortedGroups.length){
     list.innerHTML = '<div class="daz-empty">'+(DOC_ARCHIVE.length ? 'Договорів не знайдено.' : 'Ще немає згенерованих документів.')+'</div>';
     return;
