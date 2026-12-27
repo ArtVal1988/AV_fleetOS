@@ -3978,12 +3978,13 @@ input.dm-pf-val.tel{font-size:14px;}
 .lg-logo img{width:100%;display:block;filter:brightness(0) invert(1)}
 .lg-co{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#b6c6f2;margin-bottom:12px}
 .lg-tag{font-size:32px;font-weight:800;line-height:1.18;margin-bottom:26px}
-.lg-feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lg-fc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:15px 16px 16px}
-.lg-ft{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.lg-ft svg{width:22px;height:22px;flex:none;fill:none;stroke:#9fc0ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.lg-ft b{font-size:13.5px;line-height:1.25}
-.lg-fc span{display:block;font-size:11.2px;color:#c9d6f7;line-height:1.5}
+.lg-feat{display:block}
+.lg-li{display:flex;align-items:center;gap:18px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.lg-li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.lg-ic{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex:none}
+.lg-ic svg{width:28px;height:28px;fill:none;stroke:#9fc0ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-li b{display:block;font-size:19px;margin-bottom:3px}
+.lg-li span{font-size:14px;color:#c9d6f7;line-height:1.35}
 .lg-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .lg-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
 .lg-sup{font-size:12px;color:#b6c6f2}.lg-sup b{color:#fff}
@@ -6752,7 +6753,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
       <div class="lg-logo"><img src="/logo.png" alt="AV-FCS"></div>
       <div>
         <div class="lg-tag">Ваш автопарк<br>під повним контролем.</div>
-        <div class="lg-feat"><div class="lg-fc"><div class="lg-ft"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M13 14h3M8 17.5h2"/></svg><b>Графік завантаженості</b></div><span>Зручне відображення завантаженості автопарку та замовлень на одному екрані.</span></div><div class="lg-fc"><div class="lg-ft"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Страхування</b></div><span>Обов’язкове та добровільне. Терміни оплати, нагадування, страхові випадки — усе під рукою.</span></div><div class="lg-fc"><div class="lg-ft"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><b>Технічне обслуговування</b></div><span>Контроль пробігу, історія робіт і база запчастин.</span></div><div class="lg-fc"><div class="lg-ft"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><b>Документообіг</b></div><span>Зручне формування договорів та актів, база клієнтів та історія замовлень.</span></div></div>
+        <div class="lg-feat"><div class="lg-li"><div class="lg-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M13 14h3M8 17.5h2"/></svg></div><div><b>Графік завантаженості</b><span>Усі авто й замовлення на одному екрані</span></div></div><div class="lg-li"><div class="lg-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b>Страхування</b><span>ОСЦПВ, КАСКО, платежі та нагадування</span></div></div><div class="lg-li"><div class="lg-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div><b>Технічне обслуговування</b><span>Пробіг, ремонти та запчастини</span></div></div><div class="lg-li"><div class="lg-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><b>Документообіг</b><span>Договори, акти та база клієнтів</span></div></div></div>
       </div>
       <div class="lg-sup">Підтримка: <b id="lg-sup-phone">+38 098 333 66 99</b> · <span id="lg-sup-name">Artem Valentinovich</span></div>
     </div>
