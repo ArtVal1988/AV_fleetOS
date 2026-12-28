@@ -29438,13 +29438,10 @@ function startAutoRefresh(){
   if(!(location.port === '3003' || location.hostname === 'test.av-fcs.com')) return;
   document.title = '🧪 ТЕСТ · ' + document.title;
   document.documentElement.classList.add('is-test');
-  // Striped frame around the whole window: four fixed edges.
+  // Striped strip along the BOTTOM edge only (the sides and the top stay clean, so the page looks exactly like the real site).
   const stripes = 'background:repeating-linear-gradient(135deg,#f59e0b 0 12px,#1f2937 12px 24px);position:fixed;z-index:100000;pointer-events:none;';
   const bars = [
-    'top:0;left:0;right:0;height:5px;',
-    'bottom:0;left:0;right:0;height:5px;',
-    'top:0;bottom:0;left:0;width:5px;',
-    'top:0;bottom:0;right:0;width:5px;'
+    'bottom:0;left:0;right:0;height:5px;'
   ].map(pos => { const d = document.createElement('div'); d.style.cssText = stripes + pos; return d; });
   const add = () => { bars.forEach(d => document.body.appendChild(d)); };
   if(document.body) add(); else document.addEventListener('DOMContentLoaded', add);
