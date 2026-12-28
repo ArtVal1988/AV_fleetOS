@@ -6838,6 +6838,21 @@ html body #dash-head .dash-date-pill .dash-date-icon{font-size:14px}
   html body .app.sb-collapsed .logo{justify-content:center;padding:0}
   html body .app.sb-collapsed .logo .logo-sq{width:66px;height:36.6px;max-width:none;flex:none;object-fit:contain}
 }
+/* [№10] Document archive: opened contract = a separate card with a coloured time line (Д blue, А violet, А+ orange) */
+@media (min-width:901px){
+html body #docarchive-panel-overlay .daz-item:has(.daz-det[style*="block"]){margin:10px 10px 12px 6px;border:1px solid #9db6e8;border-left:4px solid #1d4ed8;border-radius:10px;box-shadow:0 4px 16px rgba(37,99,235,.18);overflow:hidden;background:#fff}
+html body #docarchive-panel-overlay .daz-item:has(.daz-det[style*="block"]) > .daz-r{background:#e8f0ff}
+html body #docarchive-panel-overlay .daz-det{background:#fff;border-top:1px solid #9db6e8;padding:10px 14px 10px 44px;position:relative}
+html body #docarchive-panel-overlay .daz-det::before{content:"";position:absolute;left:30px;top:22px;bottom:50px;width:2px;background:linear-gradient(#3b6fe0,#7c3aed 50%,#ea580c);border-radius:2px}
+html body #docarchive-panel-overlay .daz-det .dr{position:relative;background:#fff;border:1px solid #dbe5f7;border-radius:8px;margin:0 0 8px;padding:7px 10px}
+html body #docarchive-panel-overlay .daz-det .dr::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid #3b6fe0;box-sizing:border-box}
+html body #docarchive-panel-overlay .daz-det .dr::after{content:"";position:absolute;left:-9px;top:50%;width:8px;height:2px;background:#b9cdf2}
+html body #docarchive-panel-overlay .daz-det .dr:has(.daz-ch.c)::before{background:#3b6fe0;border-color:#3b6fe0}
+html body #docarchive-panel-overlay .daz-det .dr:has(.daz-ch.a)::before{background:#7c3aed;border-color:#7c3aed}
+html body #docarchive-panel-overlay .daz-det .dr:has(.daz-ch.e)::before{background:#ea580c;border-color:#ea580c}
+html body #docarchive-panel-overlay .daz-det .dr.last{border:0;background:none;margin:4px 0 0;padding:0}
+html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarchive-panel-overlay .daz-det .dr.last::after{display:none}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
