@@ -6805,6 +6805,16 @@ html body #dash-head .dash-date-pill .dash-date-label{font-size:9.5px;gap:5px}
 html body #dash-head .dash-date-pill .dash-date-text{font-size:12px}
 html body #dash-head .dash-date-pill .dash-date-icon{font-size:14px}
 }
+/* ── Лого в меню: згорнуте = AV | FCS (80px), розгорнуте = те саме на тому ж місці й у тому ж масштабі + «Fleet / Control / System» праворуч ── */
+@media (min-width:641px) and (min-height:501px){
+  html body .app.sb-collapsed{grid-template-columns:80px 1fr}
+  html body .app.sb-collapsed .sidebar{width:80px;min-width:80px}
+  :root:has(.app.sb-collapsed){--sbw:80px}
+  html body .logo{padding:0 0 0 7px;justify-content:flex-start}
+  html body .logo img.logo-full{width:auto!important;height:36.6px!important;max-height:none;max-width:none;flex:none;object-fit:contain;object-position:left center}
+  html body .app.sb-collapsed .logo{justify-content:center;padding:0}
+  html body .app.sb-collapsed .logo .logo-sq{width:66px;height:36.6px;max-width:none;flex:none;object-fit:contain}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7994,8 +8004,8 @@ html body #dash-head .dash-date-pill .dash-date-icon{font-size:14px}
 <button type="button" id="scroll-top-fab" class="scroll-top-fab" onclick="scrollMainToTop()" title="Нагору" aria-label="Нагору"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <aside class="sidebar">
   <div class="logo" onclick="location.reload()" style="cursor:pointer" title="Оновити сторінку">
-    <img class="logo-full" src="/logo-white.png?v=2" alt="AV-FCS" style="width:100%;height:auto;display:block">
-    <img class="logo-sq" src="/logo-sq-white.png?v=2" alt="AV-FCS">
+    <img class="logo-full" src="/logo-menu.png?v=1" alt="AV-FCS" style="width:100%;height:auto;display:block">
+    <img class="logo-sq" src="/logo-menu-sq.png?v=1" alt="AV-FCS">
   </div>
   <div class="sidebar-scroll">
   <nav>
