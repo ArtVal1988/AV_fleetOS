@@ -6771,6 +6771,40 @@ html body .sidebar{box-shadow:inset -1px 0 0 rgba(255,255,255,.22)}
 html body .topbar{box-shadow:inset 0 -1px 0 rgba(255,255,255,.3)}
 html body .logo{box-shadow:inset 0 -1px 0 rgba(255,255,255,.22)}
 }
+/* ── Дашборд: шапка в загальному стилі вікон (темний градієнт, 64px, дата в скляній капсулі по центру) ── */
+html body #dash-head{background:linear-gradient(90deg,#10286f 0%,#1e3a8a 38%,#3b74e6 100%)!important;border-bottom:0!important}
+html body #dash-head .dash-title{color:#fff!important;font-weight:700!important}
+html body #dash-head .dash-close{color:rgba(255,255,255,.9)!important}
+html body #dash-head .dash-date-ctrl{gap:0!important;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(8,20,70,.35);overflow:hidden}
+html body #dash-head .dash-day-btn{width:44px;height:34px;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+html body #dash-head .dash-day-btn:hover{background:rgba(255,255,255,.18)}
+html body #dash-head .dash-date-pill{flex:1;min-width:0;height:34px;box-sizing:border-box;padding:0 14px;border-radius:0;background:rgba(255,255,255,.1);border:0;border-left:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.2);box-shadow:none;gap:8px}
+html body #dash-head .dash-date-pill:hover{background:rgba(255,255,255,.22)}
+html body #dash-head .dash-date-pill .dash-date-icon{font-size:16px}
+html body #dash-head .dash-date-pill .dash-date-label{min-width:0;font-size:10.5px;color:#fff;display:flex;align-items:center;gap:6px}
+html body #dash-head .dash-date-pill .dash-date-label::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.28)}
+html body #dash-head .dash-date-pill .dash-date-text{font-size:13px;color:#fff}
+html body #dash-head .dash-date-pill.not-today{background:rgba(251,191,36,.2)}
+html body #dash-head .dash-date-pill.not-today:hover{background:rgba(251,191,36,.32)}
+html body #dash-head .dash-date-pill.not-today .dash-date-label{color:#fde68a}
+html body #dash-head .dash-date-pill.not-today .dash-date-label::before{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.3)}
+html body #dash-head #dash-date-reset-btn{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.45)!important;color:#fff!important}
+@media (min-width:901px){
+html body #dash-head{display:flex!important;align-items:center;justify-content:flex-end;gap:14px;height:64px;box-sizing:border-box;padding:0 24px!important}
+html body #dash-head .dash-title{position:absolute;left:24px;top:0;height:64px;display:flex;align-items:center;font-size:20px!important;white-space:nowrap}
+html body #dash-head .dash-close{font-size:18px!important}
+html body #dash-head .dash-date-ctrl{position:absolute;left:calc(50% - 190px);top:14px;width:380px;height:36px;justify-content:center}
+}
+@media (min-width:641px) and (max-width:900px){html body #dash-head .dash-date-pill{min-width:0;padding:0 16px}}
+@media (max-width:640px){
+html body #dash-head .dash-close{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html body #dash-head .dash-date-ctrl{height:36px}
+html body #dash-head .dash-day-btn{height:34px}
+html body #dash-head .dash-date-pill{padding:0 8px}
+html body #dash-head .dash-date-pill .dash-date-label{font-size:9.5px;gap:5px}
+html body #dash-head .dash-date-pill .dash-date-text{font-size:12px}
+html body #dash-head .dash-date-pill .dash-date-icon{font-size:14px}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
