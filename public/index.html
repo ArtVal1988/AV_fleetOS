@@ -6747,6 +6747,24 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body .stg-hd .stg-x{padding:0!important}
 }
 #vlp-count,#clp-count{display:none!important}
+
+/* ── Дашборд: «План на день» розділений смужками (Замовлення / Страхування / Технічні роботи), нижні блоки — ТО та Страхування окремо ── */
+.dsh-tl{--tlp:74px}.rr-list .dsh-tl{--tlp:66px}
+@media (max-width:640px){.dsh-tl{--tlp:56px}}
+.dsh-pg{position:relative;z-index:1;display:flex;align-items:center;gap:7px;margin:12px 0 8px calc(-1 * var(--tlp));padding:6px 10px;border-radius:8px;border-left:4px solid var(--g);background:color-mix(in srgb,var(--g) 11%,#fff);color:var(--g);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.dsh-pg:first-child{margin-top:0}
+.dsh-pg svg{flex:none}.dsh-pg span{white-space:nowrap}
+.dsh-pg b{margin-left:auto;background:#fff;border:1px solid color-mix(in srgb,var(--g) 35%,#fff);border-radius:99px;padding:0 9px;font-size:11px;letter-spacing:0}
+.dsh-sec-svc{--sc:#ea580c;--scd:#9a3412;--scl:#fcd9b8}.dsh-sec-ins{--sc:#7c3aed;--scd:#5b21b6;--scl:#ddd2fb}
+.dsh-sech{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.dsh-sec h5{color:var(--scd);border-bottom-color:var(--scl)}.dsh-sec h5 b{border-color:var(--scl)}
+.dsh-sec .dsh-br,.dsh-sec .dsh-x,.dsh-sec .dsh-kr{border-top-color:var(--scl)}
+/* нижні блоки: дві окремі картки з кольоровою шапкою */
+.dsh-att{background:none;border:0;padding:0}
+.dsh-cols2{column-gap:16px;align-items:stretch}
+.dsh-sec{background:#fff;border:1px solid var(--scl);border-radius:12px;overflow:hidden;padding:0 16px 6px}
+.dsh-sech{margin:0 -16px 10px;padding:9px 16px;background:var(--sc);color:#fff}
+@media (max-width:640px){.dsh-cols2{row-gap:12px}}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -15091,7 +15109,9 @@ function dashPlanDebt(todayStr, o){
   const PLAN_META = {pick:['#2563eb','Видача',DASH_I.up], ret:['#16a34a','Повернення',DASH_I.down], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield], late:['#dc2626','',DASH_I.warn]};
   const planExpanded = expanded.has('plan');
   const planShown = planExpanded ? planEvents : planEvents.slice(0,8);
-  const planHtml = planEvents.length ? planShown.map(e => {
+  // sections of the plan: orders → insurance → technical works (each with its own strip header); overdue КАСКО payments stay on top of «Страхування»
+  const PLAN_GROUPS = [['ord','Замовлення','#2563eb',['pick','ret']],['ins','Страхування','#7c3aed',['late','ins']],['work','Технічні роботи','#ea580c',['work']]];
+  const planRow = e => {
     const [col, tagDef, ico] = PLAN_META[e.k];
     const vv = e.v || getVehicle(e.b.vehicleId);
     let text;
@@ -15108,6 +15128,14 @@ function dashPlanDebt(todayStr, o){
       <span class="dsh-s">${text}</span>
       <span class="dsh-tg">${escHtml(e.tag||tagDef)}</span>
     </div>`;
+  };
+  const planHtml = planEvents.length ? PLAN_GROUPS.map(([gk, gl, gc, kinds]) => {
+    const rows = planShown.filter(e => kinds.includes(e.k));
+    if(!rows.length) return '';
+    const total = planEvents.filter(e => kinds.includes(e.k)).length;
+    const ic = gk==='ord' ? DASH_I.up : gk==='ins' ? DASH_I.shield : DASH_I.tool;
+    return `<div class="dsh-pg" style="--g:${gc}">${ic}<span>${gl}</span><b>${total}</b></div>`
+      + (gk==='ins' ? rows.slice().sort((x,y) => (y.k==='late'?1:0)-(x.k==='late'?1:0)) : rows).map(planRow).join('');
   }).join('') + (planEvents.length>8 ? `<button type="button" class="dsh-more" onclick="${tog}('plan')">${planExpanded?'Згорнути ▲':'Показати ще '+(planEvents.length-8)+' ▼'}</button>` : '')
     : '<div class="dsh-empty">На цей день нічого не заплановано</div>';
 
@@ -15261,7 +15289,7 @@ function renderDashboard(){
     const shown = expanded ? list : list.slice(0,LIM);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? `<div class="dsh-hint">${hint}</div>`+shown.map(v => { const r = fn(v); return `<div class="dsh-br${r.sub?' sub':''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="dsh-bar2"><i style="width:${Math.round(Math.max(.06,Math.min(1,r.f))*100)}%;background:${r.col}"></i></div><span class="dsh-bv" style="color:${r.tx}">${r.txt}</span></div>`; }).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length ? (hint?`<div class="dsh-hint">${hint}</div>`:'')+shown.map(v => { const r = fn(v); return `<div class="dsh-br${r.sub?' sub':''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="dsh-bar2"><i style="width:${Math.round(Math.max(.06,Math.min(1,r.f))*100)}%;background:${r.col}"></i></div><span class="dsh-bv" style="color:${r.tx}">${r.txt}</span></div>`; }).join('') : '<div class="dsh-none">Немає</div>'}
       ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
     </div>`;
   };
@@ -15296,8 +15324,8 @@ function renderDashboard(){
   const svcCfg = APP_CFG.service || {};
   const attentionHtml = `
     <div class="dsh-att"><div class="dsh-cols2">
-      <div>
-        ${attBars('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, 'чим довша смужка — тим ближче ТО', v => {
+      <div class="dsh-sec dsh-sec-svc"><div class="dsh-sech">${DASH_I.tool}<span>Технічне обслуговування</span></div>
+        ${attBars('Потрібне ТО найближчим часом', DASH_I.tool, serviceSoon, '', v => {
           const left = v.service.nextKm-(v.currentKm??v.service.lastKm??0);
           const warnKm = svcCfg.warnKm || 3000, dangerKm = svcCfg.dangerKm || 1000;
           const c = left<=dangerKm ? C_RED : C_AMB;
@@ -15306,8 +15334,8 @@ function renderDashboard(){
         }, v => `openToModal(${v.id})`)}
         ${attGroup('Пробіг не актуалізовано (>'+MILEAGE_STALE_DAYS+' дн)', DASH_I.gauge, staleKmVehicles, v => `openToModal(${v.id})`, 'dash-stale-km-section')}
       </div>
-      <div>
-        ${attBars('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, 'чим довша смужка — тим ближче дата', v => dateUrg(v.osago.end), v => `openInsuranceModal(${v.id})`)}
+      <div class="dsh-sec dsh-sec-ins"><div class="dsh-sech">${DASH_I.shield}<span>Страхування</span></div>
+        ${attBars('ОСЦПВ: закінчення договору (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, osagoSoon, '', v => dateUrg(v.osago.end), v => `openInsuranceModal(${v.id})`)}
         ${attKasko('КАСКО (≤'+DASH_INS_ALERT_DAYS+' днів)', DASH_I.shield, kaskoCombined, r => `openInsuranceModal(${r.id})`)}
       </div>
     </div></div>`;
