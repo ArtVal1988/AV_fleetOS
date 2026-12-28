@@ -6615,6 +6615,9 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   /* side: dividers between the groups */
   html body #docarchive-panel-overlay .daz-side .daz-g:nth-child(n+3){margin-top:8px!important;padding-top:11px!important;position:relative}
   html body #docarchive-panel-overlay .daz-side .daz-g:nth-child(n+3)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  /* no legends on the field borders (Місяць / Період з / по); Підсумок and Позначки sit at the bottom of the left column */
+  html body #docarchive-panel-overlay .daz-vis .daz-f > label{display:none!important}
+  html body #docarchive-panel-overlay .daz-side .daz-g:nth-child(3){margin-top:auto!important}
   html body #docarchive-panel-overlay .daz-kv{padding:2px 24px 6px!important}
   html body #docarchive-panel-overlay .daz-kv div{border-bottom-color:rgba(255,255,255,.22)!important;color:#e6edff}
   html body #docarchive-panel-overlay .daz-leg{padding:4px 24px 8px!important}
