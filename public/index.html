@@ -6232,6 +6232,10 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
 @media (min-width:1280px) and (min-height:501px){
 html body #dashboard-panel-overlay,html body #vehicles-panel-overlay,html body #clients-panel-overlay,html body #spare-parts-panel-overlay,html body #maintenance-panel-overlay,html body #insurance-overview-panel-overlay,html body #report-panel-overlay,html body #orders-panel-overlay,html body #docarchive-panel-overlay,html body #activitylog-panel-overlay,html body #settings-hub-panel-overlay{left:var(--sbw)!important}
 html body #dashboard-panel-overlay > *,html body #vehicles-panel-overlay > *,html body #clients-panel-overlay > *,html body #spare-parts-panel-overlay > *,html body #maintenance-panel-overlay > *,html body #insurance-overview-panel-overlay > *,html body #report-panel-overlay > *,html body #orders-panel-overlay > *,html body #docarchive-panel-overlay > *,html body #activitylog-panel-overlay > *,html body #settings-hub-panel-overlay > *{max-width:calc(100vw - var(--sbw) - 24px)!important}
+/* windows sit in the centre of the SCREEN (not of the area beside the menu); if that would cover the menu they stay 12px away from it.
+   Done with padding-right on the overlay (no transform → position:fixed popups inside windows are not affected) */
+html body{--pw:min(1240px,calc(100vw - var(--sbw) - 24px));--ps:max(0px,min(calc(var(--sbw) / 2),calc((100vw - var(--sbw) - var(--pw)) / 2 - 12px)))}
+html body #dashboard-panel-overlay,html body #vehicles-panel-overlay,html body #clients-panel-overlay,html body #spare-parts-panel-overlay,html body #maintenance-panel-overlay,html body #insurance-overview-panel-overlay,html body #report-panel-overlay,html body #orders-panel-overlay,html body #docarchive-panel-overlay,html body #activitylog-panel-overlay,html body #settings-hub-panel-overlay{padding-right:calc(2 * var(--ps))!important;box-sizing:border-box}
 }
 /* ── Panel side columns in the main-menu style (desktop) ── */
 @media (min-width:901px){
