@@ -14,12 +14,15 @@ DST="$TEMP_DIR/uploads"
 [ ! -L "$DST" ] || { echo "❌ $DST — це символічне посилання (можливо на основу). Зупинено, щоб не зіпсувати основу"; exit 1; }
 mkdir -p "$DST"
 
-NEED_KB=$(du -sk "$SRC" | cut -f1)
+SRC_KB=$(du -sk "$SRC" | cut -f1)
+DST_KB=$(du -sk "$DST" | cut -f1)
 FREE_KB=$(df -Pk "$TEMP_DIR" | awk 'NR==2{print $4}')
 echo "ОСНОВА : $SRC ($(du -sh "$SRC" | cut -f1))"
-echo "ТЕСТ   : $DST"
-if [ "$FREE_KB" -lt $((NEED_KB + 1048576)) ]; then
-    echo "❌ Недостатньо місця на диску (потрібно ~$((NEED_KB/1024)) МБ + 1 ГБ запасу, вільно $((FREE_KB/1024)) МБ)"; exit 1
+echo "ТЕСТ   : $DST ($(du -sh "$DST" | cut -f1) вже є)"
+# і з rsync (докопіює лише різницю), і без нього (стара тестова папка спершу видаляється й місце звільняється) потрібне місце лише на різницю
+NEED_KB=$((SRC_KB > DST_KB ? SRC_KB - DST_KB : 0)); RESERVE_KB=524288
+if [ "$FREE_KB" -lt $((NEED_KB + RESERVE_KB)) ]; then
+    echo "❌ Недостатньо місця на диску (потрібно ~$((NEED_KB/1024)) МБ + $((RESERVE_KB/1024)) МБ запасу, вільно $((FREE_KB/1024)) МБ)"; exit 1
 fi
 
 if command -v rsync >/dev/null 2>&1; then
