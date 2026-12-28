@@ -12,6 +12,8 @@ app.set('etag', false);
 // if `compression` is not installed yet the server still starts, just uncompressed.
 try { app.use(require('compression')({ threshold: 1024 })); }
 catch (e) { console.warn('compression not installed — responses are not gzipped'); }
+// Private business app: ask search engines (Google, Bing…) not to index, follow or cache anything (pages, API, uploads).
+app.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet, noimageindex'); next(); });
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname, 'public'), {
