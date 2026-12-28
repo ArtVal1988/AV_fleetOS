@@ -3309,6 +3309,24 @@ input.dm-pf-val.tel{font-size:14px;}
   #cfz-b-files #cf-docs-individual label{padding:7px 2px!important;font-size:9px!important;letter-spacing:.2px!important;white-space:nowrap;text-transform:uppercase}
 }
 
+/* ── Client card (individual), desktop ≥901px: the wide two-column card (1000px) returns; the narrow single column stays for tablets/phones ── */
+@media (min-width:901px) and (min-height:501px){
+  html body #client-form-overlay.cfz-on:not(.cfz-co) > div{width:1000px!important;max-width:calc(100vw - 24px)!important}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-head{gap:14px;padding:12px 16px;margin:0 0 14px}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-av{width:44px;height:44px}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-chips{margin-top:6px}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-cols{grid-template-columns:1fr 1fr;gap:14px}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-col > *{grid-column:auto}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-b{padding:14px 12px 2px}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-idcard{display:flex}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-top-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-top-idcard{display:block}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-passport #cf-passport-toggle-btn,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-idcard #cf-idcard-toggle-btn{border:0!important;border-radius:0!important;order:0;grid-column:auto}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-passport-fields,html body #client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-idcard-fields{order:0;grid-column:auto;background:none!important;border:0!important;border-radius:0!important;padding:14px 12px 2px!important;margin:0!important}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-idcard{order:0;grid-column:auto;background:none;border:0;border-radius:0;padding:2px 12px 2px;margin-top:0}
+  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-history #cf-history-section{grid-column:auto}
+}
+
 /* ── Clients panel: filters on the left, list on the right ── */
 .clp-count{font-size:11px;font-weight:700;background:#eef2ff;color:#4338ca;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .clp-fld{position:relative;flex:1;max-width:300px}
@@ -7275,13 +7293,13 @@ html body #dash-head .dash-date-pill .dash-date-icon{font-size:14px}
             <div class="cfz-g" id="cfz-g-person"><div class="cfz-h">Особа</div><div class="cfz-b"><div class="cfz-row" id="cfz-row-a"></div><div class="cfz-row" id="cfz-row-b"></div></div></div>
             <div class="cfz-g" id="cfz-g-passport"><div id="cfz-top-passport"></div><div class="cfz-addr" id="cfz-addr-passport"></div></div>
             <div class="cfz-g" id="cfz-g-nr"><div class="cfz-h">Закордонний паспорт</div><div class="cfz-b" id="cfz-b-nr"></div></div>
-            <div class="cfz-g" id="cfz-g-notes"></div>
             <div id="cfz-g-history"></div>
           </div>
           <div class="cfz-col">
             <div class="cfz-g" id="cfz-g-contacts"><div class="cfz-h">Контакти</div><div class="cfz-b" id="cfz-b-contacts"></div></div>
             <div class="cfz-g" id="cfz-g-idcard"><div id="cfz-top-idcard"></div><div class="cfz-addr" id="cfz-addr-idcard"><div><label class="vf-lbl">Місце проживання/прописки</label><input id="cf-address-2" type="text" class="vf-inp" placeholder="м. Київ, вул. ..." style="width:100%" oninput="cfzMirrorAddr(this)"></div></div></div>
             <div class="cfz-g" id="cfz-g-files"><div class="cfz-h">Файли</div><div class="cfz-b" id="cfz-b-files"></div></div>
+            <div class="cfz-g" id="cfz-g-notes"></div>
           </div>
         </div>
       </div>
