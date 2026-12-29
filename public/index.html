@@ -9299,7 +9299,7 @@ let MILEAGE_STALE_DAYS = 7;
 const STG_DEFAULTS = {
   service:  {warnKm:3000, dangerKm:1000, interval:15000, insWarnDays:30, insDangerDays:5, docWarnDays:30, docDangerDays:7},
   company:  {name:'AV Fleet Control System', officeAddress:'Офіс, вул. Антоновича, 112', supportPhone:'+38 098 333 66 99', supportName:'Artem Valentinovich'},
-  behavior: {returnReminderDays:60, autoRefreshSec:180},
+  behavior: {returnReminderDays:60, autoRefreshSec:180, rrOnStart:true},
   security: {ipAttempts:5, userAttempts:10, lockMin:15, codesPerHour:6, alertFailed:true, alertLock:true, alertNewIp:true, alertLogoutAll:true},
 };
 const STG_KEYS = {service:'appService', company:'appCompany', behavior:'appBehavior', security:'security'};
@@ -23562,10 +23562,11 @@ const STG_SECTIONS = {
     render(){
       const c = APP_CFG.behavior;
       return stgCard('slate','⚙️ Нагадування й оновлення','<div class="stg-r2">'+stgField('Нагадувати про повернення авто за останні','stg-b-ret',c.returnReminderDays,'днів',{max:3})+stgField('Автооновлення даних кожні','stg-b-auto',c.autoRefreshSec,'секунд',{max:4})+'</div>'+
-        '<div class="stg-hint">Нагадування про повернення не показується для замовлень, старших за вказану кількість днів (історичні дані). Автооновлення підтягує зміни від інших користувачів; не менше 30 секунд.</div>');
+        '<div class="stg-hint">Нагадування про повернення не показується для замовлень, старших за вказану кількість днів (історичні дані). Автооновлення підтягує зміни від інших користувачів; не менше 30 секунд.</div>'+
+        '<div style="margin-top:12px">'+stgSwitch('stg-b-rron', c.rrOnStart!==false, 'Показувати «Потребує уваги» при відкритті та оновленні сторінки', 'Лише на комп\u2019ютері: план на день, заборгованість і авто, що не повернули. Кнопка у шапці лишається.')+'</div>');
     },
     async save(){
-      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto'))};
+      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto')), rrOnStart:stgEl('stg-b-rron').checked};
       if(!(v.returnReminderDays>=1 && v.returnReminderDays<=3650)) return stgBad('stg-b-ret','Вкажіть від 1 до 3650 днів');
       if(!(v.autoRefreshSec>=30 && v.autoRefreshSec<=3600)) return stgBad('stg-b-auto','Вкажіть від 30 до 3600 секунд');
       await stgPut(STG_KEYS.behavior, v);
@@ -27103,9 +27104,12 @@ function checkReturnReminder(force){
   const todayYmd = _retLocalYmd(new Date());
   if(!force && _retRemindShownFor === todayYmd) return;
   if(typeof isAnyModalOpen === 'function' && isAnyModalOpen()) return; // не перебиваємо роботу, спробуємо пізніше
-  if(!getReturnReminderBookings().length) return;
+  // [№45] desktop: the window opens on every page load (plan of the day, debts, overdue returns) unless switched off in Налаштування
+  const desk = !(typeof isMobileViewport === 'function' && isMobileViewport());
+  if(desk && !force && APP_CFG.behavior.rrOnStart === false) return;
+  if(!desk && !getReturnReminderBookings().length) return;
   _retRemindShownFor = todayYmd;
-  showReturnReminder();
+  showReturnReminder(desk);
 }
 // Кнопка-банер в шапці: показується, поки є замовлення з простроченим поверненням.
 function updateReturnBanner(){
@@ -27119,13 +27123,14 @@ function updateReturnBanner(){
 }
 let _rrExpanded = new Set();
 function rrToggle(k){ if(_rrExpanded.has(k)) _rrExpanded.delete(k); else _rrExpanded.add(k); showReturnReminder(); }
-function showReturnReminder(){
+function showReturnReminder(always){
   const overlay = document.getElementById('return-reminder-overlay');
   if(!overlay) return;
+  always = always === true || overlay.style.display === 'flex';
   const todayYmd = _retLocalYmd(new Date());
   const rows = getReturnReminderBookings();
   updateReturnBanner();
-  if(!rows.length){ overlay.style.display = 'none'; return; }
+  if(!rows.length && !always){ overlay.style.display = 'none'; return; }
   const list = document.getElementById('return-reminder-list');
   const cards = rows.map(({b,end}) => {
     const v = getVehicle(b.vehicleId);
@@ -27145,7 +27150,7 @@ function showReturnReminder(){
   }).join('');
   const pd = dashPlanDebt(todayYmd, {expanded:_rrExpanded, toggle:'rrToggle', pre:'closeReturnReminder();'});
   const carIc = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="3.5" rx="1.5"/></svg>';
-  list.innerHTML = `<div class="dsh-card rr-upd"><h4>${carIc} Потребує оновлення статусу <em>${rows.length}</em></h4><div class="rr-ug">${cards}</div></div>
+  list.innerHTML = `${rows.length ? `<div class="dsh-card rr-upd"><h4>${carIc} Потребує оновлення статусу <em>${rows.length}</em></h4><div class="rr-ug">${cards}</div></div>` : ''}
     <div class="dsh-top">
       <div class="dsh-card"><h4>${DASH_I.clock} План на день <em>${pd.planEvents.length}</em></h4><div class="dsh-tl${pd.planEvents.length?'':' none'}">${pd.planHtml}</div></div>
       <div class="dsh-card dsh-debt"><h4>${DASH_I.warn} Заборгованість <em>${pd.overdue.length}</em></h4>${pd.debtHtml}</div>
