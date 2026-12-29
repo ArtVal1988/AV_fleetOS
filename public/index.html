@@ -6731,6 +6731,9 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   /* side: dividers between the groups */
   html body #report-panel-overlay .rpz-side .rpz-g:nth-child(n+2){margin-top:8px!important;padding-top:11px!important;position:relative}
   html body #report-panel-overlay .rpz-side .rpz-g:nth-child(n+2)::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+  /* [№15] no legends on the field borders (Швидкий вибір місяця / Період з / по); Підсумок (and exports) sit at the bottom of the left column */
+  html body #report-panel-overlay .rpz-vis .rpz-f > label{display:none!important}
+  html body #report-panel-overlay .rpz-side .rpz-g:nth-child(2){margin-top:auto!important}
   html body #report-panel-overlay .rpz-kv{padding:2px 24px 6px!important}
   html body #report-panel-overlay .rpz-kv div{border-bottom-color:rgba(255,255,255,.22)!important;color:#e6edff}
   html body #report-panel-overlay .rpz-exp{padding:4px 14px 10px!important}
