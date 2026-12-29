@@ -24425,10 +24425,10 @@ function renderInsuranceOverviewPanel(){
       const k = i.k, pays = k.payments||[];
       const closed = pays.some(p => p.noRenewal);
       kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}</div>
-        <div style="display:flex;gap:14px;margin-top:3px;white-space:nowrap">
-          <span style="font-size:11px"><span class="inz-lab">сума</span> <b>${fmtMon(k.insuredSum)}</b></span>
-          <span style="font-size:11px"><span class="inz-lab">${k.tariff?fmt1(k.tariff)+'% · ':''}платіж</span> <b>${fmtMon(k.totalPremium)}</b></span>
-          <span style="font-size:11px"><span class="inz-lab">франшиза</span> <b>${k.deductiblePct?fmt1(k.deductiblePct)+'% · ':''}${fmtMon(k.deductible)}</b></span></div>
+        <div style="display:flex;gap:2px 14px;margin-top:3px;flex-wrap:wrap">
+          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">сума</span> <b>${fmtMon(k.insuredSum)}</b></span>
+          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">${k.tariff?fmt1(k.tariff)+'% · ':''}платіж</span> <b>${fmtMon(k.totalPremium)}</b></span>
+          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">франшиза</span> <b>${k.deductiblePct?fmt1(k.deductiblePct)+'% · ':''}${fmtMon(k.deductible)}</b></span></div>
         ${pays.length ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${pays.map(p => payChip(k,p,i.nextPay,i.payD)).join('')}</div>` : '<div class="inz-sb" style="font-style:italic">Графік платежів не вказано</div>'}`;
     }
     return `<div class="inz-rw${i.k?' ka':''}" onclick="openVehTab(${v.id},'ins')">
