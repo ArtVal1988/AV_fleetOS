@@ -11412,14 +11412,20 @@ function ttDebtStartDate(b){
   const bd = new Date(ext.fromDate+'T00:00:00'); bd.setDate(bd.getDate()+full+1);
   return dStr(bd.getFullYear(), bd.getMonth(), bd.getDate());
 }
-let ttShownHv=1;
+// [№56] paid on an extension up to (and including) a date — payments after it did not exist yet on that day
+function extPaidAsOf(ext, dateStr){
+  const pays = ext && ext.payments;
+  if(!pays || !pays.length || !dateStr) return (ext && ext.amountPaid) || 0;
+  return pays.reduce((sum,p) => sum + ((!p.date || p.date <= dateStr) ? (parseFloat(p.amount)||0) : 0), 0);
+}
+let ttShownHv=1, ttShownHd=null;
 function showTooltip(e,bid,subContext,hoverDate){
   clearTimeout(ttHideTimer);
   const isSubNow = !!subContext;
   const _b0 = getBookingById(bid), _dsD = _b0 ? ttDebtStartDate(_b0) : null;
   const hv = (hoverDate && _dsD) ? (hoverDate>=_dsD ? 1 : 0) : 1;   // 0 = the hovered day is before the debt starts → no debt marks yet
-  if(ttShownBid===bid && ttShownSubMode===isSubNow && ttShownHv===hv){ positionTooltip(e); return; }
-  ttShownHv=hv; // same booking, same mode as already shown — just follow the cursor, skip rebuilding the whole tooltip
+  if(ttShownBid===bid && ttShownSubMode===isSubNow && ttShownHv===hv && ttShownHd===(hoverDate||null)){ positionTooltip(e); return; }
+  ttShownHv=hv; ttShownHd=hoverDate||null; // same booking, same mode as already shown — just follow the cursor, skip rebuilding the whole tooltip
   ttShownBid=bid;
   ttShownSubMode=isSubNow;
   tt.classList.remove('tt-dm');
@@ -11650,9 +11656,9 @@ function showTooltip(e,bid,subContext,hoverDate){
         const actDebt = (ext.cost||0)-(ext.amountPaid||0);
         if(ext.fromDate && ext.toDate && ext.cost>0){
           const _t0 = new Date(); _t0.setHours(0,0,0,0);
-          const _ts = dStr(_t0.getFullYear(), _t0.getMonth(), _t0.getDate());
+          const _ts = hoverDate || dStr(_t0.getFullYear(), _t0.getMonth(), _t0.getDate());   // [№56] the hovered calendar day (today when there is none)
           const _cl = _ts < ext.fromDate ? ext.fromDate : (_ts > ext.toDate ? ext.toDate : _ts);
-          extDebtTodayM = calcDebtAtDate(_cl, ext.fromDate, actDays, ext.cost, ext.amountPaid||0);
+          extDebtTodayM = calcDebtAtDate(_cl, ext.fromDate, actDays, ext.cost, extPaidAsOf(ext, _cl));
         }
         activeRow += mobT
           ? ''
@@ -11691,8 +11697,10 @@ function showTooltip(e,bid,subContext,hoverDate){
         }
         const today = new Date(); today.setHours(0,0,0,0);
         const todayStr = dStr(today.getFullYear(), today.getMonth(), today.getDate());
-        const clampedToday = todayStr < ext.fromDate ? ext.fromDate : (todayStr > ext.toDate ? ext.toDate : todayStr);
-        const debtToday = calcDebtAtDate(clampedToday, ext.fromDate, totalDays, ext.cost, paid);
+        const _atStr = hoverDate || todayStr;   // [№56] debt is counted on the hovered day
+        const _atD = hoverDate ? new Date(hoverDate+'T00:00:00') : today;
+        const clampedToday = _atStr < ext.fromDate ? ext.fromDate : (_atStr > ext.toDate ? ext.toDate : _atStr);
+        const debtToday = calcDebtAtDate(clampedToday, ext.fromDate, totalDays, ext.cost, extPaidAsOf(ext, clampedToday));
         const debtEnd = calcDebtAtDate(ext.toDate, ext.fromDate, totalDays, ext.cost, paid);
         const _cellLbl = 'font-size:8.5px;letter-spacing:.6px;color:#9a6b3c;font-weight:700;text-transform:uppercase;white-space:nowrap';
         if(mobT){
@@ -11700,7 +11708,7 @@ function showTooltip(e,bid,subContext,hoverDate){
           const _MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
           const _WD=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
           const _cc = curColor(extCur);
-          const _ufM = (b.fines||[]).filter(f=>!f.paid);
+          const _ufM = (b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate));
           const _fnBy = {}; _ufM.forEach(f=>{_fnBy[f.currency]=(_fnBy[f.currency]||0)+f.amount;});
           const _fnTxt = Object.entries(_fnBy).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ');
           let _left = '';
@@ -11710,7 +11718,7 @@ function showTooltip(e,bid,subContext,hoverDate){
             _left = `<div class="k l${_part?' part':''}"><label>Борг на <b>${String(_bd.getDate()).padStart(2,'0')}.${String(_bd.getMonth()+1).padStart(2,'0')}</b></label><b class="v">${fmtSmart(dayRemM)} <span class="cur-sm">${extCur}</span></b><small>(опл. <span style="color:${_cc};font-weight:800">${fmtSmart(_part?paidTowardDayM:0)} ${extCur}</span> з <span style="color:#ea580c;font-weight:800">${fmtSmart(dayRateM)} ${extCur}</span>)</small></div>`;
           }
           const _right = debtToday>0.009
-            ? `<div class="k r"><label>Борг на <b>${String(today.getDate()).padStart(2,'0')}.${String(today.getMonth()+1).padStart(2,'0')} ${['нд','пн','вт','ср','чт','пт','сб'][today.getDay()]}</b></label><b class="v">${fmtSmart(debtToday)} <span class="cur-sm">${extCur}</span></b>${_ufM.length?`<div class="fi"><span>🚔 Штраф${_ufM.length>1?' ('+_ufM.length+')':''}</span><span>${_fnTxt}</span></div>`:''}</div>`
+            ? `<div class="k r"><label>Борг на <b>${String(_atD.getDate()).padStart(2,'0')}.${String(_atD.getMonth()+1).padStart(2,'0')} ${['нд','пн','вт','ср','чт','пт','сб'][_atD.getDay()]}</b></label><b class="v">${fmtSmart(debtToday)} <span class="cur-sm">${extCur}</span></b>${_ufM.length?`<div class="fi"><span>🚔 Штраф${_ufM.length>1?' ('+_ufM.length+')':''}</span><span>${_fnTxt}</span></div>`:''}</div>`
             : '';
           debtAtDateWidget = (hv!==0 && (_left||_right)) ? `<div class="tt-dbx2">${_left}${_right}</div>` : '';
         } else
@@ -11833,7 +11841,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     const compM = b.orderCompany==='toprent' ? {n:'TopRent',c:'#1f6357'} : b.orderCompany==='rentplus' ? {n:'RentPlus',c:'#191970'} : null;
     const compChip = compM ? `<span class="tt-m-co" style="background:${compM.c}">${compM.n}</span>` : '';
     const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} ${fmtSmart(remM)} ${debtCurM}</span>` : '';
-    const ufH = (b.fines||[]).filter(f=>!f.paid);
+    const ufH = (b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate));
     const fnChip = (()=>{ if(!ufH.length) return ''; const byC={}; ufH.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
       return `<span class="tt-m-fn">🚔 Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
     const stRgb = /^#[0-9a-f]{6}$/i.test(st.color||'') ? [1,3,5].map(i=>parseInt(st.color.substr(i,2),16)) : [96,96,96];
@@ -11890,7 +11898,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:#b91c1c">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
     if(b.rate) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
     const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
-    const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid); if(!uf.length) return '';
+    const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate)); if(!uf.length) return '';
       const byC={}; uf.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
       return `<div class="tt-m-fine"><span>🚔 Штраф${uf.length>1?' ('+uf.length+')':''}</span><b>${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</b></div>`; })();
     // repair: ONE line in two columns — «В ремонті» left, dates right (reason below, small)
