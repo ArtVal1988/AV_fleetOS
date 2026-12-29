@@ -11616,7 +11616,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     // First (original) period — the base order itself, before any extension.
     const firstRemaining = b.partialPaymentActive ? Math.max(0, (cur==='₴' ? (totalUah||0) : (total||0)) - (b.amountPaid||0)) : 0;
     const firstStatus = firstRemaining > 0.009
-      ? ` <span style="color:#dc2626">борг ${fmtSmart(firstRemaining)} ${cur} ⚠</span>`
+      ? ` <span style="color:#dc2626">борг <span style="color:${curColor(cur)}">${fmtSmart(firstRemaining)} ${cur}</span> ⚠</span>`
       : ` <span style="color:#2F6364">✓</span>`;
     const firstRowHtml = perRow(
       `${fmtShortYear(b.start)}–${fmtShortYear(firstPeriodEnd)}`, '', '',
@@ -11715,10 +11715,10 @@ function showTooltip(e,bid,subContext,hoverDate){
           if(fullDaysCovered < totalDays){
             const _bd = new Date(ext.fromDate+'T00:00:00'); _bd.setDate(_bd.getDate()+fullDaysCovered+1);
             const _part = (typeof paidTowardDayM!=='undefined' && paidTowardDayM>0.005);
-            _left = `<div class="k l${_part?' part':''}"><label>Борг на <b>${String(_bd.getDate()).padStart(2,'0')}.${String(_bd.getMonth()+1).padStart(2,'0')}</b></label><b class="v">${fmtSmart(dayRemM)} <span class="cur-sm">${extCur}</span></b><small>(опл. <span style="color:${_cc};font-weight:800">${fmtSmart(_part?paidTowardDayM:0)} ${extCur}</span> з <span style="color:#ea580c;font-weight:800">${fmtSmart(dayRateM)} ${extCur}</span>)</small></div>`;
+            _left = `<div class="k l${_part?' part':''}"><label>Борг на <b>${String(_bd.getDate()).padStart(2,'0')}.${String(_bd.getMonth()+1).padStart(2,'0')}</b></label><b class="v" style="color:${_cc}">${fmtSmart(dayRemM)} <span class="cur-sm">${extCur}</span></b><small>(опл. <span style="color:${_cc};font-weight:800">${fmtSmart(_part?paidTowardDayM:0)} ${extCur}</span> з <span style="color:#ea580c;font-weight:800">${fmtSmart(dayRateM)} ${extCur}</span>)</small></div>`;
           }
           const _right = debtToday>0.009
-            ? `<div class="k r"><label>Борг на <b>${String(_atD.getDate()).padStart(2,'0')}.${String(_atD.getMonth()+1).padStart(2,'0')} ${['нд','пн','вт','ср','чт','пт','сб'][_atD.getDay()]}</b></label><b class="v">${fmtSmart(debtToday)} <span class="cur-sm">${extCur}</span></b>${_ufM.length?`<div class="fi"><span>🚔 Штраф${_ufM.length>1?' ('+_ufM.length+')':''}</span><span>${_fnTxt}</span></div>`:''}</div>`
+            ? `<div class="k r"><label>Борг на <b>${String(_atD.getDate()).padStart(2,'0')}.${String(_atD.getMonth()+1).padStart(2,'0')} ${['нд','пн','вт','ср','чт','пт','сб'][_atD.getDay()]}</b></label><b class="v" style="color:${_cc}">${fmtSmart(debtToday)} <span class="cur-sm">${extCur}</span></b>${_ufM.length?`<div class="fi"><span>🚔 Штраф${_ufM.length>1?' ('+_ufM.length+')':''}</span><span>${_fnTxt}</span></div>`:''}</div>`
             : '';
           debtAtDateWidget = (hv!==0 && (_left||_right)) ? `<div class="tt-dbx2">${_left}${_right}</div>` : '';
         } else
@@ -11840,7 +11840,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     // [№20] header: plate + status as one tab; company as a coloured block on the right; red gradient when there is a debt
     const compM = b.orderCompany==='toprent' ? {n:'TopRent',c:'#1f6357'} : b.orderCompany==='rentplus' ? {n:'RentPlus',c:'#191970'} : null;
     const compChip = compM ? `<span class="tt-m-co" style="background:${compM.c}">${compM.n}</span>` : '';
-    const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} ${fmtSmart(remM)} ${debtCurM}</span>` : '';
+    const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} <span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></span>` : '';
     const ufH = (b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate));
     const fnChip = (()=>{ if(!ufH.length) return ''; const byC={}; ufH.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
       return `<span class="tt-m-fn">🚔 Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
@@ -11895,7 +11895,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     }
     const kpis = [];
     if(b.deposit) kpis.push(`<div class="k dep"><label>Депозит</label><b><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></b></div>`);
-    if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:#b91c1c">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
+    if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
     if(b.rate) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
     const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
     const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate)); if(!uf.length) return '';
