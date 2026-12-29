@@ -7050,6 +7050,11 @@ html body #orders-panel-overlay .ordz-per label{display:none!important}
 html body #orders-panel-overlay .ordz-row .vh{display:flex;flex-direction:column;align-items:flex-start;gap:1px;white-space:normal}
 html body #orders-panel-overlay .ordz-row .vh .pl{margin-right:0!important}
 html body #orders-panel-overlay .ordz-row .vh .vn{font-size:10.5px;color:#6b7280;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* [№39] orders list: zebra rows + visible divider */
+#orders-panel-overlay .ordz-row{border-bottom:1px solid #d3ddf0!important}
+#orders-panel-overlay .ordz-row:nth-of-type(even){background:#f1f5fc}
+#orders-panel-overlay .ordz-row:hover,#orders-panel-overlay .ordz-row:nth-of-type(even):hover{background:#e6eefc}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
