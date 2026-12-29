@@ -65,8 +65,7 @@ pm2 save > /dev/null 2>&1
 # Copy update script
 cp $REPO_DIR/update.sh /root/update.sh
 chmod +x /root/update.sh
-# Replace placeholder with actual token in update script
-sed -i "s|https://github.com|https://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@github.com|g" $REPO_DIR/.git/config
+# NOTE: no access token is stored here. If the repository is private, set the token on the server by hand (git config http.extraheader) — never in a file in the repository.
 
 sleep 3
 STATUS=$(curl -s http://localhost:3000/api/health | python3 -c "import sys,json; print(json.load(sys.stdin).get('status','?'))" 2>/dev/null)

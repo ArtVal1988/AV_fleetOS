@@ -22294,12 +22294,6 @@ let EQUIP_PRESETS = [
   {key:'charger',label:'Зарядка для телефону',icon:'🔌'},
 ];
 function saveEquipPresets(){ apiFetch('PUT','/settings/equipment-presets',{value:EQUIP_PRESETS}); renderSvcStrips(true); }
-function openEquipPresetsPanel(){
-  if(!_currentUser || _currentUser.role !== 'admin'){ alert('Доступ лише для адміністраторів.'); return; }
-  document.getElementById('equip-presets-panel-overlay').style.display = 'flex';
-  renderEquipPresetsList();
-}
-function closeEquipPresetsPanel(){ document.getElementById('equip-presets-panel-overlay').style.display = 'none'; }
 function addEquipPreset(){
   let n = 1; while(EQUIP_PRESETS.some(x => x.key === 'custom'+n)) n++;
   EQUIP_PRESETS.push({key:'custom'+n, label:'Новий пункт', icon:'🧰'});
@@ -23249,10 +23243,6 @@ function doLogout(){
 }
 
 // ── USERS MANAGEMENT ──────────────────────────────────────────
-async function openUsersPanel(){
-  document.getElementById('users-panel-overlay').style.display='flex';
-  await loadUsersList();
-}
 async function logoutAllSessions(){
   if(!_currentUser || _currentUser.role!=='admin') return;
   if(!confirm('Завершити сесії ВСІХ користувачів на всіх пристроях?\n\nУсім, крім вас, доведеться увійти заново. Ви залишитесь у системі.')) return;
@@ -23263,9 +23253,6 @@ async function logoutAllSessions(){
     _token = data.token; localStorage.setItem('av_fleet_token', _token);
     alert('Готово: усі інші сесії завершено.');
   }catch(e){ alert('Сервер недоступний'); }
-}
-function closeUsersPanel(){
-  document.getElementById('users-panel-overlay').style.display='none';
 }
 
 // ── VEHICLES PANEL (list) ────────────────────────────────────────
@@ -28489,11 +28476,6 @@ function saveVehicleForm(){
   render();
 }
 
-function openStatusesPanel(){
-  document.getElementById('statuses-panel-overlay').style.display='flex';
-  renderStatusesPanelList();
-  renderRentedCompanyColorUI();
-}
 function renderRentedCompanyColorUI(){
   const inp = document.getElementById('stg-rc-input');
   const hex = document.getElementById('stg-rc-hex');
@@ -28512,9 +28494,6 @@ function setRentedCompanyColor(v){
 }
 function resetRentedCompanyColor(){
   setRentedCompanyColor(RENTED_COMPANY_COLOR_DEFAULT);
-}
-function closeStatusesPanel(){
-  document.getElementById('statuses-panel-overlay').style.display='none';
 }
 // Admin: change the order of statuses (list in this panel, legend, status dropdown).
 function moveStatus(key, dir){
@@ -28609,13 +28588,6 @@ function updateStatusColor(key, value){
   render();
 }
 
-function openClientTiersPanel(){
-  document.getElementById('client-tiers-panel-overlay').style.display='flex';
-  renderClientTiersPanelList();
-}
-function closeClientTiersPanel(){
-  document.getElementById('client-tiers-panel-overlay').style.display='none';
-}
 function addNewClientTier(){
   let n = 1;
   while(CTM['custom'+n]) n++;
@@ -29375,9 +29347,6 @@ document.addEventListener('keydown', e => {
   // z-index 500 — top-level panels (mutually exclusive in practice, order
   // between them doesn't matter, but all must come before the 300-tier)
   else if(document.getElementById('clients-panel-overlay')?.style.display==='flex') closeClientsPanel();
-  else if(document.getElementById('users-panel-overlay')?.style.display==='flex') closeUsersPanel();
-  else if(document.getElementById('statuses-panel-overlay')?.style.display==='flex') closeStatusesPanel();
-  else if(document.getElementById('client-tiers-panel-overlay')?.style.display==='flex') closeClientTiersPanel();
   else if(document.getElementById('report-panel-overlay')?.style.display==='flex') closeReportPanel();
   else if(document.getElementById('vehicles-panel-overlay')?.style.display==='flex') closeVehiclesPanel();
   else if(document.getElementById('spare-parts-panel-overlay')?.style.display==='flex') closeSparePartsPanel();
@@ -29404,7 +29373,6 @@ document.addEventListener('keydown', e => {
   else if(document.getElementById('insurance-overview-panel-overlay')?.style.display==='flex') closeInsuranceOverviewPanel();
   // z-index 200 — outermost, checked last
   else if(document.getElementById('maintenance-panel-overlay')?.style.display==='flex') closeMaintenancePanel();
-  else if(document.getElementById('equip-presets-panel-overlay')?.style.display==='flex') closeEquipPresetsPanel();
   else if(document.getElementById('settings-hub-panel-overlay')?.style.display==='flex') closeSettingsHubPanel();
 });
 // (outside-click-to-close intentionally removed — modals close only via their ✕ button)
