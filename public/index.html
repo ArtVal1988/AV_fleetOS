@@ -7019,6 +7019,31 @@ html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-
 html body #insurance-overview-panel-overlay #ins-ins-list{max-height:190px;overflow-y:auto;overflow-x:hidden;padding:4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
 html body #insurance-overview-panel-overlay #ins-ins-list::-webkit-scrollbar{width:6px}
 html body #insurance-overview-panel-overlay #ins-ins-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
+
+/* [№36] KASKO cell: validity pill, 4-step payment scale, sum / yearly payment / deductible columns */
+#insurance-overview-panel-overlay .inz-ktop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#insurance-overview-panel-overlay .inz-kpill{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:10px;padding:2px 9px;color:#fff;white-space:nowrap}
+#insurance-overview-panel-overlay .inz-kinfo{display:flex;margin-top:8px;background:#eef2fb;border-radius:9px;padding:6px 0}
+#insurance-overview-panel-overlay .inz-kinfo > div{flex:1;min-width:0;padding:0 10px;border-right:1px solid #d3ddf0}
+#insurance-overview-panel-overlay .inz-kinfo > div:last-child{border-right:0}
+#insurance-overview-panel-overlay .inz-kinfo em{display:block;font-style:normal;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.4px}
+#insurance-overview-panel-overlay .inz-kinfo b{display:block;font-size:14px;font-weight:800;margin-top:1px;white-space:nowrap}
+#insurance-overview-panel-overlay .inz-kinfo small{display:block;font-size:10px;color:#6b7280;white-space:nowrap}
+#insurance-overview-panel-overlay .inz-sc{position:relative;margin-top:24px}
+#insurance-overview-panel-overlay .inz-sgs{display:flex;border-radius:7px;overflow:hidden}
+#insurance-overview-panel-overlay .inz-sg{height:26px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;border-right:2px solid #fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;box-sizing:border-box;color:#fff}
+#insurance-overview-panel-overlay .inz-sg:last-child{border-right:0}
+#insurance-overview-panel-overlay .inz-sg.pd{background:#22a06b}
+#insurance-overview-panel-overlay .inz-sg.od{background:#ef4444}
+#insurance-overview-panel-overlay .inz-sg.nx{background:#f59e0b}
+#insurance-overview-panel-overlay .inz-sg.ft{background:#dfe5f1;color:#374151}
+#insurance-overview-panel-overlay .inz-sg.off{background:#eef1f6;color:#9ca3af;font-weight:600}
+#insurance-overview-panel-overlay .inz-today{position:absolute;top:-8px;height:42px;width:2px;background:#1e3a8a;pointer-events:none}
+#insurance-overview-panel-overlay .inz-todl{position:absolute;top:-20px;font-size:8.5px;font-weight:800;color:#1e3a8a;white-space:nowrap;pointer-events:none}
+#insurance-overview-panel-overlay .inz-sce{display:flex;justify-content:space-between;font-size:9px;color:#6b7280;margin-top:4px}
+@media (min-width:901px){
+html body #insurance-overview-panel-overlay .inz-rw,html body #insurance-overview-panel-overlay .inz-colh{grid-template-columns:minmax(0,1fr) 138px minmax(0,470px) 34px!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -24447,14 +24472,37 @@ function renderInsuranceOverviewPanel(){
     }
     let kaHtml = `<div>${none}</div>`;
     if(i.k){
-      const k = i.k, pays = k.payments||[];
+      const k = i.k, pays = (k.payments||[]).slice().sort((x,y)=>String(x.date||'').localeCompare(String(y.date||'')));
       const closed = pays.some(p => p.noRenewal);
-      kaHtml = `<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}</div>
-        <div style="display:flex;gap:2px 14px;margin-top:3px;flex-wrap:wrap">
-          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">сума</span> <b>${fmtMon(k.insuredSum)}</b></span>
-          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">${k.tariff?fmt1(k.tariff)+'% · ':''}платіж</span> <b>${fmtMon(k.totalPremium)}</b></span>
-          <span style="font-size:11px;white-space:nowrap"><span class="inz-lab">франшиза</span> <b>${k.deductiblePct?fmt1(k.deductiblePct)+'% · ':''}${fmtMon(k.deductible)}</b></span></div>
-        ${pays.length ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${pays.map(p => payChip(k,p,i.nextPay,i.payD)).join('')}</div>` : '<div class="inz-sb" style="font-style:italic">Графік платежів не вказано</div>'}`;
+      // [№36] validity pill + payment scale (segments by time: paid / debt / next / later) + sum · yearly payment · deductible
+      const dl = daysFromNow(k.end);
+      const lc = dl===null ? '#94a3b8' : dl<0 ? '#ef4444' : dl<=30 ? '#f59e0b' : '#22a06b';
+      const pill = dl===null ? '' : `<span class="inz-kpill" style="background:${lc}">${dl<0 ? 'закінчився '+sd(k.end)+' · '+(-dl)+' дн тому' : 'до '+sd(k.end)+' · ще '+dl+' дн'}</span>`;
+      let scale = '<div class="inz-sb" style="font-style:italic;margin-top:8px">Графік платежів не вказано</div>';
+      if(pays.length && k.start && k.end){
+        const t0 = new Date(k.start+'T00:00:00').getTime(), t1 = new Date(k.end+'T00:00:00').getTime(), span = Math.max(1, t1-t0);
+        const tm = d => new Date(d+'T00:00:00').getTime();
+        const bounds = [t0, ...pays.slice(1).map(p => Math.min(t1, Math.max(t0, tm(p.date)))), t1];
+        let nextSeen = false;
+        const segs = pays.map((p, n) => {
+          const label = k.paymentType==='quarterly' ? 'Q'+p.quarter : 'Платіж';
+          const dd = daysFromNow(p.date), amt = p.amount ? Number(p.amount).toLocaleString('uk-UA')+' ₴' : '';
+          const w = Math.max(6, (bounds[n+1]-bounds[n])/span*100);
+          let cls, txt;
+          if(kaskoPayInactive(k,p)){ cls='off'; txt = sd(p.date).slice(0,5); }
+          else if(p.paid){ cls='pd'; txt = '✓ оплачено'; }
+          else if(dd!==null && dd<0){ cls='od'; txt = 'борг '+amt; }
+          else if(!nextSeen){ nextSeen = true; cls='nx'; txt = sd(p.date).slice(0,5)+(amt?' · '+amt:''); }
+          else { cls='ft'; txt = sd(p.date).slice(0,5); }
+          return `<div class="inz-sg ${cls}" style="width:${w}%" title="${label}: ${sd(p.date)}${amt?' · '+amt:''}">${label} · ${txt}</div>`;
+        }).join('');
+        const tp = Math.max(0, Math.min(100, (Date.now()-t0)/span*100));
+        scale = `<div class="inz-sc"><div class="inz-sgs">${segs}</div><i class="inz-today" style="left:${Math.min(tp,99.4)}%"></i><b class="inz-todl" style="left:${Math.min(tp,99.4)}%;transform:translateX(${tp>90?'-100%':'-50%'})">▼ сьогодні</b><div class="inz-sce"><span>${sd(k.start)}</span><span>${sd(k.end)}</span></div></div>`;
+      }
+      const dedSub = k.deductiblePct ? fmt1(k.deductiblePct)+'% від суми' : '';
+      kaHtml = `<div class="top inz-ktop"><span class="inz-nm" style="flex:none">${escHtml(k.insurer||'—')}</span><span class="inz-sb" style="margin:0">${sd(k.start)}–${sd(k.end)}</span>${closed ? '<span class="inz-chd na" style="padding:1px 7px">⛔ без продовження</span>' : ''}${pill}</div>
+        <div class="inz-kinfo"><div><em>Страхова сума</em><b>${fmtMon(k.insuredSum)}</b><small>на що застраховано</small></div><div><em>Платіж за рік</em><b>${fmtMon(k.totalPremium)}</b><small>${k.tariff?'тариф '+fmt1(k.tariff)+'%':'&nbsp;'}</small></div><div><em>Франшиза</em><b>${fmtMon(k.deductible)}</b><small>${dedSub||'&nbsp;'}</small></div></div>
+        ${scale}`;
     }
     return `<div class="inz-rw${i.k?' ka':''}" onclick="openVehTab(${v.id},'ins')">
       <div style="display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-width:0"><span class="inz-plate"><i>UA</i><b>${plateTxt(v.plate)}</b></span><span class="vlp-logo">${vfzLogoHtml(v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="inz-nm">${escHtml(stripYear(v.name))}</div><div class="inz-sb">${escHtml(cat.name)}</div></div></div>
