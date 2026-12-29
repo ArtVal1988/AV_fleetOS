@@ -11933,7 +11933,7 @@ function showTooltip(e,bid,subContext,hoverDate){
       return `<span class="tt-m-fn">🚔 Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
     const stRgb = /^#[0-9a-f]{6}$/i.test(st.color||'') ? [1,3,5].map(i=>parseInt(st.color.substr(i,2),16)) : [96,96,96];
     const stTxt = (stRgb[0]*.299+stRgb[1]*.587+stRgb[2]*.114) > 150 ? '#0f172a' : '#fff';
-    const hdM = `<div class="tt-m-hd tt-m-hd2${remM>0.009?' debt':''}"><span class="tt-m-tag"><span class="tt-m-plate">${v?escHtml(v.plate):'—'}</span><span class="tt-m-st" style="background:${st.color};color:${stTxt}">${st.label}</span></span><span class="tt-m-right">${(debtChip||fnChip)?`<span class="tt-m-stk">${debtChip}${fnChip}</span>`:''}${compChip}</span></div>`;
+    const hdM = `<div class="tt-m-hd tt-m-hd2${remM>0.009?' debt':''}"><span class="tt-sp-st" style="--sc:${st.color||'#64748b'}"><i></i>${escHtml(st.label)}</span><span class="tt-m-right">${(debtChip||fnChip)?`<span class="tt-m-stk">${debtChip}${fnChip}</span>`:''}${compChip}</span></div>`;
     // client: legal entities keep the blue company card; people get the name (full width) + phone row with messengers and a small call button
     let cliM = nameRow;
     if(!(b.clientType && b.clientType!=='individual' && primaryName)){
