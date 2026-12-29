@@ -10720,7 +10720,7 @@ function renderMonthLabel(){
   try{
     const _n=new Date(), _M=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'], _W=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
     const _t=document.getElementById('mn-td-txt');
-    if(_t) _t.innerHTML='Сьогодні, '+_n.getDate()+' '+_M[_n.getMonth()]+'<span class="mn-wd">, '+_W[_n.getDay()]+'</span>';
+    if(_t) _t.innerHTML='Сьогодні, '+String(_n.getDate()).padStart(2,'0')+'.'+String(_n.getMonth()+1).padStart(2,'0')+'.'+_n.getFullYear()+'<span class="mn-wd">, '+_W[_n.getDay()]+'</span>';
   }catch(e){}
   const endD=colDate(VIEW_DAYS);
   const isMobile = isMobileViewport();
