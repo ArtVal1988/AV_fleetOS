@@ -28451,10 +28451,10 @@ document.addEventListener('change', e => { if(e.target && e.target.closest && e.
 function openVehicleForm(vehicleId){
   document.getElementById('vf-error').style.display='none';
   document.getElementById('vf-id').value = vehicleId || '';
+  const v = vehicleId ? ALL_VEHICLES.find(x=>x.id===vehicleId) : null;
   { const _isAdm = !!_currentUser && _currentUser.role === 'admin'; // the «Архів» section can be chosen only by an admin (or kept if the car is already there)
     document.getElementById('vf-category').innerHTML = '<option value="">—</option>' + CATEGORIES.filter(c=>_isAdm || c.name!=='Архів' || (v && c.vehicles.includes(v))).map(c=>`<option>${c.name}</option>`).join(''); }
 
-  const v = vehicleId ? ALL_VEHICLES.find(x=>x.id===vehicleId) : null;
   document.getElementById('vf-title').textContent = v ? 'Картка авто' : '+ Нове авто';
 
   const s = v?.specs || {};
