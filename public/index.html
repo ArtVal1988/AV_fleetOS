@@ -6989,6 +6989,7 @@ html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;
 
 /* [№25] side-menu windows: number plates without a frame; first/last letters a bit smaller than the 4 digits */
 .pl-s{font-size:.82em}
+.pl-s + .pl-d,.pl-d + .pl-s{margin-left:.4em}
 html body #vehicles-panel-overlay .vlp-plate,html body #maintenance-panel-overlay .mnz-plate,html body #insurance-overview-panel-overlay .inz-plate{border:0!important;border-radius:0!important;background:none!important;height:auto!important;overflow:visible!important;align-items:center}
 html body #vehicles-panel-overlay .vlp-plate i,html body #maintenance-panel-overlay .mnz-plate i,html body #insurance-overview-panel-overlay .inz-plate i{display:none!important}
 html body #vehicles-panel-overlay .vlp-plate b,html body #maintenance-panel-overlay .mnz-plate b,html body #insurance-overview-panel-overlay .inz-plate b{padding:0!important;font-size:15px!important;letter-spacing:.6px!important;font-weight:800;align-items:baseline;justify-content:flex-start;width:auto!important;min-width:104px;color:#111}
@@ -24528,7 +24529,7 @@ function plateTxt(p){
   const t = String(p==null?'':p), m = /^(\D*?)(\d+)(\D*)$/.exec(t.trim());
   const e = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   if(!m) return e(t);
-  return (m[1]?'<span class="pl-s">'+e(m[1])+'</span>':'')+e(m[2])+(m[3]?'<span class="pl-s">'+e(m[3])+'</span>':'');
+  return (m[1]?'<span class="pl-s">'+e(m[1])+'</span>':'')+'<span class="pl-d">'+e(m[2])+'</span>'+(m[3]?'<span class="pl-s">'+e(m[3])+'</span>':'');
 }
 function plateHtml(v){ return `<span class="mnz-plate"><i>UA</i><b>${plateTxt(v.plate)}</b></span>`; }
 function spVehFilter(){
