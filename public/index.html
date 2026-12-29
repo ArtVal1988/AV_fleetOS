@@ -27555,6 +27555,7 @@ function renameVehicleCategory(oldName, newName){
 function archiveVehicle(id){
   const v = ALL_VEHICLES.find(x=>x.id===id);
   if(!v) return;
+  if(!_currentUser || _currentUser.role !== 'admin'){ alert('Переносити авто в архів може лише адміністратор.'); return; }
   if(!confirm(`Перенести "${v.name}" (${v.plate}) в архів? Усі документи, страхування, ТО та історія бронювань лишаться недоторканими — авто просто зникне з активного графіка.`)) return;
   const currentCat = CATEGORIES.find(c=>c.vehicles.includes(v));
   v.archivedFrom = currentCat ? currentCat.name : null;
@@ -28334,7 +28335,8 @@ document.addEventListener('change', e => { if(e.target && e.target.closest && e.
 function openVehicleForm(vehicleId){
   document.getElementById('vf-error').style.display='none';
   document.getElementById('vf-id').value = vehicleId || '';
-  document.getElementById('vf-category').innerHTML = '<option value="">—</option>' + CATEGORIES.map(c=>`<option>${c.name}</option>`).join('');
+  { const _isAdm = !!_currentUser && _currentUser.role === 'admin'; // the «Архів» section can be chosen only by an admin (or kept if the car is already there)
+    document.getElementById('vf-category').innerHTML = '<option value="">—</option>' + CATEGORIES.filter(c=>_isAdm || c.name!=='Архів' || (v && c.vehicles.includes(v))).map(c=>`<option>${c.name}</option>`).join(''); }
 
   const v = vehicleId ? ALL_VEHICLES.find(x=>x.id===vehicleId) : null;
   document.getElementById('vf-title').textContent = v ? 'Картка авто' : '+ Нове авто';
@@ -28375,7 +28377,7 @@ function openVehicleForm(vehicleId){
   const ab = document.getElementById('vf-archive-btn');
   if(ab){
     const inArch = !!v && !!CATEGORIES.find(c=>c.name==='Архів')?.vehicles.includes(v);
-    ab.style.display = v ? '' : 'none';
+    ab.style.display = (v && (inArch || (_currentUser && _currentUser.role === 'admin'))) ? '' : 'none'; // adding to the archive is admin-only
     ab.innerHTML = inArch ? '<span class="vf-ab-i">↩</span><span class="vf-ab-t"> Відновити з архіву</span>' : '<span class="vf-ab-i">📦</span><span class="vf-ab-t"> В архів</span>';
     ab.classList.toggle('is-arch', inArch); ab.title = inArch ? 'Відновити з архіву' : 'В архів';
   }
@@ -28403,6 +28405,7 @@ function vfArchiveClick(){
   if(!v) return;
   const arch = CATEGORIES.find(c=>c.name==='Архів');
   const was = !!arch && arch.vehicles.includes(v);
+  if(!was && (!_currentUser || _currentUser.role !== 'admin')){ alert('Переносити авто в архів може лише адміністратор.'); return; }
   if(was) restoreVehicleFromArchive(id); else archiveVehicle(id);
   const now = !!CATEGORIES.find(c=>c.name==='Архів')?.vehicles.includes(v);
   if(now !== was) closeVehicleForm();
