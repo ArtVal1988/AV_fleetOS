@@ -6986,6 +6986,13 @@ html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;
 .tt-nt .h{font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#0e7490;margin-bottom:2px}
 .tt-nt .n{font-size:10.5px;line-height:1.35;color:#1f2937;padding:1px 0;white-space:pre-wrap}
 .tt-nt .n.star{color:#92400e;font-weight:700}
+
+/* [№25] side-menu windows: number plates without a frame; first/last letters a bit smaller than the 4 digits */
+.pl-s{font-size:.82em}
+html body #vehicles-panel-overlay .vlp-plate,html body #maintenance-panel-overlay .mnz-plate,html body #insurance-overview-panel-overlay .inz-plate{border:0!important;border-radius:0!important;background:none!important;height:auto!important;overflow:visible!important;align-items:center}
+html body #vehicles-panel-overlay .vlp-plate i,html body #maintenance-panel-overlay .mnz-plate i,html body #insurance-overview-panel-overlay .inz-plate i{display:none!important}
+html body #vehicles-panel-overlay .vlp-plate b,html body #maintenance-panel-overlay .mnz-plate b,html body #insurance-overview-panel-overlay .inz-plate b{padding:0!important;font-size:15px!important;letter-spacing:.6px!important;font-weight:800;align-items:baseline;justify-content:flex-start;width:auto!important;min-width:104px;color:#111}
+html body #report-panel-overlay .rpz-tbl .pl,html body #orders-panel-overlay .ordz-row .pl,html body #docarchive-panel-overlay .pl{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:13px!important;letter-spacing:.4px;color:#111!important}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -15860,7 +15867,7 @@ function renderReportResults(rows){
           const barW = maxRev>0 ? Math.round(r.revenueUSD/maxRev*100) : 0;
           return `
           <tr class="${isIdle?'idle':''}">
-            <td><span class="dot" style="background:${catColor}" title="${cat?.name||''}"></span><span class="pl">${r.v.plate}</span><span style="color:#6b7280">${r.v.name}</span></td>
+            <td><span class="dot" style="background:${catColor}" title="${cat?.name||''}"></span><span class="pl">${plateTxt(r.v.plate)}</span><span style="color:#6b7280">${r.v.name}</span></td>
             <td class="r">${Math.round(r.days*100)/100}</td>
             <td class="r">${avgDailyRate ? '$'+avgDailyRate.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}) : '—'}</td>
             <td class="r"><b>${fmtRevenue(r.revenueUSD)}</b></td>
@@ -24419,7 +24426,7 @@ function renderInsuranceOverviewPanel(){
         ${pays.length ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${pays.map(p => payChip(k,p,i.nextPay,i.payD)).join('')}</div>` : '<div class="inz-sb" style="font-style:italic">Графік платежів не вказано</div>'}`;
     }
     return `<div class="inz-rw${i.k?' ka':''}" onclick="openVehTab(${v.id},'ins')">
-      <div style="display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-width:0"><span class="inz-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span><span class="vlp-logo">${vfzLogoHtml(v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="inz-nm">${escHtml(stripYear(v.name))}</div><div class="inz-sb">${escHtml(cat.name)}</div></div></div>
+      <div style="display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-width:0"><span class="inz-plate"><i>UA</i><b>${plateTxt(v.plate)}</b></span><span class="vlp-logo">${vfzLogoHtml(v.specs?.brand,'vfz-logo')}</span><div style="min-width:0"><div class="inz-nm">${escHtml(stripYear(v.name))}</div><div class="inz-sb">${escHtml(cat.name)}</div></div></div>
       <div class="inz-sep"><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span class="inz-nm" style="font-size:12px">${i.os ? escHtml(i.os.ins) : '—'}</span>${osHtml}</div></div>
       <div class="inz-sep">${kaHtml}</div>
       <div><button class="inz-ib" onclick="event.stopPropagation();openVehTab(${v.id},'ins')" title="Відкрити картку авто">✎</button></div></div>`;
@@ -24516,7 +24523,14 @@ function renderMaintenancePanelList(){
   document.getElementById('maint-panel-list').innerHTML = html || '<div class="mnz-empty">Авто не знайдено</div>';
   const mcap = document.getElementById('maint-cap'); if(mcap) mcap.textContent = rows.length;
 }
-function plateHtml(v){ return `<span class="mnz-plate"><i>UA</i><b>${escHtml(v.plate)}</b></span>`; }
+// [№25] plate without a frame: the first and last letters are a bit smaller than the digits («AX 0007 XA»)
+function plateTxt(p){
+  const t = String(p==null?'':p), m = /^(\D*?)(\d+)(\D*)$/.exec(t.trim());
+  const e = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  if(!m) return e(t);
+  return (m[1]?'<span class="pl-s">'+e(m[1])+'</span>':'')+e(m[2])+(m[3]?'<span class="pl-s">'+e(m[3])+'</span>':'');
+}
+function plateHtml(v){ return `<span class="mnz-plate"><i>UA</i><b>${plateTxt(v.plate)}</b></span>`; }
 function spVehFilter(){
   const q = ((document.getElementById('sp-veh-q')||{}).value||'').trim().toLowerCase();
   document.querySelectorAll('#sp-veh-list .spz-lf').forEach(el => { el.style.display = (!q || el.textContent.toLowerCase().includes(q)) ? '' : 'none'; });
@@ -26519,7 +26533,7 @@ function renderDocArchiveList(){
         <div class="r1">
           <span class="car" id="dac-${gid}">${open?'▾':'▸'}</span>
           <div class="nm" title="${esc(contract.client_name||'')}">${esc(contract.client_name||'—')}</div>
-          <div class="vh">${contract.vehicle_plate ? `<span class="pl">${esc(contract.vehicle_plate)}</span>` : ''}${esc(contract.vehicle_name||'')}</div>
+          <div class="vh">${contract.vehicle_plate ? `<span class="pl">${plateTxt(contract.vehicle_plate)}</span>` : ''}${esc(contract.vehicle_name||'')}</div>
           <div class="dt">${dateStr}</div>
         </div>
         <div class="r2"><span class="num">${esc(contract.contract_number || ('Замовлення №'+contract.booking_id))}</span>${chips}</div>
@@ -26702,7 +26716,7 @@ function renderOrdersList(){
     const typeLabel = b.clientType && b.clientType !== 'individual' ? (b.clientType === 'fop_no_vat' ? 'ФОП/ТОВ без ПДВ' : 'ФОП/ТОВ з ПДВ') : '';
     html += `<div class="ordz-row" onclick="openBookingFromOrders(${b.id})" style="border-left-color:${st.color}">
       <div class="cl"><div class="nm" title="${esc(client)}">${esc(client)}</div><div class="sub">${esc(c.phone||'')}${typeLabel ? (c.phone?' · ':'')+typeLabel : ''}</div></div>
-      <div class="vh">${v ? `<span class="pl">${esc(v.plate)}</span>${esc(stripYear ? stripYear(v.name) : v.name)}` : '—'}</div>
+      <div class="vh">${v ? `<span class="pl">${plateTxt(v.plate)}</span>${esc(stripYear ? stripYear(v.name) : v.name)}` : '—'}</div>
       <div class="dt">${b.start ? fmt(b.start) : '—'} – ${end ? fmt(end) : '—'}<div class="sub">${meta}</div></div>
       <span class="ordz-pill" style="background:${st.color}22;color:${st.color}">${esc(st.label)}</span>
     </div>`;
@@ -27284,7 +27298,7 @@ function renderVehiclesPanelList(){
         <div class="veh-row vlp-row" data-vid="${v.id}" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
           ${q?'':'ondragstart="vehRowDragStart(event)" ondragover="vehRowDragOver(event)" ondrop="vehRowDrop(event)" ondragend="vehRowDragEnd(event)"'}>
           <div class="veh-row-line1 vlp-l1">
-            <span class="vlp-plate" onclick="openDocsModal(${v.id})" title="Відкрити документи"><i>UA</i><b>${escHtml(v.plate)}</b></span>
+            <span class="vlp-plate" onclick="openDocsModal(${v.id})" title="Відкрити документи"><i>UA</i><b>${plateTxt(v.plate)}</b></span>
             <span class="vlp-logo">${vfzLogoHtml(v.specs?.brand, 'vfz-logo')}</span>
             <div class="vlp-nmbox">
               <div class="vlp-nm">${escHtml(brandModel)}</div>
