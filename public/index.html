@@ -7201,6 +7201,13 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
 .dsh-chip.r>span:first-child{color:#c2610d}
 .dsh-chip.f{background:#fee2e2}.dsh-chip.f>span:first-child{color:#dc2626}
 .dsh-chip.s{background:#f3e8ff}.dsh-chip.s>span:first-child{color:#7c3aed}
+
+/* [№59] calendar: column of the date picked in the header */
+#cal-table thead th.th-day{cursor:pointer}
+#cal-table thead th.th-day.sel-col{background:#dbeafe!important;box-shadow:inset 0 3px 0 #2563eb,inset 2px 0 0 #2563eb,inset -2px 0 0 #2563eb}
+#cal-table thead th.th-day.sel-col .th-day-num,#cal-table thead th.th-day.sel-col .th-day-dow{color:#1d4ed8!important}
+#cal-table tbody td.sel-col{position:relative}
+#cal-table tbody td.sel-col::after{content:"";position:absolute;inset:0;background:rgba(37,99,235,.10);border-left:2px solid #2563eb;border-right:2px solid #2563eb;pointer-events:none;z-index:4}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10681,7 +10688,29 @@ const ICON_SERVICE   = '<svg viewBox="0 0 24 24" width="13" height="13" fill="no
 const ICON_INFO      = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
 const ICON_INSURANCE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
 const ICON_DOCS      = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
-function render(){renderMonthLabel();renderLegend();renderCalendar();try{updateReturnBanner();}catch(e){}}
+function render(){renderMonthLabel();renderLegend();renderCalendar();try{applyCalSelCol();}catch(e){}try{updateReturnBanner();}catch(e){}}
+// [№59] click on a date in the calendar header: the column is highlighted and the dashboard opens on that date
+let calSelDate = null;
+function applyCalSelCol(){
+  document.querySelectorAll('#cal-table .sel-col').forEach(el => el.classList.remove('sel-col'));
+  if(!calSelDate) return;
+  const ths = [...document.querySelectorAll('#cal-table thead th.th-day')];
+  const i = ths.findIndex(th => th.dataset.ds === calSelDate);
+  if(i < 0) return;
+  ths[i].classList.add('sel-col');
+  document.querySelectorAll('#cal-table tbody tr.veh-row').forEach(tr => { const td = tr.children[i+1]; if(td) td.classList.add('sel-col'); });
+}
+function calHeadClick(ds){
+  if(isMobileViewport() || _calPanMoved) return;   // desktop only; a drag-scroll is not a click
+  calSelDate = ds;
+  applyCalSelCol();
+  const t = new Date();
+  dashboardSelectedDate = (ds === dStr(t.getFullYear(), t.getMonth(), t.getDate())) ? null : ds;
+  dashPinned = false;
+  document.getElementById('dashboard-panel-overlay').style.display = 'flex';
+  renderDashboard();
+}
+let _calPanMoved = false;
 
 function renderMonthLabel(){
   try{
@@ -11201,7 +11230,7 @@ function renderCalendar(){
   const getDow=d=>DOW[colDate(d).getDay()];
 
   const thDays=days.map((d,i)=>{
-    return `<th class="th-day${isWE(d)?' weekend':''}${isToday(d)?' today-col':''}${isMonthStart(d)?' month-start-col':''}">
+    return `<th class="th-day${isWE(d)?' weekend':''}${isToday(d)?' today-col':''}${isMonthStart(d)?' month-start-col':''}" data-ds="${colDateStr(d)}" onclick="calHeadClick('${colDateStr(d)}')" title="Відкрити дашборд на цю дату">
     <div class="th-day-num">${String(colDate(d).getDate()).padStart(2,'0')}</div>
     <div class="th-day-dow">${getDow(d)}</div></th>`;
   }).join('');
@@ -12516,6 +12545,7 @@ document.addEventListener('mousemove', e => {
   scrollEl.scrollLeft = Math.max(0, Math.min(maxScroll, target));
 });
 document.addEventListener('mouseup', () => {
+  if(panState && panState.moved){ _calPanMoved = true; setTimeout(()=>{ _calPanMoved = false; }, 80); }
   if(panState) document.body.style.userSelect = '';
   panState = null;
   stopPanEdgeTimer();
@@ -15526,7 +15556,7 @@ function shiftWindow(days){
 }
 
 function goToday(){
-  dashPinned=false; dashboardSelectedDate=null;   // «Сьогодні» also returns the dashboard to today
+  dashPinned=false; dashboardSelectedDate=null; calSelDate=null;   // «Сьогодні» also returns the dashboard to today
   viewStartDate=new Date(today);
   viewYear=viewStartDate.getFullYear();
   viewMonth=viewStartDate.getMonth();
@@ -15541,6 +15571,7 @@ function toggleHide(key){if(hiddenStatuses.has(key))hiddenStatuses.delete(key);e
 let dashboardSelectedDate = null; // null means "use today"
 function setDashboardDate(value){
   dashboardSelectedDate = value || null;
+  if(calSelDate !== null){ calSelDate = value || null; try{applyCalSelCol();}catch(e){} }
   renderDashboard();
 }
 function shiftDashboardDay(delta){
