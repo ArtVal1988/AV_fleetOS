@@ -12638,6 +12638,8 @@ function toggleBmMoreMenu(e){
 }
 function closeBookingModal(){
   bmVehPickerClose();
+  { const ov = document.getElementById('orders-panel-overlay');
+    if(ov && ov.style.zIndex==='250'){ ov.style.zIndex = '500'; if(ov.style.display==='flex') setTimeout(()=>{ try{ renderOrdersList(); }catch(_){} }, 0); } }
   document.getElementById('booking-modal').classList.remove('open');
   bmProgStart(false);
   bmSetPd(false);
@@ -26426,8 +26428,11 @@ function ordResetAndRender(){ ORD_LIMIT = 100; renderOrdersList(); }
 function ordShowMore(){ ORD_LIMIT += 100; renderOrdersList(); }
 function ordSetStatus(key){ const s = document.getElementById('ord-status'); if(s) s.value = key; ordResetAndRender(); }
 function openBookingFromOrders(id){
-  closeOrdersPanel();
+  // [№13] the orders window stays open under the booking card (it is lowered below the card while the card is open)
+  const ov = document.getElementById('orders-panel-overlay');
+  if(ov) ov.style.zIndex = '250';
   editBooking(id);
+  if(!document.getElementById('booking-modal')?.classList.contains('open') && ov) ov.style.zIndex = '500';   // the card did not open
 }
 // Date filter: a month (quick picker / arrows) or a free from–to range. A booking
 // matches when its rental period overlaps the chosen range.
@@ -29064,6 +29069,8 @@ document.addEventListener('keydown', e => {
   else if(document.getElementById('add-work-modal')?.classList.contains('open')) document.getElementById('add-work-modal').classList.remove('open');
   // z-index 520 — part edit form, opened from within Склад запчастин (500)
   else if(document.getElementById('spare-part-form-overlay')?.style.display==='flex') closeSparePartForm();
+  // booking card opened over the orders window: Esc closes the card first
+  else if(document.getElementById('orders-panel-overlay')?.style.zIndex==='250' && document.getElementById('booking-modal')?.classList.contains('open')) closeBookingModal();
   // z-index 500 — top-level panels (mutually exclusive in practice, order
   // between them doesn't matter, but all must come before the 300-tier)
   else if(document.getElementById('clients-panel-overlay')?.style.display==='flex') closeClientsPanel();
