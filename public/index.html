@@ -15634,13 +15634,15 @@ function dashPlanDebt(todayStr, o){
     });
   });
   const returnsToday = bookings.filter(b => SM[b.status]?.isBooking !== false && getEffectiveEnd(b)===todayStr && !(b.endKm>0) && !otherCatVehicleIds.has(b.vehicleId)).concat(substituteReturns);
-  const overdue = bookings
-    .filter(b => calcBookingDebt(b) > 0 && !otherCatVehicleIds.has(b.vehicleId))
-    .sort((a,b2) => calcBookingDebt(b2) - calcBookingDebt(a));
   const dashBookingsWithRate = bookings.filter(b => b.currency==='₴' && parseFloat(b.exchangeRate)>0);
   const dashFallbackRate = dashBookingsWithRate.length
     ? dashBookingsWithRate.reduce((latest,b) => b.start > latest.start ? b : latest).exchangeRate
     : 0;
+  // [№65] a booking is in the debt list when it has a rent debt OR unpaid fines / services (deductions)
+  const dashTotalDebt = b => calcBookingDebt(b) + (calcFinesDebt(b, dashFallbackRate).debtUSD || 0);
+  const overdue = bookings
+    .filter(b => dashTotalDebt(b) > 0 && !otherCatVehicleIds.has(b.vehicleId))
+    .sort((a,b2) => dashTotalDebt(b2) - dashTotalDebt(a));
 
   // ── Plan for the day: pickups, returns, planned works and insurance deadlines on that date ──
   const dashVeh = v => v && !catNameIn(v.category,['Архів']) && !CATEGORIES.some(c=>catNameIn(c.name,['Архів']) && (c.vehicles||[]).some(x=>x.id===v.id)) && !otherCatVehicleIds.has(v.id);
@@ -15707,7 +15709,7 @@ function dashPlanDebt(todayStr, o){
     // [№54] debt kind as coloured chips (like the order tooltip): Оренда / 🚔 Штраф / Послуги
     const cc = t => escHtml(t).replace(/(\d[\d\s.,]*) ([$₴])/g, (m,a,c) => `<span style="color:${curColor(c)}">${a} ${c}</span>`);
     const chip = (cls, lab, val) => `<span class="dsh-chip ${cls}"><span>${lab}</span> <b>${val}</b></span>`;
-    const chips = [chip('r','Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)];
+    const chips = debt > 0 ? [chip('r','Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)] : [];
     if(fd.finesText) chips.push(chip('f','🚔 Штраф',cc(fd.finesText)));
     if(fd.servText) chips.push(chip('s','Послуги',cc(fd.servText)));
     return `<div class="dsh-dl${chips.length>2?' dsh-dl3':''}" onclick="${pre}expandBooking(${b.id})">
