@@ -6855,6 +6855,36 @@ html body #docarchive-panel-overlay .daz-det .dr:has(.daz-ch.e)::before{backgrou
 html body #docarchive-panel-overlay .daz-det .dr.last{border:0;background:none;margin:4px 0 0;padding:0}
 html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarchive-panel-overlay .daz-det .dr.last::after{display:none}
 }
+/* [№12] Vehicle card, «Страхування» tab: ОСЦПВ and КАСКО full width; КАСКО = two blocks (terms | payment schedule + requisites), compact one-line document tiles */
+.vfi-kl,.vfi-kr{display:contents}
+.vfi-kl > .vfi-subb{display:none}
+@media (min-width:901px){
+#vehicle-form-overlay .vfi-g2{grid-template-columns:1fr!important}
+#vehicle-form-overlay .vfi-os .vfz-b > .vfz-f:nth-child(1),#vehicle-form-overlay .vfi-os .vfz-b > .vfz-f:nth-child(2){grid-column:span 3!important}
+#vehicle-form-overlay .vfi-os .vfz-b > .vfz-f:nth-child(3){grid-column:span 2!important}
+#vehicle-form-overlay .vfi-os .vfz-b > .vfi-tiles{grid-column:span 4;order:4}
+#vehicle-form-overlay .vfi-os .vfz-b > .vfz-f:nth-child(n+4){order:5}
+#vehicle-form-overlay .vfi-os .vfz-b{align-items:end}
+#vehicle-form-overlay .vfi-ka .vfi-kl{grid-column:1 / span 6;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 10px;align-content:start;border:1px solid #dfe8f8;border-radius:10px;padding:12px 12px 14px;background:#fff;min-width:0}
+#vehicle-form-overlay .vfi-ka .vfi-kl > .vfi-subb{display:flex}
+#vehicle-form-overlay .vfi-ka .vfi-kl:has(+ .vfi-fold.shut){grid-column:1 / -1}
+#vehicle-form-overlay .vfi-ka .vfi-kr{grid-column:7 / span 6;display:flex;flex-direction:column;gap:10px;border:1px solid #dfe8f8;border-radius:10px;padding:12px 12px 14px;background:#fff;min-width:0}
+#vehicle-form-overlay .vfi-ka .vfi-kr .vfi-qs{margin:0}
+#vehicle-form-overlay .vfi-os .vfi-tiles .dm-doc-item{gap:6px;padding:5px 8px!important}
+#vehicle-form-overlay .vfi-ka .vfi-docs{display:grid!important;grid-template-columns:1fr 1fr}
+#vehicle-form-overlay .vfi-tiles{gap:6px}
+#vehicle-form-overlay .vfi-tiles .dm-doc-item{display:flex!important;align-items:center;gap:8px;padding:5px 10px!important;min-height:40px;box-sizing:border-box;position:relative}
+#vehicle-form-overlay .vfi-tiles .dm-doc-head-row{margin:0!important;padding:0!important;flex:1;min-width:0;display:flex;align-items:center;gap:7px}
+#vehicle-form-overlay .vfi-tiles .dm-doc-name{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#vehicle-form-overlay .vfi-tiles .dm-attach-area{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important}
+#vehicle-form-overlay .vfi-tiles .dm-attach-grid{display:flex;gap:4px;margin:0!important}
+#vehicle-form-overlay .vfi-tiles .dm-attach-thumb{width:22px!important;height:28px!important;margin:0!important}
+#vehicle-form-overlay .vfi-tiles .dm-attach-thumb img{width:100%;height:100%;object-fit:cover}
+#vehicle-form-overlay .vfi-tiles .dm-doc-item .dm-add-file-btn{position:static!important}
+#vehicle-form-overlay .vfi-tiles .vfi-req{display:flex!important;align-items:center;gap:8px}
+#vehicle-form-overlay .vfi-tiles .vfi-req .dm-doc-head-row{flex:none;margin:0!important}
+#vehicle-form-overlay .vfi-tiles .vfi-reqt{padding:0!important;margin-left:auto;font-size:11.5px;color:#2563eb;font-weight:600;white-space:nowrap}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -27644,16 +27674,17 @@ function vfiRender(v){
     const closedK = isKaskoClosed(v);
     const hasReq = k.reqRecipient||k.reqAccount||k.reqCode||k.reqPurpose;
     const kvr = (lbl,val,pill,cls,sum) => '<div'+(sum?' class="s"':'')+' onclick="'+ek+'" title="Натисніть, щоб редагувати"><span>'+lbl+(pill?'<small class="'+cls+'">'+pill+'</small>':'')+'</span><b>'+val+'</b></div>';
+    const reqTile = '<div class="vfi-tiles vfi-reqwrap"><div class="dm-doc-item'+(hasReq?' has':'')+' vfi-req" onclick="'+(hasReq?'openKaskoReqView('+v.id+')':ek)+'" style="cursor:pointer"><div class="dm-doc-head-row"><span class="dm-doc-icon">💳</span><span class="dm-doc-name">Реквізити</span></div><div class="vfi-reqt">'+(hasReq?'Переглянути реквізити':'Не заповнено — додайте в редагуванні')+'</div></div></div>';
     kaBody = (isKaskoClosed(v)?'<div class="vfi-closed">⛔ Договір закрито — без продовження</div>':'')+
+      (closedK?'<button type="button" class="vfi-foldbtn" onclick="vfiKaFold()"><span>'+(_vfiKaOpen?'▾':'▸')+'</span> Графік платежів, документи, фото</button>':'')+
+      '<div class="vfi-kl"><div class="vfi-sub vfi-subb">Умови договору</div>'+
       fld('Страховик',k.insurer||'',5,ek)+fld('Номер договору',k.policyNum||'',7,ek)+
       fld('Початок',fD(k.start),6,ek)+fld('Закінчення',fD(k.end),6,ek)+
       '<div class="vfi-kv">'+kvr('Страхова сума',fM(k.insuredSum),'','',true)+kvr('Платіж',fM(k.totalPremium),k.tariff?String(k.tariff).replace('.',',')+'%':'','g')+kvr('Франшиза',fM(k.deductible),k.deductiblePct?k.deductiblePct+'%':'','b')+'</div>'+
-      (k.notes?fld('Нотатки',k.notes,12,ek):'')+
-      (closedK?'<button type="button" class="vfi-foldbtn" onclick="vfiKaFold()"><span>'+(_vfiKaOpen?'▾':'▸')+'</span> Графік платежів, документи, фото</button>':'')+
+      (k.notes?fld('Нотатки',k.notes,12,ek):'')+'</div>'+
       '<div class="vfi-fold'+(closedK&&!_vfiKaOpen?' shut':'')+'">'+
-      '<div class="vfi-sub">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+
-      '<div class="vfi-sub">Документи</div><div class="vfi-tiles">'+fileTile('📄','Договір КАСКО','kasko-policy')+fileTile('🧾','Рахунок для оплати','kasko-invoice')+
-      '<div class="dm-doc-item'+(hasReq?' has':'')+' vfi-req" onclick="'+(hasReq?'openKaskoReqView('+v.id+')':ek)+'" style="cursor:pointer"><div class="dm-doc-head-row"><span class="dm-doc-icon">💳</span><span class="dm-doc-name">Реквізити</span></div><div class="vfi-reqt">'+(hasReq?'Переглянути реквізити':'Не заповнено — додайте в редагуванні')+'</div></div></div>'+
+      '<div class="vfi-kr"><div class="vfi-sub vfi-subb">Графік платежів</div><div class="vfi-qs">'+chips+'</div>'+reqTile+'</div>'+
+      '<div class="vfi-sub vfi-subdoc">Документи</div><div class="vfi-tiles vfi-docs">'+fileTile('📄','Договір КАСКО','kasko-policy')+fileTile('🧾','Рахунок для оплати','kasko-invoice')+'</div>'+
       '<div class="vfi-photos">'+buildKaskoPhotoSection(v)+'</div></div>';
   }
   const kaCard = '<div class="vfz-g vfi-ka"><div class="vfz-h"><span>🛡 КАСКО</span><span class="vfi-hb">'+(k?ib('🗑','Видалити КАСКО','deleteCalKasko('+v.id+')','del'):'')+(k?ib('✎','Редагувати КАСКО',ek):ib('+','Додати КАСКО',ek))+'</span></div><div class="vfz-b dm-edit-active">'+kaBody+'</div></div>';
