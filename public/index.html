@@ -1254,21 +1254,21 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 .vsp-opts span{border:1px solid #bfd0f5;color:#1d4ed8;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 9px;}
 .vsp-empty{color:#9ca3af;font-style:italic;padding:6px 0 10px;}
 .vsp-pt{display:grid;grid-template-columns:1fr 68px 1fr;margin-bottom:6px;}
-.vsp-pt .ph{font-weight:800;font-size:12.5px;padding:8px 4px;text-align:center;color:#fff;}
-.vsp-pt .ph.tr{background:#187361;border-radius:10px 10px 0 0;}
-.vsp-pt .ph.rp{background:#0955a3;border-radius:10px 10px 0 0;}
-.vsp-pt .c{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:5px 3px;white-space:nowrap;}
-.vsp-pt .c b{font-size:14px;}
-.vsp-pt .c small{font-size:12.5px;opacity:1;font-weight:700;}   /* [№66] UAH figures bigger */
-.vsp-pt .c.tr{background:#eef6f4;border-top:1px solid #cfe3de;color:#187361;}
-.vsp-pt .c.rp{background:#edf4fb;border-top:1px solid #c7dbef;color:#0955a3;}
-.vsp-pt .m{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:#64748b;border-top:1px solid #eef2fb;padding:0 2px;}
-.vsp-pt .c.dp{background:#fef3c7;color:#92400e;border-top:1px solid #f5e3a0;}
-.vsp-pt .m.dm{background:#fef3c7;color:#92400e;font-weight:800;border-top:1px solid #f5e3a0;}
+.vsp-pt .ph{font-weight:800;font-size:14px;padding:6px 4px 8px;text-align:center;}
+.vsp-pt .ph.tr{color:#1d4ed8;}
+.vsp-pt .ph.rp{color:#166534;}
+.vsp-pt .c{display:block;text-align:center;font-size:13px;padding:4px 3px;white-space:nowrap;}
+.vsp-pt .c.tr{color:#1d4ed8;}
+.vsp-pt .c.rp{color:#166534;}
+.vsp-pt .c.nil{color:#cbd5e1;}
+.vsp-pt .c small,.vsp-pt .vs-uah{font-size:inherit;font-weight:inherit;opacity:1;}
+.vsp-pt .m{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:#9ca3af;padding:0 2px;white-space:nowrap;}
+.vsp-pt .c.dp{background:#fef3c7;border-radius:7px;font-weight:700;margin-top:4px;padding:5px 3px;}
+.vsp-pt .m.dm{background:#fef3c7;border-radius:7px;margin-top:4px;color:#9ca3af;font-weight:600;}
 .vsp-pt .lkc{padding:18px 3px 2px;display:flex;}
 .vsp-lk{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:10px;font:700 12.5px Verdana,sans-serif;border:1px solid;cursor:pointer;}
-.vsp-lk.b{background:#eef6f4;border-color:#b6d6cd;color:#187361;}
-.vsp-lk.g{background:#edf4fb;border-color:#b3cde8;color:#0955a3;}
+.vsp-lk.b{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
+.vsp-lk.g{background:#f0fdf4;border-color:#86efac;color:#166534;}
 .vsp-tgl{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#fff;border:1px solid #d6e0f5;border-radius:10px;padding:9px;margin-bottom:8px;font:700 12px Verdana,sans-serif;color:#1e3a8a;cursor:pointer;}
 #vehicle-specs-popup #specs-quick-actions{gap:8px;padding:14px 14px 14px;background:#fff;border-top:1px solid #8aa1cf;flex:none;}
 #vehicle-specs-popup #specs-quick-actions button{flex:1 1 0;min-width:0;height:54px;border-radius:12px;font:800 11px Verdana,sans-serif!important;padding:0 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:1px solid;white-space:nowrap;}
@@ -14844,11 +14844,11 @@ async function loadPriceIntoSpecsPopup(vid, priceLink, priceLink2){
     const uahSpan = (uah, color) => uah ? ` <span class="vs-uah" style="color:${color||'#166534'}">(${Math.round(uah).toLocaleString('uk-UA')})</span>` : '';
     const uahOf = (usd, exact, rate) => exact || (usd!=null && rate ? usd*rate : null);
 
-    const fmtUah = u => Math.round(u).toLocaleString('uk-UA');
+    // [№68] plain price table (as on PROD): coloured text, «28 $ (1 288)», yellow deposit pills
     const cell = (val, cls, uah) => val!=null
-      ? `<div class="c ${cls}"><b>${val} $</b>${uah ? `<small>${fmtUah(uah)} ₴</small>` : ''}</div>`
-      : `<div class="c ${cls}" style="color:#cbd5e1">—</div>`;
-    const lbl = k => PERIOD_LABELS[k];
+      ? `<div class="c ${cls}">${val} $${uah ? ` <span class="vs-uah">(${Math.round(uah).toLocaleString('uk-UA')})</span>` : ''}</div>`
+      : `<div class="c ${cls} nil">—</div>`;
+    const lbl = k => isMobileViewport() ? k : PERIOD_LABELS[k];
 
     const tierRows = PERIOD_ORDER.map(key => `
       ${cell(trTiers[key], 'tr', uahOf(trTiers[key], trUah[key], trRate))}
@@ -14856,9 +14856,9 @@ async function loadPriceIntoSpecsPopup(vid, priceLink, priceLink2){
       ${cell(rpTiers[key], 'rp', uahOf(rpTiers[key], rpUah[key], rpRate))}`).join('');
 
     const depositRow = (trData?.deposit || rpData?.deposit) ? `
-      ${trData?.deposit!=null ? `<div class="c dp"><b>${trData.deposit} $</b><small>${fmtUah(uahOf(trData.deposit, null, trRate)||0)} ₴</small></div>` : '<div class="c dp">—</div>'}
+      ${trData?.deposit!=null ? `<div class="c tr dp">${trData.deposit} $ <span class="vs-uah">(${Math.round(uahOf(trData.deposit, null, trRate)||0).toLocaleString('uk-UA')})</span></div>` : '<div class="c tr dp nil">—</div>'}
       <div class="m dm">Застава</div>
-      ${rpData?.deposit!=null ? `<div class="c dp"><b>${rpData.deposit} $</b><small>${fmtUah(uahOf(rpData.deposit, null, rpRate)||0)} ₴</small></div>` : '<div class="c dp">—</div>'}` : '';
+      ${rpData?.deposit!=null ? `<div class="c rp dp">${rpData.deposit} $ <span class="vs-uah">(${Math.round(uahOf(rpData.deposit, null, rpRate)||0).toLocaleString('uk-UA')})</span></div>` : '<div class="c rp dp nil">—</div>'}` : '';
 
     const linkBtn = (url, cls) => url ? `<button type="button" onclick='copyVehicleLink(${JSON.stringify(url)}, this)' class="vsp-lk ${cls}">${VS_I.copy} Посилання</button>` : '';
     const footerRow = `<div class="lkc">${linkBtn(priceLink,'b')}</div><div></div><div class="lkc">${linkBtn(priceLink2,'g')}</div>`;
