@@ -6326,6 +6326,9 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #spare-parts-panel-overlay .spz-side .spz-h{padding:0 24px!important}
   html body #spare-parts-panel-overlay .spz-side .spz-g > .spz-h:not(.or){height:0!important;min-height:0;padding:0!important;margin:4px 14px 8px;border-top:1px solid rgba(255,255,255,.22)!important;overflow:hidden;font-size:0!important}
   html body #spare-parts-panel-overlay .spz-vlist{max-height:none;overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;padding:6px 6px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+  /* [№17] car list shows ~8 rows (not the whole column); the warehouse block sits at the bottom */
+  html body #spare-parts-panel-overlay .spz-vlist{flex:0 1 auto;max-height:286px}
+  html body #spare-parts-panel-overlay .spz-ttl + .spz-g ~ .spz-g{margin-top:auto!important}
   html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar{width:6px}
   html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar-track{background:transparent;margin:8px 0}
   html body #spare-parts-panel-overlay .spz-vlist::-webkit-scrollbar-button{display:none;width:0;height:0}
