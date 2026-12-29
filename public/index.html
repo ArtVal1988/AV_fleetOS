@@ -7080,6 +7080,28 @@ html body #activitylog-panel-overlay .alz-side .alz-g.alz-vis::before{content:""
 html body #activitylog-panel-overlay .alz-side .alz-vis .alz-h{padding:8px 24px 8px!important;font-size:11px!important;letter-spacing:.9px;color:rgba(255,255,255,.7)!important}
 html body #activitylog-panel-overlay .alz-side .alz-vis .alz-pb{padding:0 14px 4px!important;display:flex;flex-direction:column;gap:10px}
 }
+
+/* [№47] desktop: reminders strip is only as tall as the «Графік» menu row (bottom edges aligned), smaller text, grey action panel on the right of each card */
+@media (min-width:901px){
+html body #stk-strip{padding:5px 0 5px 11px!important}
+html body #stk-strip.min{padding-bottom:5px!important}
+html body #stk-strip .stk-scroll{padding-bottom:0!important}
+html body #stk-strip .stk-sc{height:57px;box-sizing:border-box;display:flex;flex-direction:column;width:176px}
+html body #stk-strip .stk-sc-bar{height:4px;flex:none}
+html body #stk-strip .stk-sc-main{flex:1;min-height:0}
+html body #stk-strip .stk-sc-main .stk-sc-b{padding:2px 3px 2px 7px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+html body #stk-strip .stk-sc .stk-sc-t{font-size:11.5px;line-height:1.25}
+html body #stk-strip .stk-sc .stk-sc-x{font-size:10.5px;line-height:1.25;margin:1px 0 0;-webkit-line-clamp:2;flex:none;white-space:normal;max-height:27px}
+html body #stk-strip .stk-sc-b:has(.stk-sc-who) .stk-sc-x{-webkit-line-clamp:1}
+html body #stk-strip .stk-sc-ft{margin-top:1px}
+html body #stk-strip .stk-sc-who{font-size:9px;padding:1px 6px}
+html body #stk-strip .stk-sc .stk-acts{display:grid;grid-template-columns:repeat(2,20px);grid-auto-rows:20px;align-content:center;justify-items:center;align-items:center;gap:0;padding:2px 3px;background:#eceff4;border-left:1px solid #d9dee8}
+html body #stk-strip .stk-sc .stk-acts button{width:20px;height:20px;margin:0;padding:0}
+html body #stk-strip .stk-sc .stk-acts .stk-chk{width:16px;height:16px;margin:0}
+html body #stk-strip .stk-sc.late .stk-acts{background:#f6e4e4;border-left-color:#f1c6c6}
+html body #stk-strip .stk-all{margin-bottom:0;height:57px}
+html body #stk-strip .stk-add{margin-bottom:0}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
