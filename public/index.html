@@ -15602,6 +15602,7 @@ function openDashboard(){
 }
 function closeDashboard(){
   document.getElementById('dashboard-panel-overlay').style.display = 'none';
+  if(calSelDate !== null){ calSelDate = null; try{applyCalSelCol();}catch(e){} }   // the picked column is highlighted only while the dashboard is open
 }
 let dashExpandedSections = new Set();
 function toggleDashSection(key){
