@@ -6999,6 +6999,10 @@ html body #report-panel-overlay .rpz-tbl .pl,html body #orders-panel-overlay .or
 html body .veh-row-flex .veh-plate-badge{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:13px!important;font-weight:800!important;letter-spacing:.4px!important;color:#111!important;text-align:left!important;overflow:visible!important}
 html body .veh-row.row-hl .veh-row-flex .veh-plate-badge{color:#b91c1c!important}
 html body .veh-name-click:hover .veh-row-flex .veh-plate-badge,html body .veh-name-click:hover .veh-plate-badge{color:#2563eb!important}
+
+/* [№31] side-column fields: solid fill; the legend on the border is transparent above the line and has the same fill below it → no dark patch */
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) :is(input,select,textarea),html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav{background:#34509f!important}
+html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) label{background:linear-gradient(to bottom,transparent 50%,#34509f 50%)!important}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
