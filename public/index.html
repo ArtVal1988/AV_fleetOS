@@ -11927,7 +11927,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     // [№20] header: plate + status as one tab; company as a coloured block on the right; red gradient when there is a debt
     const compM = b.orderCompany==='toprent' ? {n:'TopRent',c:'#1f6357'} : b.orderCompany==='rentplus' ? {n:'RentPlus',c:'#191970'} : null;
     const compChip = compM ? `<span class="tt-m-co" style="background:${compM.c}">${compM.n}</span>` : '';
-    const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} <span class="lb">Оренда</span> <span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></span>` : '';
+    const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} <span class="lb">Борг оренда:</span> <span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></span>` : '';
     const ufH = (b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate));
     const fnChip = (()=>{ if(!ufH.length) return ''; const byC={}; ufH.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
       return `<span class="tt-m-fn">🚔 Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
