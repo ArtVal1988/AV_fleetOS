@@ -8444,7 +8444,7 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
         <div class="mn-label" id="mn-label" onclick="toggleNavPicker()" title="Оберіть місяць або дату ▾" style="cursor:pointer;user-select:none"></div>
         <button type="button" class="mn-ph mn-today" onclick="toggleNavPicker()" title="Обрати місяць або дату">Сьогодні</button>
         <button type="button" class="mn-td" onclick="goToday()" title="Перейти на сьогодні"><i></i><span id="mn-td-txt">Сьогодні</span></button>
-        <div class="mn-dt" id="mn-dt" title="Обрати дату — календар і дашборд перейдуть на неї"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Обрати дату</span><input type="date" id="mn-dt-input" class="custom-dp-trigger" oninput="pickNavDate(this.value)" onmousedown="if(!isMobileViewport()){openDateDropdown(this,this.parentNode);}" aria-label="Обрати дату"></div>
+        <div class="mn-dt" id="mn-dt" title="Обрати дату — календар і дашборд (при відкритті) покажуть її"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Обрати дату</span><input type="date" id="mn-dt-input" class="custom-dp-trigger" oninput="pickNavDate(this.value)" onmousedown="if(!isMobileViewport()){openDateDropdown(this,this.parentNode);}" aria-label="Обрати дату"></div>
         <button type="button" class="mn-per" onclick="toggleNavPicker()" title="Обрати місяць або дату"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Обрати період <b>▾</b></button>
         <button class="mn-btn" id="mn-btn-next-week" onclick="shiftWindow(7)" title="Вперед на тиждень">»</button>
       </div>
@@ -15526,6 +15526,7 @@ function shiftWindow(days){
 }
 
 function goToday(){
+  dashPinned=false; dashboardSelectedDate=null;   // «Сьогодні» also returns the dashboard to today
   viewStartDate=new Date(today);
   viewYear=viewStartDate.getFullYear();
   viewMonth=viewStartDate.getMonth();
@@ -15557,11 +15558,11 @@ function pickNavDate(v){
   jumpToDate(v);
   const t = new Date();
   dashboardSelectedDate = (v === dStr(t.getFullYear(), t.getMonth(), t.getDate())) ? null : v;
-  document.getElementById('dashboard-panel-overlay').style.display = 'flex';
-  renderDashboard();
+  dashPinned = dashboardSelectedDate !== null;   // the dashboard is NOT opened here — it just gets this date for the next opening
 }
+let dashPinned = false;
 function openDashboard(){
-  dashboardSelectedDate = null;
+  if(!dashPinned) dashboardSelectedDate = null;
   document.getElementById('dashboard-panel-overlay').style.display = 'flex';
   renderDashboard();
 }
