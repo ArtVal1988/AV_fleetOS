@@ -7246,6 +7246,43 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 }
 /* [№86] «+ Додати продовження» is inactive while an extension has an unpaid debt */
 .ext-addrow.ext-add-lock button{opacity:.45;cursor:not-allowed;background:#f1f5f4!important;border-color:#9aa8a5!important;color:#7b8a87!important}
+/* [№85] Extension block, variant 85.6: payments on a vertical line with round markers, «Залишок боргу» card with the ₴ equivalent on its own line */
+.ext-pay-empty,#bm-ext-addpay-wrap,.del-more,.pay-mt{display:none}
+.pay-am{display:flex;align-items:center;gap:6px}
+@media (min-width:641px) and (min-height:501px){
+  #bm-block-ext-section #bm-ext-payments-column{background:transparent!important;border:none!important;padding:0!important;min-height:0!important;box-shadow:none!important}
+  #bm-block-ext-section .ext-pay-lg,#bm-block-ext-section .ext-pay-foot{display:none!important}
+  #bm-block-ext-section .ext-pay-list{max-height:none!important;overflow:visible!important;position:relative;padding-left:34px;margin-bottom:0!important}
+  #bm-block-ext-section .ext-pay-list::before{content:"";position:absolute;left:11px;top:24px;bottom:32px;width:3px;background:#bcd0f2;border-radius:2px}
+  #bm-block-ext-section .ext-pay-empty{display:block;margin-left:34px;background:#fff;border:1.2px dashed #c4d3dc;border-radius:12px;padding:12px 14px;color:#6b7280;font-size:12.5px;font-weight:600}
+  #bm-block-ext-section .pay-it{position:relative;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;background:#fff;border:1.2px solid #d3dee8!important;border-radius:12px;padding:7px 12px!important;margin-bottom:8px;font-size:12px!important;box-sizing:border-box}
+  #bm-block-ext-section .pay-it::before{content:"";position:absolute;left:-30px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;border:3px solid #3b72d9;box-sizing:border-box}
+  #bm-block-ext-section .pay-mi{order:-1;width:34px!important;height:34px!important;border-radius:9px!important}
+  #bm-block-ext-section .pay-mi>span{width:18px!important;height:18px!important}
+  #bm-block-ext-section .pay-am{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;line-height:1.15;min-width:0}
+  #bm-block-ext-section .pay-am>span[style*="font-weight:700"]{font-size:17px!important}
+  #bm-block-ext-section .pay-mt{display:block;flex-basis:100%;font-size:11px;font-weight:600;color:#6b7280}
+  #bm-block-ext-section .pay-it>span[style*="white-space:nowrap"]{font-size:14px!important;font-weight:800;color:#5b6678!important}
+  #bm-block-ext-section .pay-it>button{flex:none;width:30px!important;height:30px!important;border-radius:8px!important;font-size:13px!important;border:1.2px solid #d3dee8!important;background:#fff;display:inline-flex!important;align-items:center;justify-content:center}
+  #bm-block-ext-section .pay-it>button+button{margin-left:-7px}
+  #bm-block-ext-section .pay-it>.ext-pay-print{background:#e8efff!important}
+  #bm-block-ext-section .pay-it>button:last-child{border-color:#f3c4c4!important}
+  /* «+ Додати платіж» sits in the bottom row, left of «Борг станом на дату» */
+  #bm-ext-addpay-wrap:not([hidden]){display:block;grid-column:1/13;grid-row:3;align-self:center;justify-self:start}
+  #bm-ext-addpay-wrap .ext-addpay2{width:140px;height:34px;box-sizing:border-box;border-radius:10px;border:1.5px solid #bfd0f0;background:#fff;color:#1d4ed8;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  #bm-ext-addpay-wrap .ext-addpay2.on{background:#374151;border-color:#374151;color:#fff}
+  #bm-ext-fields:has(#bm-ext-addpay-wrap:not([hidden])) #ext-debt-at-date-widget{margin-left:150px}
+  /* «Залишок боргу»: big red amount, the ₴ equivalent on the next line */
+  #ext-rem-col > div:first-child{min-height:112px}
+  #ext-rem-col .ext-remaining-display{flex-direction:column!important;height:auto!important;gap:3px!important;white-space:nowrap}
+  #ext-rem-col .rem-big{font-size:28px!important;font-weight:800;color:#b91c1c;line-height:1.1}
+  #ext-rem-col .rem-cur{font-size:22px}
+  #ext-rem-col #bm-ext-print-debt-btn{position:absolute!important;top:8px;right:8px;width:30px!important;height:30px!important}
+  #ext-rem-col .rem-uah{font-size:15px!important;margin-top:4px!important}
+  /* «Видалити продовження» — plain red text under the card */
+  #bm-ext-del-btn{background:transparent!important;border:none!important;box-shadow:none!important;color:#dc2626!important;font-weight:800!important;padding:0 4px!important}
+  #bm-ext-del-btn .del-more{display:inline}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -9105,6 +9142,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
             <div id="bm-ext-payments-list-area"></div>
             
           </div>
+          <div id="bm-ext-addpay-wrap" hidden><button type="button" class="ext-addpay2" onclick="toggleExtPaymentForm()">+ Додати платіж</button></div>
           <div id="ext-rem-col" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative">
           <div style="display:flex;align-items:flex-end;gap:6px"><div class="ext-compact-box" style="min-width:0;text-align:center;flex:1">
             <span class="ext-compact-label" style="left:50%;transform:translateX(-50%)">Залишок боргу</span>
@@ -9146,7 +9184,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
         
         <div id="bm-ext-close-row" style="display:none;margin-top:8px">
           <button type="button" id="bm-ext-save-btn" class="case-add-btn" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;position:relative;z-index:15;pointer-events:auto">💾 Зберегти</button>
-          <button type="button" id="bm-ext-del-btn" class="case-add-btn" title="Видалити продовження" onclick="deleteActiveExtension()" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;position:relative;z-index:15;pointer-events:auto">🗑 Видалити</button>
+          <button type="button" id="bm-ext-del-btn" class="case-add-btn" title="Видалити продовження" onclick="deleteActiveExtension()" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;position:relative;z-index:15;pointer-events:auto">🗑 Видалити<span class="del-more"> продовження</span></button>
         </div>
       </div>
 
@@ -18314,9 +18352,9 @@ function updateExtensionPaidUI(){
     // Under a dollar debt show the same amount in hryvnias (at the extension's exchange rate).
     const exRate = parseFloat((document.getElementById('bm-ext-rate2')?.value || '').replace(',','.')) || 0;
     const uahLine = (cur === '$' && exRate > 0 && remaining > 0)
-      ? `<span style="font-size:10.5px;font-weight:700;line-height:1;margin-top:2px;color:${curColor('₴')}">≈ ${Math.round(remaining * exRate).toLocaleString('uk-UA')} ₴</span>`
+      ? `<span class="rem-uah" style="font-size:10.5px;font-weight:700;line-height:1;margin-top:2px;color:${curColor('₴')}">≈ ${Math.round(remaining * exRate).toLocaleString('uk-UA')} ₴</span>`
       : '';
-    remainingEl.innerHTML = `<span style="line-height:1.1">${remaining.toLocaleString('uk-UA')} ${cur}</span>${uahLine}`;
+    remainingEl.innerHTML = `<span class="rem-big" style="line-height:1.1">${remaining.toLocaleString('uk-UA')}<small class="rem-cur"> ${cur}</small></span>${uahLine}`;
     remainingEl.style.color = '';
   }
 
@@ -18380,13 +18418,13 @@ function renderExtPaymentsColumn(){
   const paid = currentExtPayments.reduce((s,p)=>s+(p.amount||0), 0);
   const isFullyPaid = total > 0 && paid >= total;
   const list = currentExtPayments.map((p,i) => `
-    <div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px;flex-wrap:wrap${i===extEditingPaymentIndex?';background:#eff6ff':''}">
-      ${(p.currency==='₴' && p.amountUah>0 && p.rate>0 && cur==='$')
+    <div class="pay-it" style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px;flex-wrap:wrap${i===extEditingPaymentIndex?';background:#eff6ff':''}">
+      <div class="pay-am">${(p.currency==='₴' && p.amountUah>0 && p.rate>0 && cur==='$')
         ? `<span style="font-weight:700;color:${curColor('₴')}">${fmtSmart(p.amountUah)} ₴</span><span style="color:#6b7280;font-size:10.5px">(${fmtSmart(p.rate)})</span><span style="font-weight:700;color:${curColor('$')}">≈ ${fmtSmart(p.amount)} $</span>`
-        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}
+        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}${p.method ? `<small class="pay-mt">${p.method==='cash'?'Готівка':'Картка'}</small>` : ''}</div>
       <span style="flex:1;min-width:8px"></span>
       <span style="color:#6b7280;font-size:11px;white-space:nowrap">${p.date?fmt(p.date):''}</span>
-      ${p.method ? `<span title="${p.method==='cash'?'Готівка':'Картка'}" style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:${p.method==='cash'?'#66dbe3':'#ffcfab'}"><span style="width:12px;height:12px;display:block;line-height:0">${p.method==='cash'?EXTPM_CASH_SVG:EXTPM_CARD_SVG}</span></span>` : ''}
+      ${p.method ? `<span class="pay-mi" title="${p.method==='cash'?'Готівка':'Картка'}" style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:${p.method==='cash'?'#66dbe3':'#ffcfab'}"><span style="width:12px;height:12px;display:block;line-height:0">${p.method==='cash'?EXTPM_CASH_SVG:EXTPM_CARD_SVG}</span></span>` : ''}
       <button type="button" class="ext-pay-print" onclick="generateExtensionAct(this)" title="Роздрукувати акт продовження із залишком боргу">🖨️</button>
       <button type="button" onclick="editExtPayment(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#374151;font-size:11px;padding:0">✎</button>
       <button type="button" onclick="deleteExtPayment(${i})" title="Видалити" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
@@ -18396,6 +18434,12 @@ function renderExtPaymentsColumn(){
   // Once payments exist each payment row has its own printer; the general one is only for an unpaid extension.
   document.getElementById('bm-ext-gen-act-btn')?.classList.toggle('has-pay', currentExtPayments.length > 0);
   document.getElementById('bm-ext-print-debt-btn')?.classList.toggle('has-pay', currentExtPayments.length > 0);
+  const apw = document.getElementById('bm-ext-addpay-wrap');
+  if(apw){
+    apw.hidden = isFullyPaid;
+    const ab = apw.querySelector('button');
+    if(ab){ ab.classList.toggle('on', showForm); ab.textContent = showForm ? '✕ Закрити' : '+ Додати платіж'; }
+  }
   col.innerHTML = `
     <div class="ext-pay-hd" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі за це продовження</span>
@@ -18403,7 +18447,7 @@ function renderExtPaymentsColumn(){
         ${isFullyPaid?'':`<button type="button" onclick="toggleExtPaymentForm()" title="${showForm?'Сховати форму':'Додати платіж'}" style="background:${showForm?'#374151':'#f7f8fb'};color:${showForm?'#fff':'#374151'};border:1px solid #d8dbe2;border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex-shrink:0">+</button>`}
       </span>
     </div>
-    ${list?`<div class="ext-pay-list" style="max-height:160px;overflow-y:auto;margin-bottom:8px">${list}</div>`:''}
+    ${list?`<div class="ext-pay-list" style="max-height:160px;overflow-y:auto;margin-bottom:8px">${list}</div>`:'<div class="ext-pay-empty">Платежів ще немає — натисніть «Додати платіж»</div>'}
     <div class="ext-pay-foot">${list?'':'<span class="ext-nopay">Платежів ще немає</span>'}${isFullyPaid?'':`<button type="button" class="ext-addpay${showForm?' on':''}" onclick="toggleExtPaymentForm()">${showForm?'✕ Закрити':'+ Додати платіж'}</button>`}</div>
     ${showForm?`
     <div style="display:flex;flex-direction:column;gap:6px">
