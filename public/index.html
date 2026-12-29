@@ -887,7 +887,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 
 
 /* ── Звіт з дохідності (стиль картки авто) ── */
-#report-panel-overlay .rpz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#report-panel-overlay .rpz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #report-panel-overlay .rpz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #report-panel-overlay .rpz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #report-panel-overlay .rpz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -933,7 +933,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 
 
 /* ── База замовлень (стиль картки авто) ── */
-#orders-panel-overlay .ordz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#orders-panel-overlay .ordz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #orders-panel-overlay .ordz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #orders-panel-overlay .ordz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #orders-panel-overlay .ordz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -982,7 +982,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 
 
 /* ── База договорів (стиль картки авто) ── */
-#docarchive-panel-overlay .daz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#docarchive-panel-overlay .daz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #docarchive-panel-overlay .daz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #docarchive-panel-overlay .daz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #docarchive-panel-overlay .daz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -1047,7 +1047,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);min-hei
 
 
 /* ── Журнал дій (стиль картки авто) ── */
-#activitylog-panel-overlay .alz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#activitylog-panel-overlay .alz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #activitylog-panel-overlay .alz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #activitylog-panel-overlay .alz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #activitylog-panel-overlay .alz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -3415,12 +3415,12 @@ input.dm-pf-val.tel{font-size:14px;}
 /* left filter column stays in view while the list scrolls */
 #report-panel-overlay .rpz-side > *,#orders-panel-overlay .ordz-side > *,#docarchive-panel-overlay .daz-side > *,#activitylog-panel-overlay .alz-side > *,#maintenance-panel-overlay .mnz-side > *,#insurance-overview-panel-overlay .inz-side > *,#spare-parts-panel-overlay .spz-side > *,#clients-panel-overlay #clp-side > *{flex:none}
 @media (min-width:901px){
-  #report-panel-overlay .rpz-side,#orders-panel-overlay .ordz-side,#docarchive-panel-overlay .daz-side,#activitylog-panel-overlay .alz-side,#maintenance-panel-overlay .mnz-side,#insurance-overview-panel-overlay .inz-side{position:sticky;top:69px;max-height:calc(90vh - 83px);overflow-y:auto;scrollbar-width:thin}
-  #spare-parts-panel-overlay .spz-side,#clients-panel-overlay #clp-side{position:sticky;top:79px;max-height:calc(90vh - 93px);overflow-y:auto;scrollbar-width:thin}
+  #report-panel-overlay .rpz-side,#orders-panel-overlay .ordz-side,#docarchive-panel-overlay .daz-side,#activitylog-panel-overlay .alz-side,#maintenance-panel-overlay .mnz-side,#insurance-overview-panel-overlay .inz-side{position:sticky;top:69px;max-height:calc(var(--wvh) - 83px);overflow-y:auto;scrollbar-width:thin}
+  #spare-parts-panel-overlay .spz-side,#clients-panel-overlay #clp-side{position:sticky;top:79px;max-height:calc(var(--wvh) - 93px);overflow-y:auto;scrollbar-width:thin}
 }
 
 /* ── Maintenance overview (new card style) ── */
-#maintenance-panel-overlay .mnz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#maintenance-panel-overlay .mnz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #maintenance-panel-overlay .mnz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #maintenance-panel-overlay .mnz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #maintenance-panel-overlay .mnz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -3470,7 +3470,7 @@ input.dm-pf-val.tel{font-size:14px;}
 }
 
 /* ── Insurance overview (new card style) ── */
-#insurance-overview-panel-overlay .inz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#insurance-overview-panel-overlay .inz-box{background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #insurance-overview-panel-overlay .inz-head{padding:16px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:20}
 #insurance-overview-panel-overlay .inz-body{background:#f9fbff;padding:14px 16px 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 #insurance-overview-panel-overlay .inz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -6249,7 +6249,7 @@ html body #clients-panel-overlay #clients-panel-header.clz-head,html body #clien
 /* panels cover the page but start to the right of the menu (screens ≥1280px): the menu stays bright and the selected item is not hidden */
 :root{--sbw:186px}
 :root:has(.app.sb-collapsed){--sbw:56px}
-@media (min-width:1280px) and (min-height:501px){
+@media (min-width:901px) and (min-height:501px){
 html body #dashboard-panel-overlay,html body #vehicles-panel-overlay,html body #clients-panel-overlay,html body #spare-parts-panel-overlay,html body #maintenance-panel-overlay,html body #insurance-overview-panel-overlay,html body #report-panel-overlay,html body #orders-panel-overlay,html body #docarchive-panel-overlay,html body #activitylog-panel-overlay,html body #settings-hub-panel-overlay{left:var(--sbw)!important}
 html body #dashboard-panel-overlay > *,html body #vehicles-panel-overlay > *,html body #clients-panel-overlay > *,html body #spare-parts-panel-overlay > *,html body #maintenance-panel-overlay > *,html body #insurance-overview-panel-overlay > *,html body #report-panel-overlay > *,html body #orders-panel-overlay > *,html body #docarchive-panel-overlay > *,html body #activitylog-panel-overlay > *,html body #settings-hub-panel-overlay > *{max-width:calc(100vw - var(--sbw) - 24px)!important}
 /* windows sit in the centre of the SCREEN (not of the area beside the menu); if that would cover the menu they stay 12px away from it.
@@ -6295,7 +6295,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 @media (min-width:901px){
   html body #veh-panel-header{background:linear-gradient(90deg,#10286f 0,#10286f 260px,#1e3a8a calc(260px + 28%),#3b74e6 100%)!important}
   #veh-panel-header > div:first-child{width:232px;flex:none}
-  #vehicles-panel-box{min-height:min(640px,90vh)}
+  #vehicles-panel-box{min-height:min(640px,var(--wvh))}
   #vlp-side{display:flex;flex-direction:column;padding:0!important}
   #vlp-side .clp-grp .clp-it:first-of-type{margin-top:0!important}
   #vlp-side .clp-grp .clp-it:first-of-type.on::before{top:0;background:radial-gradient(circle at 0 100%,transparent 17.5px,#fff 18px) bottom/18px 18px no-repeat}
@@ -6316,11 +6316,11 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 .spz-ttl{display:none}
 .spz-vq{display:none}
 @media (min-width:901px){
-  html body #spare-parts-panel-overlay .spz-box{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh);overflow:hidden;background:#f9fbff}
+  html body #spare-parts-panel-overlay .spz-box{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh));overflow:hidden;background:#f9fbff}
   html body #spare-parts-panel-overlay .spz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px}
   html body #spare-parts-panel-overlay .spz-head > div:first-child{visibility:hidden}
   html body #spare-parts-panel-overlay .spz-body{display:contents}
-  html body #spare-parts-panel-overlay .spz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static;max-height:min(850px,90vh);border-radius:0!important;padding:0!important;gap:0;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+  html body #spare-parts-panel-overlay .spz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static;max-height:min(850px,var(--wvh));border-radius:0!important;padding:0!important;gap:0;overflow:hidden;min-height:0;display:flex;flex-direction:column}
   html body #spare-parts-panel-overlay .spz-side .spz-g{overflow:visible!important;flex:none}
   html body #spare-parts-panel-overlay .spz-ttl{display:flex;align-items:center;flex:none;height:64px;padding:0 24px;color:#fff;font-size:16px;font-weight:700}
   html body #spare-parts-panel-overlay .spz-side .spz-h{padding:0 24px!important}
@@ -6349,7 +6349,7 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
   html body #spare-parts-panel-overlay .spz-side .spz-g:last-child{margin:auto 12px 14px;border-radius:12px;background:rgba(255,255,255,.1)!important;padding-bottom:4px}
   html body #spare-parts-panel-overlay .spz-side .spz-g:last-child > .spz-h{height:30px!important;margin:0;border:0!important;font-size:10.5px!important;padding:0 14px!important;color:rgba(255,255,255,.6)!important}
   html body #spare-parts-panel-overlay .spz-side .spz-g:last-child > div{padding:0 12px 12px!important}
-  html body #spare-parts-panel-overlay .spz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto;margin:1px 16px 16px 14px}
+  html body #spare-parts-panel-overlay .spz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto;margin:1px 16px 16px 14px}
 }
 #sp-panel-header .spz-hsearch{flex:0 1 320px;max-width:320px}
 @media (min-width:901px){
@@ -6370,18 +6370,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 /* ── Clients window in the unified template (like «Запчастини») ── */
 /* ── Unified section window (template = «Запчастини»): 1240 wide, fixed height, full-width header, left column up to the top with the title, search in the header (desktop) ── */
 @media (min-width:901px){
-  html body #clients-panel-overlay #clients-panel-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #clients-panel-overlay #clients-panel-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #clients-panel-overlay #clients-panel-header{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #clients-panel-overlay #clients-panel-header > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #clients-panel-overlay #clp-body{display:contents}
-  html body #clients-panel-overlay #clp-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #clients-panel-overlay #clp-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #clients-panel-overlay #clp-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #clients-panel-overlay #clp-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #clients-panel-overlay #clp-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #clients-panel-overlay #clp-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #clients-panel-overlay #clp-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #clients-panel-overlay #clp-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #clients-panel-overlay .clz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #clients-panel-overlay .clz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #clients-panel-overlay .clz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #orders-panel-overlay .ordz-mon,html body #docarchive-panel-overlay .daz-mon,html body #activitylog-panel-overlay .alz-day,html body #maintenance-panel-overlay .mnz-sec,html body #insurance-overview-panel-overlay .inz-colh,html body #clients-panel-overlay .clz-cols{top:36px!important}
   html body #insurance-overview-panel-overlay .inz-sec{top:67px!important}
@@ -6422,18 +6422,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Maintenance window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #maintenance-panel-overlay .mnz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #maintenance-panel-overlay .mnz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #maintenance-panel-overlay .mnz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #maintenance-panel-overlay .mnz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #maintenance-panel-overlay .mnz-body{display:contents}
-  html body #maintenance-panel-overlay .mnz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #maintenance-panel-overlay .mnz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #maintenance-panel-overlay .mnz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #maintenance-panel-overlay .mnz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #maintenance-panel-overlay .mnz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #maintenance-panel-overlay .mnz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #maintenance-panel-overlay .mnz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #maintenance-panel-overlay .mnz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #maintenance-panel-overlay .mnz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #maintenance-panel-overlay .mnz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #maintenance-panel-overlay .mnz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #maintenance-panel-overlay .mnz-box{isolation:isolate;position:relative!important}
   html body #maintenance-panel-overlay .mnz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6470,18 +6470,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Insurance window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #insurance-overview-panel-overlay .inz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #insurance-overview-panel-overlay .inz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #insurance-overview-panel-overlay .inz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #insurance-overview-panel-overlay .inz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #insurance-overview-panel-overlay .inz-body{display:contents}
-  html body #insurance-overview-panel-overlay .inz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #insurance-overview-panel-overlay .inz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #insurance-overview-panel-overlay .inz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #insurance-overview-panel-overlay .inz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #insurance-overview-panel-overlay .inz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #insurance-overview-panel-overlay .inz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #insurance-overview-panel-overlay .inz-box{isolation:isolate;position:relative!important}
   html body #insurance-overview-panel-overlay .inz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6518,18 +6518,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Orders window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #orders-panel-overlay .ordz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #orders-panel-overlay .ordz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #orders-panel-overlay .ordz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #orders-panel-overlay .ordz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #orders-panel-overlay .ordz-body{display:contents}
-  html body #orders-panel-overlay .ordz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #orders-panel-overlay .ordz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #orders-panel-overlay .ordz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #orders-panel-overlay .ordz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #orders-panel-overlay .ordz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #orders-panel-overlay .ordz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #orders-panel-overlay .ordz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #orders-panel-overlay .ordz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #orders-panel-overlay .ordz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #orders-panel-overlay .ordz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #orders-panel-overlay .ordz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #orders-panel-overlay .ordz-box{isolation:isolate;position:relative!important}
   html body #orders-panel-overlay .ordz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6582,18 +6582,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Contracts archive window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #docarchive-panel-overlay .daz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #docarchive-panel-overlay .daz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #docarchive-panel-overlay .daz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #docarchive-panel-overlay .daz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #docarchive-panel-overlay .daz-body{display:contents}
-  html body #docarchive-panel-overlay .daz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #docarchive-panel-overlay .daz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #docarchive-panel-overlay .daz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #docarchive-panel-overlay .daz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #docarchive-panel-overlay .daz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #docarchive-panel-overlay .daz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #docarchive-panel-overlay .daz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #docarchive-panel-overlay .daz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #docarchive-panel-overlay .daz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #docarchive-panel-overlay .daz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #docarchive-panel-overlay .daz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #docarchive-panel-overlay .daz-box{isolation:isolate;position:relative!important}
   html body #docarchive-panel-overlay .daz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6642,18 +6642,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Activity log window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #activitylog-panel-overlay .alz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #activitylog-panel-overlay .alz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #activitylog-panel-overlay .alz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #activitylog-panel-overlay .alz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #activitylog-panel-overlay .alz-body{display:contents}
-  html body #activitylog-panel-overlay .alz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #activitylog-panel-overlay .alz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #activitylog-panel-overlay .alz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #activitylog-panel-overlay .alz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #activitylog-panel-overlay .alz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #activitylog-panel-overlay .alz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #activitylog-panel-overlay .alz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #activitylog-panel-overlay .alz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #activitylog-panel-overlay .alz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #activitylog-panel-overlay .alz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #activitylog-panel-overlay .alz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #activitylog-panel-overlay .alz-box{isolation:isolate;position:relative!important}
   html body #activitylog-panel-overlay .alz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6696,18 +6696,18 @@ html body :is(.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav :is(.mn-btn,.
 }
 /* ── Report window in the unified template (like «Клієнти») ── */
 @media (min-width:901px){
-  html body #report-panel-overlay .rpz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,90vh);max-height:min(850px,90vh)!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
+  html body #report-panel-overlay .rpz-box{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,auto);width:1240px!important;max-width:calc(100vw - var(--sbw,0px) - 24px)!important;height:auto;min-height:min(560px,var(--wvh));max-height:min(850px,var(--wvh))!important;overflow:hidden!important;background:#f9fbff!important;border-radius:16px}
   html body #report-panel-overlay .rpz-head{grid-column:2;grid-row:1;height:64px;box-sizing:border-box;padding:0 24px!important;position:relative!important;z-index:3;display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:nowrap!important}
   html body #report-panel-overlay .rpz-head > :first-child{position:absolute;left:-236px;top:0;width:212px;height:64px;display:flex;align-items:center;gap:6px;margin:0;color:#fff!important;font-size:16px;font-weight:700;white-space:nowrap;flex:none}
   html body #report-panel-overlay .rpz-body{display:contents}
-  html body #report-panel-overlay .rpz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,90vh)!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
+  html body #report-panel-overlay .rpz-side{grid-column:1;grid-row:1/3;align-self:stretch!important;height:auto!important;position:static!important;max-height:min(850px,var(--wvh))!important;border-radius:0!important;padding:64px 0 14px!important;gap:6px!important;display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;margin:0!important}
   html body #report-panel-overlay .rpz-side [class*="z-g"]{margin:0!important;padding:0!important;background:transparent!important;overflow:visible!important}
   html body #report-panel-overlay .rpz-side [class*="z-h"]{padding:6px 24px 4px!important;height:auto!important}
   html body #report-panel-overlay .rpz-side [class*="z-pb"]{padding:0 14px 8px!important}
   html body #report-panel-overlay .rpz-side [class*="z-lf"]{position:relative;height:34px;box-sizing:border-box;margin:1px 0 1px 10px!important;padding:0 14px!important;border-radius:14px 0 0 14px!important;background:transparent!important;box-shadow:none!important}
   html body #report-panel-overlay .rpz-side [class*="z-lf"].on{background:#f9fbff!important;color:#1e3a8a!important;font-weight:800}
   html body #report-panel-overlay .rpz-side [class*="z-lf"].on::before{content:"";position:absolute;right:0;top:-18px;bottom:-18px;width:18px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 17.5px,#f9fbff 18px) top/18px 18px no-repeat,radial-gradient(circle at 0 100%,transparent 17.5px,#f9fbff 18px) bottom/18px 18px no-repeat}
-  html body #report-panel-overlay .rpz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,90vh) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
+  html body #report-panel-overlay .rpz-main{grid-column:2;grid-row:2;align-self:start;max-height:calc(min(850px,var(--wvh)) - 81px);overflow-y:auto!important;margin:1px 16px 16px 14px!important}
   html body #report-panel-overlay .rpz-main > [class*="z-h"].te{position:sticky;top:0;z-index:6;height:36px;box-sizing:border-box}
   html body #report-panel-overlay .rpz-box{isolation:isolate;position:relative!important}
   html body #report-panel-overlay .rpz-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -6893,6 +6893,13 @@ html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarch
 #vehicle-form-overlay .vfi-tiles .vfi-req .dm-doc-head-row{flex:none;margin:0!important}
 #vehicle-form-overlay .vfi-tiles .vfi-reqt{padding:0!important;margin-left:auto;font-size:11.5px;color:#2563eb;font-weight:600;white-space:nowrap}
 }
+
+/* [№16] windows keep their 1240px design and shrink proportionally on narrower screens (zoom set by fitWindows(); menu auto-collapses below 1280px) */
+:root{--wvh:90vh;--wz:1}
+@media (min-width:901px){
+html.win-fit body #dashboard-panel-overlay > :first-child,html.win-fit body #vehicles-panel-overlay #vehicles-panel-box,html.win-fit body #clients-panel-overlay #clients-panel-box,html.win-fit body #spare-parts-panel-overlay > :first-child,html.win-fit body #maintenance-panel-overlay > :first-child,html.win-fit body #insurance-overview-panel-overlay > :first-child,html.win-fit body #report-panel-overlay > :first-child,html.win-fit body #orders-panel-overlay > :first-child,html.win-fit body #docarchive-panel-overlay > :first-child,html.win-fit body #activitylog-panel-overlay > :first-child{width:1240px!important;max-width:none!important;zoom:var(--wz);--wvh:calc(90vh / var(--wz))}
+html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;max-width:none!important;height:min(780px,calc((100vh - 32px) / var(--wz)))!important;zoom:var(--wz)}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -6983,7 +6990,7 @@ html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarch
 <!-- VEHICLES LIST PANEL -->
 <!-- DASHBOARD PANEL -->
 <div id="dashboard-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:290;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div style="background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+  <div style="background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="dash-head" style="padding:16px 22px 16px 28px;border-bottom:1px solid #dbeafe;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;position:sticky;top:0;background:linear-gradient(135deg,#eaf2ff 0%,#ffffff 65%);z-index:2;border-radius:16px 16px 0 0">
       <div class="dash-title" style="font-size:16px;font-weight:700;color:#1a1d26">◈ Дашборд</div>
       <div class="dash-date-ctrl" style="display:flex;align-items:center;gap:8px">
@@ -7062,7 +7069,7 @@ html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarch
 </div>
 
 <div id="vehicles-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:500;align-items:center;justify-content:center;font-family:'Verdana',sans-serif">
-  <div id="vehicles-panel-box" style="background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,90vh);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+  <div id="vehicles-panel-box" style="background:#fff;border-radius:16px;width:1240px;max-width:calc(100vw - 24px);max-height:min(850px,var(--wvh));overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
     <div id="veh-panel-header" style="padding:24px 28px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;gap:14px">
       <div style="font-size:16px;font-weight:700;color:#1a1d26;flex-shrink:0"><span class="lp-ic">🚗</span> Автомобілі <span id="vlp-count" class="clp-count"></span></div>
       <div class="clp-fld"><label>Пошук</label><input id="veh-search" type="text" placeholder="Пошук: номер, марка, VIN, власник…" oninput="renderVehiclesPanelList()"></div>
@@ -14172,7 +14179,31 @@ function toggleSidebar(){
   }
   const collapsed = app.classList.toggle('sb-collapsed');
   try { localStorage.setItem('fleet_sb', collapsed?'1':'0'); } catch(e){}
+  _sbAutoCol=false; fitWindows();
 }
+
+/* [№16] fit windows to the screen: below 1280px the menu collapses by itself; windows scale down proportionally when the screen is narrower than 1240px + menu */
+let _sbAutoCol=false,_winNarrow=null;
+function fitWindows(){
+  const de=document.documentElement,app=document.querySelector('.app');
+  const desk=!isMobileViewport()&&innerWidth>=901;
+  const narrow=desk&&innerWidth<1280;
+  if(app&&narrow!==_winNarrow){
+    if(narrow&&!app.classList.contains('sb-collapsed')){app.classList.add('sb-collapsed');_sbAutoCol=true;}
+    else if(!narrow&&_sbAutoCol){app.classList.remove('sb-collapsed');_sbAutoCol=false;}
+    _winNarrow=narrow;
+  }
+  let z=1;
+  if(desk){
+    const sb=parseFloat(getComputedStyle(de).getPropertyValue('--sbw'))||0;
+    z=Math.min(1,(innerWidth-sb-24)/1240);
+  }
+  if(z<0.97){de.style.setProperty('--wz',z.toFixed(3));de.classList.add('win-fit');}
+  else{de.classList.remove('win-fit');de.style.removeProperty('--wz');}
+}
+let _fwRaf=0;
+window.addEventListener('resize',()=>{cancelAnimationFrame(_fwRaf);_fwRaf=requestAnimationFrame(fitWindows);});
+window.addEventListener('load',()=>{fitWindows();setTimeout(fitWindows,300);});
 function toggleSidebarLegend(){
   const legend = document.getElementById('legend');
   const chevron = document.getElementById('sidebar-legend-chevron');
