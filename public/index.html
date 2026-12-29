@@ -7071,6 +7071,15 @@ html body #spare-parts-panel-overlay .spz-mv.mu::before{background:#3b6fe0}
 html body #spare-parts-panel-overlay .spz-mv.ms::before{background:#0f766e;border-color:#0f766e}
 html body #spare-parts-panel-overlay .spz-act{background:none;border-top:0;padding:4px 0 0}
 }
+
+/* [№42] activity log side column: no legends on the field borders (Місяць / Період з / по / Розділ / Автор); tidy group headings with dividers */
+@media (min-width:901px){
+html body #activitylog-panel-overlay .alz-vis .alz-f > label{display:none!important}
+html body #activitylog-panel-overlay .alz-side .alz-g.alz-vis{position:relative;margin-top:8px!important;padding-top:6px!important}
+html body #activitylog-panel-overlay .alz-side .alz-g.alz-vis::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:1px solid rgba(255,255,255,.22)}
+html body #activitylog-panel-overlay .alz-side .alz-vis .alz-h{padding:8px 24px 8px!important;font-size:11px!important;letter-spacing:.9px;color:rgba(255,255,255,.7)!important}
+html body #activitylog-panel-overlay .alz-side .alz-vis .alz-pb{padding:0 14px 4px!important;display:flex;flex-direction:column;gap:10px}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
