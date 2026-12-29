@@ -7003,6 +7003,11 @@ html body .veh-name-click:hover .veh-row-flex .veh-plate-badge,html body .veh-na
 /* [№31] side-column fields: solid fill; the legend on the border is transparent above the line and has the same fill below it → no dark patch */
 html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) :is(input,select,textarea),html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) .month-nav{background:#34509f!important}
 html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-side,.alz-side) label{background:linear-gradient(to bottom,transparent 50%,#34509f 50%)!important}
+
+/* [№32] insurance list: visible row divider + zebra so the rows do not merge into one stream */
+#insurance-overview-panel-overlay .inz-rw{border-bottom:1px solid #d3ddf0!important}
+#insurance-overview-panel-overlay .inz-rw:nth-of-type(even){background:#f4f7fd}
+#insurance-overview-panel-overlay .inz-rw:nth-of-type(even):hover,#insurance-overview-panel-overlay .inz-rw:hover{background:#e9f0fd}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
