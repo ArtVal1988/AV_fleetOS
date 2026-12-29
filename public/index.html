@@ -7244,6 +7244,8 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   .np2-q button:hover{background:#eef3f4}
   .np2-q button.on{background:#eef3f4;color:#2f6068}
 }
+/* [№86] «+ Додати продовження» is inactive while an extension has an unpaid debt */
+.ext-addrow.ext-add-lock button{opacity:.45;cursor:not-allowed;background:#f1f5f4!important;border-color:#9aa8a5!important;color:#7b8a87!important}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -16602,7 +16604,18 @@ function extHistDebt(h){
   const paid = (h.payments && h.payments.length) ? h.payments.reduce((s,p)=>s+(p.amount||0),0) : (h.amountPaid||0);
   return Math.max(0, Math.round(((h.cost||0) - paid)*100)/100);
 }
+// [№86] «+ Додати продовження» is locked while any extension (saved or the open one) still has an unpaid debt
+function extHasOpenDebt(){
+  const hist = currentExtHistory || [];
+  if(hist.some(h => extHistDebt(h) > 0.005)) return true;
+  if(document.getElementById('bm-ext-active')?.checked){
+    const owe = parseThousands(document.getElementById('bm-ext-total')?.value) - (parseThousands(document.getElementById('bm-ext-paid')?.value)||0);
+    if(owe > 0.005 && extFormHasDates()) return true;
+  }
+  return false;
+}
 function extAddClick(){
+  if(extHasOpenDebt()){ alert('Є неоплачений борг за продовженням. Спочатку закрийте борг — тоді можна додати нове продовження.'); return; }
   if(isEarlyReturnActive()){ alert('Спершу скасуйте дострокове повернення — з ним продовження поки недоступні.'); return; }
   const st = document.getElementById('bm-status')?.value;
   if(!isRentedLikeStatus(st)){ alert('Спочатку встановіть статус "В оренді" — доти ці розділи недоступні.'); return; }
@@ -16671,6 +16684,11 @@ function extChainRefresh(){
   chain.innerHTML = hasExt ? extChainHtml() : '';
   chain.style.display = hasExt ? '' : 'none';
   add.style.display = (statusOk && (hist.length > 0 || extFormHasDates())) ? '' : 'none';
+  try{
+    const lock = extHasOpenDebt(), ab = add.querySelector('button');
+    add.classList.toggle('ext-add-lock', lock);
+    if(ab){ ab.setAttribute('aria-disabled', lock ? 'true' : 'false'); ab.title = lock ? 'Є борг за продовженням — спочатку закрийте його' : ''; }
+  }catch(e){}
   link.style.display = (!hasExt && statusOk) ? '' : 'none';
   refreshWholeFin();
 }
@@ -18313,6 +18331,7 @@ function updateExtensionPaidUI(){
   closeCustomDatePicker();
   closeCustomTimePicker();
   showExtDebtAtDateWidget();
+  try{ extChainRefresh(); }catch(e){}   // [№86] re-evaluate the «Додати продовження» lock
 }
 
 // ── Individual payments toward an extension's total — a client may pay in
