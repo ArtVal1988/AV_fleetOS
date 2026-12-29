@@ -16924,10 +16924,20 @@ function toggleFinePaid(i){
   else delete f.paidAt;
   renderFinesList();
 }
+let _finesShowOld = false;   // [№22] old paid fines are folded: only the last 2 paid + all unpaid are shown
+function toggleOldFines(){ _finesShowOld = !_finesShowOld; renderFinesList(); }
 function renderFinesList(){
   const wrap = document.getElementById('bm-fines-list');
   if(!wrap) return;
-  wrap.innerHTML = currentFines.map((f,i) => {
+  const paidIdx = currentFines.map((f,i)=>i).filter(i=>currentFines[i].paid)
+    .sort((x,y)=> String(currentFines[y].paidAt||currentFines[y].date||'').localeCompare(String(currentFines[x].paidAt||currentFines[x].date||'')));
+  const hiddenSet = new Set(_finesShowOld ? [] : paidIdx.slice(2));
+  if(editingFineIndex!==null) hiddenSet.delete(editingFineIndex);
+  const hiddenN = hiddenSet.size;
+  const foldBtn = (hiddenN>0 || (_finesShowOld && paidIdx.length>2))
+    ? `<button type="button" onclick="toggleOldFines()" style="display:block;width:100%;margin:0 0 6px;padding:5px 8px;border:1px dashed #f1b5b5;background:#fff;color:#b91c1c;border-radius:8px;font:700 11px Verdana,sans-serif;cursor:pointer">${_finesShowOld ? '▾ Сховати старі оплачені' : '▸ Ще '+hiddenN+' '+(hiddenN===1?'оплачений штраф':(hiddenN<5?'оплачені штрафи':'оплачених штрафів'))}</button>` : '';
+  wrap.innerHTML = foldBtn + currentFines.map((f,i) => {
+    if(hiddenSet.has(i)) return '';
     const isEditing = editingFineIndex === i;
     return `<div class="sub-it fine-it${isEditing?' editing':''}${f.paid?' paid':''}">
       <div class="fine-line" style="display:flex;align-items:center;gap:10px">
@@ -16951,6 +16961,7 @@ function renderFinesList(){
 }
 function loadFines(fines){
   currentFines = (fines||[]).map(f=>({...f}));
+  _finesShowOld = false;
   editingFineIndex = null;
   hideFinesForm();
   renderFinesList();
