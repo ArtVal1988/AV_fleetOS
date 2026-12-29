@@ -7218,9 +7218,12 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
 #tooltip[data-co="tr"]{--hd:#14473d;--ch:#1f6357;--cbg:#f1f7f5;--cbd:#cfe3de;--row:#e6f0ed;--dot:#1f6357;--ink:#0f2f29}
 #tooltip[data-co="rp"]{--hd:#1e3a8a;--ch:#2f4fb5;--cbg:#eff4ff;--cbd:#c7d6f5;--row:#e3ebfd;--dot:#2f4fb5;--ink:#0f1f4d}
 #tooltip .tt-m-hd2,#tooltip .tt-m-hd2.debt{background:var(--hd)!important}
-#tooltip .tt-m-hd2 .tt-m-co{background:rgba(255,255,255,.16)!important;color:#fff}
+#tooltip .tt-m-hd2 .tt-m-co{background:rgba(0,0,0,.30)!important;color:#fff}
 #tooltip .tt-m-hd2 .tt-m-plate{display:none!important}
-#tooltip .tt-m-hd2 .tt-m-stk{padding:9px 0;gap:5px}
+#tooltip .tt-m-hd2{box-sizing:border-box;height:60px;min-height:60px;padding-top:0!important;padding-bottom:0!important}   /* same header height with or without the debt / fine chips */
+#tooltip .tt-m-hd2 .tt-m-right{margin-top:0!important;margin-bottom:0!important}
+#tooltip .tt-m-hd2 .tt-m-stk{padding:0;gap:5px;justify-content:center}
+#tooltip .tt-m-hd2 .tt-m-stk:last-child{margin-right:14px}
 #tooltip .tt-m-hd2 .tt-m-tag{align-self:center}
 #tooltip .tt-m-hd2 .tt-m-st{padding:2px 9px;font-size:9.5px;letter-spacing:.6px}
 #tooltip .tt-m-hd2 .tt-m-tag{border-width:1.5px;border-radius:7px}
