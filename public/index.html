@@ -7212,6 +7212,38 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
 #cal-table thead th.th-day.sel-col .th-day-num,#cal-table thead th.th-day.sel-col .th-day-dow{color:#1d4ed8!important}
 #cal-table tbody td.sel-col{position:relative}
 #cal-table tbody td.sel-col::after{content:"";position:absolute;inset:0;background:rgba(37,99,235,.10);border-left:2px solid #2563eb;border-right:2px solid #2563eb;pointer-events:none;z-index:4}
+
+/* [№69] order tooltip: fewer colours — one brand colour per company (TopRent green, RentPlus blue, neutral without a company), red only for debt; no plate number in the header */
+#tooltip{--hd:#1e293b;--ch:#475569;--cbg:#f8fafc;--cbd:#e2e8f0;--row:#f1f5f9;--dot:#94a3b8;--ink:#0f172a}
+#tooltip[data-co="tr"]{--hd:#14473d;--ch:#1f6357;--cbg:#f1f7f5;--cbd:#cfe3de;--row:#e6f0ed;--dot:#1f6357;--ink:#0f2f29}
+#tooltip[data-co="rp"]{--hd:#1e3a8a;--ch:#2f4fb5;--cbg:#eff4ff;--cbd:#c7d6f5;--row:#e3ebfd;--dot:#2f4fb5;--ink:#0f1f4d}
+#tooltip .tt-m-hd2,#tooltip .tt-m-hd2.debt{background:var(--hd)!important}
+#tooltip .tt-m-hd2 .tt-m-co{background:rgba(255,255,255,.16)!important;color:#fff}
+#tooltip .tt-m-hd2 .tt-m-plate{display:none!important}
+#tooltip .tt-m-hd2 .tt-m-st{padding:4px 14px;font-size:11px}
+#tooltip .tt-m-hd2 .tt-m-db,#tooltip .tt-m-hd2 .tt-m-db [style]{color:#b91c1c!important}
+#tooltip .tt-m-body>div:first-child{background:var(--cbg)!important;border-color:var(--cbd)!important}
+#tooltip .tt-m-body>div:first-child [style*="dashed"]{border-top-color:var(--cbd)!important}
+#tooltip .tt-m-body>div:first-child span[style*="background:#1d4ed8"]{background:var(--ch)!important}
+#tooltip .tt-m-bar,#tooltip .tt-ret-bar{background:var(--hd)!important}
+#tooltip .tt-rail .tt-per.paid::before,#tooltip .tt-rail .tt-per.first.paid::before{background:var(--dot)!important;border-color:var(--dot)!important}
+#tooltip .tt-rail .tt-per.cur::before{background:#fecaca!important;border-color:#dc2626!important}
+#tooltip .tt-rail .tt-per.first{background:var(--row)!important}
+#tooltip .tt-rail .tt-per.first .tt-per-dates{color:var(--ink)!important}
+#tooltip .tt-m-body [style*="color:#166534"],#tooltip .tt-m-body [style*="color:#1d4ed8"],#tooltip .tt-m-body [style*="color:#2F6364"]{color:var(--ink)!important}
+#tooltip .tt-m-body [style*="color:#ea580c"]{color:#475569!important}
+#tooltip .tt-dbx2 .k,#tooltip .tt-dbx2 .k .v,#tooltip .tt-dbx2 .k .v *,#tooltip .tt-dbx2 .k b,#tooltip .tt-dbx2 .k b *{color:#b91c1c!important}
+#tooltip .tt-dbx2 .k small,#tooltip .tt-dbx2 .k small *{color:#64748b!important}
+#tooltip .tt-dbx2 .k .fi,#tooltip .tt-dbx2 .k .fi *{color:#b91c1c!important}
+#tooltip .tt-m-kpis .k.dep,#tooltip .tt-m-kpis .k.tot{border-color:var(--cbd)!important;background:#fff!important}
+#tooltip .tt-m-kpis .k.dep *,#tooltip .tt-m-kpis .k.tot *{color:var(--ink)!important}
+#tooltip .tt-m-kpis .k.debt,#tooltip .tt-m-kpis .k.debt *{color:#b91c1c!important}
+#tooltip .tt-m-kpis .k label{color:#64748b!important}
+#tooltip .tt-m-kpis .k.debt label{color:#b91c1c!important}
+#tooltip .tt-m-rail .n.g,#tooltip .tt-m-rail .n.d{--c:var(--dot)}
+#tooltip .tt-m-tab{border-color:var(--cbd)}
+#tooltip .tt-m-tab .h{background:var(--cbg)}
+#tooltip .tt-m-railw{border-color:var(--cbd)}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -11464,6 +11496,7 @@ function showTooltip(e,bid,subContext,hoverDate){
   tt.classList.remove('tt-dm');
   const b=getBookingById(bid);
   if(!b)return;
+  tt.dataset.co = b.orderCompany==='toprent' ? 'tr' : b.orderCompany==='rentplus' ? 'rp' : '';   // [№69] tooltip colour scheme by company
 
   if(subContext){
     const sv = getVehicle(b.vehicleId);
@@ -11929,7 +11962,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     const kpis = [];
     if(b.deposit) kpis.push(`<div class="k dep"><label>Депозит</label><b><span style="color:${curColor(b.depositCur||cur)}">${fmtSmart(b.deposit)} ${b.depositCur||cur}</span></b></div>`);
     if(remM>0.009) kpis.push(`<div class="k debt"><label>Борг</label><b><span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></b></div>`);
-    if(b.rate) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
+    if(b.rate && !hasExtPeriods && !b.isExtension) kpis.push(`<div class="k tot"><label>${(isCompanyClient && b.clientType!=='fop_no_vat')?'Загалом з ПДВ':'Загалом'}</label><b>${totalCellM}</b></div>`);
     const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
     const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate)); if(!uf.length) return '';
       const byC={}; uf.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
