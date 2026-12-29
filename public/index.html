@@ -7103,20 +7103,21 @@ html body #stk-strip .stk-all{margin-bottom:0;height:57px}
 html body #stk-strip .stk-add{margin-bottom:0}
 }
 
-/* [№48] vehicle list: info = plain muted icon (like variant А) + one capsule with 3 sections (ТО / страхування / документи), section tinted by status (variant Г) */
-html body .td-vehicle .veh-actions{align-items:center;gap:6px}
+/* [№49] vehicle list (variant А, replaces №48): no boxes — the icons themselves change colour by status; info = plain muted icon + thin divider */
+html body .td-vehicle .veh-actions{align-items:center;gap:4px}
 html body .td-vehicle .vact-info{width:22px;height:22px;border:0;background:none;box-shadow:none;color:#b6bfcc;border-radius:50%}
 html body .td-vehicle .vact-info:hover{color:#2563eb;background:#eef4ff;transform:none;box-shadow:none}
-html body .td-vehicle .vact-sep{width:1px;height:16px;background:#cbd5e1;flex:none}
-html body .td-vehicle .vact-cap{display:flex;border:1px solid #cdd5e3;border-radius:8px;overflow:hidden;background:#fff;height:22px;flex:none}
-html body .td-vehicle .vact-cap .veh-act-btn{width:28px;height:auto;border:0;border-left:1px solid #dde3ee;border-radius:0;background:#fff;box-shadow:none;transform:none}
-html body .td-vehicle .vact-cap .veh-act-btn:first-child{border-left:0}
-html body .td-vehicle .vact-cap .veh-act-btn:hover{filter:brightness(.96);box-shadow:none;transform:none}
-html body .td-vehicle .vact-cap .st-ok{color:#16a34a}
-html body .td-vehicle .vact-cap .st-none{color:#9ca3af}
-html body .td-vehicle .vact-cap .st-warn{color:#c2780a;background:#fff1cc}
-html body .td-vehicle .vact-cap .st-danger{color:#dc2626;background:#fdd9d9}
-html body .td-vehicle .vact-cap .veh-act-btn svg{width:13px;height:13px}
+html body .td-vehicle .vact-sep{width:1px;height:16px;background:#cbd5e1;flex:none;margin:0 3px}
+html body .td-vehicle .vact-cap{display:flex;gap:2px;flex:none}
+html body .td-vehicle .vact-cap .veh-act-btn{width:24px;height:22px;border:0;border-radius:6px;background:none;box-shadow:none;transform:none}
+html body .td-vehicle .vact-cap .veh-act-btn:hover{background:rgba(37,99,235,.09);box-shadow:none;transform:none}
+html body .td-vehicle .vact-cap .st-ok{color:#7fb69a}
+html body .td-vehicle .vact-cap .st-none{color:#94a3b8}
+html body .td-vehicle .vact-cap .st-warn{color:#f59e0b}
+html body .td-vehicle .vact-cap .st-danger{color:#ef4444}
+html body .td-vehicle .vact-cap .veh-act-btn:nth-child(2){color:#94a3b8}
+html body .td-vehicle .vact-cap .veh-act-btn svg{width:17px;height:17px}
+html body .td-vehicle .vact-cap .veh-act-btn:nth-child(2) svg{width:18px;height:18px}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10680,7 +10681,7 @@ const SHIELD_PATH = 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z';
 function insStatusColor(status){
   if(status==='danger') return '#ef4444';
   if(status==='warn') return '#f59e0b';
-  if(status==='ok') return '#16a34a';
+  if(status==='ok') return '#7fb69a';
   return null; // no policy on file — leave that half empty
 }
 // Builds the insurance shield split into two vertical halves: left colored
