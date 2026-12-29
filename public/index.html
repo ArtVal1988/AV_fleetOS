@@ -7014,6 +7014,11 @@ html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-
 #insurance-overview-panel-overlay .inz-sw button{flex:1;height:34px;border-radius:10px;border:0;cursor:pointer;font:800 11px Verdana,sans-serif;letter-spacing:.6px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);position:relative}
 #insurance-overview-panel-overlay .inz-sw button.on{background:#fff;color:#1e3a8a;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #insurance-overview-panel-overlay .inz-sw button.f:not(.on)::after,#insurance-overview-panel-overlay .inz-sw button.f.on::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+
+/* [№34] insurer list: a window of 5 rows, the rest scrolls */
+html body #insurance-overview-panel-overlay #ins-ins-list{max-height:190px;overflow-y:auto;overflow-x:hidden;padding:4px 0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+html body #insurance-overview-panel-overlay #ins-ins-list::-webkit-scrollbar{width:6px}
+html body #insurance-overview-panel-overlay #ins-ins-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -24407,7 +24412,9 @@ function renderInsuranceOverviewPanel(){
   const insOpts = isOs
     ? [['all','Усі страхові',ob.length], ...osIns.map(n => [n, n, ob.filter(r => r.i.os && r.i.os.ins===n).length]), ['none','Немає ОСЦПВ',ob.filter(r => !r.i.os).length]]
     : [['all','Усі страхові',kb.length], ['has','Є КАСКО',kb.filter(r => r.i.ka).length], ...kaIns.map(n => [n, n, kb.filter(r => r.i.ka && r.i.ka.ins===n).length]), ['none','Немає КАСКО',kb.filter(r => !r.i.ka).length]];
-  document.getElementById('ins-ins-list').innerHTML = insOpts.map(([v,t,n]) => lfv(cur===v, _insKind, v, escHtml(t), n)).join('');
+  const _il = document.getElementById('ins-ins-list'), _st = _il.scrollTop;
+  _il.innerHTML = insOpts.map(([v,t,n]) => lfv(cur===v, _insKind, v, escHtml(t), n)).join('');
+  _il.scrollTop = _st;
   const swOs = document.getElementById('ins-sw-os'), swKa = document.getElementById('ins-sw-ka');
   swOs.className = (isOs?'on':'') + (_insOs!=='all'?' f':''); swKa.className = (!isOs?'on':'') + (_insKa!=='all'?' f':'');
   const kr = shown.filter(r => r.i.ka);
