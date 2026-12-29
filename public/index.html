@@ -7055,6 +7055,22 @@ html body #orders-panel-overlay .ordz-row .vh .vn{font-size:10.5px;color:#6b7280
 #orders-panel-overlay .ordz-row{border-bottom:1px solid #d3ddf0!important}
 #orders-panel-overlay .ordz-row:nth-of-type(even){background:#f1f5fc}
 #orders-panel-overlay .ordz-row:hover,#orders-panel-overlay .ordz-row:nth-of-type(even):hover{background:#e6eefc}
+
+/* [№41] spare parts: an opened card looks like an opened item in the contracts database (blue card, tinted header, timeline of white rows) */
+@media (min-width:901px){
+html body #spare-parts-panel-overlay .spz-it:has(.spz-hist[style*="block"]){margin:10px 10px 12px 6px;border:1px solid #9db6e8;border-left:4px solid #1d4ed8;border-radius:10px;box-shadow:0 4px 16px rgba(37,99,235,.18);overflow:hidden;background:#fff}
+html body #spare-parts-panel-overlay .spz-it:has(.spz-hist[style*="block"]) > .spz-row{background:#e8f0ff}
+html body #spare-parts-panel-overlay .spz-hist{background:#fff;border-top:1px solid #9db6e8;padding:10px 14px 10px 44px;position:relative}
+html body #spare-parts-panel-overlay .spz-hist:has(.spz-mv:not(.hd))::before{content:"";position:absolute;left:30px;top:50px;bottom:56px;width:2px;background:linear-gradient(#3b6fe0,#0f766e);border-radius:2px}
+html body #spare-parts-panel-overlay .spz-hist > div:first-child:not(.spz-mv):not(.spz-act){padding-left:0!important}
+html body #spare-parts-panel-overlay .spz-mv{position:relative;background:#fff;border:1px solid #dbe5f7;border-radius:8px;margin:0 0 8px;padding:7px 10px}
+html body #spare-parts-panel-overlay .spz-mv.hd{background:none;border:0;border-radius:0;margin:0 0 4px;padding:2px 10px}
+html body #spare-parts-panel-overlay .spz-mv:not(.hd)::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid #3b6fe0;box-sizing:border-box}
+html body #spare-parts-panel-overlay .spz-mv:not(.hd)::after{content:"";position:absolute;left:-9px;top:50%;width:8px;height:2px;background:#b9cdf2}
+html body #spare-parts-panel-overlay .spz-mv.mu::before{background:#3b6fe0}
+html body #spare-parts-panel-overlay .spz-mv.ms::before{background:#0f766e;border-color:#0f766e}
+html body #spare-parts-panel-overlay .spz-act{background:none;border-top:0;padding:4px 0 0}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -24743,7 +24759,7 @@ function spMoveRowHtml(m){
   const who = isUse
     ? (m.label ? `<span class="spz-pl">${escHtml(m.label)}</span>` : '') + escHtml(m.note||'')
     : escHtml(m.label||'—') + (m.note ? ` <span class="spz-sub">· ${escHtml(m.note)}</span>` : '');
-  return `<div class="spz-mv"><span class="d">${spFmtD(m.date)}</span>
+  return `<div class="spz-mv ${isUse?'mu':'ms'}"><span class="d">${spFmtD(m.date)}</span>
     <span><span class="spz-tg ${isUse?'u':'s'}">${isUse?'🔧 Використано':'💵 Продано'}</span></span>
     <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${who}</span>
     <span class="r">${spNum(m.qty)} шт</span>
