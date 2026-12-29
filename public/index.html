@@ -6925,6 +6925,37 @@ html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;
 .tt-m-hd2 .tt-m-db{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:7px;padding:4px 10px;background:#fff;color:#b91c1c;white-space:nowrap}
 .tt-m-hd2 .tt-m-co{align-self:stretch;display:flex;align-items:center;border-left:2px solid #fff;padding:0 16px;font-size:14px;font-weight:800;color:#fff;letter-spacing:.2px;white-space:nowrap}
 @media (max-width:420px){.tt-m-hd2 .tt-m-co{padding:0 10px;font-size:12px}.tt-m-hd2 .tt-m-db{padding:3px 7px;font-size:11px}.tt-m-hd2 .tt-m-plate{padding:2px 8px;font-size:14px}}
+
+/* [№21] order tooltip: denser body, smaller period dots (green = paid), «Борг» tag, debt-today block */
+.tt-rail .tt-per::before{left:-19.5px;width:8px;height:8px}
+.tt-rail .tt-per.paid::before,.tt-rail .tt-per.first.paid::before{background:#22a559;border-color:#22a559}
+.tt-rail .tt-per.first::before{background:#fed7aa;border-color:#ea580c}
+.tt-rail .tt-per.first.paid::before{background:#22a559;border-color:#22a559}
+.tt-per-bd{display:inline-block;margin-left:8px;background:#fee2e2;color:#b91c1c;border-radius:5px;padding:0 7px;font-weight:800;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+.tt-dbx{position:relative;margin:13px 2px 4px;background:#fff;border:1.5px solid #f3a5a5;border-radius:10px;padding:11px 6px 6px;text-align:center}
+.tt-dbx label{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;color:#991b1b}
+.tt-dbx b{font-size:19px;font-weight:800;color:#b91c1c;font-family:var(--font-mono)}
+.tooltip.tt-dm .tt-m-body{padding:9px 12px 10px}
+.tooltip.tt-dm .tt-m-cli{margin-bottom:6px}
+.tooltip.tt-dm .tt-m-name{font-size:14px;line-height:1.2}
+.tooltip.tt-dm .tt-m-contact{margin-top:2px}
+.tooltip.tt-dm .tt-m-phone{font-size:12.5px;padding:2px 0}
+.tooltip.tt-dm .tt-divider{margin:5px 0!important}
+.tooltip.tt-dm .tt-m-bar{padding:5px 10px!important;border-radius:7px}
+.tooltip.tt-dm .tt-m-bar .lb,.tooltip.tt-dm .tt-m-bar b{font-size:11.5px}
+.tooltip.tt-dm .tt-rail{margin:2px 0 3px 5px}
+.tooltip.tt-dm .tt-rail .tt-per{padding:2px 4px;margin-bottom:1px}
+.tooltip.tt-dm .tt-per-dates,.tooltip.tt-dm .tt-per-sum{font-size:10.5px}
+.tooltip.tt-dm .tt-m-kpis{margin-top:9px;gap:8px}
+.tooltip.tt-dm .tt-m-kpis .k{padding:10px 4px 5px;border-radius:10px}
+.tooltip.tt-dm .tt-m-kpis .k b{font-size:13.5px}
+.tooltip.tt-dm .tt-m-hd2{padding:7px 0 7px 12px;min-height:0;gap:8px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-tag{border-width:1.5px;border-radius:7px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-plate{font-size:14px;padding:1px 10px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-st{font-size:9px;padding:1px 6px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-right{margin-top:-7px;margin-bottom:-7px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-co{font-size:13px;padding:0 14px}
+.tooltip.tt-dm .tt-m-hd2 .tt-m-db{font-size:11.5px;padding:3px 8px}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -11314,7 +11345,7 @@ function showTooltip(e,bid,subContext){
       (b.rate
         ? `${days} * <span style="color:${curColor(cur)}">${fmtSmart(b.rate)} ${cur}</span>${cur==='₴'&&b.exchangeRate>0?` <span style="color:#1d4ed8">(${fmtSmart(b.rate/b.exchangeRate)} $)</span>`:''} = <span style="color:${curColor(cur)}">${fmtSmart(days*b.rate)} ${cur}</span>`
         : `${days} діб`) + firstStatus,
-      'first');
+      'first'+(firstRemaining>0.009?'':' paid'));
     const historyRows = visibleHistory.map((h,i) => {
       const hDays = h.days || countDays(h.fromDate, h.toDate);
       const total = fmtSmart(hDays*(h.rate||0));
@@ -11323,7 +11354,7 @@ function showTooltip(e,bid,subContext){
       const usdEquiv = hCur==='₴' && hExRate>0 ? ` <span style="color:#1d4ed8;font-weight:700">(${fmtSmart((h.rate||0)/hExRate)} $)</span>` : '';
       return perRow(`${fmtShortYear(h.fromDate)}–${fmtShortYear(h.toDate)}`, '', '',
         `${hDays} * <span style="color:${curColor(hCur)}">${fmtSmart(h.rate||0)} ${hCur}</span>${usdEquiv} = <span style="color:${curColor(hCur)}">${total} ${hCur}</span> <span style="color:#2F6364">✓</span>`,
-        '');
+        'paid');
     }).join('');
     let activeRow = '';
     let debtAtDateWidget = '';
@@ -11342,7 +11373,7 @@ function showTooltip(e,bid,subContext){
         : '';
       // Same look as the previous periods; an unpaid balance goes on a red strip right under the row.
       const actRight = actCalc + (st==='paid' ? (actCalc?' ':'') + `<span style="color:${color}">${label}</span>` : '');
-      activeRow = perRow(`${fmtShortYear(ext.fromDate)}–${fmtShortYear(ext.toDate)}`, '', '', actRight, 'cur');
+      activeRow = perRow(`${fmtShortYear(ext.fromDate)}–${fmtShortYear(ext.toDate)}`, '', '', actRight + (mobT && st!=='paid' ? ' <span class="tt-per-bd">Борг</span>' : ''), st==='paid' ? 'cur paid' : 'cur');
       if(st !== 'paid'){
         const actDebt = (ext.cost||0)-(ext.amountPaid||0);
         if(ext.fromDate && ext.toDate && ext.cost>0){
@@ -11352,7 +11383,7 @@ function showTooltip(e,bid,subContext){
           extDebtTodayM = calcDebtAtDate(_cl, ext.fromDate, actDays, ext.cost, ext.amountPaid||0);
         }
         activeRow += mobT
-          ? `<div class="tt-m-dbt"><span>${(ext.amountPaid||0)>0 ? 'сплачено частково' : 'не сплачено'}</span><b>${extDebtTodayM!==null ? 'борг на сьогодні '+fmtSmart(extDebtTodayM) : 'борг '+fmtSmart(actDebt)} ${extCurTxt}</b></div>`
+          ? ''
           : `<div class="tt-debt-strip"><span>${(ext.amountPaid||0)>0 ? 'Сплачено частково' : 'Не сплачено'}</span><span>борг ${fmtSmart(actDebt)} ${extCurTxt} ⚠</span></div>`;
       }
 
@@ -11393,16 +11424,12 @@ function showTooltip(e,bid,subContext){
         const debtEnd = calcDebtAtDate(ext.toDate, ext.fromDate, totalDays, ext.cost, paid);
         const _cellLbl = 'font-size:8.5px;letter-spacing:.6px;color:#9a6b3c;font-weight:700;text-transform:uppercase;white-space:nowrap';
         if(mobT){
-          const _d5 = x => (fmtShortYear(x)||'').slice(0,5);
-          const _tdy = String(today.getDate()).padStart(2,'0')+'.'+String(today.getMonth()+1).padStart(2,'0');
-          const _row = (dot, left, right, big) => `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:${big?12.5:11.5}px;padding:3px 0;white-space:nowrap">${dot}<span>${left}</span><b style="color:#b91c1c;font-size:${big?14:11.5}px">${right}</b></div>`;
-          const _dotS = c => `<i style="position:absolute;left:-19px;top:7px;width:8px;height:8px;border-radius:50%;background:${c}"></i>`;
-          const _mut = 'color:#64748b';
-          const rows = [];
-          if(mobBoundary) rows.push(_row(_dotS('#2F6364'), `<b>${mobBoundary.date.slice(0,5)}</b> <span style="${_mut}">опл.</span> <span style="color:#1d4ed8;font-weight:600">${fmtSmart(paidTowardDayM)} ${extCur}</span> <span style="${_mut}">з</span> <b style="color:#b91c1c">${fmtSmart(dayRateM)} ${extCur}</b>`, `−${fmtSmart(dayRemM)} ${extCur}`, false));
-          rows.push(_row(`<i style="position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:#1d4ed8;box-shadow:0 0 0 3px #fdf1e4"></i>`, `<b>${_tdy}</b> <span style="${_mut}">· сьогодні</span>`, debtToday>0 ? fmtSmart(debtToday)+' '+extCur : '0', true));
-          rows.push(_row(_dotS('#b91c1c'), `<b>${_d5(ext.toDate)}</b> <span style="${_mut}">· кінець періоду</span>`, debtEnd>0 ? fmtSmart(debtEnd)+' '+extCur : '0', false));
-          debtAtDateWidget = `<div style="margin-top:6px;padding:8px 10px;background:#fdf1e4;border-radius:10px"><div style="position:relative;padding-left:20px"><div style="position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#e3c7a8"></div>${rows.join('')}</div></div>`;
+          // [№21] only the debt as of today, full width, date in the legend
+          const _MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+          const _WD=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+          debtAtDateWidget = debtToday>0.009
+            ? `<div class="tt-dbx"><label>Борг на сьогодні, ${today.getDate()} ${_MN[today.getMonth()]}, ${_WD[today.getDay()]}</label><b>${fmtSmart(debtToday)} <span class="cur-sm">${extCur}</span></b></div>`
+            : '';
         } else
         debtAtDateWidget = `
           <div style="margin-top:4px;padding:5px 6px;background:rgba(194,97,13,.08);border-radius:6px;display:flex;flex-direction:column;gap:3px">
