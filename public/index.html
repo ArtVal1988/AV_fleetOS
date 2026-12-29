@@ -7177,6 +7177,30 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
 #ext-rem-col .exr-row b{background:#fff;color:var(--exc,#1d4ed8);font-weight:800;border-radius:8px;padding:2px 7px;font-size:12px;white-space:nowrap}
 #ext-rem-col #bm-ext-print-debt-btn{margin-top:4px}
 }
+
+/* [№54] header: «Сьогодні, 29 грудня, вівторок» + «Обрати дату»; period picker without the date field (desktop) */
+.mn-dt{display:none}
+@media (min-width:641px) and (min-height:501px){
+  .topbar .mn-dt{display:flex;align-items:center;gap:8px;position:relative;border-left:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;font:700 12px Verdana,sans-serif;letter-spacing:.03em;padding:0 14px;cursor:pointer;white-space:nowrap}
+  .topbar .mn-dt:hover{background:rgba(255,255,255,.26)}
+  .topbar .mn-dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+  .topbar .mn-per{border-left:1px solid rgba(255,255,255,.2)}
+  #nav-picker .np-section:first-child,#nav-picker .np-divider{display:none!important}
+}
+@media (min-width:641px) and (max-width:1180px) and (min-height:501px){
+  .topbar .mn-dt span{display:none}.topbar .mn-dt{padding:0 12px}
+  .topbar .mn-td .mn-wd{display:none}
+}
+
+/* [№54] dashboard debt rows: kind chips */
+.dsh-dl{flex-wrap:wrap}.dsh-dl .dsh-s{flex:1 1 110px}
+.dsh-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.dsh-dl3 .dsh-chips{flex-basis:100%}
+.dsh-chip{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;background:#fff1e6}
+.dsh-chip b{font-size:11.5px;font-weight:800;text-align:left}
+.dsh-chip.r>span:first-child{color:#c2610d}
+.dsh-chip.f{background:#fee2e2}.dsh-chip.f>span:first-child{color:#dc2626}
+.dsh-chip.s{background:#f3e8ff}.dsh-chip.s>span:first-child{color:#7c3aed}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -8419,7 +8443,8 @@ html body #ext-rem-col > div:first-child.exr-paid .ext-remaining-display{color:#
         <button class="mn-btn" id="mn-btn-prev-week" onclick="shiftWindow(-7)" title="Назад на тиждень">«</button>
         <div class="mn-label" id="mn-label" onclick="toggleNavPicker()" title="Оберіть місяць або дату ▾" style="cursor:pointer;user-select:none"></div>
         <button type="button" class="mn-ph mn-today" onclick="toggleNavPicker()" title="Обрати місяць або дату">Сьогодні</button>
-        <button type="button" class="mn-td" onclick="goToday()" title="Перейти на сьогодні"><i></i>Сьогодні</button>
+        <button type="button" class="mn-td" onclick="goToday()" title="Перейти на сьогодні"><i></i><span id="mn-td-txt">Сьогодні</span></button>
+        <div class="mn-dt" id="mn-dt" title="Обрати дату — календар і дашборд перейдуть на неї"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg><span>Обрати дату</span><input type="date" id="mn-dt-input" class="custom-dp-trigger" oninput="pickNavDate(this.value)" onmousedown="if(!isMobileViewport()){openDateDropdown(this,this.parentNode);}" aria-label="Обрати дату"></div>
         <button type="button" class="mn-per" onclick="toggleNavPicker()" title="Обрати місяць або дату"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Обрати період <b>▾</b></button>
         <button class="mn-btn" id="mn-btn-next-week" onclick="shiftWindow(7)" title="Вперед на тиждень">»</button>
       </div>
@@ -10368,24 +10393,27 @@ function calcBookingDebt(b){
 // deductions since it represents money owed TO the client, not debt.
 function calcFinesDebt(b, fallbackRate){
   const parts = []; // {amount, currency}
-  (b.fines||[]).forEach(f => { if(!f.paid && f.amount>0) parts.push({amount:f.amount, currency:f.currency||'₴'}); });
+  (b.fines||[]).forEach(f => { if(!f.paid && f.amount>0) parts.push({amount:f.amount, currency:f.currency||'₴', _f:true}); });
   const ded = b.deductions;
   if(ded){
     Object.entries(ded.std||{}).forEach(([k,d]) => { if(k!=='refund' && d?.amount>0) parts.push({amount:d.amount, currency:d.currency||'₴'}); });
     (ded.damage||[]).forEach(d => { if(d.amount>0) parts.push({amount:d.amount, currency:d.currency||'₴'}); });
     (ded.custom||[]).forEach(d => { if(d.amount>0) parts.push({amount:d.amount, currency:d.currency||'₴'}); });
   }
-  if(!parts.length) return {text:'', debtUSD:0};
+  if(!parts.length) return {text:'', debtUSD:0, finesText:'', servText:''};
   const toUsdAmt = (amount, currency) => {
     if(!currency || currency==='$') return amount;
     const rate = fallbackRate || 0;
     return rate>0 ? amount/rate : amount;
   };
+  // [№54] separate texts: unpaid fines vs. services/deductions (for the dashboard debt chips)
+  const _txt = arr => { const m = new Map(); arr.forEach(p => m.set(p.currency, (m.get(p.currency)||0) + p.amount)); return [...m.entries()].map(([c,a]) => Math.round(a*100)/100 + ' ' + c).join(' + '); };
+  const finesText = _txt(parts.filter(p => p._f)), servText = _txt(parts.filter(p => !p._f));
   const debtUSD = Math.round(parts.reduce((s,p)=>s+toUsdAmt(p.amount,p.currency),0)*100)/100;
   const byCur = new Map(); // preserves first-seen currency order
   parts.forEach(p => byCur.set(p.currency, (byCur.get(p.currency)||0) + p.amount));
   const text = [...byCur.entries()].map(([cur,amt]) => Math.round(amt*100)/100 + ' ' + cur).join(' + ');
-  return {text, debtUSD};
+  return {text, debtUSD, finesText, servText};
 }
 function calcVatAmount(b){
   if(!b.vatRate)return 0;
@@ -10656,6 +10684,11 @@ const ICON_DOCS      = '<svg viewBox="0 0 24 24" width="13" height="13" fill="no
 function render(){renderMonthLabel();renderLegend();renderCalendar();try{updateReturnBanner();}catch(e){}}
 
 function renderMonthLabel(){
+  try{
+    const _n=new Date(), _M=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'], _W=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+    const _t=document.getElementById('mn-td-txt');
+    if(_t) _t.innerHTML='Сьогодні, '+_n.getDate()+' '+_M[_n.getMonth()]+'<span class="mn-wd">, '+_W[_n.getDay()]+'</span>';
+  }catch(e){}
   const endD=colDate(VIEW_DAYS);
   const isMobile = isMobileViewport();
   const fmt2=dt=>isMobile
@@ -15508,6 +15541,17 @@ function shiftDashboardDay(delta){
   const todayIso = dStr(t.getFullYear(), t.getMonth(), t.getDate());
   setDashboardDate(next === todayIso ? null : next);
 }
+// [№54] «Обрати дату» у шапці: календар переходить на дату, дашборд відкривається на цю ж дату
+function pickNavDate(v){
+  const inp = document.getElementById('mn-dt-input'); if(inp) inp.value = '';
+  if(!v) return;
+  try{ closeDateDropdown(); }catch(e){}
+  jumpToDate(v);
+  const t = new Date();
+  dashboardSelectedDate = (v === dStr(t.getFullYear(), t.getMonth(), t.getDate())) ? null : v;
+  document.getElementById('dashboard-panel-overlay').style.display = 'flex';
+  renderDashboard();
+}
 function openDashboard(){
   dashboardSelectedDate = null;
   document.getElementById('dashboard-panel-overlay').style.display = 'flex';
@@ -15614,11 +15658,17 @@ function dashPlanDebt(todayStr, o){
   const debtHtml = overdue.length ? debtShown.map(b => {
     const v = getVehicle(b.vehicleId);
     const { debt, currency: cur } = calcBookingDebtInfo(b);
-    const finesDebt = calcFinesDebt(b, dashFallbackRate);
-    return `<div class="dsh-dl" onclick="${pre}expandBooking(${b.id})">
+    const fd = calcFinesDebt(b, dashFallbackRate);
+    // [№54] debt kind as coloured chips (like the order tooltip): Оренда / 🚔 Штраф / Послуги
+    const cc = t => escHtml(t).replace(/(\d[\d\s.,]*) ([$₴])/g, (m,a,c) => `<span style="color:${curColor(c)}">${a} ${c}</span>`);
+    const chip = (cls, lab, val) => `<span class="dsh-chip ${cls}"><span>${lab}</span> <b>${val}</b></span>`;
+    const chips = [chip('r','Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)];
+    if(fd.finesText) chips.push(chip('f','🚔 Штраф',cc(fd.finesText)));
+    if(fd.servText) chips.push(chip('s','Послуги',cc(fd.servText)));
+    return `<div class="dsh-dl${chips.length>2?' dsh-dl3':''}" onclick="${pre}expandBooking(${b.id})">
       <span class="dsh-pl">${escHtml(v?v.plate:'?')}</span>
       <span class="dsh-s">${escHtml(b.customer?.company || b.customer?.name || '')}</span>
-      <b style="color:${cur==='₴'?'#166534':'#dc2626'}">${debt.toLocaleString('uk-UA')} ${cur}${finesDebt.text?`<small>${finesDebt.text}</small>`:''}</b>
+      <span class="dsh-chips">${chips.join('')}</span>
     </div>`;
   }).join('') + (overdue.length>6 ? `<button type="button" class="dsh-more" onclick="${tog}('debts')">${dashDebtExpanded?'Згорнути ▲':'Показати ще '+(overdue.length-6)+' ▼'}</button>` : '')
     : '<div class="dsh-empty">Боргів немає</div>';
