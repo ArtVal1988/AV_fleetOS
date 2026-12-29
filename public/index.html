@@ -7044,6 +7044,12 @@ html body #insurance-overview-panel-overlay #ins-ins-list::-webkit-scrollbar-thu
 @media (min-width:901px){
 html body #insurance-overview-panel-overlay .inz-rw,html body #insurance-overview-panel-overlay .inz-colh{grid-template-columns:minmax(0,1fr) 138px minmax(0,470px) 34px!important}
 }
+
+/* [№38] orders window: no border legends in the period block; car model goes to the 2nd line, smaller */
+html body #orders-panel-overlay .ordz-per label{display:none!important}
+html body #orders-panel-overlay .ordz-row .vh{display:flex;flex-direction:column;align-items:flex-start;gap:1px;white-space:normal}
+html body #orders-panel-overlay .ordz-row .vh .pl{margin-right:0!important}
+html body #orders-panel-overlay .ordz-row .vh .vn{font-size:10.5px;color:#6b7280;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -26795,7 +26801,7 @@ function renderOrdersList(){
     const typeLabel = b.clientType && b.clientType !== 'individual' ? (b.clientType === 'fop_no_vat' ? 'ФОП/ТОВ без ПДВ' : 'ФОП/ТОВ з ПДВ') : '';
     html += `<div class="ordz-row" onclick="openBookingFromOrders(${b.id})" style="border-left-color:${st.color}">
       <div class="cl"><div class="nm" title="${esc(client)}">${esc(client)}</div><div class="sub">${esc(c.phone||'')}${typeLabel ? (c.phone?' · ':'')+typeLabel : ''}</div></div>
-      <div class="vh">${v ? `<span class="pl">${plateTxt(v.plate)}</span>${esc(stripYear ? stripYear(v.name) : v.name)}` : '—'}</div>
+      <div class="vh">${v ? `<span class="pl">${plateTxt(v.plate)}</span><span class="vn">${esc(stripYear ? stripYear(v.name) : v.name)}</span>` : '—'}</div>
       <div class="dt">${b.start ? fmt(b.start) : '—'} – ${end ? fmt(end) : '—'}<div class="sub">${meta}</div></div>
       <span class="ordz-pill" style="background:${st.color}22;color:${st.color}">${esc(st.label)}</span>
     </div>`;
