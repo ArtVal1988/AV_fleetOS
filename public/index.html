@@ -7008,6 +7008,12 @@ html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-
 #insurance-overview-panel-overlay .inz-rw{border-bottom:1px solid #d3ddf0!important}
 #insurance-overview-panel-overlay .inz-rw:nth-of-type(even){background:#f4f7fd}
 #insurance-overview-panel-overlay .inz-rw:nth-of-type(even):hover,#insurance-overview-panel-overlay .inz-rw:hover{background:#e9f0fd}
+
+/* [№33] insurance window: ОСЦПВ / КАСКО switcher + one list of insurers */
+#insurance-overview-panel-overlay .inz-sw{display:flex;gap:8px}
+#insurance-overview-panel-overlay .inz-sw button{flex:1;height:34px;border-radius:10px;border:0;cursor:pointer;font:800 11px Verdana,sans-serif;letter-spacing:.6px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);position:relative}
+#insurance-overview-panel-overlay .inz-sw button.on{background:#fff;color:#1e3a8a;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#insurance-overview-panel-overlay .inz-sw button.f:not(.on)::after,#insurance-overview-panel-overlay .inz-sw button.f.on::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -7272,10 +7278,8 @@ html body :is(#clp-side,.spz-side,.mnz-side,.inz-side,.rpz-side,.ordz-side,.daz-
         </div>
         <div class="inz-g"><div class="inz-h rd">⏰ Строки</div><div id="ins-term-list"></div></div>
         <div class="inz-g"><div class="inz-h te">🏢 Страхова</div>
-          <div class="inz-pb" style="gap:14px;display:flex;flex-direction:column">
-            <div class="inz-f"><label>ОСЦПВ</label><select id="ins-os-sel" onchange="insSet('os',this.value)"></select></div>
-            <div class="inz-f"><label>КАСКО</label><select id="ins-ka-sel" onchange="insSet('ka',this.value)"></select></div>
-          </div>
+          <div class="inz-pb"><div class="inz-sw"><button type="button" id="ins-sw-os" onclick="insKind('os')">ОСЦПВ</button><button type="button" id="ins-sw-ka" onclick="insKind('ka')">КАСКО</button></div></div>
+          <div id="ins-ins-list"></div>
         </div>
         <div class="inz-g"><div class="inz-h or">📊 КАСКО</div><div style="padding:4px 14px 10px" id="ins-ka-sum"></div></div>
       </div>
@@ -24348,12 +24352,14 @@ function saveMileageStaleDays(){
 function openInsuranceOverviewPanel(){
   document.getElementById('insurance-overview-panel-overlay').style.display='flex';
   document.getElementById('ins-ov-search').value='';
-  _insOs = 'all'; _insKa = 'all'; _insTerm = 'all';
+  _insOs = 'all'; _insKa = 'all'; _insTerm = 'all'; _insKind = 'os';
   renderInsuranceOverviewPanel();
 }
 function closeInsuranceOverviewPanel(){
   document.getElementById('insurance-overview-panel-overlay').style.display='none';
 }
+let _insKind = 'os';   // [№33] which policy the insurer list filters: 'os' | 'ka'
+function insKind(k){ _insKind = k; renderInsuranceOverviewPanel(); }
 function insSet(kind, v){ if(kind==='os') _insOs = v; else if(kind==='ka') _insKa = v; else _insTerm = v; renderInsuranceOverviewPanel(); }
 function renderInsuranceOverviewPanel(){
   const q = (document.getElementById('ins-ov-search')?.value||'').trim().toLowerCase();
@@ -24391,16 +24397,19 @@ function renderInsuranceOverviewPanel(){
   document.getElementById('ins-term-list').innerHTML = lf(_insTerm==='all', "insSet('term','all')", 'Усі строки', tb.length)
     + [['os30','ОСЦПВ ≤ 30 дн','#f59e0b'],['ka30','КАСКО ≤ 30 дн','#f59e0b'],['pay30','Платіж КАСКО ≤ 30 дн','#f59e0b'],['over','Прострочено','#ef4444']]
       .map(([k,t,c]) => lf(_insTerm===k, `insSet('term','${k}')`, dot(c)+t, tb.filter(r => inT(r.i,k)).length)).join('');
-  const fillSel = (id, cur, opts) => {
-    const el = document.getElementById(id);
-    el.innerHTML = opts.map(([v,t,n]) => `<option value="${escAttr(v)}"${v===cur?' selected':''}>${escHtml(t)} (${n})</option>`).join('');
-  };
+  // [№33] insurer filter: switcher ОСЦПВ / КАСКО + ONE list of insurers (counts follow the other filters)
   const ob = rows.filter(r => pass(r,'os'));
   const osIns = [...new Set(rows.filter(r => r.i.os).map(r => r.i.os.ins))].sort((a,b)=>a.localeCompare(b,'uk'));
-  fillSel('ins-os-sel', _insOs, [['all','Усі',ob.length], ...osIns.map(n => [n, n, ob.filter(r => r.i.os && r.i.os.ins===n).length]), ['none','Немає ОСЦПВ',ob.filter(r => !r.i.os).length]]);
   const kb = rows.filter(r => pass(r,'ka'));
   const kaIns = [...new Set(rows.filter(r => r.i.ka).map(r => r.i.ka.ins))].sort((a,b)=>a.localeCompare(b,'uk'));
-  fillSel('ins-ka-sel', _insKa, [['all','Усі',kb.length], ['has','Є КАСКО',kb.filter(r => r.i.ka).length], ...kaIns.map(n => [n, n, kb.filter(r => r.i.ka && r.i.ka.ins===n).length]), ['none','Немає КАСКО',kb.filter(r => !r.i.ka).length]]);
+  const isOs = _insKind==='os';
+  const base = isOs ? ob : kb, cur = isOs ? _insOs : _insKa;
+  const insOpts = isOs
+    ? [['all','Усі страхові',ob.length], ...osIns.map(n => [n, n, ob.filter(r => r.i.os && r.i.os.ins===n).length]), ['none','Немає ОСЦПВ',ob.filter(r => !r.i.os).length]]
+    : [['all','Усі страхові',kb.length], ['has','Є КАСКО',kb.filter(r => r.i.ka).length], ...kaIns.map(n => [n, n, kb.filter(r => r.i.ka && r.i.ka.ins===n).length]), ['none','Немає КАСКО',kb.filter(r => !r.i.ka).length]];
+  document.getElementById('ins-ins-list').innerHTML = insOpts.map(([v,t,n]) => lfv(cur===v, _insKind, v, escHtml(t), n)).join('');
+  const swOs = document.getElementById('ins-sw-os'), swKa = document.getElementById('ins-sw-ka');
+  swOs.className = (isOs?'on':'') + (_insOs!=='all'?' f':''); swKa.className = (!isOs?'on':'') + (_insKa!=='all'?' f':'');
   const kr = shown.filter(r => r.i.ka);
   const sumIns = kr.reduce((n,r)=>n+(r.i.k.insuredSum||0),0), sumPrem = kr.reduce((n,r)=>n+(r.i.k.totalPremium||0),0);
   const nextDate = kr.filter(r => r.i.nextPay).map(r => r.i.nextPay.date).sort()[0];
