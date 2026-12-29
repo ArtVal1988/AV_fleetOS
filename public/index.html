@@ -6994,6 +6994,11 @@ html body #vehicles-panel-overlay .vlp-plate,html body #maintenance-panel-overla
 html body #vehicles-panel-overlay .vlp-plate i,html body #maintenance-panel-overlay .mnz-plate i,html body #insurance-overview-panel-overlay .inz-plate i{display:none!important}
 html body #vehicles-panel-overlay .vlp-plate b,html body #maintenance-panel-overlay .mnz-plate b,html body #insurance-overview-panel-overlay .inz-plate b{padding:0!important;font-size:15px!important;letter-spacing:.6px!important;font-weight:800;align-items:baseline;justify-content:flex-start;width:auto!important;min-width:104px;color:#111}
 html body #report-panel-overlay .rpz-tbl .pl,html body #orders-panel-overlay .ordz-row .pl,html body #docarchive-panel-overlay .pl{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:13px!important;letter-spacing:.4px;color:#111!important}
+
+/* [№29] calendar vehicle list: plate without a frame, same style as in the section windows */
+html body .veh-row-flex .veh-plate-badge{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:13px!important;font-weight:800!important;letter-spacing:.4px!important;color:#111!important;text-align:left!important;overflow:visible!important}
+html body .veh-row.row-hl .veh-row-flex .veh-plate-badge{color:#b91c1c!important}
+html body .veh-name-click:hover .veh-row-flex .veh-plate-badge,html body .veh-name-click:hover .veh-plate-badge{color:#2563eb!important}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10589,7 +10594,7 @@ function buildVehCell(v){
   var ddot = insDot((v.docs?.missingCount||0)>1?'danger':(v.docs?.missingCount||0)>0?'warn':null, 'right');
   return '<div class="veh-row-flex">'+
       '<div class="veh-name-click" onclick="mobileVehNameTap(event,'+v.id+')" title="Виділити рядок">'+
-        '<span class="veh-plate-badge">'+v.plate+'</span>'+
+        '<span class="veh-plate-badge">'+plateTxt(v.plate)+'</span>'+
         '<span class="veh-name">'+stripYear(v.name)+'</span>'+
       '</div>'+
       '<div class="veh-actions">'+
