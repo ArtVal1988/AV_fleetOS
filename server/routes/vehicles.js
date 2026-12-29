@@ -22,6 +22,10 @@ router.put('/:id', auth, (req, res) => {
   const data = JSON.stringify(req.body);
   const existing = db.prepare('SELECT id, service_data FROM vehicles WHERE id = ?').get(id);
   const before = existing ? JSON.parse(existing.service_data) : null;
+  // moving a car into the «Архів» section is allowed for admins only (restoring / editing cars that are already there is not affected)
+  if (req.body && req.body.category === 'Архів' && (!before || before.category !== 'Архів') && req.user?.role !== 'admin') {
+    return res.status(403).json({ error: 'Переносити авто в архів може лише адміністратор' });
+  }
   if (existing) {
     db.prepare('UPDATE vehicles SET service_data = ? WHERE id = ?').run(data, id);
   } else {
