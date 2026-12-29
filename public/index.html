@@ -7102,6 +7102,21 @@ html body #stk-strip .stk-sc.late .stk-acts{background:#f6e4e4;border-left-color
 html body #stk-strip .stk-all{margin-bottom:0;height:57px}
 html body #stk-strip .stk-add{margin-bottom:0}
 }
+
+/* [№48] vehicle list: info = plain muted icon (like variant А) + one capsule with 3 sections (ТО / страхування / документи), section tinted by status (variant Г) */
+html body .td-vehicle .veh-actions{align-items:center;gap:6px}
+html body .td-vehicle .vact-info{width:22px;height:22px;border:0;background:none;box-shadow:none;color:#b6bfcc;border-radius:50%}
+html body .td-vehicle .vact-info:hover{color:#2563eb;background:#eef4ff;transform:none;box-shadow:none}
+html body .td-vehicle .vact-sep{width:1px;height:16px;background:#cbd5e1;flex:none}
+html body .td-vehicle .vact-cap{display:flex;border:1px solid #cdd5e3;border-radius:8px;overflow:hidden;background:#fff;height:22px;flex:none}
+html body .td-vehicle .vact-cap .veh-act-btn{width:28px;height:auto;border:0;border-left:1px solid #dde3ee;border-radius:0;background:#fff;box-shadow:none;transform:none}
+html body .td-vehicle .vact-cap .veh-act-btn:first-child{border-left:0}
+html body .td-vehicle .vact-cap .veh-act-btn:hover{filter:brightness(.96);box-shadow:none;transform:none}
+html body .td-vehicle .vact-cap .st-ok{color:#16a34a}
+html body .td-vehicle .vact-cap .st-none{color:#9ca3af}
+html body .td-vehicle .vact-cap .st-warn{color:#c2780a;background:#fff1cc}
+html body .td-vehicle .vact-cap .st-danger{color:#dc2626;background:#fdd9d9}
+html body .td-vehicle .vact-cap .veh-act-btn svg{width:13px;height:13px}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -10665,7 +10680,7 @@ const SHIELD_PATH = 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z';
 function insStatusColor(status){
   if(status==='danger') return '#ef4444';
   if(status==='warn') return '#f59e0b';
-  if(status==='ok') return '#2F6364';
+  if(status==='ok') return '#16a34a';
   return null; // no policy on file — leave that half empty
 }
 // Builds the insurance shield split into two vertical halves: left colored
@@ -10690,18 +10705,23 @@ function buildVehCell(v){
   var sc = svcStatusLive==='danger'?'#ef4444':svcStatusLive==='warn'?'#f59e0b':'#9ca3af';
   var insuranceIcon = buildInsuranceIcon(getOsagoDotStatus(v), getKaskoDotStatus(v));
   var dc = (v.docs?.missingCount||0)>1?'#ef4444':(v.docs?.missingCount||0)>0?'#f59e0b':'#9ca3af';
-  var sdot = '';
-  var ddot = insDot((v.docs?.missingCount||0)>1?'danger':(v.docs?.missingCount||0)>0?'warn':null, 'right');
+  var svcCls = svcStatusLive==='danger'?'danger':svcStatusLive==='warn'?'warn':(v.service?'ok':'none');
+  var _os = getOsagoDotStatus(v), _ka = getKaskoDotStatus(v);
+  var insCls = (_os==='danger'||_ka==='danger')?'danger':(_os==='warn'||_ka==='warn')?'warn':(_os||_ka)?'ok':'none';
+  var docCls = (v.docs?.missingCount||0)>1?'danger':(v.docs?.missingCount||0)>0?'warn':'ok';
   return '<div class="veh-row-flex">'+
       '<div class="veh-name-click" onclick="mobileVehNameTap(event,'+v.id+')" title="Виділити рядок">'+
         '<span class="veh-plate-badge">'+plateTxt(v.plate)+'</span>'+
         '<span class="veh-name">'+stripYear(v.name)+'</span>'+
       '</div>'+
       '<div class="veh-actions">'+
-        '<button class="veh-act-btn" title="Характеристики" onclick="event.stopPropagation();showVehicleSpecs(event,'+v.id+')" style="color:#9ca3af;border-color:#9ca3af">'+ICON_INFO+'</button>'+
-        '<button class="veh-act-btn" title="Тех. обслуговування" onclick="event.stopPropagation();openVehTab('+v.id+',\'rep\')" style="color:'+sc+'">'+ICON_SERVICE+sdot+'</button>'+
-        '<button class="veh-act-btn" title="Страхування (зліва ОСЦПВ, справа КАСКО)" onclick="event.stopPropagation();openVehTab('+v.id+',\'ins\')" style="color:#9ca3af">'+insuranceIcon+'</button>'+
-        '<button class="veh-act-btn" title="Документи" onclick="event.stopPropagation();openVehTab('+v.id+',\'docs\')" style="color:#9ca3af">'+ICON_DOCS+ddot+'</button>'+
+        '<button class="veh-act-btn vact-info" title="Характеристики" onclick="event.stopPropagation();showVehicleSpecs(event,'+v.id+')">'+ICON_INFO+'</button>'+
+        '<span class="vact-sep"></span>'+
+        '<span class="vact-cap">'+
+          '<button class="veh-act-btn st-'+svcCls+'" title="Тех. обслуговування" onclick="event.stopPropagation();openVehTab('+v.id+',\'rep\')">'+ICON_SERVICE+'</button>'+
+          '<button class="veh-act-btn st-'+insCls+'" title="Страхування (зліва ОСЦПВ, справа КАСКО)" onclick="event.stopPropagation();openVehTab('+v.id+',\'ins\')">'+insuranceIcon+'</button>'+
+          '<button class="veh-act-btn st-'+docCls+'" title="Документи" onclick="event.stopPropagation();openVehTab('+v.id+',\'docs\')">'+ICON_DOCS+'</button>'+
+        '</span>'+
       '</div>'+
     '</div>';
 }
