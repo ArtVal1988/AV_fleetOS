@@ -7374,6 +7374,13 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 @media (min-width:901px){
   html body #clients-panel-overlay #clients-panel-box,html body #vehicles-panel-overlay #vehicles-panel-box,html body #spare-parts-panel-overlay .spz-box,html body #maintenance-panel-overlay .mnz-box,html body #insurance-overview-panel-overlay .inz-box,html body #orders-panel-overlay .ordz-box,html body #docarchive-panel-overlay .daz-box{min-height:var(--wvh)!important;box-shadow:0 30px 90px rgba(0,0,0,.7)!important}
 }
+/* [№108] Booking modal totals row: the period field always fits the full dates (no clipped «26.08.202») */
+@media (min-width:641px) and (min-height:501px){
+  .fx-row:has(#pw-period) > .fx-base{flex:0 1 84px!important;min-width:70px!important}
+  .fx-row:has(#pw-period) > .fx-w2{flex:1 0 auto!important;min-width:max-content!important}
+  .fx-row:has(#pw-period) > .fx-f:last-child{flex:0 1 auto!important;min-width:80px!important}
+  #pw-period{white-space:nowrap;font-size:13.5px}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
