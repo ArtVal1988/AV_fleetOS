@@ -3309,23 +3309,6 @@ input.dm-pf-val.tel{font-size:14px;}
   #cfz-b-files #cf-docs-individual label{padding:7px 2px!important;font-size:9px!important;letter-spacing:.2px!important;white-space:nowrap;text-transform:uppercase}
 }
 
-/* ── Client card (individual), desktop ≥901px: the wide two-column card (1000px) returns; the narrow single column stays for tablets/phones ── */
-@media (min-width:901px) and (min-height:501px){
-  html body #client-form-overlay.cfz-on:not(.cfz-co) > div{width:1000px!important;max-width:calc(100vw - 24px)!important}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-head{gap:14px;padding:12px 16px;margin:0 0 14px}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-av{width:44px;height:44px}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-chips{margin-top:6px}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-cols{grid-template-columns:1fr 1fr;gap:14px}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-col > *{grid-column:auto}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) .cfz-b{padding:14px 12px 2px}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-idcard{display:flex}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-top-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-top-idcard{display:block}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-passport #cf-passport-toggle-btn,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-idcard #cf-idcard-toggle-btn{border:0!important;border-radius:0!important;order:0;grid-column:auto}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-passport-fields,html body #client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-idcard-fields{order:0;grid-column:auto;background:none!important;border:0!important;border-radius:0!important;padding:14px 12px 2px!important;margin:0!important}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-passport,html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-idcard{order:0;grid-column:auto;background:none;border:0;border-radius:0;padding:2px 12px 2px;margin-top:0}
-  html body #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-history #cf-history-section{grid-column:auto}
-}
 
 /* ── Clients panel: filters on the left, list on the right ── */
 .clp-count{font-size:11px;font-weight:700;background:#eef2ff;color:#4338ca;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:middle}
@@ -7314,6 +7297,20 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-nm{color:#fff!important}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#e8f1f2!important}
   #vehicle-form-overlay.vfz-on .vfz-side .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-side .vfz-f select.vf-inp{border-color:#7fa6ac!important}
+}
+/* [№99] Client card (individual): single column, doc tabs, one teal colour, slim footer */
+@media (min-width:641px) and (min-height:501px){
+  #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-person,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-contacts,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-files,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-notes,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-passport,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-idcard,#client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-passport-fields,#client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-idcard-fields{--h:#2f6068;--b:#2f6068;--t:#fff}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-person,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-contacts,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-files,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-notes{border-color:#2f6068!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-passport #cf-passport-toggle-btn,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-g-idcard #cf-idcard-toggle-btn{border-radius:12px 12px 0 0!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cf-passport-toggle-btn:not(.cfz-dim),#client-form-overlay.cfz-on:not(.cfz-co) #cf-idcard-toggle-btn:not(.cfz-dim){background:#2f6068!important;color:#fff!important;border-color:#2f6068!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-passport-fields,#client-form-overlay.cfz-on:not(.cfz-co) #cf-doc-idcard-fields{border-radius:0!important;border-bottom:0!important;margin-top:-8px!important;background:#fff!important;border-color:#2f6068!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-passport,#client-form-overlay.cfz-on:not(.cfz-co) #cfz-addr-idcard{border-top:0!important;border-radius:0 0 12px 12px!important;background:#fff!important;border-color:#2f6068!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) .ct-btn.active{background:#2f6068!important;color:#fff!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) #cfz-head{background:#eef3f4!important;border-color:#b9c9ce!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) > div > div:last-child{padding:8px 18px!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) > div > div:last-child button{padding:6px 16px!important;min-height:0!important;height:32px!important;font-size:13px!important}
+  #client-form-overlay.cfz-on:not(.cfz-co) > div > div:last-child button:last-child{background:#2f6068!important;border-color:#2f6068!important}
 }
 </style>
 </head>
