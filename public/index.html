@@ -7301,6 +7301,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 }
 /* [№94] period block of a status without an order: border colour #106ad9 */
 #bm-order-details.bm-special > #bm-order-b2{border:1px solid #106ad9!important;border-left:3px solid #106ad9!important}
+.bm-hide-co{display:none!important}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -20877,6 +20878,7 @@ function updateBookingDetailsVisibility(){
     extPanelOpen=false;
   }
   bmSpecialNotesSync(); // [№92]
+  ['bm-company-toprent','bm-company-rentplus'].forEach(id => document.getElementById(id)?.classList.toggle('bm-hide-co', !!hide)); // [№96] company choice is meaningless without an order
 
   if(closedLabel) closedLabel.style.display = 'none';
   if(hide){ const cb=document.getElementById('bm-closed'); if(cb) cb.checked=false; }
