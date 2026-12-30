@@ -27388,24 +27388,74 @@ async function loadActivityLog(append){
     loadActivityUsers();
   } finally { alLoading = false; }
 }
+// [№106] Activity log in plain Ukrainian: technical keys, raw file records, ISO dates, booleans → readable text; no-op changes are hidden
+const AL_DOC_TYPES = {tech_passport:'Техпаспорт', owner_passport:'Паспорт власника', trusted_passport:'Паспорт довіреної особи', poa_owner:'Довіреність від власника', poa_company:'Довіреність на компанію', agency_contract:'Агентський договір', insurance:'Страховка', osago:'ОСЦПВ', kasko:'КАСКО', 'kasko-policy':'Поліс КАСКО', 'osago-policy':'Поліс ОСЦПВ', 'kasko-payment':'Платіжка КАСКО', photos:'Фото', passport:'Паспорт', inn:'ІПН', license:'Водійське', other:'Інше', egr:'Витяг з ЄДР', vat:'Свідоцтво ПДВ', charter:'Статут', contract:'Договір'};
+const AL_KEY_UK = {name:'ім’я / назва', plate:'номер', vin:'VIN', docs:'документи', files:'файли', phone:'телефон', status:'статус', notes:'нотатки', owner:'власник', brand:'марка', model:'модель', year:'рік', color:'колір', rate:'тариф', price:'ціна', date:'дата', start:'початок', end:'кінець', address:'адреса', email:'пошта', amount:'сума', quantity:'кількість', category:'категорія', comment:'коментар', title:'заголовок', text:'текст', number:'номер', km:'пробіг', mileage:'пробіг', loc:'місце', pickup:'видача', ret:'повернення', early:'дострокове', return:'повернення', time:'час', days:'діб', paid:'сплачено', cost:'вартість', currency:'валюта', discount:'знижка', deposit:'застава', extension:'продовження', payments:'оплати', extras:'додаткові послуги', customer:'клієнт'};
+function alDocType(k){ k = String(k||'').trim(); if(AL_DOC_TYPES[k]) return AL_DOC_TYPES[k]; const m = /^work_(\d+)$/.exec(k); if(m) return 'Файл до роботи ТО №'+m[1]; const t = k.replace(/[-_]+/g,' ').trim(); return t ? t.charAt(0).toUpperCase()+t.slice(1) : k; }
+function alHumanLabel(lab){
+  lab = String(lab == null ? '' : lab);
+  let m = /^docs\.files\.(.+)$/.exec(lab);
+  if(m) return 'Файли документів: ' + alDocType(m[1]);
+  if(/^[A-Za-z0-9_.\-]+$/.test(lab) && /[._]|[a-z][A-Z]/.test(lab)){
+    return lab.split('.').map(p => AL_KEY_UK[p] || p.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_\-]+/g,' ').toLowerCase()).join(' → ').replace(/^./, c => c.toUpperCase());
+  }
+  return lab;
+}
+function alHumanSummary(sm){
+  return String(sm||'').replace(/docs\.files\.([\w\-]+)/g, (_, k) => 'файли документів — ' + alDocType(k));
+}
+function alFmtSize(n){ n = Number(n); if(!(n >= 0)) return ''; if(n < 1024) return n+' Б'; if(n < 1048576) return (n/1024).toFixed(0)+' КБ'; return (n/1048576).toFixed(1).replace('.',',')+' МБ'; }
+function alHumanVal(v){
+  if(v == null) return '';
+  v = String(v);
+  if(v === 'true') return 'Так';
+  if(v === 'false') return 'Ні';
+  if(v === 'null' || v === 'undefined') return '';
+  let m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(v);
+  if(m && /^\d{4}-\d{2}-\d{2}([T ][\d:.Z+\-]*)?$/.test(v)) return m[3]+'.'+m[2]+'.'+m[1] + (m[4] ? ' '+m[4]+':'+m[5] : '');
+  const f = /doc_type:\s*([^,]+),\s*Назва:\s*(.+?),\s*type:\s*([^,]+),\s*size:\s*(\d+)/.exec(v);
+  if(f){ const ext = (/\/([\w.+\-]+)$/.exec(f[3].trim())||[])[1] || f[3].trim(); return '«'+f[2].trim()+'» ('+ext.toUpperCase()+', '+alFmtSize(f[4])+')'; }
+  return v.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3.$2.$1');
+}
+function alFileKey(x){ const f = /Назва:\s*(.+?),\s*type:[^,]*,\s*size:\s*(\d+)/.exec(String(x)); return f ? f[1].trim()+'|'+f[2] : String(x); }
 function alDetailsHtml(entry, i){
   const det = Array.isArray(entry.details) ? entry.details : [];
   if(!det.length) return '';
-  const line = c => {
-    const label = `<span style="color:#6b7280">${escHtml(c.label)}:</span> `;
+  let skipped = 0;
+  const lines = [];
+  const R = t => `<span style="color:#b91c1c">${escHtml(t)}</span>`, G = t => `<span style="color:#166534;font-weight:600">${escHtml(t)}</span>`;
+  det.forEach(c => {
+    const label = `<span style="color:#6b7280;font-weight:600">${escHtml(alHumanLabel(c.label))}:</span> `;
     if(Array.isArray(c.added) || Array.isArray(c.removed)){
-      const rem = (c.removed||[]).map(x=>`<span style="color:#991b1b;font-weight:600;margin-right:10px;white-space:normal">− ${escHtml(x)}</span>`).join('');
-      const add = (c.added||[]).map(x=>`<span style="color:#166534;font-weight:600;margin-right:10px;white-space:normal">+ ${escHtml(x)}</span>`).join('');
-      return `<div>${label}${rem}${add}</div>`;
+      let rem = (c.removed||[]).slice(), add = (c.added||[]).slice();
+      const rk = new Map(rem.map(x => [alFileKey(x), x]));
+      add = add.filter(x => { const k = alFileKey(x); if(rk.has(k)){ rk.delete(k); return false; } return true; });
+      const keep = new Set(rk.keys());
+      rem = rem.filter(x => keep.has(alFileKey(x)));
+      if(!rem.length && !add.length){ skipped++; return; }
+      const parts = rem.map(x => `<div style="margin-left:12px">${R('Видалено: '+alHumanVal(x))}</div>`).concat(add.map(x => `<div style="margin-left:12px">${G('Додано: '+alHumanVal(x))}</div>`));
+      lines.push(`<div>${label}${parts.join('')}</div>`);
+      return;
     }
-    if(c.from != null) return `<div>${label}<span style="color:#991b1b">${escHtml(c.from)}</span> → <span style="color:#166534;font-weight:600">${escHtml(c.to)}</span></div>`;
-    return `<div>${label}<span style="color:#374151">${escHtml(c.to)}</span></div>`;
-  };
+    if(c.from != null){
+      const fr = alHumanVal(c.from), to = alHumanVal(c.to);
+      if(fr === to){ skipped++; return; }
+      if(!fr) lines.push(`<div>${label}${G('встановлено: '+to)}</div>`);
+      else if(!to) lines.push(`<div>${label}${R('очищено')} <span style="color:#6b7280">(було: ${escHtml(fr)})</span></div>`);
+      else lines.push(`<div>${label}<span style="color:#6b7280">було</span> ${R(fr)} <span style="color:#6b7280">→ стало</span> ${G(to)}</div>`);
+      return;
+    }
+    lines.push(`<div>${label}<span style="color:#374151">${escHtml(alHumanVal(c.to))}</span></div>`);
+  });
+  if(!lines.length){
+    return `<div class="al-details" style="margin-top:6px;padding:6px 10px;background:#f9fafb;border-radius:6px;font-size:11.5px;color:#6b7280">Реальних змін немає — дані лише перезбережено.</div>`;
+  }
   const open = !!entry._open;
-  const shown = open ? det : det.slice(0, 3);
-  const more = det.length > 3
-    ? `<button onclick="toggleAlDetails(${i})" style="background:none;border:none;color:#1d4ed8;font-size:11px;cursor:pointer;padding:2px 0;font-family:inherit">${open ? 'Згорнути ▴' : `Показати всі зміни (${det.length}) ▾`}</button>` : '';
-  return `<div class="al-details" style="margin-top:6px;padding:6px 10px;background:#f9fafb;border-radius:6px;font-size:11.5px;line-height:1.55;color:#374151;word-break:break-word">${shown.map(line).join('')}${more}</div>`;
+  const shown = open ? lines : lines.slice(0, 3);
+  const more = lines.length > 3
+    ? `<button onclick="toggleAlDetails(${i})" style="background:none;border:none;color:#1d4ed8;font-size:11px;cursor:pointer;padding:2px 0;font-family:inherit">${open ? 'Згорнути ▴' : `Показати всі зміни (${lines.length}) ▾`}</button>` : '';
+  const note = skipped ? `<div style="color:#9ca3af;font-size:10.5px;margin-top:2px">Ще ${skipped} без реальних змін — приховано.</div>` : '';
+  return `<div class="al-details" style="margin-top:6px;padding:6px 10px;background:#f9fafb;border-radius:6px;font-size:11.5px;line-height:1.55;color:#374151;word-break:break-word">${shown.join('')}${more}${note}</div>`;
 }
 function toggleAlDetails(i){
   if(!ACTIVITY_LOG[i]) return;
@@ -27511,7 +27561,7 @@ function renderActivityLogList(){
       <div class="alz-card">
         <div class="alz-top">
           <span class="alz-bdg" style="background:${meta.bg};color:${meta.color}">${meta.label}</span>
-          <div class="alz-title">${isAuth ? '' : `<span class="alz-en">${escHtml(ent)}${idPart}</span>`}${escHtml(entry.summary||'')}</div>
+          <div class="alz-title">${isAuth ? '' : `<span class="alz-en">${escHtml(ent)}${idPart}</span>`}${escHtml(alHumanSummary(entry.summary||''))}</div>
           <div class="alz-act">
           ${hasData?`<button class="alz-bt" onclick="viewAlSnapshot(${i})">Переглянути дані</button>`:''}
           ${entry.undone_at ? `<span class="alz-bdg" style="background:#fef2f2;color:#991b1b">↩ Скасовано</span>`
