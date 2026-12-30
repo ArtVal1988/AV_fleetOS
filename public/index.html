@@ -7283,6 +7283,9 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   #bm-ext-del-btn{background:transparent!important;border:none!important;box-shadow:none!important;color:#dc2626!important;font-weight:800!important;padding:0 4px!important}
   #bm-ext-del-btn .del-more{display:inline}
 }
+/* [№88] «за адресою» is on but has no amount yet */
+#bm-normal-dates-wrap:has(#bm-return-row) .svc-tg.pend,#bm-early-return-section .er-actual .svc-tg.pend{display:flex;padding:0 8px;background:#fff4d6;border-color:#f59e0b;color:#92400e;font-size:12px;font-weight:600;opacity:1}
+.svc-tg .svc-q{font-size:10px;font-weight:700}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -22686,13 +22689,20 @@ const SVC_OPT_LABEL = {pickup_offhours:['🌙','Неробоча година'],
 const SVC_ADDR_KEYS = ['pickup_address','pickup_offhours','return_address','return_offhours'];
 let svcPop = null; // the open popover: {leg, kind:'menu'|'key'|'eq', ref}
 // «За адресою» / «Неробоча година» count as active only with a price or «Без оплати»
+// [№88] «за адресою» services: the address differs from the office → the service stays on (shown as «сума?» until a price / «Без оплати» is set)
+function svcAddrDiffers(k){
+  const id = k === 'pickup_address' ? 'bm-pickup-loc' : k === 'return_address' ? 'bm-return-loc' : '';
+  if(!id) return false;
+  const v = document.getElementById(id)?.value.trim();
+  return !!(v && v !== BM_DEFAULT_ADDRESS);
+}
 function svcEff(k){ return !!extrasActive[k] && (!!extrasFree[k] || parseThousands(document.getElementById('ex-price-' + k)?.value) > 0); }
 function eqOk(x){ return !!x && (!!x.free || x.price > 0); } // equipment counts only with a price or «Без оплати»
 function svcSetPop(np){
   const old = svcPop; svcPop = np;
   if(np && !np.host) np.host = (old && old.leg === np.leg && old.host) ? old.host : np.leg; // which copy of the strip (main row / «Достроково» bar) shows the popover
   if(old && old.kind === 'eq' && !(np && np.kind === 'eq' && np.ref === old.ref)){ const it = customEquipment.find(x => x.id === old.ref); if(it && !eqOk(it)) removeEquipmentRow(old.ref); } // nothing entered → not added
-  if(old && old.kind === 'key' && !(np && np.kind === 'key' && np.ref === old.ref) && extrasActive[old.ref] && !svcEff(old.ref)) setExtraActive(old.ref, false); // nothing entered → not active
+  if(old && old.kind === 'key' && !(np && np.kind === 'key' && np.ref === old.ref) && extrasActive[old.ref] && !svcEff(old.ref) && !svcAddrDiffers(old.ref)) setExtraActive(old.ref, false); // nothing entered → not active
 }
 const SVC_TOK_ORDER = {pickup:['pickup_address','pickup_offhours'], return:['return_address','return_offhours']};
 function svcFocusPop(sel){ setTimeout(() => document.querySelector('.svc-pop ' + (sel || '.svc-price'))?.focus(), 0); }
@@ -22777,9 +22787,10 @@ function renderSvcStrips(force){
     let t = '';
     SVC_TOK_ORDER[leg].forEach(k => {
       const on = svcEff(k), [ic, nm] = SVC_OPT_LABEL[k];
+      const pend = !on && !!extrasActive[k] && svcAddrDiffers(k);
       const price = document.getElementById('ex-price-' + k)?.value || '0';
       const u = (extrasCurMode[k] || 'orig') === 'uah' ? '₴' : esc(cur), fr = !!extrasFree[k];
-      t += `<button type="button" class="svc-tg${on?' on':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${hid}','key','${k}')">${ic}${on?(fr?'':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):''}</button>`;
+      t += `<button type="button" class="svc-tg${on?' on':''}${pend?' pend':''}${on && (extrasCurMode[k] || 'orig') === 'uah' ? ' uah' : ''}${isPop('key',k)?' pop':''}" title="${esc(nm)}${pend?': вкажіть суму':''}${on?(fr?': без оплати':': '+esc(price)+' '+u):''}" onclick="svcTokClick('${hid}','key','${k}')">${ic}${on?(fr?'':`<span>${esc(price)}</span><span class="svc-u">${u}</span>`):(pend?'<span class="svc-q">сума?</span>':'')}</button>`;
     });
     customEquipment.filter(x => (x.leg || 'pickup') === leg).forEach(item => {
       const u = item.cur === 'uah' ? '₴' : esc(cur);
@@ -22981,6 +22992,20 @@ function isOffHoursTime(dateStr, timeStr){
 // pickup/return address or time no longer matches the standard case. Only
 // ever turns extras ON automatically — never turns them off, in case the
 // user wants to keep one active/priced even after correcting a field.
+// [№88] another address typed → the service's amount field opens by itself (without taking focus from the address field); the address back to the office closes it
+function svcAutoAddrPop(k, leg, was){
+  try{
+    const plus = document.getElementById('svc-plus-' + leg);
+    if(!plus || !plus.offsetHeight) return; // the «+» of the strip is visible only where the pills UI is used
+    if(!was && extrasActive[k] && !svcEff(k)){
+      svcSetPop({leg, host: leg, kind:'key', ref: k});
+      renderSvcStrips(true);
+    } else if(was && !extrasActive[k] && svcPop && svcPop.kind === 'key' && svcPop.ref === k){
+      svcSetPop(null);
+      renderSvcStrips(true);
+    }
+  }catch(e){ console.error(e); }
+}
 function autoDetectExtras(which){
   const checkPickup = !which || which==='pickup';
   // While an early return is entered, the return services stay AS CONTRACTED — what happens to them is
@@ -22988,12 +23013,16 @@ function autoDetectExtras(which){
   const checkReturn = (!which || which==='return') && !(typeof isEarlyReturnActive === 'function' && isEarlyReturnActive());
   if(checkPickup){
     const pickupLoc = document.getElementById('bm-pickup-loc')?.value.trim();
+    const wasPA = !!extrasActive.pickup_address;
     setExtraActive('pickup_address', !!(pickupLoc && pickupLoc !== BM_DEFAULT_ADDRESS));
+    svcAutoAddrPop('pickup_address', 'pickup', wasPA);
     setExtraActive('pickup_offhours', isOffHoursTime(document.getElementById('bm-pickup-date')?.value, document.getElementById('bm-pickup-time')?.value));
   }
   if(checkReturn){
     const returnLoc = document.getElementById('bm-return-loc')?.value.trim();
+    const wasRA = !!extrasActive.return_address;
     setExtraActive('return_address', !!(returnLoc && returnLoc !== BM_DEFAULT_ADDRESS));
+    svcAutoAddrPop('return_address', 'return', wasRA);
     setExtraActive('return_offhours', isOffHoursTime(document.getElementById('bm-return-date')?.value, document.getElementById('bm-return-time')?.value));
   }
 }
