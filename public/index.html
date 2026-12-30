@@ -11350,7 +11350,7 @@ function renderCalendar(){
           const earlyB = earlyMap.get(k);
           return`<td class="td-day${earlyB?' early-paid':''}${isWE(d)?' weekend-col':''}${isToday(d)?' today-col':''}${isMonthStart(d)?' month-start-col':''}"
             data-vid="${v.id}" data-day="${d}" data-empty="1"
-            onmouseenter="${earlyB?`if(!isMobileViewport())showTooltip(event,${earlyB.id})`:'showTooltipEmpty(event)'}"
+            onmouseenter="showTooltipEmpty(event)"
             onmouseleave="hideTooltip()"
             onclick="onEmptyClick(event,${v.id},${d})">
             <div class="day-cell empty"><span class="cell-date-num">${String(colDate(d).getDate()).padStart(2,'0')}</span></div></td>`;
