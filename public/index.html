@@ -20846,6 +20846,14 @@ function updateBookingDetailsVisibility(){
     if(extCb) extCb.checked=false;
     extPanelOpen=false;
   }
+  // [№92] a status without an order has the notes field right in the window (opened automatically, closed again when the status becomes an order)
+  try{
+    const np = document.getElementById('notes-panel');
+    if(np){
+      if(hide && np.style.display === 'none'){ toggleNotesPanel(); window.__notesAutoForSpecial = true; if(!bmNotesHasData()) openNoteForm(); }
+      else if(!hide && window.__notesAutoForSpecial){ window.__notesAutoForSpecial = false; if(np.style.display !== 'none' && !bmNotesHasData()) toggleNotesPanel(); }
+    }
+  }catch(e){ console.error(e); }
 
   if(closedLabel) closedLabel.style.display = 'none';
   if(hide){ const cb=document.getElementById('bm-closed'); if(cb) cb.checked=false; }
