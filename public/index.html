@@ -7305,6 +7305,16 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 /* [№97] tooltip: phone number moved to the right, next to the messenger icons */
 .tt-m-contact{justify-content:flex-end!important}
 .tt-m-contact .tt-m-acts{margin-left:0!important}
+/* [№98] Vehicle card: wider left column with dark header */
+@media (min-width:641px) and (min-height:501px){
+  #vehicle-form-overlay.vfz-on #vehicle-form-box{width:1080px!important}
+  #vehicle-form-overlay.vfz-on .vfz-cols{grid-template-columns:360px 1fr!important}
+  #vehicle-form-overlay.vfz-on .vfz-side{background:#e8f1f2!important;border:1px solid #9fc3c7!important;box-shadow:0 8px 22px rgba(31,64,71,.18);padding-top:0!important;overflow-x:hidden}
+  #vehicle-form-overlay.vfz-on .vfz-side #vfz-head{background:linear-gradient(160deg,#2a555e,#1a363b);margin:0 -14px 18px;padding:20px 14px 16px;border-radius:11px 11px 0 0}
+  #vehicle-form-overlay.vfz-on .vfz-side .vfz-nm{color:#fff!important}
+  #vehicle-form-overlay.vfz-on .vfz-side .vfz-f > label.vf-lbl{background:#e8f1f2!important}
+  #vehicle-form-overlay.vfz-on .vfz-side .vfz-f .vf-inp,#vehicle-form-overlay.vfz-on .vfz-side .vfz-f select.vf-inp{border-color:#7fa6ac!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
