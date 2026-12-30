@@ -15563,7 +15563,7 @@ function kmAllowanceInfo(){
   const startVal = document.getElementById('bm-start').value, endVal = document.getElementById('bm-end').value;
   const daysInput = document.getElementById('bm-days-override');
   const autoDays = startVal && endVal ? countBillableDays(startVal, document.getElementById('bm-pickup-time')?.value, endVal, document.getElementById('bm-return-time')?.value) : 0;
-  const mainDays = daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays;
+  const mainDays = (typeof isEarlyReturnActive === 'function' && isEarlyReturnActive()) ? autoDays : (daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays); // [№89] early return: the mileage limit follows the days actually used, not the planned (billed) ones
   const extensionDays = (currentExtHistory||[]).reduce((s,h)=>s+(h.days||0), 0) + (parseFloat(document.getElementById('bm-ext-days')?.value) > 0 && document.getElementById('bm-ext-active')?.checked ? parseFloat(document.getElementById('bm-ext-days').value) : 0);
   const days = mainDays + extensionDays;
   return { days, per, allowance: days * per, noClass: !cls };
@@ -15632,7 +15632,7 @@ function updateKmDiff(){
       const endVal = document.getElementById('bm-end').value;
       const daysInput = document.getElementById('bm-days-override');
       const autoDays = startVal && endVal ? countBillableDays(startVal, document.getElementById('bm-pickup-time')?.value, endVal, document.getElementById('bm-return-time')?.value) : 0;
-      const mainDays = daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays;
+      const mainDays = (typeof isEarlyReturnActive === 'function' && isEarlyReturnActive()) ? autoDays : (daysOverrideTouched && parseFloat(daysInput?.value) > 0 ? parseFloat(daysInput.value) : autoDays); // [№89] early return: the mileage limit follows the days actually used, not the planned (billed) ones
       const extensionDays = (currentExtHistory||[]).reduce((s,h)=>s+(h.days||0), 0) + (parseFloat(document.getElementById('bm-ext-days')?.value) > 0 && document.getElementById('bm-ext-active')?.checked ? parseFloat(document.getElementById('bm-ext-days').value) : 0);
       const days = mainDays + extensionDays;
       if(avgBadge){
