@@ -6881,9 +6881,9 @@ html body #docarchive-panel-overlay .daz-det .dr.last::before,html body #docarch
 }
 
 /* [№16] windows keep their 1240px design and shrink proportionally on narrower screens (zoom set by fitWindows(); menu auto-collapses below 1280px) */
-:root{--wvh:min(700px,calc(100vh - 150px));--wz:1}
+:root{--wvh:min(800px,calc(100vh - 100px));--wz:1}
 @media (min-width:901px){
-html.win-fit body #dashboard-panel-overlay > :first-child,html.win-fit body #vehicles-panel-overlay #vehicles-panel-box,html.win-fit body #clients-panel-overlay #clients-panel-box,html.win-fit body #spare-parts-panel-overlay > :first-child,html.win-fit body #maintenance-panel-overlay > :first-child,html.win-fit body #insurance-overview-panel-overlay > :first-child,html.win-fit body #report-panel-overlay > :first-child,html.win-fit body #orders-panel-overlay > :first-child,html.win-fit body #docarchive-panel-overlay > :first-child,html.win-fit body #activitylog-panel-overlay > :first-child{width:1240px!important;max-width:none!important;zoom:var(--wz);--wvh:calc(min(700px,100vh - 150px) / var(--wz))}
+html.win-fit body #dashboard-panel-overlay > :first-child,html.win-fit body #vehicles-panel-overlay #vehicles-panel-box,html.win-fit body #clients-panel-overlay #clients-panel-box,html.win-fit body #spare-parts-panel-overlay > :first-child,html.win-fit body #maintenance-panel-overlay > :first-child,html.win-fit body #insurance-overview-panel-overlay > :first-child,html.win-fit body #report-panel-overlay > :first-child,html.win-fit body #orders-panel-overlay > :first-child,html.win-fit body #docarchive-panel-overlay > :first-child,html.win-fit body #activitylog-panel-overlay > :first-child{width:1240px!important;max-width:none!important;zoom:var(--wz);--wvh:calc(min(800px,100vh - 100px) / var(--wz))}
 html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;max-width:none!important;height:min(780px,calc((100vh - 32px) / var(--wz)))!important;zoom:var(--wz)}
 }
 
@@ -7369,6 +7369,10 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   html body #orders-panel-overlay .ordz-row,html body #docarchive-panel-overlay .daz-item{background:#fff!important;border-top:1px solid #bccdd1!important;border-right:1px solid #bccdd1!important;border-bottom:1px solid #bccdd1!important;border-radius:10px;margin-bottom:6px;box-shadow:0 1px 4px rgba(31,64,71,.14);overflow:hidden}
   html body #orders-panel-overlay .ordz-mon,html body #docarchive-panel-overlay .daz-mon{background:transparent!important;color:#1a363b!important}
   html body #orders-panel-overlay #ord-search,html body #docarchive-panel-overlay #da-search{background:#fff!important;color:#111!important}
+}
+/* [№105] Section windows: taller (see --wvh in :root) and no outer light ring (desktop) */
+@media (min-width:901px){
+  html body #clients-panel-overlay #clients-panel-box,html body #vehicles-panel-overlay #vehicles-panel-box,html body #spare-parts-panel-overlay .spz-box,html body #maintenance-panel-overlay .mnz-box,html body #insurance-overview-panel-overlay .inz-box,html body #orders-panel-overlay .ordz-box,html body #docarchive-panel-overlay .daz-box{min-height:var(--wvh)!important;box-shadow:0 30px 90px rgba(0,0,0,.7)!important}
 }
 </style>
 </head>
