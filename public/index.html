@@ -7517,6 +7517,14 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 .vlp-row.vlp-flash{outline:2px solid #22a45d;animation:vlpFlash 2.2s ease-out forwards}
 #vlp-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#14532d;color:#fff;font:700 13px Verdana,sans-serif;padding:10px 16px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.2s;z-index:100000}
 #vlp-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* [№122] Заборгованість: номер (букви менші) | ПІБ посередині | чипи стовпчиком справа */
+html body .dsh-dl{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important}
+html body .dsh-dl .dsh-pl{flex:none;min-width:84px;font-size:12.5px}
+html body .dsh-dl .dsh-pl .pl-s{font-size:.78em;font-weight:700}
+html body .dsh-dl .dsh-s{flex:1 1 0!important;min-width:0;overflow-wrap:anywhere}
+html body .dsh-dl .dsh-chips,html body .dsh-dl3 .dsh-chips{flex:none!important;flex-basis:auto!important;flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:4px;margin-left:auto}
+@media (max-width:640px){html body .dsh-dl{gap:8px!important}html body .dsh-dl .dsh-pl{min-width:74px;font-size:12px}html body .dsh-dl .dsh-s{font-size:11px}}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -16098,7 +16106,7 @@ function dashPlanDebt(todayStr, o){
     const chips = debt > 0 ? [chip('r',IC_RENT+' Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)] : [];
     if(fd.finesText) chips.push(chip('f',IC_FINE+' Штраф',cc(fd.finesText)));
     return `<div class="dsh-dl${chips.length>2?' dsh-dl3':''}" onclick="${pre}expandBooking(${b.id})">
-      <span class="dsh-pl">${escHtml(v?v.plate:'?')}</span>
+      <span class="dsh-pl">${v?plateTxt(v.plate):'?'}</span>
       <span class="dsh-s">${escHtml(b.customer?.company || b.customer?.name || '')}</span>
       <span class="dsh-chips">${chips.join('')}</span>
     </div>`;
