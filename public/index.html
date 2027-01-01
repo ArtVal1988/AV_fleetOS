@@ -7535,6 +7535,23 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
 .vf-plate3{display:flex;gap:6px}
 .vf-plate3 .vf-inp{text-align:center;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-family:var(--font-mono);padding-left:4px;padding-right:4px;min-width:0}
 .vf-plate3 #vf-pl-a,.vf-plate3 #vf-pl-b{flex:2 1 0}.vf-plate3 #vf-pl-d{flex:3 1 0}
+
+/* [№127] Блок продовження (є платежі): «Залишок боргу» — смужка зверху блоку над платежами; суми платежів менші й тонші; борг менший */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col > div:first-child{grid-column:1/25!important;grid-row:2!important;height:40px!important;min-height:40px!important;max-height:40px!important;align-self:end!important}
+  html body #bm-ext-fields:has(.pay-it) #bm-ext-payments-column{grid-column:1/25!important;grid-row:3!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-debt-at-date-widget,html body #bm-ext-fields:has(.pay-it) #bm-ext-addpay-wrap{grid-row:4!important}
+  html body #bm-ext-fields:has(.pay-it) #bm-ext-addpay-wrap:not([hidden]){grid-column:18/25!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .ext-remaining-display{flex-direction:row!important;align-items:baseline!important;gap:10px!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .rem-big{font-size:19px!important;line-height:1!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .rem-big small{font-size:14px!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .rem-uah{font-size:12.5px!important;white-space:nowrap!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col > div:first-child > .ext-compact-box{padding:0 6px!important}
+  html body #bm-ext-fields:has(.pay-it) > #bm-ext-save-btn{grid-row:4!important}
+  html body #bm-block-ext-section .pay-it{max-width:none!important}
+  html body #bm-block-ext-section .pay-am > span[style*="font-weight:700"]{font-size:14px!important;font-weight:600!important}
+  html body #bm-block-ext-section .pay-am > span[style*="font-weight:700"]:nth-of-type(3){font-size:11.5px!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
