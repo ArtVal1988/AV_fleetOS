@@ -7530,6 +7530,11 @@ html body .dsh-dl .dsh-pl{letter-spacing:0!important}
 html body .dsh-dl .dsh-pl .pl-s,html body .dsh-dl .dsh-pl .pl-d{letter-spacing:0!important;margin:0!important}
 html body .dsh-dl .dsh-pl .pl-s:first-child{margin-right:2px!important}
 html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
+
+/* [№125] Номерний знак: три поля */
+.vf-plate3{display:flex;gap:6px}
+.vf-plate3 .vf-inp{text-align:center;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-family:var(--font-mono);padding-left:4px;padding-right:4px;min-width:0}
+.vf-plate3 #vf-pl-a,.vf-plate3 #vf-pl-b{flex:2 1 0}.vf-plate3 #vf-pl-d{flex:3 1 0}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -8591,7 +8596,8 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
       <div class="vf-basic-fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">
         <div style="grid-area:brand"><label class="vf-lbl">Марка</label><input id="vf-brand" type="text" class="vf-inp" placeholder="Toyota"></div>
         <div style="grid-area:model"><label class="vf-lbl">Модель</label><input id="vf-model" type="text" class="vf-inp" placeholder="Camry"></div>
-        <div style="grid-area:plate"><label class="vf-lbl">Номерний знак</label><input id="vf-plate" type="text" class="vf-inp" placeholder="AA 1234 BC" style="text-transform:uppercase"></div>
+        <div style="grid-area:plate"><label class="vf-lbl">Номерний знак</label><input id="vf-plate" type="hidden">
+          <div class="vf-plate3"><input id="vf-pl-a" class="vf-inp" type="text" maxlength="2" placeholder="AA" autocomplete="off" autocapitalize="characters" oninput="vfPlateIn('a')" onpaste="vfPlatePaste(event)" onkeydown="vfPlateKey(event,'a')"><input id="vf-pl-d" class="vf-inp" type="text" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" oninput="vfPlateIn('d')" onpaste="vfPlatePaste(event)" onkeydown="vfPlateKey(event,'d')"><input id="vf-pl-b" class="vf-inp" type="text" maxlength="2" placeholder="BC" autocomplete="off" autocapitalize="characters" oninput="vfPlateIn('b')" onpaste="vfPlatePaste(event)" onkeydown="vfPlateKey(event,'b')"></div></div>
         <div style="grid-area:category"><label class="vf-lbl">Категорія</label>
           <select id="vf-category" class="vf-inp"></select>
         </div>
@@ -9882,6 +9888,7 @@ const CATEGORIES=[];
 // Category names are typed by users ("ПАРТНЕРИ", "Партнери", ...) — compare case-insensitively.
 function catNameIn(name, list){ const n = String(name||'').trim().toLowerCase(); return list.some(x => x.toLowerCase() === n); }
 const ALL_VEHICLES=CATEGORIES.flatMap(c=>c.vehicles);
+ALL_VEHICLES.forEach(v=>{ if(typeof v.plate==='string') v.plate = v.plate.replace(/\s+/g,''); });
 function getVehicle(id){return ALL_VEHICLES.find(v=>v.id===id);}
 
 /* ── STATE ── */
@@ -25401,7 +25408,7 @@ function renderMaintenancePanelList(){
 }
 // [№25] plate without a frame: the first and last letters are a bit smaller than the digits («AX 0007 XA»)
 function plateTxt(p){
-  const t = String(p==null?'':p), m = /^(\D*?)(\d+)(\D*)$/.exec(t.trim());
+  const t = String(p==null?'':p).replace(/\s+/g,''), m = /^(\D*?)(\d+)(\D*)$/.exec(t);
   const e = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   if(!m) return e(t);
   return (m[1]?'<span class="pl-s">'+e(m[1])+'</span>':'')+'<span class="pl-d">'+e(m[2])+'</span>'+(m[3]?'<span class="pl-s">'+e(m[3])+'</span>':'');
@@ -29170,7 +29177,7 @@ function openVehicleForm(vehicleId){
   const s = v?.specs || {};
   document.getElementById('vf-brand').value = s.brand || '';
   document.getElementById('vf-model').value = s.model || '';
-  document.getElementById('vf-plate').value = v?.plate || '';
+  vfSetPlate(v?.plate || '');
   document.getElementById('vf-category').value = v ? (CATEGORIES.find(c=>c.vehicles.includes(v))?.name || '') : '';
   document.getElementById('vf-vin').value = v?.vin || '';
   document.getElementById('vf-year').value = s.year || '';
@@ -29262,6 +29269,37 @@ function removeVehicleOption(i){
   vfOptions.splice(i,1);
   renderVehicleOptionChips();
 }
+// [№125] Номерний знак: три окремі поля (літери · цифри · літери), пробіли не можна ввести
+const VF_PL_IDS = {a:'vf-pl-a', d:'vf-pl-d', b:'vf-pl-b'};
+function vfPlateCompose(){
+  const g = k => document.getElementById(VF_PL_IDS[k]).value;
+  document.getElementById('vf-plate').value = (g('a') + g('d') + g('b')).toUpperCase();
+}
+function vfSetPlate(p){
+  const t = String(p == null ? '' : p).replace(/\s+/g,'').toUpperCase();
+  document.getElementById('vf-plate').value = t;
+  const m = /^(\D*?)(\d+)(\D*)$/.exec(t);
+  const set = (k,v) => { document.getElementById(VF_PL_IDS[k]).value = v; };
+  if(m){ set('a',m[1]); set('d',m[2]); set('b',m[3]); }
+  else { set('a',t); set('d',''); set('b',''); }
+}
+function vfPlateIn(k){
+  const el = document.getElementById(VF_PL_IDS[k]);
+  el.value = (k==='d' ? el.value.replace(/\D/g,'') : el.value.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ]/g,'')).toUpperCase();
+  vfPlateCompose();
+  if(el.value.length >= el.maxLength){ const nx = k==='a' ? 'd' : k==='d' ? 'b' : null; if(nx) document.getElementById(VF_PL_IDS[nx]).focus(); }
+}
+function vfPlateKey(e,k){
+  const el = e.target;
+  if(e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); return; }
+  if(e.key === 'Backspace' && !el.value){ const pv = k==='b' ? 'd' : k==='d' ? 'a' : null; if(pv){ e.preventDefault(); document.getElementById(VF_PL_IDS[pv]).focus(); } }
+}
+function vfPlatePaste(e){
+  const txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+  e.preventDefault();
+  vfSetPlate(txt.replace(/[^0-9A-Za-zА-Яа-яІіЇїЄєҐґ]/g,''));
+  const box = document.getElementById('vf-plate'); box.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function saveVehicleForm(){
   const errEl = document.getElementById('vf-error');
   errEl.style.display = 'none';
@@ -29269,7 +29307,7 @@ function saveVehicleForm(){
   const id = document.getElementById('vf-id').value ? parseInt(document.getElementById('vf-id').value) : null;
   const brand = document.getElementById('vf-brand').value.trim();
   const model = document.getElementById('vf-model').value.trim();
-  const plate = document.getElementById('vf-plate').value.trim().toUpperCase();
+  const plate = document.getElementById('vf-plate').value.replace(/\s+/g,'').toUpperCase();
   const categoryName = document.getElementById('vf-category').value.trim() || 'Інше';
   const vin = document.getElementById('vf-vin').value.trim().toUpperCase();
   const year = parseInt(document.getElementById('vf-year').value) || null;
@@ -29619,6 +29657,7 @@ async function syncFromServer(){
       if(!targetCat){ targetCat = {name:v.category, vehicles:[]}; CATEGORIES.push(targetCat); }
       targetCat.vehicles.push(v);
     });
+    ALL_VEHICLES.forEach(v=>{ if(typeof v.plate==='string') v.plate = v.plate.replace(/\s+/g,''); }); // [№125] номери без пробілів
     // Restore any custom category color saved on its vehicles.
     CATEGORIES.forEach(cat=>{
       const withColor = cat.vehicles.find(v=>v.categoryColor);

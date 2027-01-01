@@ -19,6 +19,7 @@ router.get('/', auth, (req, res) => {
 // PUT /api/vehicles/:id — save service data for one vehicle
 router.put('/:id', auth, (req, res) => {
   const { id } = req.params;
+  if (req.body && typeof req.body.plate === 'string') req.body.plate = req.body.plate.replace(/\s+/g, '');
   const data = JSON.stringify(req.body);
   const existing = db.prepare('SELECT id, service_data FROM vehicles WHERE id = ?').get(id);
   const before = existing ? JSON.parse(existing.service_data) : null;
