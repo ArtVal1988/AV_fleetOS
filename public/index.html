@@ -7620,6 +7620,29 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #bm-main-payments-block.mp136 .epf-save{background:#16a34a!important;border:1px solid #15803d!important;color:#fff!important}
 }
 #bm-main-payments-block:not(.mp136) #bm-main-bar{display:none}
+
+/* [№138] рядки платежів ширші: коротка дата — вужча колонка зліва (продовження і основний період) */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-block-ext-section .ext-pay-list{padding-left:82px!important}
+  html body #bm-block-ext-section .ext-pay-list::before{left:65px!important}
+  html body #bm-block-ext-section .pay-it::before{left:-22px!important}
+  html body #bm-block-ext-section .pay-it{max-width:none!important;padding:2px 3px!important;gap:4px!important}
+  html body #bm-block-ext-section .pay-it > span[style*="white-space:nowrap"]{left:-82px!important;width:54px!important}
+  html body #bm-block-ext-section .pay-it > button + button{margin-left:-2px!important}
+  html body #bm-block-ext-section .pay-it > .pay-am{min-width:0!important;padding-left:8px!important;gap:6px!important}
+  html body #bm-block-ext-section .pay-am .pay-mt{margin-right:4px!important}
+  html body #bm-main-payments-block.mp136 .mp-list:not(.empty){padding-left:82px}
+  html body #bm-main-payments-block.mp136 .mp-list:not(.empty)::before{left:65px}
+  html body #bm-main-payments-block.mp136 .mp-row::before{left:-22px}
+  html body #bm-main-payments-block.mp136 .mp-row{gap:4px;padding-left:8px}
+  html body #bm-main-payments-block.mp136 .mp-d{left:-82px;width:54px}
+  html body #bm-main-payments-block.mp136 .mp-am{flex:1 1 auto;gap:6px}
+  html body #bm-main-payments-block.mp136 .mp-m{margin-right:4px}
+  html body #bm-block-ext-section .pay-it.tight .pmt,html body #bm-main-payments-block.mp136 .mp-row.tight .pmt{display:none}
+  html body #bm-block-ext-section .pay-it.tighter .pay-am > span{font-size:11px!important}
+  html body #bm-block-ext-section .pay-it.tighter .pay-am{gap:4px!important;padding-left:5px!important}
+  html body #bm-main-payments-block.mp136 .mp-row.tighter .mp-am{font-size:11.5px;gap:4px}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -18581,7 +18604,7 @@ function renderMainPaymentsList(){
     const amt = (p.currency && p.currency!==cur && p.rate>0)
       ? `<span style="color:${curColor(p.currency)}">${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}</span><span class="mp-rate">(${fmtSmart(p.rate)})</span><span style="color:${curColor(cur)}">≈ ${fmtSmart(p.amount)} ${cur}</span>`
       : `<span style="color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`;
-    const pm = p.method ? `<span class="mp-m">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}${p.method==='cash'?'Готівка':'Картка'}</span>` : '<span class="mp-m"></span>';
+    const pm = p.method ? `<span class="mp-m" title="${p.method==='cash'?'Готівка':'Картка'}">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}<span class="pmt">${p.method==='cash'?'Готівка':'Картка'}</span></span>` : '<span class="mp-m"></span>';
     return `<div class="mp-row${i===mainEditingPaymentIndex?' edit':''}"><span class="mp-d">${payDateShort(p.date)}</span><span class="mp-am">${amt}</span>${pm}<span class="mp-bts">`
       + `<button type="button" class="pr" onclick="generateMainPaymentAct(${i}, this)" title="Сформувати акт продовження">🖨️</button>`
       + `<button type="button" onclick="editMainPayment(${i})" title="Редагувати">✎</button>`
@@ -18594,6 +18617,7 @@ function renderMainPaymentsList(){
     + (rows ? `<div class="mp-list">${rows}</div>` : '<div class="mp-list empty"><div class="mp-empty">Платежів ще немає</div></div>')
     + mainPayFormHtml(cur, isFullyPaid, false);
   updateMainDebtBar(total, sum, cur);
+  fitPayRows(document.getElementById('bm-main-payments-block'));
   const dateEl = document.getElementById('main-new-payment-date');
   if(dateEl && !isEditing) dateEl.value = new Date().toISOString().slice(0,10);
 }
@@ -18821,7 +18845,7 @@ function renderExtPaymentsColumn(){
     <div class="pay-it" style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px;flex-wrap:wrap${i===extEditingPaymentIndex?';background:#eff6ff':''}">
       <div class="pay-am">${(p.currency==='₴' && p.amountUah>0 && p.rate>0 && cur==='$')
         ? `<span style="font-weight:700;color:${curColor('₴')}">${fmtSmart(p.amountUah)} ₴</span><span style="color:#6b7280;font-size:10.5px">(${fmtSmart(p.rate)})</span><span style="font-weight:700;color:${curColor('$')}">≈ ${fmtSmart(p.amount)} $</span>`
-        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}${p.method ? `<small class="pay-mt"><span class="pmi">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}</span>${p.method==='cash'?'Готівка':'Картка'}</small>` : ''}</div>
+        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}${p.method ? `<small class="pay-mt"><span class="pmi">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}</span><span class="pmt">${p.method==='cash'?'Готівка':'Картка'}</span></small>` : ''}</div>
       <span style="flex:1;min-width:8px"></span>
       <span style="color:#6b7280;font-size:11px;white-space:nowrap">${payDateShort(p.date)}</span>
       ${p.method ? `<span class="pay-mi" title="${p.method==='cash'?'Готівка':'Картка'}" style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:${p.method==='cash'?'#66dbe3':'#ffcfab'}"><span style="width:12px;height:12px;display:block;line-height:0">${p.method==='cash'?EXTPM_CASH_SVG:EXTPM_CARD_SVG}</span></span>` : ''}
@@ -18883,6 +18907,24 @@ function renderExtPaymentsColumn(){
   if(dateEl && !isEditing) dateEl.value = new Date().toISOString().slice(0,10);
   if(showForm && extNewPaymentCur === '₴' && !isEditing) extPayFillDefaultRate();
   if(showForm) extPayEqUpdate();
+  fitPayRows(col);
+}
+// [№138] A payment row that has no room for a long amount drops the word «Готівка/Картка» (the icon stays),
+// and only then shrinks the amount — nothing gets cut off under the buttons.
+function fitPayRows(box){
+  if(!box) return;
+  const run = () => box.querySelectorAll('.pay-it,.mp-row').forEach(row => {
+    const am = row.querySelector('.pay-am,.mp-am');
+    if(!am || !am.clientWidth) return;
+    row.classList.remove('tight','tighter');
+    const over = () => am.scrollWidth > am.clientWidth + 1;
+    if(over()) row.classList.add('tight');
+    if(over()) row.classList.add('tighter');
+  });
+  // the block may not be on screen yet while the order card is opening
+  if(window.ResizeObserver && !box._fitRO){ box._fitRO = new ResizeObserver(() => box._fitRun && box._fitRun()); box._fitRO.observe(box); }
+  box._fitRun = run;
+  run();
 }
 // Payment currency for the extension payment form: '$' (the extension's own currency) or
 // '₴' — a hryvnia payment with its OWN exchange rate (installments can be paid at different
