@@ -7655,6 +7655,14 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #bm-main-payments-block.mp136 .mp-list{align-self:start} /* the timeline line ends at the last dot */
   html body #bm-main-payments-block.mp136.fold .mp-list,html body #bm-main-payments-block.mp136.fold #bm-main-payments-wrap .ext-compact-box{display:none!important}
 }
+
+/* [№142] «Достроково»: недоступний / заблокований вигляд звичайними кольорами, без filter+opacity —
+   з ними Safari на Mac міг не намалювати кнопку при відкритті картки (з'являлась лише після перемальовки) */
+@media (min-width:641px) and (min-height:501px){
+  html body #booking-modal #bm-sec-btn-er{filter:none!important;transition:none!important}
+  html body #booking-modal #bm-sec-btn-er.erblocked,html body #booking-modal #bm-sec-btn-er.bm-sec-locked{opacity:1!important;background:#f5f6f8!important;border-color:#e3e6eb!important;color:#9aa1ad!important;box-shadow:none!important;cursor:not-allowed}
+  html body #booking-modal #bm-sec-btn-er.erblocked > span:nth-child(2),html body #booking-modal #bm-sec-btn-er.bm-sec-locked > span:nth-child(2){opacity:.4}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
