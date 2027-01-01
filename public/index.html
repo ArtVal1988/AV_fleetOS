@@ -7570,6 +7570,56 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #bm-block-ext-section .epf-rate{flex:0 0 44px!important;width:44px!important}
   html body #bm-block-ext-section .epf-save{background:#16a34a!important;border:1px solid #15803d!important;color:#fff!important}
 }
+
+/* [№136] «Платежі основного періоду» (десктоп, макет 136.1): як блок продовження */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-main-payments-block.mp136{background:#eef7f6!important;border:1.5px solid #d3e4e4!important;border-left:6px solid #dc2626!important;border-radius:10px!important;padding:8px 12px 34px 12px!important}
+  html body #bm-main-payments-block.mp136.paid{border-left-color:#1f6f5c!important}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-wrap > div{display:grid!important;grid-template-columns:minmax(0,1fr) 151px!important;column-gap:10px!important;row-gap:8px!important;align-items:stretch!important}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column,html body #bm-main-payments-block.mp136 #bm-main-payments-list{display:contents!important}
+  html body #bm-main-payments-block.mp136 .mp-t{grid-column:1;grid-row:1;align-self:center;min-height:20px;display:flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#64748b}
+  html body #bm-main-payments-block.mp136 .mp-add{grid-column:2;grid-row:1;width:100%;height:34px;box-sizing:border-box;border-radius:6px;border:1.5px solid #1e40af;background:#1d4ed8;color:#fff;font-family:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;padding:0}
+  html body #bm-main-payments-block.mp136 .mp-add.on{background:#374151;border-color:#374151}
+  html body #bm-main-payments-block.mp136 .mp-list{grid-column:1;grid-row:2;position:relative;padding-left:100px;min-width:0}
+  html body #bm-main-payments-block.mp136 .mp-list.empty{padding-left:0}
+  html body #bm-main-payments-block.mp136 .mp-list:not(.empty)::before{content:"";position:absolute;left:75px;top:18px;bottom:18px;width:3px;background:#bcd0f2;border-radius:2px}
+  html body #bm-main-payments-block.mp136 .mp-empty{background:#fff;border:1.2px dashed #c4d3dc;border-radius:6px;padding:10px 12px;color:#6b7280;font-size:12px;font-weight:600}
+  html body #bm-main-payments-block.mp136 .mp-row{position:relative;display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;background:#fff;border:1.2px solid #d3dee8;border-radius:6px;padding:3px 3px 3px 12px;margin-bottom:4px}
+  html body #bm-main-payments-block.mp136 .mp-row:last-child{margin-bottom:0}
+  html body #bm-main-payments-block.mp136 .mp-row.edit{background:#eff6ff}
+  html body #bm-main-payments-block.mp136 .mp-row::before{content:"";position:absolute;left:-30px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:#fff;border:3px solid #3b72d9;box-sizing:border-box}
+  html body #bm-main-payments-block.mp136 .mp-d{position:absolute;left:-100px;width:60px;text-align:right;font-size:10.5px;font-weight:700;color:#5b6678}
+  html body #bm-main-payments-block.mp136 .mp-am{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;font-size:14px;font-weight:600}
+  html body #bm-main-payments-block.mp136 .mp-rate{color:#6b7280;font-size:10.5px;font-weight:400}
+  html body #bm-main-payments-block.mp136 .mp-m{margin-left:auto;margin-right:8px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#5b6678;white-space:nowrap}
+  html body #bm-main-payments-block.mp136 .mp-m svg{width:14px;height:14px}
+  html body #bm-main-payments-block.mp136 .mp-bts{display:flex;gap:2px;flex:none}
+  html body #bm-main-payments-block.mp136 .mp-bts button{width:28px;height:28px;box-sizing:border-box;border-radius:8px;border:1.2px solid #d3dee8;background:#fff;color:#374151;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+  html body #bm-main-payments-block.mp136 .mp-bts button.pr{background:#e8efff}
+  html body #bm-main-payments-block.mp136 .mp-bts button.x{border-color:#f3c4c4;color:#dc2626}
+  /* debt card */
+  html body #bm-main-payments-block.mp136 #bm-main-payments-wrap .ext-compact-box{grid-column:2;grid-row:2;justify-content:flex-start;min-width:0;background:#fff;border:1px solid #a0b4dd;border-radius:9px;padding:10px 6px 8px!important}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-wrap .ext-compact-label{font-size:13px!important;font-weight:700;letter-spacing:0;text-transform:none;color:#64748b!important;margin:0 0 4px;line-height:1.2}
+  html body #bm-main-payments-block.mp136 #bm-partial-remaining{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-size:22px!important;color:#b91c1c!important;padding:0!important}
+  html body #bm-main-payments-block.mp136 #bm-partial-remaining small{font-size:16px}
+  html body #bm-main-payments-block.mp136.paid #bm-main-payments-wrap .ext-compact-box{background:#e7f6ec;border-color:#86c99d;border-left:6px solid #15803d}
+  html body #bm-main-payments-block.mp136.paid #bm-main-payments-wrap .ext-compact-label{color:#166534!important}
+  html body #bm-main-payments-block.mp136.paid #bm-partial-remaining{color:#15803d!important;font-size:17px!important}
+  /* progress bar */
+  html body #bm-main-payments-block.mp136 #bm-main-bar{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;border-radius:0 0 8px 4px;overflow:hidden}
+  #bm-main-bar i{display:flex;align-items:center;justify-content:center;height:100%;font-style:normal;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.25);overflow:hidden}
+  #bm-main-bar i.g{background:linear-gradient(180deg,#22b15c,#15803d);margin-right:2px}
+  #bm-main-bar i.r{background:linear-gradient(180deg,#ef4444,#b91c1c);flex:1}
+  /* payment form: same look as in the extension block */
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column .mpf-row{grid-column:1/-1;grid-row:3;margin:0!important;border:1px solid #d3dee8;border-radius:6px}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column .mpf-row .epf-amt{background:#fff;padding-right:2px}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column .mpf-row .epf-cur{gap:0}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column .mpf-row .epf-cur .dep-cur-pill{width:18px;padding:0!important}
+  html body #bm-main-payments-block.mp136 #bm-main-payments-column .mpf-row .epf-pm{padding-top:4px!important}
+  html body #bm-main-payments-block.mp136 .epf-pm .epf-lg{display:none}
+  html body #bm-main-payments-block.mp136 .epf-save{background:#16a34a!important;border:1px solid #15803d!important;color:#fff!important}
+}
+#bm-main-payments-block:not(.mp136) #bm-main-bar{display:none}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -18273,7 +18323,7 @@ function updateMainPaymentsUI(){
   const remEl = document.getElementById('bm-partial-remaining');
   if(remEl){
     if(remaining <= 0 && total > 0){ remEl.textContent = 'Оплачено'; remEl.style.color = '#16a34a'; }
-    else { remEl.textContent = remaining.toLocaleString('uk-UA') + ' ' + cur; remEl.style.color = '#dc2626'; }
+    else { remEl.innerHTML = remaining.toLocaleString('uk-UA') + ' <small>' + (cur === '₴' ? '₴' : '$') + '</small>'; remEl.style.color = '#dc2626'; }
   }
   document.getElementById('bm-main-payments-block')?.classList.toggle('paid', total > 0 && remaining <= 0);
   renderMainPaymentsList();
@@ -18523,60 +18573,44 @@ function renderMainPaymentsList(){
   const total = getMainBookingTotal();
   const sum = currentMainPayments.reduce((s,p)=>s+(p.amount||0), 0);
   const isFullyPaid = total > 0 && sum >= total;
-  if(bmPhoneUi()){ renderMainPaymentsListPhone(col, cur, total, sum, isFullyPaid); return; }
-  if(isFullyPaid){
-    const methods = [...new Set(currentMainPayments.map(p=>p.method))];
-    const methodLabel = methods.length>1 ? methods.map(m=>m==='cash'?'готівка':'картка').join(' + ') : (methods[0]==='cash'?'готівка':'картка');
-    col.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0">
-      <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі основного періоду</span>
-      <span style="display:flex;align-items:center;gap:6px;font-size:12px">
-        <span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(sum)} ${cur}</span>
-        <span style="color:#9ca3af">· ${methodLabel}</span>
-        <span style="color:#16a34a;font-weight:700">✓ Сплачено</span>
-      </span>
-    </div>`;
-    return;
-  }
-  let phoneTbl = '';
-  if(bmPhoneUi() && currentMainPayments.length){
-    const exr = parseFloat((document.getElementById('bm-exchange-rate')?.value||'').replace(',','.')) || 0;
-    const rem = Math.max(0, total - sum);
-    const sd = d => { const v=String(d||''); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(8,10)+'.'+v.slice(5,7)+'.'+v.slice(2,4) : ''; };
-    const rows = currentMainPayments.map((p,i) => {
-      const amt = (p.currency && p.currency!==cur && p.rate>0)
-        ? `${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}<small>≈ ${fmtSmart(p.amount)} ${cur}</small>`
-        : `${fmtSmart(p.amount)} ${cur}`;
-      return `<tr class="${i===mainEditingPaymentIndex?'edit':''}"><td>${sd(p.date)}</td><td>${p.method==='cash'?'готівка':(p.method?'картка':'')}</td><td class="a">${amt}</td><td class="m"><button type="button" class="ext-row-menu" onclick="openExtRowMenu(${i},event,'main')" aria-label="Дії">⋯</button></td></tr>`;
-    }).join('');
-    const uah = (cur==='$' && exr>0 && rem>0) ? `<small>≈ ${Math.round(rem*exr).toLocaleString('uk-UA')} ₴</small>` : '';
-    phoneTbl = `<div class="mpt"><table><thead><tr><th>Дата</th><th>Спосіб</th><th>Сума</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="2">Сплачено</td><td class="a" style="color:${curColor(cur)}">${fmtSmart(sum)} ${cur}</td><td></td></tr><tr class="rem"><td colspan="2">Залишок${uah}</td><td class="a">${fmtSmart(rem)} ${cur}</td><td></td></tr></tfoot></table></div>`;
-  }
-  const list = bmPhoneUi() && phoneTbl ? '' : currentMainPayments.map((p,i) => {
-    return `
-    <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #e5e7eb;font-size:11.5px${i===mainEditingPaymentIndex?';background:#eff6ff':''}">
-      ${(p.currency && p.currency!==cur && p.rate>0)
-        ? `<span style="font-weight:700;color:${curColor(p.currency)}">${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}</span><span style="color:#6b7280;font-size:10.5px">(${fmtSmart(p.rate)})</span><span style="font-weight:700;color:${curColor(cur)}">≈ ${fmtSmart(p.amount)} ${cur}</span>`
-        : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}
-      <span style="color:#9ca3af;flex:1">${p.date?fmt(p.date):''}${p.method?(p.method==='cash'?' · готівка':' · картка'):''}</span>
-      <button type="button" onclick="generateMainPaymentAct(${i}, this)" title="Сформувати акт продовження" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:11px;padding:0">🖨️</button>
-      <button type="button" onclick="editMainPayment(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#374151;font-size:11px;padding:0">✎</button>
-      <button type="button" onclick="deleteMainPayment(${i})" title="Видалити" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#dc2626;font-size:11px;padding:0">✕</button>
-    </div>`;
+  const blk = document.getElementById('bm-main-payments-block');
+  blk?.classList.toggle('mp136', !bmPhoneUi());
+  if(bmPhoneUi()){ document.getElementById('bm-main-bar')?.remove(); renderMainPaymentsListPhone(col, cur, total, sum, isFullyPaid); return; }
+  // [№136] desktop: timeline rows with dates, «+ Додати платіж» in the title strip above the debt card, progress bar below
+  const rows = currentMainPayments.map((p,i) => {
+    const amt = (p.currency && p.currency!==cur && p.rate>0)
+      ? `<span style="color:${curColor(p.currency)}">${fmtSmart(p.currency==='₴'?p.amountUah:p.amountUsd)} ${p.currency}</span><span class="mp-rate">(${fmtSmart(p.rate)})</span><span style="color:${curColor(cur)}">≈ ${fmtSmart(p.amount)} ${cur}</span>`
+      : `<span style="color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`;
+    const pm = p.method ? `<span class="mp-m">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}${p.method==='cash'?'Готівка':'Картка'}</span>` : '<span class="mp-m"></span>';
+    return `<div class="mp-row${i===mainEditingPaymentIndex?' edit':''}"><span class="mp-d">${payDateShort(p.date)}</span><span class="mp-am">${amt}</span>${pm}<span class="mp-bts">`
+      + `<button type="button" class="pr" onclick="generateMainPaymentAct(${i}, this)" title="Сформувати акт продовження">🖨️</button>`
+      + `<button type="button" onclick="editMainPayment(${i})" title="Редагувати">✎</button>`
+      + `<button type="button" class="x" onclick="deleteMainPayment(${i})" title="Видалити">✕</button></span></div>`;
   }).join('');
   const isEditing = mainEditingPaymentIndex !== null;
   const showForm = mainPaymentFormOpen && (isEditing || !isFullyPaid);
-  const effCur = mainNewPaymentCur || cur;
-  col.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#9ca3af">Платежі основного періоду</span>
-      ${isFullyPaid?'':`<button type="button" onclick="toggleMainPaymentForm()" title="${showForm?'Сховати форму':'Додати платіж'}" style="background:${showForm?'#374151':'#f7f8fb'};color:${showForm?'#fff':'#374151'};border:1px solid #d8dbe2;border-radius:5px;width:22px;height:22px;cursor:pointer;font-size:13px;font-weight:700;line-height:1;flex-shrink:0">+</button>`}
-    </div>
-    ${phoneTbl}
-    ${list?`<div class="mpay-list" style="max-height:160px;overflow-y:auto">${list}</div>`:''}
-    ${mainPayFormHtml(cur, isFullyPaid, false)}
-  `;
+  const addBtn = (!isFullyPaid || showForm) ? `<button type="button" class="mp-add${showForm?' on':''}" onclick="toggleMainPaymentForm()">${showForm?'✕ Закрити':'+ Додати платіж'}</button>` : '';
+  col.innerHTML = `<span class="mp-t">Платежі основного періоду</span>${addBtn}`
+    + (rows ? `<div class="mp-list">${rows}</div>` : '<div class="mp-list empty"><div class="mp-empty">Платежів ще немає</div></div>')
+    + mainPayFormHtml(cur, isFullyPaid, false);
+  updateMainDebtBar(total, sum, cur);
   const dateEl = document.getElementById('main-new-payment-date');
   if(dateEl && !isEditing) dateEl.value = new Date().toISOString().slice(0,10);
+}
+// [№136] payment date as 20.12.26
+function payDateShort(d){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1].slice(2) : ''; }
+// [№136] «Сплачено N% | Залишок боргу X» in the bottom edge of the main period block
+function updateMainDebtBar(total, paid, cur){
+  const blk = document.getElementById('bm-main-payments-block');
+  if(!blk) return;
+  let bar = document.getElementById('bm-main-bar');
+  if(!bar){ bar = document.createElement('div'); bar.id = 'bm-main-bar'; blk.appendChild(bar); }
+  if(!(total > 0)){ bar.innerHTML = ''; return; }
+  const remaining = Math.max(0, Math.round((total - paid) * 100) / 100);
+  if(remaining <= 0){ bar.innerHTML = '<i class="g" style="flex:1;margin-right:0">Сплачено 100%</i>'; return; }
+  const pct = Math.max(0, Math.min(99, Math.round(paid / total * 100)));
+  const red = (100 - pct < 28 ? 'Борг ' : 'Залишок боргу ') + fmtSmart(remaining) + '\u00a0' + cur;
+  bar.innerHTML = (paid > 0 ? '<i class="g" style="width:' + pct + '%">Сплачено ' + pct + '%</i>' : '') + '<i class="r">' + red + '</i>';
 }
 // Act for ONE payment of the extension being edited: «Оплачено / Борг» in the document
 // reflect the state as of that payment (server: ?extPaymentIndex=).
@@ -18789,7 +18823,7 @@ function renderExtPaymentsColumn(){
         ? `<span style="font-weight:700;color:${curColor('₴')}">${fmtSmart(p.amountUah)} ₴</span><span style="color:#6b7280;font-size:10.5px">(${fmtSmart(p.rate)})</span><span style="font-weight:700;color:${curColor('$')}">≈ ${fmtSmart(p.amount)} $</span>`
         : `<span style="font-weight:700;color:${curColor(cur)}">${fmtSmart(p.amount)} ${cur}</span>`}${p.method ? `<small class="pay-mt"><span class="pmi">${p.method==='cash'?EXT_PM_ICON_CASH:EXT_PM_ICON_CARD}</span>${p.method==='cash'?'Готівка':'Картка'}</small>` : ''}</div>
       <span style="flex:1;min-width:8px"></span>
-      <span style="color:#6b7280;font-size:11px;white-space:nowrap">${p.date?fmt(p.date):''}</span>
+      <span style="color:#6b7280;font-size:11px;white-space:nowrap">${payDateShort(p.date)}</span>
       ${p.method ? `<span class="pay-mi" title="${p.method==='cash'?'Готівка':'Картка'}" style="width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:${p.method==='cash'?'#66dbe3':'#ffcfab'}"><span style="width:12px;height:12px;display:block;line-height:0">${p.method==='cash'?EXTPM_CASH_SVG:EXTPM_CARD_SVG}</span></span>` : ''}
       <button type="button" class="ext-pay-print" onclick="generateExtensionAct(this)" title="Роздрукувати акт продовження із залишком боргу">🖨️</button>
       <button type="button" onclick="editExtPayment(${i})" title="Редагувати" style="background:none;border:1px solid #e5e7eb;border-radius:4px;width:20px;height:20px;cursor:pointer;color:#374151;font-size:11px;padding:0">✎</button>
