@@ -6986,7 +6986,7 @@ html.win-fit body #settings-hub-panel-overlay > .stg-win{width:1240px!important;
 .tt-nt .n.star{color:#92400e;font-weight:700}
 
 /* [№25] side-menu windows: number plates without a frame; first/last letters a bit smaller than the 4 digits */
-.pl-s{font-size:.82em}
+.pl-s{font-size:.78em}
 .pl-s + .pl-d,.pl-d + .pl-s{margin-left:.4em}
 html body #vehicles-panel-overlay .vlp-plate,html body #maintenance-panel-overlay .mnz-plate,html body #insurance-overview-panel-overlay .inz-plate{border:0!important;border-radius:0!important;background:none!important;height:auto!important;overflow:visible!important;align-items:center}
 html body #vehicles-panel-overlay .vlp-plate i,html body #maintenance-panel-overlay .mnz-plate i,html body #insurance-overview-panel-overlay .inz-plate i{display:none!important}
@@ -11256,7 +11256,7 @@ function stkMetaChips(s){
   const info = stkDueInfo(s);
   const v = s.vehicleId ? getVehicle(s.vehicleId) : null;
   return (info ? `<span class="stk-chip ${info.cls}">${STK_I.clock}${escHtml(info.text)}</span>` : '')
-       + (v ? `<span class="stk-chip car">${STK_I.car}${escHtml(v.plate)}</span>` : '');
+       + (v ? `<span class="stk-chip car">${STK_I.car}${plateTxt(v.plate)}</span>` : '');
 }
 function stkCardHtml(s){
   const meta = stkMetaChips(s);
@@ -11816,7 +11816,7 @@ function showTooltip(e,bid,subContext,hoverDate){
       const courseSuffix = subEntry.exchangeRate>0 ? ` (${fmtSmart(subEntry.exchangeRate)})` : '';
       priceLine = ` ${days} * <span style="color:${curColor(cur)}">${fmtSmart(subEntry.rate)} ${cur}</span> = <span style="color:${curColor(cur)}">${fmtSmart(total)} ${cur}</span>${courseSuffix}`;
     }
-    tt.innerHTML = `<div style="font-size:13px;font-weight:700;white-space:nowrap"><span style="color:#472c97">🔄 Підміна ·</span> <span style="color:#000">${sv?sv.plate:'?'} ${sv?stripYear(sv.name):''}</span></div>
+    tt.innerHTML = `<div style="font-size:13px;font-weight:700;white-space:nowrap"><span style="color:#472c97">🔄 Підміна ·</span> <span style="color:#000">${sv?plateTxt(sv.plate):'?'} ${sv?stripYear(sv.name):''}</span></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;white-space:nowrap;margin-top:3px"><span style="color:#472c97">${fs(subContext.fromDate)}–${fs(subContext.toDate)}</span><span style="color:#000">${priceLine.trim()}</span></div>`;
     tt.classList.add('visible');
     positionTooltip(e);
@@ -12150,7 +12150,7 @@ function showTooltip(e,bid,subContext,hoverDate){
         ? `${days} * <span style="color:${curColor(cur)}">${fmtSmart(s.rate)} ${cur}</span> = <span style="color:${curColor(cur)}">${fmtSmart(total)} ${cur}</span>${s.exchangeRate>0?' ('+fmtSmart(s.exchangeRate)+')':''}`
         : '';
       return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;white-space:nowrap${single?'':';margin-top:3px'}">
-          <b style="font-family:var(--font-mono);color:var(--text)">${sv?sv.plate:'?'}</b>
+          <b style="font-family:var(--font-mono);color:var(--text)">${sv?plateTxt(sv.plate):'?'}</b>
           <span style="color:var(--text)">${fmtSY(s.fromDate)}–${fmtSY(s.toDate)}</span>
           <span style="color:var(--text);text-align:right">${priceText}</span>
         </div>` + ((!single && s.comment) ? `<div style="font-size:10.5px;color:var(--muted);font-style:italic">${s.comment}</div>` : '');
@@ -12427,7 +12427,7 @@ function renderSplitPanel(bid1,bid2){
 
   document.getElementById('bp-head-content').innerHTML=`
     <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500">День передачі авто · ${v?.name||''}</div>
-    <div class="bp-plate">${v?.plate||''}</div>`;
+    <div class="bp-plate">${plateTxt(v?.plate||'')}</div>`;
 
   const ctLabel = ct => (ct==='tov'||ct==='fop')?'ФОП / ТОВ з ПДВ':ct==='fop_no_vat'?'ФОП / ТОВ без ПДВ':'';
 
@@ -12495,7 +12495,7 @@ function showTooltipSubOverlap(e, mainBookingId, subFromDate, subToDate, realBoo
     <div style="display:flex;flex-direction:column;gap:8px">
       <div style="padding:8px;background:#f5f3ff;border-radius:5px;border-left:3px solid #a78bfa">
         <div style="font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#6d28d9;margin-bottom:3px">🔄 Підміна · до ${fmt(subToDate)}</div>
-        <div style="font-weight:600;font-size:12px">Підміна для ${origV?.plate||''}</div>
+        <div style="font-weight:600;font-size:12px">Підміна для ${plateTxt(origV?.plate||'')}</div>
         ${priceText?`<div style="font-size:11px;color:#6d28d9">${priceText}</div>`:''}
       </div>
       <div style="padding:8px;background:#f5f6f8;border-radius:5px;border-left:3px solid ${st.color}">
@@ -12532,7 +12532,7 @@ function renderSubOverlapPanel(mainBookingId, subFromDate, subToDate, realBookin
 
   document.getElementById('bp-head-content').innerHTML = `
     <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500">Підміна та нове замовлення · ${v?.name||''}</div>
-    <div class="bp-plate">${v?.plate||''}</div>`;
+    <div class="bp-plate">${plateTxt(v?.plate||'')}</div>`;
 
   const days = realB.daysOverride>0?realB.daysOverride:countDays(realB.start,realB.end);
   const total = calcTotal(realB);
@@ -12560,7 +12560,7 @@ function renderSubOverlapPanel(mainBookingId, subFromDate, subToDate, realBookin
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
         <div style="font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#6d28d9;font-weight:600">🔄 Підміна · до ${fmt(subToDate)}</div>
       </div>
-      <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:2px">Підміна для ${origV?.plate||''}</div>
+      <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:2px">Підміна для ${plateTxt(origV?.plate||'')}</div>
       <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${origV?.name||''}</div>
       ${subEntry?.comment?`<div style="font-size:10px;color:var(--muted);margin-top:4px"><i>${subEntry.comment}</i></div>`:''}
       <div style="display:flex;gap:8px;font-size:10px;color:var(--muted);margin-top:6px">
@@ -12663,7 +12663,7 @@ function renderPanel(bid){
   document.getElementById('bp-head-content').innerHTML=`
     <div><span class="bp-status-badge" style="background:${st.color}20;color:${st.color}">${st.label}</span></div>
     <div class="bp-car-name">${v?.name||'—'}</div>
-    <div class="bp-plate">${v?.plate||'—'}</div>
+    <div class="bp-plate">${plateTxt(v?.plate||'—')}</div>
     <div class="bp-period">📅 <strong>${fmt(b.start)}</strong> — <strong>${fmt(b.end)}</strong> · ${days} ${pluralDoba(days)}</div>`;
 
   let bodyHtml='';
@@ -12817,7 +12817,7 @@ function openEmptyCellPicker(e,vid,d){
   const dtxt=String(cdt.getDate()).padStart(2,'0')+'.'+String(cdt.getMonth()+1).padStart(2,'0')+'.'+cdt.getFullYear();
   const veh=getVehicle(vid);
   mp.classList.add('mp-v2');
-  mp.innerHTML=`<button type="button" class="mp-pill" onclick="closeMiniPicker();openBookingModal(${vid},'${ds}','${ds}')"><span class="mp-plus">＋</span><span class="mp-tx"><b>Нове замовлення</b><small>${dtxt}${veh&&veh.plate?' · '+escHtml(veh.plate):''}</small></span></button>`;
+  mp.innerHTML=`<button type="button" class="mp-pill" onclick="closeMiniPicker();openBookingModal(${vid},'${ds}','${ds}')"><span class="mp-plus">＋</span><span class="mp-tx"><b>Нове замовлення</b><small>${dtxt}${veh&&veh.plate?' · '+plateTxt(veh.plate):''}</small></span></button>`;
   let x=e.clientX+8, y=e.clientY+6;
   if(x+250>window.innerWidth)x=Math.max(8,window.innerWidth-258);
   if(y+70>window.innerHeight)y=window.innerHeight-76;
@@ -13278,7 +13278,7 @@ function syncBmPlateShow(){
   if(!sel||!out) return;
   const t=sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].text : 'Авто';
   const empty = !sel.value;
-  out.textContent = empty ? 'Оберіть авто' : t.split(' · ')[0];
+  if(empty) out.textContent = 'Оберіть авто'; else out.innerHTML = plateTxt(t.split(' · ')[0]);
   out.classList.toggle('is-empty', empty);
   const md = document.getElementById('bm-auto-model'); if(md) md.textContent = empty ? '' : t.split(' · ').slice(1).join(' · ');
 }
@@ -15114,7 +15114,7 @@ async function showVehicleSpecs(e, vid){
   const headerHtml = `
     <div class="vsp-hd">
       ${vfzLogoHtml(s?.brand || '', 'vsp-logo')}
-      <div class="t">${v.plate?`<span class="vsp-plate">${escHtml(v.plate)}</span>`:''}<span class="vsp-nm">${escHtml(v.name||'')}</span></div>
+      <div class="t">${v.plate?`<span class="vsp-plate">${plateTxt(v.plate)}</span>`:''}<span class="vsp-nm">${escHtml(v.name||'')}</span></div>
       <button type="button" class="vsp-x" onclick="${closeJs}">${VS_I.x}</button>
     </div>`;
   const specsBlock = LS
@@ -16091,7 +16091,7 @@ function dashPlanDebt(todayStr, o){
     return `<div class="dsh-e" style="--c:${col}" onclick="${pre}${e.click}">
       <span class="dsh-tm">${e.time ? e.time : e.k==='late' ? `<b class="dsh-late">+${e.late} дн.</b>` : '<small>весь<br>день</small>'}</span>
       <span class="dsh-ty">${ico}</span>
-      <span class="dsh-pl">${escHtml(vv?vv.plate:'?')}</span>
+      <span class="dsh-pl">${vv?plateTxt(vv.plate):'?'}</span>
       <span class="dsh-s">${text}</span>
       <span class="dsh-tg">${escHtml(e.tag||tagDef)}</span>
     </div>`;
@@ -16250,7 +16250,7 @@ function renderDashboard(){
     const shown = expanded ? list : list.slice(0,LIM);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? `<div class="dsh-rows2">`+shown.map(v => `<div class="dsh-x" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}</span></div>`).join('')+'</div>' : '<div class="dsh-none">Немає</div>'}
+      ${list.length ? `<div class="dsh-rows2">`+shown.map(v => `<div class="dsh-x" onclick="${onClickFn(v)}"><span class="dsh-pl">${plateTxt(v.plate)}</span></div>`).join('')+'</div>' : '<div class="dsh-none">Немає</div>'}
       ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
     </div>`;
   };
@@ -16261,7 +16261,7 @@ function renderDashboard(){
     const shown = expanded ? list : list.slice(0,LIM);
     return `<div class="dsh-grp"${id?` id="${id}" style="display:none"`:''}>
       <h5>${ico}<span>${title}</span><b>${list.length}</b></h5>
-      ${list.length ? (hint?`<div class="dsh-hint">${hint}</div>`:'')+shown.map(v => { const r = fn(v); return `<div class="dsh-br${r.sub?' sub':''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${escHtml(v.plate)}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="dsh-bar2"><i style="width:${Math.round(Math.max(.06,Math.min(1,r.f))*100)}%;background:${r.col}"></i></div><span class="dsh-bv" style="color:${r.tx}">${r.txt}</span></div>`; }).join('') : '<div class="dsh-none">Немає</div>'}
+      ${list.length ? (hint?`<div class="dsh-hint">${hint}</div>`:'')+shown.map(v => { const r = fn(v); return `<div class="dsh-br${r.sub?' sub':''}" onclick="${onClickFn(v)}"><span class="dsh-pl">${plateTxt(v.plate)}${r.sub?`<small>${r.sub}</small>`:''}</span><div class="dsh-bar2"><i style="width:${Math.round(Math.max(.06,Math.min(1,r.f))*100)}%;background:${r.col}"></i></div><span class="dsh-bv" style="color:${r.tx}">${r.txt}</span></div>`; }).join('') : '<div class="dsh-none">Немає</div>'}
       ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
     </div>`;
   };
@@ -16288,7 +16288,7 @@ function renderDashboard(){
         const note = d<0 ? 'прострочено '+(-d)+' дн' : d===0 ? 'сьогодні' : d===1 ? 'завтра' : 'через '+d+' дн';
         const badge = r._t==='end' ? '<span class="dsh-kb end">закінчення договору</span>'
           : '<span class="dsh-kb pay">платіж'+(r._p.amount?' '+fmtMon(r._p.amount):'')+'</span>';
-        return `<div class="dsh-kr" onclick="${onClickFn(r)}"><span class="dsh-pl">${escHtml(r.plate)}</span>${badge}<span class="dsh-kd" style="color:${d<=2?'#b91c1c':'#92400e'}">${fmtD(r._d)}<small>${note}</small></span></div>`;
+        return `<div class="dsh-kr" onclick="${onClickFn(r)}"><span class="dsh-pl">${plateTxt(r.plate)}</span>${badge}<span class="dsh-kd" style="color:${d<=2?'#b91c1c':'#92400e'}">${fmtD(r._d)}<small>${note}</small></span></div>`;
       }).join('') : '<div class="dsh-none">Немає</div>'}
       ${list.length>LIM ? attMoreBtn(title, expanded, list.length-LIM) : ''}
     </div>`;
@@ -17874,7 +17874,7 @@ function renderSubstituteList(){
       : '—';
     const note = isEditing ? '<span style="color:#a16207;font-weight:700">редагується…</span>' : (s.comment ? `<i>${s.comment}</i>` : '');
     return `<div class="sub-it${isEditing?' editing':''}" title="${(s.comment||'').replace(/"/g,'&quot;')}">
-      <span class="sub-pl">${v?v.plate:'?'}</span>
+      <span class="sub-pl">${v?plateTxt(v.plate):'?'}</span>
       <span class="sub-md">${v?stripYear(v.name):''}</span>
       <span class="sub-dt">${shortD(s.fromDate)}–${shortD(s.toDate)}</span>
       <span class="sub-pr">${priceText}</span>
@@ -19343,7 +19343,7 @@ function openToModal(vid){
   const v = ALL_VEHICLES.find(x=>x.id===vid);
   if(!v) return;
   toVehicleId = vid;
-  document.getElementById('tom-plate').textContent = v.plate;
+  document.getElementById('tom-plate').innerHTML = plateTxt(v.plate);
   document.getElementById('tom-vin').textContent = v.vin || '—';
   renderToKmBar(v);
   renderToTabs(v);
@@ -19563,7 +19563,7 @@ function openAddWorkModal(type){
   editingWorkId = null;
   document.getElementById('aw-delete-btn').style.display = 'none';
   document.getElementById('aw-files-section').style.display = 'none';
-  document.getElementById('awm-title').textContent='Нова робота · '+v.plate;
+  document.getElementById('awm-title').innerHTML='Нова робота · '+plateTxt(v.plate);
   document.getElementById('aw-type').value=type||'';
   document.getElementById('aw-name').value='';
   document.getElementById('aw-desc').value='';
@@ -19582,7 +19582,7 @@ function openWorkDetail(workId){
   document.getElementById('aw-delete-btn').style.display = '';
   document.getElementById('aw-files-section').style.display = '';
   loadWorkFiles(v.id, workId);
-  document.getElementById('awm-title').textContent='Робота · '+v.plate;
+  document.getElementById('awm-title').innerHTML='Робота · '+plateTxt(v.plate);
   document.getElementById('aw-type').value = w.type||'planned';
   document.getElementById('aw-name').value = w.name||'';
   document.getElementById('aw-desc').value = w.desc||'';
@@ -19761,7 +19761,7 @@ function openInsuranceModal(vid){
   const v = ALL_VEHICLES.find(x=>x.id===vid);
   if(!v) return;
   insVehicleId = vid;
-  document.getElementById('im-plate').textContent = v.plate;
+  document.getElementById('im-plate').innerHTML = plateTxt(v.plate);
   document.getElementById('im-vehname').textContent = stripYear(v.name);
   renderInsuranceModal(v);
   document.getElementById('ins-modal').classList.add('open');
@@ -20153,7 +20153,7 @@ function getInsurerSuggestions(){
 function openCalOsagoEdit(vid){
   const v=ALL_VEHICLES.find(x=>x.id===vid); if(!v)return;
   insVehicleId=vid;
-  document.getElementById('cam-title').textContent='ОСЦПВ · '+v.plate;
+  document.getElementById('cam-title').innerHTML='ОСЦПВ · '+plateTxt(v.plate);
   const o=v.osago||{};
   document.getElementById('co-insurer').value=o.insurer||'';
   document.getElementById('co-policy').value=o.policyNum||'';
@@ -20279,7 +20279,7 @@ function setCKPState(q, state){
 function openCalKaskoEdit(vid){
   const v=ALL_VEHICLES.find(x=>x.id===vid); if(!v)return;
   insVehicleId=vid;
-  document.getElementById('ckm-title').textContent='КАСКО · '+v.plate;
+  document.getElementById('ckm-title').innerHTML='КАСКО · '+plateTxt(v.plate);
   const k=v.kasko||{};
   document.getElementById('ck-insurer').value=k.insurer||'';
   document.getElementById('ck-policy').value=k.policyNum||'';
@@ -20965,7 +20965,7 @@ function openVehiclePanel(vid, tab){
   document.getElementById('bp-head-content').innerHTML = `
     <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7280;margin-bottom:3px">Автомобіль</div>
     <div style="font-family:var(--font-head);font-size:16px;font-weight:800">${v.name}</div>
-    <div style="font-size:10px;color:#0891b2;letter-spacing:1.5px;margin-top:3px">${v.plate}</div>`;
+    <div style="font-size:10px;color:#0891b2;letter-spacing:1.5px;margin-top:3px">${plateTxt(v.plate)}</div>`;
 
   // Tabs
   document.querySelectorAll('.dp-tab').forEach((t,i)=>{
@@ -26522,7 +26522,7 @@ function renderClientBookingHistory(clientId){
     return `<div onclick="gotoBookingFromClient(${b.id})" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e5e7eb;border-radius:7px;margin-bottom:0;cursor:pointer;background:#fff" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">
       <span style="width:8px;height:8px;border-radius:50%;background:${st?.color||'#9ca3af'};flex-shrink:0"></span>
       <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:600;color:#1a1d26">${fmt(b.start)}–${fmt(b.end)} · ${v?.plate||''} ${stripYear(v?.name||'')}</div>
+        <div style="font-size:12px;font-weight:600;color:#1a1d26">${fmt(b.start)}–${fmt(b.end)} · ${plateTxt(v?.plate||'')} ${stripYear(v?.name||'')}</div>
       </div>
     </div>`;
   }).join('');
@@ -28018,7 +28018,7 @@ function showReturnReminder(always){
       <div class="rr-dy ${sev}"><b>${days}</b><span>${word}<br>тому</span></div>
       <div class="rr-ub">
         <div class="rr-who">${who}</div>
-        <div class="rr-car"><span class="rr-plate">${_delEsc(v ? v.plate : '—')}</span><span class="rr-name">${_delEsc(v ? (v.name||'') : '')}</span></div>
+        <div class="rr-car"><span class="rr-plate">${v ? plateTxt(v.plate) : '—'}</span><span class="rr-name">${_delEsc(v ? (v.name||'') : '')}</span></div>
         <div class="rr-meta"><span>до ${fmt(end)}</span><span class="rr-st">${_delEsc((SM[b.status]||{}).label||b.status)}</span></div>
       </div>
       <span class="rr-go">Відкрити ›</span>
@@ -28604,17 +28604,17 @@ function vfrEdit(k){
   const kmInp = (id,label,val,extra) => '<div class="fg"><label>'+label+'</label><input id="'+id+'" inputmode="numeric" value="'+E(val)+'" oninput="formatKmInput(this)" '+(extra||'')+'></div>';
   let title, head, body, save;
   if(k==='km'){
-    title = '🚗 Пробіг · '+E(v.plate||''); head = 'Актуальний пробіг';
+    title = '🚗 Пробіг · '+plateTxt(v.plate||''); head = 'Актуальний пробіг';
     body = '<div class="vfr-em-row">'+kmInp('vfr-in-km','Пробіг, км',fK(cur),'onkeydown="if(event.key===\'Enter\')vfrSaveKm('+v.id+')"')+'</div>'+
       '<div class="vfr-em-hint">Дата оновлення пробігу — сьогодні. Після збереження перерахується, скільки км лишилось до наступного ТО.</div>';
     save = 'vfrSaveKm('+v.id+')';
   } else if(k==='int'){
-    title = '⏱ Інтервал ТО · '+E(v.plate||''); head = 'Інтервал між ТО';
+    title = '⏱ Інтервал ТО · '+plateTxt(v.plate||''); head = 'Інтервал між ТО';
     body = '<div class="vfr-em-row">'+kmInp('vfr-in-int','Інтервал ТО, км',fK(si),'onkeydown="if(event.key===\'Enter\')vfrSaveInterval('+v.id+')"')+'</div>'+
       '<div class="vfr-em-hint">Наступне ТО = пробіг останнього ТО + інтервал'+(svc.lastKm?' ('+fK(svc.lastKm)+' + інтервал).':'.')+'</div>';
     save = 'vfrSaveInterval('+v.id+')';
   } else {
-    title = '🔧 Останнє ТО · '+E(v.plate||''); head = 'Останнє ТО';
+    title = '🔧 Останнє ТО · '+plateTxt(v.plate||''); head = 'Останнє ТО';
     const d = svc.lastDate || new Date().toISOString().split('T')[0];
     const enter = 'onkeydown="if(event.key===\'Enter\')vfrSaveLast('+v.id+')"';
     body = '<div class="vfr-em-row"><div class="fg"><label>Дата останнього ТО</label><input id="vfr-in-ld" type="date" class="custom-dp-trigger" value="'+E(d)+'" onmousedown="if(!isMobileViewport()){openDateDropdown(this);}" onchange="blurDateFieldOnDesktop(this)"></div>'+
@@ -29012,7 +29012,7 @@ function vfzUpdateHead(){
   let nm = h.querySelector('.vfz-nm'); if(!nm){ nm = document.createElement('div'); h.appendChild(nm); }
   nm.className = 'vfz-nm' + (name ? '' : ' empty'); nm.textContent = name || 'Нове авто';
   let pl = h.querySelector('.vfz-plate-wrap'); if(!pl){ pl = document.createElement('div'); pl.className = 'vfz-plate-wrap'; h.appendChild(pl); }
-  pl.innerHTML = '<span class="vfz-plate'+(plate?'':' empty')+'"><i>UA</i><b>'+escHtml(plate || 'AA0000AA')+'</b></span>';
+  pl.innerHTML = '<span class="vfz-plate'+(plate?'':' empty')+'"><i>UA</i><b>'+(plate ? plateTxt(plate) : 'AA0000AA')+'</b></span>';
   try{ vfzStsMini(); }catch(e){}
 }
 // Компактна копія «Техпаспорт» у лівій колонці: читає ті самі поля, що й вкладка «Документи»
@@ -29157,7 +29157,7 @@ function vfPhoneHero(reset){
     }, {passive:true});
   }
   const val = id => (document.getElementById(id)?.value || '').trim();
-  document.getElementById('vfh-plate').textContent = val('vf-plate').toUpperCase() || '—';
+  document.getElementById('vfh-plate').innerHTML = val('vf-plate') ? plateTxt(val('vf-plate').toUpperCase()) : '—';
   const l1 = [val('vf-brand'), val('vf-model'), val('vf-year')].filter(Boolean).join(' ');
   const eng = val('vf-engine'); const l2 = [val('vf-fuel'), eng ? eng + ' л' : ''].filter(Boolean).join(' · ');
   document.getElementById('vfh-meta').innerHTML = (l1 || 'Нове авто') + (l1 && l2 ? '<br>' + l2 : '');
