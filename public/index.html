@@ -8169,9 +8169,13 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
             📷 Паспорт
             <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('passport', this)">
           </label>
-          <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+          <label id="cf-doc-lbl-inn" style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
             📷 ІПН
             <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('inn', this)">
+          </label>
+          <label id="cf-doc-lbl-residence" style="display:none;background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
+            📷 Посвідка
+            <input type="file" accept="image/*,.pdf" multiple style="display:none" onchange="uploadClientDoc('residence', this)">
           </label>
           <label style="background:#f7f8fb;border:1px dashed #d1d5db;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:10px;color:#6b7280">
             📷 Водійське
@@ -26274,6 +26278,8 @@ function setClientResidency(type){
   cfCurrentResidency = isResident ? 'resident' : 'nonresident';
   document.getElementById('cf-resident-fields').style.display = isResident ? 'block' : 'none';
   document.getElementById('cf-nonresident-fields').style.display = isResident ? 'none' : 'block';
+  // [№118] нерезидент: замість фото ІПН — «Посвідка»
+  { const li = document.getElementById('cf-doc-lbl-inn'), lr = document.getElementById('cf-doc-lbl-residence'); if(li) li.style.display = isResident ? '' : 'none'; if(lr) lr.style.display = isResident ? 'none' : ''; }
   const resBtn = document.getElementById('cf-res-resident');
   const nrBtn = document.getElementById('cf-res-nonresident');
   const baseStyle = 'padding:6px 10px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;';
@@ -26587,7 +26593,7 @@ async function loadClientDocs(clientId){
 function renderClientDocsList(){
   const wrap = document.getElementById('cf-docs-list');
   if(!wrap) return;
-  const labels = {passport:'Паспорт', inn:'ІПН', license:'Водійське', other:'Інше', egr:'Витяг з ЄДР', vat:'Свідоцтво ПДВ', charter:'Статут', contract:'Договір', poa:'Довіреність'};
+  const labels = {passport:'Паспорт', inn:'ІПН', residence:'Посвідка', license:'Водійське', other:'Інше', egr:'Витяг з ЄДР', vat:'Свідоцтво ПДВ', charter:'Статут', contract:'Договір', poa:'Довіреність'};
   if(!CLIENT_DOCS.length){
     wrap.innerHTML = '<div style="font-size:11px;color:#9ca3af;font-style:italic">Ще немає завантажених фото</div>';
     return;
@@ -26622,7 +26628,7 @@ function renderClientDocsList(){
 }
 // Photos picked for a client that is not saved yet: kept here until «Зберегти».
 let cfPendingDocs = [];
-const CF_DOC_LABELS = {passport:'Паспорт', inn:'ІПН', license:'Водійське', other:'Інше'};
+const CF_DOC_LABELS = {passport:'Паспорт', inn:'ІПН', residence:'Посвідка', license:'Водійське', other:'Інше'};
 function clearCfPendingDocs(){
   cfPendingDocs.forEach(d => { if(d.url) try{ URL.revokeObjectURL(d.url); }catch(e){} });
   cfPendingDocs = [];
