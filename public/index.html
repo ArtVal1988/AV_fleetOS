@@ -7497,6 +7497,9 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   .stg-foot{background:#c9d8dc;border-top-color:#b5c7cc}
   .stg-card{border-color:#c0d0d5}
 }
+/* [№116] значки видів боргу */
+.ic-fine{display:inline-block;vertical-align:-4.5px;flex:none}
+.ic-e{display:inline-block;font-size:1.12em;line-height:1;vertical-align:-.02em;font-style:normal}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -9271,7 +9274,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
           <span style="font-size:18px">🔄</span><span>Підмінне</span>
         </button>
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-fine" onclick="activateBmSection('fine')"><span class="bm-sec-badge" id="bm-sec-badge-fine"></span>
-          <span style="font-size:18px">🚔</span><span>Штрафи</span>
+          <span style="font-size:18px;line-height:1;display:inline-flex"><svg class="ic-fine" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3.2"/><text x="12" y="16" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="800" font-size="10" fill="#111">60</text></svg></span><span>Штрафи</span>
         </button>
         <button type="button" class="bm-sec-btn" id="bm-sec-btn-rep" onclick="activateBmSection('rep')"><span class="bm-sec-badge" id="bm-sec-badge-rep"></span>
           <span style="font-size:18px">🔧</span><span>Ремонт</span>
@@ -9453,7 +9456,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 
     <div class="msec msec-sub" id="bm-fines-section" style="margin-top:14px">
       <div class="extras-panel" id="bm-fines-panel" style="display:none;margin-top:0;padding:0">
-        <div class="sub-hd"><b>🚔 Штрафи</b><button type="button" id="bm-fines-add-btn" class="sub-hd-add" onclick="openFinesForNewEntry()">+ Додати</button></div>
+        <div class="sub-hd"><b><svg class="ic-fine" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3.2"/><text x="12" y="16" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="800" font-size="10" fill="#111">60</text></svg> Штрафи</b><button type="button" id="bm-fines-add-btn" class="sub-hd-add" onclick="openFinesForNewEntry()">+ Додати</button></div>
         <div id="bm-fines-list" class="sub-list"></div>
         <div id="bm-fines-form-wrap" class="sub-form" style="display:none">
           <div class="sub-row">
@@ -9555,7 +9558,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
           </div>
           <div class="ded-row ded-dmg-row">
             <button type="button" class="extra-toggle-btn" onclick="toggleDedDamage()"><span class="extra-radio" id="ded-radio-damage">○</span></button>
-            <span class="ded-icon">🔧</span><span class="ded-name">Пошкодження</span>
+            <span class="ded-icon">💥</span><span class="ded-name">Пошкодження</span>
           </div>
             </div>
           </div>
@@ -12168,10 +12171,10 @@ function showTooltip(e,bid,subContext,hoverDate){
     // [№20] header: plate + status as one tab; company as a coloured block on the right; red gradient when there is a debt
     const compM = b.orderCompany==='toprent' ? {n:'TopRent',c:'#1f6357'} : b.orderCompany==='rentplus' ? {n:'RentPlus',c:'#191970'} : null;
     const compChip = compM ? `<span class="tt-m-co" style="background:${compM.c}">${compM.n}</span>` : '';
-    const debtChip = remM>0.009 ? `<span class="tt-m-db">${ICON_WARN} <span class="lb">Борг оренда:</span> <span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></span>` : '';
+    const debtChip = remM>0.009 ? `<span class="tt-m-db">${IC_RENT} <span class="lb">Борг оренда:</span> <span style="color:${curColor(debtCurM)}">${fmtSmart(remM)} ${debtCurM}</span></span>` : '';
     const ufH = (b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate));
     const fnChip = (()=>{ if(!ufH.length) return ''; const byC={}; ufH.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
-      return `<span class="tt-m-fn">🚔 Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
+      return `<span class="tt-m-fn">${IC_FINE} Штраф${ufH.length>1?' ('+ufH.length+')':''} ${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</span>`; })();
     const stRgb = /^#[0-9a-f]{6}$/i.test(st.color||'') ? [1,3,5].map(i=>parseInt(st.color.substr(i,2),16)) : [96,96,96];
     const stTxt = (stRgb[0]*.299+stRgb[1]*.587+stRgb[2]*.114) > 150 ? '#0f172a' : '#fff';
     const hdM = `<div class="tt-m-hd tt-m-hd2${remM>0.009?' debt':''}"><span class="tt-sp-st" style="--sc:${st.color||'#64748b'}"><i></i>${escHtml(st.label)}</span><span class="tt-m-right">${(debtChip||fnChip)?`<span class="tt-m-stk">${debtChip}${fnChip}</span>`:''}${compChip}</span></div>`;
@@ -12228,7 +12231,7 @@ function showTooltip(e,bid,subContext,hoverDate){
     const kpiM = (!isSpecialStatus && kpis.length) ? `<div class="tt-m-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div>` : '';
     const finesM = (()=>{ const uf=(b.fines||[]).filter(f=>!f.paid && (!hoverDate || !f.date || f.date<=hoverDate)); if(!uf.length) return '';
       const byC={}; uf.forEach(f=>{byC[f.currency]=(byC[f.currency]||0)+f.amount;});
-      return `<div class="tt-m-fine"><span>🚔 Штраф${uf.length>1?' ('+uf.length+')':''}</span><b>${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</b></div>`; })();
+      return `<div class="tt-m-fine"><span>${IC_FINE} Штраф${uf.length>1?' ('+uf.length+')':''}</span><b>${Object.entries(byC).map(([c,a])=>`<span style="color:${curColor(c)}">${fmtSmart(a)} ${c}</span>`).join(' + ')}</b></div>`; })();
     // repair: ONE line in two columns — «В ремонті» left, dates right (reason below, small)
     const repairM = (b.repairPause && b.repairPause.fromDate && b.repairPause.toDate) ? (()=>{
       const rp=b.repairPause, dur=repairPauseDuration(rp);
@@ -12288,7 +12291,7 @@ cliUse = `<div class="tt-sp-row${started?'':' solo'}" style="--sc:${sc}"><div cl
           const byCur = {};
           unpaidFines.forEach(f=>{ byCur[f.currency] = (byCur[f.currency]||0) + f.amount; });
           const parts = Object.entries(byCur).map(([c,amt])=>`<span style="color:${curColor(c)}">${fmtSmart(amt)} ${c}</span>`).join(' + ');
-          return `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:#fee2e2"><span style="color:#dc2626">🚔 Штраф${unpaidFines.length>1?' ('+unpaidFines.length+')':''}</span> ${parts}</span>`;
+          return `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:#fee2e2"><span style="color:#dc2626">${IC_FINE} Штраф${unpaidFines.length>1?' ('+unpaidFines.length+')':''}</span> ${parts}</span>`;
         })()}
         ${(()=>{
           const totalForPartial = cur==='₴' ? (totalUah||0) : (total||0);
@@ -12303,7 +12306,7 @@ cliUse = `<div class="tt-sp-row${started?'':' solo'}" style="--sc:${sc}"><div cl
           // since they're assumed to share the booking's primary currency.
           const totalRemaining = mainRemaining + extRemaining;
           const debtCur = hasActiveExt && !b.partialPaymentActive ? (b.extension.currency||b.currency||'$') : cur;
-          return `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:#fee2e2"><span style="color:#dc2626">⚠ Борг</span> <span style="color:${curColor(debtCur)}">${fmtSmart(totalRemaining)} ${debtCur}</span></span>`;
+          return `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:#fee2e2"><span style="color:#dc2626">${IC_RENT} Борг</span> <span style="color:${curColor(debtCur)}">${fmtSmart(totalRemaining)} ${debtCur}</span></span>`;
         })()}
       </span>
     </div>
@@ -15523,7 +15526,7 @@ function addDamageRow(){
   const row = document.createElement('div');
   row.className = 'ded-damage-entry';
   row.id = 'ded-dmg-' + id;
-  row.innerHTML = `<span class="ded-icon">🔧</span><input type="text" class="ded-name-inp" placeholder="Деталь / опис пошкодження" id="ded-dmg-part-${id}" oninput="updateDeductionsTotal()">
+  row.innerHTML = `<span class="ded-icon">💥</span><input type="text" class="ded-name-inp" placeholder="Деталь / опис пошкодження" id="ded-dmg-part-${id}" oninput="updateDeductionsTotal()">
     <div class="ded-price-wrap" style="display:flex"><input type="text" inputmode="decimal" placeholder="0" class="ded-price-input no-spinner" id="ded-dmg-amt-${id}" oninput="formatRateInput(this);updateDeductionsTotal()">
     <div class="ded-cur-btns"><button type="button" class="ded-cur-btn active" id="ded-dmg-cur-${id}-uah" onclick="setDmgCur(${id},'₴')">₴</button><button type="button" class="ded-cur-btn" id="ded-dmg-cur-${id}-usd" onclick="setDmgCur(${id},'$')">$</button></div></div>
     <button type="button" class="ded-x" onclick="removeDamageRow(${id})" title="Видалити">✕</button>`;
@@ -15631,7 +15634,7 @@ function renderDedView(){
     const part=document.getElementById('ded-dmg-part-'+id)?.value.trim()||'';
     const amt=parseThousands(document.getElementById('ded-dmg-amt-'+id)?.value)||0;
     const cur=document.getElementById('ded-dmg-cur-'+id+'-uah')?.classList.contains('active')?'₴':'$';
-    R.push(row('🔧','Пошкодження'+(part?': '+part:''),amt,cur,`removeDedDamage(${id})`));
+    R.push(row('💥','Пошкодження'+(part?': '+part:''),amt,cur,`removeDedDamage(${id})`));
   });
   dedCustomItems.forEach(({id})=>{
     const name=document.getElementById('ded-cust-name-'+id)?.value.trim()||'Інше утримання';
@@ -16071,8 +16074,8 @@ function dashPlanDebt(todayStr, o){
     // [№54] debt kind as coloured chips (like the order tooltip): Оренда / 🚔 Штраф / Послуги
     const cc = t => escHtml(t).replace(/(\d[\d\s.,]*) ([$₴])/g, (m,a,c) => `<span style="color:${curColor(c)}">${a} ${c}</span>`);
     const chip = (cls, lab, val) => `<span class="dsh-chip ${cls}"><span>${lab}</span> <b>${val}</b></span>`;
-    const chips = debt > 0 ? [chip('r','Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)] : [];
-    if(fd.finesText) chips.push(chip('f','🚔 Штраф',cc(fd.finesText)));
+    const chips = debt > 0 ? [chip('r',IC_RENT+' Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)] : [];
+    if(fd.finesText) chips.push(chip('f',IC_FINE+' Штраф',cc(fd.finesText)));
     return `<div class="dsh-dl${chips.length>2?' dsh-dl3':''}" onclick="${pre}expandBooking(${b.id})">
       <span class="dsh-pl">${escHtml(v?v.plate:'?')}</span>
       <span class="dsh-s">${escHtml(b.customer?.company || b.customer?.name || '')}</span>
@@ -16270,6 +16273,10 @@ function renderDashboard(){
 
   document.getElementById('dashboard-body').innerHTML = activityHtml + fleetHtml + attentionHtml;
 }
+// [№116] значки видів боргу: штраф — знак «60», оренда — 🚗, пошкодження — 💥
+var IC_FINE = '<svg class="ic-fine" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3.2"/><text x="12" y="16" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="800" font-size="10" fill="#111">60</text></svg>';
+var IC_RENT = '<span class="ic-e">🚗</span>';
+var IC_DMG = '<span class="ic-e">💥</span>';
 var DASH_I = {
   up:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   down:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
