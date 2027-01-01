@@ -7551,6 +7551,14 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #bm-ext-fields:has(.pay-it) #ext-rem-col .ext-compact-label{position:static!important;top:auto!important;left:auto!important;transform:none!important;background:none!important;padding:0!important;margin:0 0 4px!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;display:block}
   html body #bm-ext-fields:has(.pay-it) #ext-rem-col .ext-remaining-display{flex:1 1 auto!important;justify-content:center!important}
 }
+
+/* [№131] Блок продовження (є платежі): картка «Залишок боргу» ширша (макет 131.1) */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-ext-fields:has(.pay-it) #bm-ext-payments-column{grid-column:1/19!important}
+  html body #bm-ext-fields:has(.pay-it) #bm-ext-addpay-wrap:not([hidden]){grid-column:13/19!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col > div:first-child{grid-column:19/25!important;margin-right:-10px!important}
+  html body #bm-ext-fields:has(.pay-it) > #bm-ext-save-btn{width:calc(100% + 10px)!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
