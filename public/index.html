@@ -23286,6 +23286,13 @@ function isOffHoursTime(dateStr, timeStr){
   const isWeekend = (dow===0 || dow===6);
   const [h,m] = timeStr.split(':').map(Number);
   const minutes = h*60 + (m||0);
+  // [№117] години беремо з Налаштування → Робочі години (по днях тижня; «Вихідний» = увесь день неробочий)
+  const wh = (typeof WORKING_HOURS !== 'undefined' && WORKING_HOURS) ? WORKING_HOURS[['sun','mon','tue','wed','thu','fri','sat'][dow]] : null;
+  if(wh && /^\d{1,2}:\d{2}$/.test(wh.from||'') && /^\d{1,2}:\d{2}$/.test(wh.to||'')){
+    if(wh.closed) return true;
+    const tm = t => { const [a,b] = t.split(':').map(Number); return a*60 + b; };
+    return minutes < tm(wh.from) || minutes >= tm(wh.to);
+  }
   const startM = isWeekend ? 10*60 : 9*60;
   const endM   = isWeekend ? 17*60 : 18*60;
   return minutes < startM || minutes >= endM;
@@ -23318,14 +23325,18 @@ function autoDetectExtras(which){
     const wasPA = !!extrasActive.pickup_address;
     setExtraActive('pickup_address', !!(pickupLoc && pickupLoc !== BM_DEFAULT_ADDRESS));
     svcAutoAddrPop('pickup_address', 'pickup', wasPA);
+    const wasPO = !!extrasActive.pickup_offhours;
     setExtraActive('pickup_offhours', isOffHoursTime(document.getElementById('bm-pickup-date')?.value, document.getElementById('bm-pickup-time')?.value));
+    svcAutoAddrPop('pickup_offhours', 'pickup', wasPO); // [№117] неробоча година → поле суми відкривається саме
   }
   if(checkReturn){
     const returnLoc = document.getElementById('bm-return-loc')?.value.trim();
     const wasRA = !!extrasActive.return_address;
     setExtraActive('return_address', !!(returnLoc && returnLoc !== BM_DEFAULT_ADDRESS));
     svcAutoAddrPop('return_address', 'return', wasRA);
+    const wasRO = !!extrasActive.return_offhours;
     setExtraActive('return_offhours', isOffHoursTime(document.getElementById('bm-return-date')?.value, document.getElementById('bm-return-time')?.value));
+    svcAutoAddrPop('return_offhours', 'return', wasRO);
   }
 }
 
