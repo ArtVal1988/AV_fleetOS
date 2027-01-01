@@ -9685,7 +9685,7 @@ let MILEAGE_STALE_DAYS = 7;
 const STG_DEFAULTS = {
   service:  {warnKm:3000, dangerKm:1000, interval:15000, insWarnDays:30, insDangerDays:5, docWarnDays:30, docDangerDays:7},
   company:  {name:'AV Fleet Control System', officeAddress:'Офіс, вул. Антоновича, 112', supportPhone:'+38 098 333 66 99', supportName:'Artem Valentinovich'},
-  behavior: {returnReminderDays:60, autoRefreshSec:180, rrOnStart:true},
+  behavior: {returnReminderDays:60, autoRefreshSec:180, rrOnStart:true, rrFrom:'00:00', rrTo:'23:59'},
   security: {ipAttempts:5, userAttempts:10, lockMin:15, codesPerHour:6, alertFailed:true, alertLock:true, alertNewIp:true, alertLogoutAll:true},
 };
 const STG_KEYS = {service:'appService', company:'appCompany', behavior:'appBehavior', security:'security'};
@@ -24210,10 +24210,15 @@ const STG_SECTIONS = {
       const c = APP_CFG.behavior;
       return stgCard('slate','⚙️ Нагадування й оновлення','<div class="stg-r2">'+stgField('Нагадувати про повернення авто за останні','stg-b-ret',c.returnReminderDays,'днів',{max:3})+stgField('Автооновлення даних кожні','stg-b-auto',c.autoRefreshSec,'секунд',{max:4})+'</div>'+
         '<div class="stg-hint">Нагадування про повернення не показується для замовлень, старших за вказану кількість днів (історичні дані). Автооновлення підтягує зміни від інших користувачів; не менше 30 секунд.</div>'+
-        '<div style="margin-top:12px">'+stgSwitch('stg-b-rron', c.rrOnStart!==false, 'Показувати «Потребує уваги» при відкритті та оновленні сторінки', 'Лише на комп\u2019ютері: план на день, заборгованість і авто, що не повернули. Кнопка у шапці лишається.')+'</div>');
+        '<div style="margin-top:12px">'+stgSwitch('stg-b-rron', c.rrOnStart!==false, 'Показувати «Потребує уваги» при відкритті та оновленні сторінки', 'Лише на комп\u2019ютері: план на день, заборгованість і авто, що не повернули. Кнопка у шапці лишається.')+'</div>'+
+        '<div class="stg-r2" style="margin-top:12px"><div class="stg-fg" id="stg-b-rrf-w"><label for="stg-b-rrf">Показувати «Потребує уваги» з</label><div class="stg-in"><input id="stg-b-rrf" type="time" value="'+escAttr(c.rrFrom||'00:00')+'"></div></div>'+
+        '<div class="stg-fg" id="stg-b-rrt-w"><label for="stg-b-rrt">до</label><div class="stg-in"><input id="stg-b-rrt" type="time" value="'+escAttr(c.rrTo||'23:59')+'"></div></div></div>'+
+        '<div class="stg-hint">Поза цими годинами вікно саме не відкривається (ні при оновленні сторінки, ні під час роботи). Якщо сторінка відкрита, воно з\u2019явиться, коли настане початок періоду. Кнопку у шапці можна натиснути в будь-який час. Щоб показувати цілодобово, лишіть 00:00 — 23:59. Можна й через північ, наприклад 20:00 — 06:00.</div>');
     },
     async save(){
-      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto')), rrOnStart:stgEl('stg-b-rron').checked};
+      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto')), rrOnStart:stgEl('stg-b-rron').checked, rrFrom:(stgEl('stg-b-rrf').value||'').trim(), rrTo:(stgEl('stg-b-rrt').value||'').trim()};
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.rrFrom)) return stgBad('stg-b-rrf','Вкажіть час початку, наприклад 09:00');
+      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.rrTo)) return stgBad('stg-b-rrt','Вкажіть час завершення, наприклад 18:00');
       if(!(v.returnReminderDays>=1 && v.returnReminderDays<=3650)) return stgBad('stg-b-ret','Вкажіть від 1 до 3650 днів');
       if(!(v.autoRefreshSec>=30 && v.autoRefreshSec<=3600)) return stgBad('stg-b-auto','Вкажіть від 30 до 3600 секунд');
       await stgPut(STG_KEYS.behavior, v);
@@ -27794,8 +27799,18 @@ function getReturnReminderBookings(){
     .filter(x => !_retCarInRepairNow(x.b, todayYmd))
     .sort((a,c) => a.end < c.end ? -1 : a.end > c.end ? 1 : 0);
 }
+// [№110] вікно «Потребує уваги» саме відкривається лише в заданій адміном годинній смузі (Налаштування → Поведінка системи)
+function _rrInHours(){
+  const c = APP_CFG.behavior || {};
+  const m = t => { const r = /^(\d{1,2}):(\d{2})$/.exec(t||''); return r ? (+r[1])*60 + (+r[2]) : null; };
+  const a = m(c.rrFrom), b = m(c.rrTo);
+  if(a === null || b === null || a === b) return true;
+  const n = new Date(), t = n.getHours()*60 + n.getMinutes();
+  return a <= b ? (t >= a && t <= b) : (t >= a || t <= b);
+}
 function checkReturnReminder(force){
   if(!_token || !_currentUser || _currentUser.role === 'accountant') return;
+  if(!force && !_rrInHours()) return; // поза годинами — не відкриваємо, спробуємо пізніше (таймер раз на 10 хв)
   const overlay = document.getElementById('return-reminder-overlay');
   if(!overlay || overlay.style.display === 'flex') return;
   const todayYmd = _retLocalYmd(new Date());
