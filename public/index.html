@@ -7544,6 +7544,13 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #bm-block-ext-section .pay-am > span[style*="font-weight:700"]{font-size:14px!important;font-weight:600!important}
   html body #bm-block-ext-section .pay-am > span[style*="font-weight:700"]:nth-of-type(3){font-size:11.5px!important}
 }
+
+/* [№130] Блок продовження (є платежі): підпис «Залишок боргу» не на рамці, а всередині картки, зверху */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col > div:first-child > .ext-compact-box{justify-content:flex-start!important;padding:10px 6px 8px!important}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .ext-compact-label{position:static!important;top:auto!important;left:auto!important;transform:none!important;background:none!important;padding:0!important;margin:0 0 4px!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;display:block}
+  html body #bm-ext-fields:has(.pay-it) #ext-rem-col .ext-remaining-display{flex:1 1 auto!important;justify-content:center!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
