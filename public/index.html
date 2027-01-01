@@ -7500,6 +7500,18 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 /* [№116] значки видів боргу */
 .ic-fine{display:inline-block;vertical-align:-4.5px;flex:none}
 .ic-e{display:inline-block;font-size:1.12em;line-height:1;vertical-align:-.02em;font-style:normal}
+/* [№119] Автомобілі: номер позиції + ▲▼ для зміни порядку в розділі */
+.vlp-pos{flex:none;width:26px;height:26px;border-radius:50%;background:#2f6068;color:#fff;font:800 13px Verdana,sans-serif;display:flex;align-items:center;justify-content:center;margin-right:2px}
+.vlp-mv{flex:none;display:flex;flex-direction:column;gap:3px;margin-right:4px}
+.vlp-mvb{width:30px;height:18px;padding:0;border-radius:6px;border:1px solid #9fb3d9;background:#eef3ff;color:#1d4ed8;font:800 10px Verdana,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.vlp-mvb:hover:not(:disabled){background:#dbe7ff;border-color:#2563eb}
+.vlp-mvb:disabled{background:#f3f4f6;border-color:#e5e7eb;color:#cbd5e1;cursor:default}
+.vlp-hint{margin-left:auto;font:700 11.5px Verdana,sans-serif;color:#1d4ed8;background:#e0ecff;border:1px solid #b6cdf5;border-radius:8px;padding:4px 10px;white-space:nowrap;flex:none}
+@media (max-width:860px){.vlp-hint{display:none}}
+@keyframes vlpFlash{0%{background:#bff0d2;outline-color:#22a45d}70%{background:#e7f6ec;outline-color:#22a45d}100%{background:#fff;outline-color:transparent}}
+.vlp-row.vlp-flash{outline:2px solid #22a45d;animation:vlpFlash 2.2s ease-out forwards}
+#vlp-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#14532d;color:#fff;font:700 13px Verdana,sans-serif;padding:10px 16px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.2s;z-index:100000}
+#vlp-toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -27136,6 +27148,29 @@ function vehRowDrop(e){
   cat.vehicles.forEach((v,i) => { v.sortOrder = i; persistVehicle(v); });
   renderVehiclesPanelList();
   render();
+  vehFlashMoved(moved.id, (moved.plate || moved.name || 'Авто') + ' → позиція ' + (targetIdx+1));
+}
+// [№119] ▲▼ на рядку авто: зсув на одну позицію в межах розділу; той самий порядок (sortOrder) іде й у Графік
+function vehFlashMoved(id, msg){
+  try{
+    const row = document.querySelector('#vehicles-panel-list .vlp-row[data-vid="'+id+'"]');
+    if(row){ row.classList.remove('vlp-flash'); void row.offsetWidth; row.classList.add('vlp-flash'); row.scrollIntoView({block:'nearest'}); }
+    let t = document.getElementById('vlp-toast');
+    if(!t){ t = document.createElement('div'); t.id = 'vlp-toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.className = 'on';
+    clearTimeout(t._tm); t._tm = setTimeout(() => { t.className = ''; }, 2200);
+  }catch(e){}
+}
+function moveVehicleInCat(catName, idx, dir){
+  const cat = CATEGORIES.find(c => c.name === catName);
+  const j = idx + dir;
+  if(!cat || j < 0 || j >= cat.vehicles.length) return;
+  const [moved] = cat.vehicles.splice(idx, 1);
+  cat.vehicles.splice(j, 0, moved);
+  cat.vehicles.forEach((v,i) => { if(v.sortOrder !== i){ v.sortOrder = i; persistVehicle(v); } });
+  renderVehiclesPanelList();
+  render();
+  vehFlashMoved(moved.id, (moved.plate || moved.name || 'Авто') + ' → позиція ' + (j+1));
 }
 function vehRowDragEnd(e){
   e.currentTarget.style.opacity = '';
@@ -28212,6 +28247,7 @@ function renderVehiclesPanelList(){
           onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" class="vlp-cat-input" style="color:${cat.colorHex}"></label>
         <span class="clp-count" style="margin:0">${vehicles.length}</span>
         <span class="vlp-ln"></span>
+        ${(q||vehicles.length<2) ? '' : '<span class="vlp-hint">№ — порядок авто в розділі та в Графіку · ▲▼ перемістити</span>'}
         <button onclick="deleteVehicleCategory('${nameJs}')" title="Видалити розділ"
           style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:12px;padding:2px 4px;flex-shrink:0">🗑</button>`;
     return `<div id="veh-cat-block-${ci}" data-cat-idx="${ci}" class="veh-cat-block vlp-block"
@@ -28223,6 +28259,7 @@ function renderVehiclesPanelList(){
         return `
         <div class="veh-row vlp-row" data-vid="${v.id}" ${q?'':'draggable="true"'} data-cat="${cat.name.replace(/"/g,'&quot;')}" data-idx="${idx}"
           ${q?'':'ondragstart="vehRowDragStart(event)" ondragover="vehRowDragOver(event)" ondrop="vehRowDrop(event)" ondragend="vehRowDragEnd(event)"'}>
+          ${(q||arch) ? '' : `<span class="vlp-pos" title="Позиція в розділі (так само авто йдуть у Графіку)">${idx+1}</span>`}
           <div class="veh-row-line1 vlp-l1">
             <span class="vlp-plate" onclick="openDocsModal(${v.id})" title="Відкрити документи"><i>UA</i><b>${plateTxt(v.plate)}</b></span>
             <span class="vlp-logo">${vfzLogoHtml(v.specs?.brand, 'vfz-logo')}</span>
@@ -28241,6 +28278,7 @@ function renderVehiclesPanelList(){
             <div class="vlp-vin" draggable="false" style="user-select:text">${escHtml(v.vin||'—')}</div>
             <div class="vlp-sub" draggable="false" style="user-select:text">${escHtml(v.sts?.number||'—')}${v.sts?.date?' від '+fmtCaseDate(v.sts.date):''}</div>
           </div>` : '<div class="veh-row-line3 vlp-l3"></div>'}
+          ${(q||arch||vehicles.length<2) ? '' : `<span class="vlp-mv"><button type="button" class="vlp-mvb" ${idx===0?'disabled':''} onclick="event.stopPropagation();moveVehicleInCat('${nameJs}',${idx},-1)" title="Перемістити вище">▲</button><button type="button" class="vlp-mvb" ${idx===vehicles.length-1?'disabled':''} onclick="event.stopPropagation();moveVehicleInCat('${nameJs}',${idx},1)" title="Перемістити нижче">▼</button></span>`}
           <div class="veh-row-actions">
           ${arch ? `
           <button onclick="restoreVehicleFromArchive(${v.id})" class="vlp-btn vlp-btn-ok" title="Відновити з архіву">
