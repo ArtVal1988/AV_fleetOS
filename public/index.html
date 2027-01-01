@@ -18338,7 +18338,7 @@ let mainEditingPaymentIndex = null;
 function loadMainPayments(payments){
   currentMainPayments = (payments||[]).map(p=>({...p}));
   mainPayCollapsedPref = null;
-  mainPayFolded = false;
+  mainPayFolded = true;
   mainPaymentFormOpen = false;
   mainNewPaymentCur = null;
   mainEditingPaymentIndex = null;
@@ -18476,6 +18476,7 @@ function addMainPayment(){
   mainNewPaymentCur = null;
   mainPaymentFormOpen = false;
   mainPayCollapsedPref = null;
+  mainPayFolded = false;
   updateMainPaymentsUI();
 
   if(excess > 0) handleMainPaymentOverflowToExtension(excess, paymentDate, paymentMethod);
@@ -18547,7 +18548,7 @@ const MPX_ICO_CASH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 const MPX_ICO_CARD='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>';
 // Phones: collapsible block (summary row ⇄ progress + tiles + payment cards + add form).
 let mainPayCollapsedPref = null; // null = automatic (collapsed once fully paid)
-let mainPayFolded = false; // [№140] desktop: «Згорнути» on a fully paid block
+let mainPayFolded = true; // [№140/141] desktop: a fully paid block opens collapsed; «Розгорнути / Згорнути»
 function toggleMainPayFold(){
   mainPayFolded = !mainPayFolded;
   renderMainPaymentsList();
@@ -18638,7 +18639,9 @@ function renderMainPaymentsList(){
   col.innerHTML = `<span class="mp-t">Платежі основного періоду</span>${addBtn}${foldBtn}`
     + (rows ? `<div class="mp-list">${rows}</div>` : '<div class="mp-list empty"><div class="mp-empty">Платежів ще немає</div></div>')
     + mainPayFormHtml(cur, isFullyPaid, false);
-  updateMainDebtBar(total, sum, cur);
+  const n = currentMainPayments.length;
+  const word = (n%10===1&&n%100!==11) ? 'платіж' : ((n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)) ? 'платежі' : 'платежів');
+  updateMainDebtBar(total, sum, cur, folded ? `${n} ${word} = ${fmtSmart(sum)}\u00a0${cur}` : '');
   fitPayRows(document.getElementById('bm-main-payments-block'));
   const dateEl = document.getElementById('main-new-payment-date');
   if(dateEl && !isEditing) dateEl.value = new Date().toISOString().slice(0,10);
@@ -18646,14 +18649,14 @@ function renderMainPaymentsList(){
 // [№136] payment date as 20.12.26
 function payDateShort(d){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m ? m[3]+'.'+m[2]+'.'+m[1].slice(2) : ''; }
 // [№136] «Сплачено N% | Залишок боргу X» in the bottom edge of the main period block
-function updateMainDebtBar(total, paid, cur){
+function updateMainDebtBar(total, paid, cur, note){
   const blk = document.getElementById('bm-main-payments-block');
   if(!blk) return;
   let bar = document.getElementById('bm-main-bar');
   if(!bar){ bar = document.createElement('div'); bar.id = 'bm-main-bar'; blk.appendChild(bar); }
   if(!(total > 0)){ bar.innerHTML = ''; return; }
   const remaining = Math.max(0, Math.round((total - paid) * 100) / 100);
-  if(remaining <= 0){ bar.innerHTML = '<i class="g" style="flex:1;margin-right:0">Сплачено 100%</i>'; return; }
+  if(remaining <= 0){ bar.innerHTML = '<i class="g" style="flex:1;margin-right:0">Сплачено 100%' + (note ? ' · ' + note : '') + '</i>'; return; }
   const pct = Math.max(0, Math.min(99, Math.round(paid / total * 100)));
   const red = (100 - pct < 28 ? 'Борг ' : 'Залишок боргу ') + fmtSmart(remaining) + '\u00a0' + cur;
   bar.innerHTML = (paid > 0 ? '<i class="g" style="width:' + pct + '%">Сплачено ' + pct + '%</i>' : '') + '<i class="r">' + red + '</i>';
