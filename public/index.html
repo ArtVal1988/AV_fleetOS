@@ -16111,7 +16111,7 @@ function dashPlanDebt(todayStr, o){
     const chips = debt > 0 ? [chip('r',IC_RENT+' Оренда',`<span style="color:${curColor(cur)}">${debt.toLocaleString('uk-UA')} ${cur}</span>`)] : [];
     if(fd.finesText) chips.push(chip('f',IC_FINE+' Штраф',cc(fd.finesText)));
     return `<div class="dsh-dl${chips.length>2?' dsh-dl3':''}" onclick="${pre}expandBooking(${b.id})">
-      <span class="dsh-pl">${v?plateTxt(v.plate):'?'}</span>
+      <span class="dsh-pl">${v?plateTxt(String(v.plate).replace(/\s+/g,'')):'?'}</span>
       <span class="dsh-s">${escHtml(b.customer?.company || b.customer?.name || '')}</span>
       <span class="dsh-chips">${chips.join('')}</span>
     </div>`;
