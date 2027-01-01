@@ -7463,6 +7463,11 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
   #bm-ext-bar i.r{background:linear-gradient(180deg,#ef4444,#b91c1c);flex:1}
 }
 .pay-mt .pmi{display:none}
+/* [№111] діапазони годин показу нагадування */
+.stg-rr-row{display:flex;align-items:flex-end;gap:12px;margin-bottom:10px;max-width:520px}.stg-rr-row .stg-fg{flex:1;min-width:0;margin:0}.stg-rr-row{margin-top:4px}
+.stg-rr-del,.stg-rr-del-ph{flex:0 0 38px;height:38px}
+.stg-rr-del{border:1px solid #fca5a5;background:#fff1f2;color:#dc2626;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer}.stg-rr-del:hover{background:#fee2e2}
+.stg-rr-add{height:36px;padding:0 16px;border:1.5px dashed #6b8fb5;background:#f1f6fb;color:#1d4ed8;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px}.stg-rr-add:hover{background:#e3edf8}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -9685,7 +9690,7 @@ let MILEAGE_STALE_DAYS = 7;
 const STG_DEFAULTS = {
   service:  {warnKm:3000, dangerKm:1000, interval:15000, insWarnDays:30, insDangerDays:5, docWarnDays:30, docDangerDays:7},
   company:  {name:'AV Fleet Control System', officeAddress:'Офіс, вул. Антоновича, 112', supportPhone:'+38 098 333 66 99', supportName:'Artem Valentinovich'},
-  behavior: {returnReminderDays:60, autoRefreshSec:180, rrOnStart:true, rrFrom:'00:00', rrTo:'23:59'},
+  behavior: {returnReminderDays:60, autoRefreshSec:180, rrOnStart:true, rrRanges:[{from:'00:00',to:'23:59'}]},
   security: {ipAttempts:5, userAttempts:10, lockMin:15, codesPerHour:6, alertFailed:true, alertLock:true, alertNewIp:true, alertLogoutAll:true},
 };
 const STG_KEYS = {service:'appService', company:'appCompany', behavior:'appBehavior', security:'security'};
@@ -9699,6 +9704,9 @@ function applyAppSettings(s){
       });
     }
   });
+  // [№111] міграція: раніше було одне «з…до» (rrFrom/rrTo), тепер список діапазонів
+  const bv = s && s[STG_KEYS.behavior];
+  if(bv && typeof bv === 'object' && !Array.isArray(bv.rrRanges) && bv.rrFrom && bv.rrTo) APP_CFG.behavior.rrRanges = [{from:bv.rrFrom, to:bv.rrTo}];
   if(typeof BM_DEFAULT_ADDRESS !== 'undefined') BM_DEFAULT_ADDRESS = APP_CFG.company.officeAddress || STG_DEFAULTS.company.officeAddress;
 }
 const STATUSES=[
@@ -24092,6 +24100,26 @@ async function stgPut(key, value){
 }
 function stgRefreshApp(){ try{ render(); }catch(e){} try{ renderDashboard(); }catch(e){} }
 
+// [№111] список діапазонів годин показу нагадування (Поведінка системи)
+function stgRrRows(arr){
+  arr = (Array.isArray(arr) && arr.length) ? arr : [{from:'00:00', to:'23:59'}];
+  return arr.map((r,i)=>'<div class="stg-rr-row"><div class="stg-fg" id="stg-rr-f'+i+'-w"><label for="stg-rr-f'+i+'">З</label><div class="stg-in"><input id="stg-rr-f'+i+'" type="time" value="'+escAttr(r.from||'')+'"></div></div>'+
+    '<div class="stg-fg" id="stg-rr-t'+i+'-w"><label for="stg-rr-t'+i+'">До</label><div class="stg-in"><input id="stg-rr-t'+i+'" type="time" value="'+escAttr(r.to||'')+'"></div></div>'+
+    (arr.length>1 ? '<button type="button" class="stg-rr-del" title="Видалити діапазон" onclick="stgRrDel('+i+')">✕</button>' : '<span class="stg-rr-del-ph"></span>')+'</div>').join('');
+}
+function stgRrRead(){
+  return [...document.querySelectorAll('#stg-rr-list .stg-rr-row')].map((row,i)=>({from:stgEl('stg-rr-f'+i).value, to:stgEl('stg-rr-t'+i).value}));
+}
+function stgRrAdd(){
+  const a = stgRrRead(); a.push({from:'', to:''});
+  stgEl('stg-rr-list').innerHTML = stgRrRows(a); stgMarkDirty();
+  const l = stgEl('stg-rr-f'+(a.length-1)); if(l) l.focus();
+}
+function stgRrDel(i){
+  const a = stgRrRead(); a.splice(i,1);
+  stgEl('stg-rr-list').innerHTML = stgRrRows(a); stgMarkDirty();
+}
+
 // Section registry: desc, render(), save(), after()
 const STG_RESETTABLE = ['service','behavior','security','company'];
 const STG_SECTIONS = {
@@ -24211,14 +24239,22 @@ const STG_SECTIONS = {
       return stgCard('slate','⚙️ Нагадування й оновлення','<div class="stg-r2">'+stgField('Нагадувати про повернення авто за останні','stg-b-ret',c.returnReminderDays,'днів',{max:3})+stgField('Автооновлення даних кожні','stg-b-auto',c.autoRefreshSec,'секунд',{max:4})+'</div>'+
         '<div class="stg-hint">Нагадування про повернення не показується для замовлень, старших за вказану кількість днів (історичні дані). Автооновлення підтягує зміни від інших користувачів; не менше 30 секунд.</div>'+
         '<div style="margin-top:12px">'+stgSwitch('stg-b-rron', c.rrOnStart!==false, 'Показувати «Потребує уваги» при відкритті та оновленні сторінки', 'Лише на комп\u2019ютері: план на день, заборгованість і авто, що не повернули. Кнопка у шапці лишається.')+'</div>'+
-        '<div class="stg-r2" style="margin-top:12px"><div class="stg-fg" id="stg-b-rrf-w"><label for="stg-b-rrf">Показувати «Потребує уваги» з</label><div class="stg-in"><input id="stg-b-rrf" type="time" value="'+escAttr(c.rrFrom||'00:00')+'"></div></div>'+
-        '<div class="stg-fg" id="stg-b-rrt-w"><label for="stg-b-rrt">до</label><div class="stg-in"><input id="stg-b-rrt" type="time" value="'+escAttr(c.rrTo||'23:59')+'"></div></div></div>'+
-        '<div class="stg-hint">Поза цими годинами вікно саме не відкривається (ні при оновленні сторінки, ні під час роботи). Якщо сторінка відкрита, воно з\u2019явиться, коли настане початок періоду. Кнопку у шапці можна натиснути в будь-який час. Щоб показувати цілодобово, лишіть 00:00 — 23:59. Можна й через північ, наприклад 20:00 — 06:00.</div>');
+        '<div style="margin-top:14px"><div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:8px">Години, коли «Потребує уваги» відкривається саме</div><div id="stg-rr-list">'+stgRrRows(c.rrRanges)+'</div>'+
+        '<button type="button" class="stg-rr-add" onclick="stgRrAdd()">+ Додати діапазон</button></div>'+
+        '<div class="stg-hint">Поза цими годинами вікно саме не відкривається (ні при оновленні сторінки, ні під час роботи). Якщо сторінка відкрита, воно з\u2019явиться, коли почнеться один із діапазонів. Кнопку у шапці можна натиснути в будь-який час. Цілодобово: 00:00 — 23:59. Діапазон може йти через північ, наприклад 20:00 — 06:00.</div>');
     },
     async save(){
-      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto')), rrOnStart:stgEl('stg-b-rron').checked, rrFrom:(stgEl('stg-b-rrf').value||'').trim(), rrTo:(stgEl('stg-b-rrt').value||'').trim()};
-      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.rrFrom)) return stgBad('stg-b-rrf','Вкажіть час початку, наприклад 09:00');
-      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.rrTo)) return stgBad('stg-b-rrt','Вкажіть час завершення, наприклад 18:00');
+      const v = {returnReminderDays:Math.round(stgNum('stg-b-ret')), autoRefreshSec:Math.round(stgNum('stg-b-auto')), rrOnStart:stgEl('stg-b-rron').checked, rrRanges:[]};
+      const tre = /^([01]\d|2[0-3]):[0-5]\d$/;
+      const nR = document.querySelectorAll('#stg-rr-list .stg-rr-row').length;
+      for(let i=0;i<nR;i++){
+        const f=(stgEl('stg-rr-f'+i).value||'').trim(), t=(stgEl('stg-rr-t'+i).value||'').trim();
+        if(!tre.test(f)) return stgBad('stg-rr-f'+i,'Вкажіть час початку, наприклад 09:00');
+        if(!tre.test(t)) return stgBad('stg-rr-t'+i,'Вкажіть час завершення, наприклад 10:00');
+        if(f===t) return stgBad('stg-rr-t'+i,'Початок і кінець діапазону збігаються');
+        v.rrRanges.push({from:f, to:t});
+      }
+      if(!v.rrRanges.length) v.rrRanges.push({from:'00:00', to:'23:59'});
       if(!(v.returnReminderDays>=1 && v.returnReminderDays<=3650)) return stgBad('stg-b-ret','Вкажіть від 1 до 3650 днів');
       if(!(v.autoRefreshSec>=30 && v.autoRefreshSec<=3600)) return stgBad('stg-b-auto','Вкажіть від 30 до 3600 секунд');
       await stgPut(STG_KEYS.behavior, v);
@@ -27803,10 +27839,16 @@ function getReturnReminderBookings(){
 function _rrInHours(){
   const c = APP_CFG.behavior || {};
   const m = t => { const r = /^(\d{1,2}):(\d{2})$/.exec(t||''); return r ? (+r[1])*60 + (+r[2]) : null; };
-  const a = m(c.rrFrom), b = m(c.rrTo);
-  if(a === null || b === null || a === b) return true;
   const n = new Date(), t = n.getHours()*60 + n.getMinutes();
-  return a <= b ? (t >= a && t <= b) : (t >= a || t <= b);
+  let any = false;
+  for(const r of (Array.isArray(c.rrRanges) ? c.rrRanges : [])){
+    const a = m(r && r.from), b = m(r && r.to);
+    if(a === null || b === null) continue;
+    any = true;
+    if(a === b) return true;
+    if(a <= b ? (t >= a && t <= b) : (t >= a || t <= b)) return true;
+  }
+  return !any; // жодного коректного діапазону — обмежень немає
 }
 function checkReturnReminder(force){
   if(!_token || !_currentUser || _currentUser.role === 'accountant') return;
