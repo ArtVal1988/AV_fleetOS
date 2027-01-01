@@ -4013,6 +4013,21 @@ input.dm-pf-val.tel{font-size:14px;}
   .lg-right{align-items:flex-start;padding:48px 24px 24px}
   .lg-mlogo{display:block}
 }
+/* [№114] телефон: темний екран входу (макет 114.2.Б) — білий логотип, слоган, форма-картка нижче, підтримка внизу */
+.lg-mlogo2,.lg-mtag,.lg-msup{display:none}
+@media (max-width:860px){
+  html body #login-overlay{background:linear-gradient(170deg,#2f6068,#1a363b)!important}
+  html body .lg-right{background:transparent;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:50px 22px 22px}
+  html body .lg-right>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  html body .lg-mlogo{display:none}
+  html body .lg-mlogo2{display:block;width:290px;max-width:calc(100% - 6px);margin-left:calc(max(0px,(100% - 440px)/2) + 6px);margin-right:auto;flex:none}
+  html body .lg-mtag{display:block;color:#fff;font-size:27px;font-weight:800;line-height:1.16;padding:0 6px;margin-top:clamp(24px,11.4vh,96px);flex:none}
+  html body .lg-mtag em{font-style:normal;color:#8fb8ff}
+  html body .lg-form{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:26px 22px 24px;box-shadow:0 14px 40px rgba(0,0,0,.3);margin-top:clamp(20px,6.4vh,54px);flex:none}
+  html body .lg-fg label{background:#fff}
+  html body .lg-msup{display:block;margin-top:auto;padding-top:28px;text-align:center;font-size:12px;color:#b6c6f2;flex:none}
+  html body .lg-msup b{color:#fff}
+}
 /* ===== Settings (Налаштування) ===== */
 .stg-ov{position:fixed;inset:0;background:rgba(30,35,50,.55);z-index:200;align-items:center;justify-content:center;font-family:inherit}
 .stg-win{background:#f9fbff;border-radius:14px;width:min(1240px,calc(100vw - 32px));height:min(780px,calc(100vh - 32px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -7485,6 +7500,8 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
       <div class="lg-sup">Підтримка: <b id="lg-sup-phone">+38 098 333 66 99</b> · <span id="lg-sup-name">Artem Valentinovich</span></div>
     </div>
     <div class="lg-right">
+     <img class="lg-mlogo2" src="/logo-white.png?v=3" alt="AV-FCS">
+     <div class="lg-mtag">Ваш автопарк<br><em>під повним контролем.</em></div>
      <div class="lg-form">
       <img class="lg-mlogo" src="/logo.png?v=2" alt="AV-FCS">
       <div id="login-step1">
@@ -7504,6 +7521,7 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
         <button class="lg-back" onclick="cancelLoginCode()">← Назад</button>
       </div>
      </div>
+     <div class="lg-msup">Підтримка: <b class="lg-sup-phone2">+38 098 333 66 99</b> · <span class="lg-sup-name2">Artem Valentinovich</span></div>
     </div>
    </div>
   </div>
@@ -24983,7 +25001,8 @@ document.addEventListener('change', e => { if(e.target.closest && e.target.close
 // Texts on the login screen come from Налаштування → Компанія (public endpoint, no login needed)
 function stgApplyLoginTexts(c){
   const set = (id, v) => { const e = document.getElementById(id); if(e && v) e.textContent = v; };
-  set('lg-sup-phone', c.supportPhone); set('lg-sup-name', c.supportName); set('lg-company', c.name);
+  set('lg-sup-phone', c.supportPhone); set('lg-sup-name', c.supportName);
+  document.querySelectorAll('.lg-sup-phone2').forEach(e=>{ if(c.supportPhone) e.textContent = c.supportPhone; }); document.querySelectorAll('.lg-sup-name2').forEach(e=>{ if(c.supportName) e.textContent = c.supportName; }); set('lg-company', c.name);
 }
 (async function(){ try{ const r = await fetch(API_BASE+'/public-settings'); if(r.ok) stgApplyLoginTexts(await r.json()); }catch(e){} })();
 
