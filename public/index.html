@@ -7647,6 +7647,14 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
 /* [№139] смуга «Сплачено / Борг»: напис не обрізається, коли одна з частин вузька */
 #bm-ext-bar i.g,#bm-main-bar i.g{flex:0 1 auto;min-width:max-content;padding:0 8px;box-sizing:border-box}
 #bm-ext-bar i.r,#bm-main-bar i.r{flex:1 0 auto;min-width:max-content;padding:0 8px;box-sizing:border-box}
+
+/* [№140] «Згорнути» в оплачених «Платежах основного періоду» (десктоп): лишаються заголовок і смуга */
+@media (min-width:641px) and (min-height:501px){
+  html body #bm-main-payments-block.mp136 .mp-fold{grid-column:2;grid-row:1;width:100%;height:28px;box-sizing:border-box;border-radius:6px;border:1.2px solid #b9c9d6;background:#fff;color:#374151;font-family:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;padding:0}
+  html body #bm-main-payments-block.mp136 .mp-fold:hover{background:#f1f5f9}
+  html body #bm-main-payments-block.mp136 .mp-list{align-self:start} /* the timeline line ends at the last dot */
+  html body #bm-main-payments-block.mp136.fold .mp-list,html body #bm-main-payments-block.mp136.fold #bm-main-payments-wrap .ext-compact-box{display:none!important}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -18330,6 +18338,7 @@ let mainEditingPaymentIndex = null;
 function loadMainPayments(payments){
   currentMainPayments = (payments||[]).map(p=>({...p}));
   mainPayCollapsedPref = null;
+  mainPayFolded = false;
   mainPaymentFormOpen = false;
   mainNewPaymentCur = null;
   mainEditingPaymentIndex = null;
@@ -18538,6 +18547,11 @@ const MPX_ICO_CASH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 const MPX_ICO_CARD='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>';
 // Phones: collapsible block (summary row ⇄ progress + tiles + payment cards + add form).
 let mainPayCollapsedPref = null; // null = automatic (collapsed once fully paid)
+let mainPayFolded = false; // [№140] desktop: «Згорнути» on a fully paid block
+function toggleMainPayFold(){
+  mainPayFolded = !mainPayFolded;
+  renderMainPaymentsList();
+}
 function toggleMainPayCollapse(){
   const total = getMainBookingTotal();
   const sum = currentMainPayments.reduce((s,p)=>s+(p.amount||0), 0);
@@ -18617,7 +18631,11 @@ function renderMainPaymentsList(){
   const isEditing = mainEditingPaymentIndex !== null;
   const showForm = mainPaymentFormOpen && (isEditing || !isFullyPaid);
   const addBtn = (!isFullyPaid || showForm) ? `<button type="button" class="mp-add${showForm?' on':''}" onclick="toggleMainPaymentForm()">${showForm?'✕ Закрити':'+ Додати платіж'}</button>` : '';
-  col.innerHTML = `<span class="mp-t">Платежі основного періоду</span>${addBtn}`
+  const canFold = isFullyPaid && !showForm && currentMainPayments.length > 0;
+  const folded = canFold && mainPayFolded;
+  blk?.classList.toggle('fold', folded);
+  const foldBtn = canFold ? `<button type="button" class="mp-fold" aria-expanded="${!folded}" onclick="toggleMainPayFold()">${folded?'▾ Розгорнути':'▴ Згорнути'}</button>` : '';
+  col.innerHTML = `<span class="mp-t">Платежі основного періоду</span>${addBtn}${foldBtn}`
     + (rows ? `<div class="mp-list">${rows}</div>` : '<div class="mp-list empty"><div class="mp-empty">Платежів ще немає</div></div>')
     + mainPayFormHtml(cur, isFullyPaid, false);
   updateMainDebtBar(total, sum, cur);
