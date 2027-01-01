@@ -7502,10 +7502,12 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 .ic-e{display:inline-block;font-size:1.12em;line-height:1;vertical-align:-.02em;font-style:normal}
 /* [№119] Автомобілі: номер позиції + ▲▼ для зміни порядку в розділі */
 .vlp-pos{flex:none;width:26px;height:26px;border-radius:50%;background:#2f6068;color:#fff;font:800 13px Verdana,sans-serif;display:flex;align-items:center;justify-content:center;margin-right:2px}
-.vlp-mv{flex:none;display:flex;flex-direction:column;gap:3px;margin-right:4px}
-.vlp-mvb{width:30px;height:18px;padding:0;border-radius:6px;border:1px solid #9fb3d9;background:#eef3ff;color:#1d4ed8;font:800 10px Verdana,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
-.vlp-mvb:hover:not(:disabled){background:#dbe7ff;border-color:#2563eb}
-.vlp-mvb:disabled{background:#f3f4f6;border-color:#e5e7eb;color:#cbd5e1;cursor:default}
+.vlp-mv{flex:none;display:flex;flex-direction:row;gap:0;margin-right:10px;border:1px solid #9fb3d9;border-radius:8px;overflow:hidden}
+.vlp-mvb{width:30px;height:26px;padding:0;border:0;border-radius:0;font:800 11px Verdana,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.vlp-mvb+.vlp-mvb{border-left:1px solid #9fb3d9}
+.vlp-mvb:first-child{background:#e7f6ec;color:#15803d}.vlp-mvb:first-child:hover:not(:disabled){background:#c9ecd6}
+.vlp-mvb:last-child{background:#fff1e6;color:#c2610d}.vlp-mvb:last-child:hover:not(:disabled){background:#ffdfc2}
+.vlp-mvb:disabled{background:#f3f4f6!important;color:#cbd5e1!important;cursor:default}
 .vlp-sortbtn{flex:none;margin-left:auto;font:700 11.5px Verdana,sans-serif;color:#1d4ed8;background:#fff;border:1.5px solid #9fb3d9;border-radius:8px;padding:5px 12px;white-space:nowrap;cursor:pointer}
 .vlp-sortbtn:hover{background:#eef3ff;border-color:#2563eb}
 .vlp-sortbtn.on{background:#16a34a;border-color:#16a34a;color:#fff}
