@@ -7483,6 +7483,20 @@ html body .veh-row-flex .veh-plate-badge .pl-s + .pl-d,html body .veh-row-flex .
 .stg-rr-del,.stg-rr-del-ph{flex:0 0 38px;height:38px}
 .stg-rr-del{border:1px solid #fca5a5;background:#fff1f2;color:#dc2626;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer}.stg-rr-del:hover{background:#fee2e2}
 .stg-rr-add{height:36px;padding:0 16px;border:1.5px dashed #6b8fb5;background:#f1f6fb;color:#1d4ed8;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px}.stg-rr-add:hover{background:#e3edf8}
+/* [№115] Налаштування (комп'ютер): бірюзова колонка 270px до самого верху, як в «Автомобілях»; справа блакитно-сірий фон */
+@media (min-width:861px){
+  .stg-body{grid-template-columns:270px minmax(0,1fr)}
+  html body .stg-win .stg-hd{background:linear-gradient(90deg,#1f4047 0,#1f4047 270px,#2f6068 calc(270px + 28%),#5f9ea5 100%)}
+  .stg-menu{background:linear-gradient(180deg,#1f4047 0%,#2f6068 55%,#3f7e86 100%);border-right:0;padding:10px 12px 16px}
+  .stg-mg{color:rgba(255,255,255,.5)}
+  .stg-mi{color:rgba(255,255,255,.92);border-radius:10px}
+  .stg-mi:hover{background:rgba(255,255,255,.12)}
+  .stg-mi .ex{color:rgba(255,255,255,.6)}
+  .stg-mi.on{background:#fff;color:#2f6068;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .stg-main,.stg-scroll{background:#c9d8dc}
+  .stg-foot{background:#c9d8dc;border-top-color:#b5c7cc}
+  .stg-card{border-color:#c0d0d5}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
