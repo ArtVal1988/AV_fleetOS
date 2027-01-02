@@ -2092,6 +2092,7 @@ select.veh-plate-badge{appearance:none;-webkit-appearance:none;-moz-appearance:n
 .dsh-e:before{content:"";position:absolute;left:-17px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--c);}
 .dsh-ty{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
 .dsh-pl{font-family:var(--font-mono);font-weight:800;font-size:12.5px;letter-spacing:.3px;white-space:nowrap;}
+.dsh-ty.car{width:38px;height:34px;border-radius:9px;}
 .dsh-s{flex:1;min-width:0;color:#64748b;font-size:11.5px;}
 .dsh-sub{color:#6d28d9;font-weight:700;font-size:10.5px;}.dsh-loc{color:#9a4d0a;font-size:10.5px;}
 .dsh-tg{font-size:10.5px;font-weight:800;color:var(--c);text-transform:uppercase;white-space:nowrap;}
@@ -16257,7 +16258,7 @@ function dashPlanDebt(todayStr, o){
   });
   planEvents.forEach((e,i) => e._i = i);
   planEvents.sort((x,y) => (y.k==='late'?1:0)-(x.k==='late'?1:0) || (x.time?0:1)-(y.time?0:1) || x.time.localeCompare(y.time) || x._i-y._i);
-  const PLAN_META = {pick:['#2563eb','Видача',DASH_I.up], ret:['#16a34a','Повернення',DASH_I.down], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield], late:['#dc2626','',DASH_I.warn]};
+  const PLAN_META = {pick:['#2563eb','Видача',DASH_I.give], ret:['#db2777','Повернення',DASH_I.back], work:['#ea580c','',DASH_I.tool], ins:['#7c3aed','',DASH_I.shield], late:['#dc2626','',DASH_I.warn]};
   const planExpanded = expanded.has('plan');
   const planShown = planExpanded ? planEvents : planEvents.slice(0,8);
   // sections of the plan: orders → insurance → technical works (each with its own strip header); overdue КАСКО payments stay on top of «Страхування»
@@ -16274,7 +16275,7 @@ function dashPlanDebt(todayStr, o){
     } else text = escHtml(e.text);
     return `<div class="dsh-e" style="--c:${col}" onclick="${pre}${e.click}">
       <span class="dsh-tm">${e.time ? e.time : e.k==='late' ? `<b class="dsh-late">+${e.late} дн.</b>` : '<small>весь<br>день</small>'}</span>
-      <span class="dsh-ty">${ico}</span>
+      <span class="dsh-ty${e.b?' car':''}">${ico}</span>
       <span class="dsh-pl">${vv?plateTxt(vv.plate):'?'}</span>
       <span class="dsh-s">${text}</span>
       <span class="dsh-tg">${escHtml(e.tag||tagDef)}</span>
@@ -16503,6 +16504,9 @@ var IC_FINE = '<svg class="ic-fine" width="15" height="15" viewBox="0 0 24 24"><
 var IC_RENT = '<span class="ic-e">🚗</span>';
 var IC_DMG = '<span class="ic-e">💥</span>';
 var DASH_I = {
+  // [№145] car leaving (видача) / car coming back (повернення)
+  give:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19H2.6v-4l2.2-.9 2.4-3a1.5 1.5 0 0 1 1.1-.5H14a1.5 1.5 0 0 1 1.2.6l2.4 3.1 3.1.8a1.4 1.4 0 0 1 .9 1.3V19h-2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M9.5 19h5"/><path d="M6.5 5h11M14.5 2l3 3-3 3"/></svg>',
+  back:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(24,0) scale(-1,1)"><path d="M4.5 19H2.6v-4l2.2-.9 2.4-3a1.5 1.5 0 0 1 1.1-.5H14a1.5 1.5 0 0 1 1.2.6l2.4 3.1 3.1.8a1.4 1.4 0 0 1 .9 1.3V19h-2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M9.5 19h5"/><path d="M6.5 5h11M14.5 2l3 3-3 3"/></g></svg>',
   up:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   down:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   tool:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
