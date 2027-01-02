@@ -7670,30 +7670,46 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #booking-modal .bm-sec-btn .bm-ic-e,html body #booking-modal .sub-hd b .bm-ic-e{display:none!important}
   html body #booking-modal .bm-sec-btn .bm-ic-l{display:block;width:22px;height:22px;flex:none}
   html body #booking-modal .sub-hd b .bm-ic-l{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:6px}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn{background:#f8f9fa!important;border:1px solid #e2e5e9!important;color:#4b5563!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn.active,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn.locked-active{background:#fff!important;border-color:#6b7280!important;box-shadow:none!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext{border-bottom:3px solid #7fb3a6!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext .bm-sec-badge{background:#7fb3a6!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub{border-bottom:3px solid #9a8fc4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub .bm-sec-badge{background:#9a8fc4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine{border-bottom:3px solid #c98f8e!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine .bm-sec-badge{background:#c98f8e!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep{border-bottom:3px solid #c9a183!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep .bm-sec-badge{background:#c9a183!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded{border-bottom:3px solid #bdab6c!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded .bm-sec-badge{background:#bdab6c!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes{border-bottom:3px solid #7fadb4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes .bm-sec-badge{background:#7fadb4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er{border-bottom:3px solid #929bc4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er .bm-sec-badge{background:#929bc4!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.erblocked,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.bm-sec-locked{background:#f5f6f8!important;color:#a3a9b4!important;border-bottom-color:#d9dce3!important}
-  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.erblocked .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.bm-sec-locked .bm-ic-l{opacity:.6}
+  /* [№144] колір (смужка + значок) тільки там, де є записи (.has-data) або розділ відкритий (.is-open); порожні кнопки сірі */
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn{background:#f8f9fa!important;border:1px solid #e2e5e9!important;border-bottom:4px solid #dde1e6!important;color:#8b93a0!important;box-shadow:none!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn.has-data{color:#4b5563!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn.is-open{color:#374151!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext.is-open{border-bottom-color:#2f9e8f!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext.is-open .bm-ic-l{color:#2f9e8f;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext.is-open{background:#e6f4f2!important;border-color:#2f9e8f!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ext .bm-sec-badge{background:#2f9e8f!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub.is-open{border-bottom-color:#8b5cf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub.is-open .bm-ic-l{color:#8b5cf6;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub.is-open{background:#f3eefe!important;border-color:#8b5cf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-sub .bm-sec-badge{background:#8b5cf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine.is-open{border-bottom-color:#ef4444!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine.is-open .bm-ic-l{color:#ef4444;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine.is-open{background:#fdecec!important;border-color:#ef4444!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-fine .bm-sec-badge{background:#ef4444!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep.is-open{border-bottom-color:#f97316!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep.is-open .bm-ic-l{color:#f97316;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep.is-open{background:#fef0e6!important;border-color:#f97316!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-rep .bm-sec-badge{background:#f97316!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded.is-open{border-bottom-color:#eab308!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded.is-open .bm-ic-l{color:#ca8a04;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded.is-open{background:#fdf6df!important;border-color:#eab308!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-ded .bm-sec-badge{background:#eab308!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes.is-open{border-bottom-color:#06b6d4!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes.is-open .bm-ic-l{color:#06b6d4;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes.is-open{background:#e3f7fa!important;border-color:#06b6d4!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-notes .bm-sec-badge{background:#06b6d4!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.has-data,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.is-open{border-bottom-color:#4f6bf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.has-data .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.is-open .bm-ic-l{color:#4f6bf6;stroke-width:2}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.is-open{background:#ecefff!important;border-color:#4f6bf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er .bm-sec-badge{background:#4f6bf6!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.erblocked,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.bm-sec-locked{background:#f5f6f8!important;color:#a3a9b4!important;border-color:#e2e5e9!important;border-bottom-color:#d9dce3!important}
+  html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.erblocked .bm-ic-l,html body #booking-modal #bm-sec-nav-grid .bm-sec-btn#bm-sec-btn-er.bm-sec-locked .bm-ic-l{opacity:.6;color:inherit}
   html body #booking-modal #bm-substitute-section,html body #booking-modal #bm-fines-section,html body #booking-modal #bm-repair-section,html body #booking-modal #bm-block-5,html body #booking-modal #bm-notes-section{--sub-bg:#fff;--sub-bd:#cdd2d9;--sub-ac:#6b7280;--sub-ring:rgba(107,114,128,.18);--sub-it:#e2e5e9;--sub-title:#374151;background:#fff!important;border:1px solid #e2e5e9!important}
-  html body #booking-modal #bm-substitute-section{border-left:3px solid #9a8fc4!important}
-  html body #booking-modal #bm-fines-section{border-left:3px solid #c98f8e!important}
-  html body #booking-modal #bm-repair-section{border-left:3px solid #c9a183!important}
-  html body #booking-modal #bm-block-5{border-left:3px solid #bdab6c!important}
-  html body #booking-modal #bm-notes-section{border-left:3px solid #7fadb4!important}
+  html body #booking-modal #bm-substitute-section{border-left:4px solid #8b5cf6!important}
+  html body #booking-modal #bm-fines-section{border-left:4px solid #ef4444!important}
+  html body #booking-modal #bm-repair-section{border-left:4px solid #f97316!important}
+  html body #booking-modal #bm-block-5{border-left:4px solid #eab308!important}
+  html body #booking-modal #bm-notes-section{border-left:4px solid #06b6d4!important}
   html body #booking-modal #bm-substitute-section .sub-hd b,html body #booking-modal #bm-fines-section .sub-hd b,html body #booking-modal #bm-repair-section .sub-hd b,html body #booking-modal #bm-block-5 .sub-hd b,html body #booking-modal #bm-notes-section .sub-hd b{color:#374151!important}
   html body #booking-modal #bm-substitute-section .sub-hd-add,html body #booking-modal #bm-fines-section .sub-hd-add,html body #booking-modal #bm-repair-section .sub-hd-add,html body #booking-modal #bm-block-5 .sub-hd-add,html body #booking-modal #bm-notes-section .sub-hd-add,html body #booking-modal #bm-substitute-add-btn{background:#fff!important;border:1.5px solid #9ca3af!important;color:#374151!important}
   html body #booking-modal #bm-fines-section .fine-fold{border-color:#cdd2d9!important;color:#4b5563!important}
@@ -7701,7 +7717,7 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body #booking-modal #bm-block-5 .ded-row{border-color:#e2e5e9;background:#fafbfc}
   html body #booking-modal #bm-block-5 .ded-row.ded-on{background:#fff}
   html body #booking-modal #bm-block-5 .ded-more{border-color:#cdd2d9;color:#4b5563}
-  html body #booking-modal #bm-notes-section #notes-active-count{background:#7fadb4}
+  html body #booking-modal #bm-notes-section #notes-active-count{background:#06b6d4}
 }
 </style>
 </head>
@@ -17738,6 +17754,15 @@ function updateBmSectionButtons(){
   const erActive = isEarlyReturnActive();
   const btnEr = document.getElementById('bm-sec-btn-er');
   if(btnEr){ btnEr.classList.toggle('locked-active', erActive && !bmCollapsed.er); }
+  // [№144] tile colour: has-data = there is something inside; is-open = its panel is on screen now
+  const tileState = {ext:[isExtLocked, extOpen], sub:[subLocked, subOpen], fine:[fineLocked, fineOpen], rep:[repLocked, repOpen], ded:[dedLocked, dedOpen], notes:[notesLocked, notesOpen], er:[erActive, erActive]};
+  Object.keys(tileState).forEach(k => {
+    const bt = document.getElementById('bm-sec-btn-'+k);
+    if(!bt) return;
+    const [has, open] = tileState[k];
+    bt.classList.toggle('has-data', !!has);
+    bt.classList.toggle('is-open', !!(has || open) && !bmCollapsed[k]);
+  });
 
   // The outer msec wrapper for each section has its own padding/border/
   // background (for the colored side-strip look) that renders regardless
