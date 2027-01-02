@@ -7747,6 +7747,27 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   .dsh-fp-g .dsh-pl{font-size:12px;min-width:0}
   .dsh-fp-e{padding:10px 12px;font-size:12px;color:#94a3b8;font-style:italic}
 }
+/* [№149] комп'ютер: наведення на плажку «Стану парку» — вікно з авто по класах (логіка макета 149.2, вигляд 149.3) */
+@media (min-width:641px) and (min-height:501px){
+  html body #dashboard-body .dsh-strip div[data-fk]{cursor:pointer}
+  html body #dashboard-body .dsh-strip div.on{background:var(--tc);border-radius:11px}
+  html body #dashboard-body .dsh-strip div.on b,html body #dashboard-body .dsh-strip div.on span{color:#fff!important}
+  #dash-fleet-pop{position:relative;height:0;z-index:30}
+  .dsh-tip{position:absolute;display:flex;flex-direction:column;box-sizing:border-box;background:#fff;border:2px solid var(--tc);border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.24)}
+  .dsh-tip:before{content:'';position:absolute;top:-8px;left:var(--ax);width:12px;height:12px;background:var(--tc);transform:rotate(45deg)}
+  .dsh-tip.up:before{top:auto;bottom:-8px}
+  .dsh-tip-h{position:relative;flex:none;padding:10px 16px;border-bottom:1px solid #e5e7eb;font-size:13px;font-weight:800;color:var(--tc)}
+  .dsh-tip-b{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+  .dsh-tip-cls{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px 14px;border-top:1px solid #eef2f7}
+  .dsh-tip-cls:first-child{border-top:0}
+  .dsh-tip-cls h5{margin:6px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#64748b;overflow-wrap:anywhere}
+  .dsh-tip-cls h5 em{font-style:normal;color:var(--tc);margin-left:6px}
+  .dsh-tip-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;align-content:start}
+  .dsh-tip-cars div{border:1px solid #e2e8f0;border-color:color-mix(in srgb,var(--tc) 25%,#fff);border-radius:8px;padding:5px 8px;min-width:0;white-space:nowrap;overflow:hidden}
+  .dsh-tip-cars .dsh-pl{font-size:12.5px}
+  .dsh-tip-cars small{display:block;font-size:10px;color:#64748b;overflow:hidden;text-overflow:ellipsis}
+  .dsh-tip-e{padding:12px 16px;font-size:12px;color:#94a3b8;font-style:italic}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -16211,15 +16232,63 @@ let dashPinned = false;
 let dashFleetOpen = null, dashFleetLists = {};
 const dashFleetPhone = () => !window.matchMedia('(min-width:641px) and (min-height:501px)').matches;
 function toggleDashFleet(k){
-  if(k && !dashFleetPhone()) return;
+  if(k && !dashFleetPhone()){ if(dashFleetPointer!=='mouse') dashFleetTip(dashFleetTipKey===k ? null : k); return; } // сенсорний великий екран: тап
   dashFleetOpen = dashFleetOpen===k ? null : k;
   dashFleetDraw();
 }
+// [№149] комп'ютер: навів на плажку — вікно з авто по класах поверх сторінки, прибрав курсор — зникло
+let dashFleetTipKey = null, dashFleetHideT = null, dashFleetPointer = 'mouse';
+function dashFleetEnter(e, k){
+  if(e.pointerType!=='mouse' || dashFleetPhone()) return;
+  clearTimeout(dashFleetHideT);
+  if(dashFleetTipKey!==k) dashFleetTip(k);
+}
+function dashFleetLeave(e){   // small delay so the cursor can travel from the tile into the window (to scroll a long list)
+  if(e.pointerType!=='mouse' || dashFleetPhone()) return;
+  clearTimeout(dashFleetHideT);
+  dashFleetHideT = setTimeout(() => dashFleetTip(null), 150);
+}
+function dashFleetTip(k){
+  clearTimeout(dashFleetHideT);
+  const box = document.getElementById('dash-fleet-pop');
+  if(!box) return;
+  const strip = box.previousElementSibling;
+  strip.querySelectorAll('.on').forEach(c => c.classList.remove('on'));
+  const L = k ? dashFleetLists[k] : null;
+  dashFleetTipKey = L ? k : null;
+  if(!L){ box.innerHTML = ''; return; }
+  const cell = strip.querySelector(`[data-fk="${k}"]`);
+  cell.classList.add('on');
+  const ids = new Set(L.cars.map(v => v.id));
+  const groups = CATEGORIES.map(c => [c.name, (c.vehicles||[]).filter(v => ids.has(v.id))]).filter(g => g[1].length);
+  const grouped = new Set(groups.flatMap(g => g[1].map(v => v.id)));
+  const rest = L.cars.filter(v => !grouped.has(v.id));
+  if(rest.length) groups.push(['Без класу', rest]);
+  const card = v => `<div><b class="dsh-pl">${plateTxt(v.plate)}</b><small>${escHtml(v.name)}</small></div>`;
+  box.innerHTML = `<div class="dsh-tip" style="--tc:${L.color}" onpointerenter="clearTimeout(dashFleetHideT)" onpointerleave="dashFleetLeave(event)"><div class="dsh-tip-h">${L.title} · ${L.cars.length} авто</div><div class="dsh-tip-b">${
+    groups.map(([name, list]) => `<div class="dsh-tip-cls"><h5>${escHtml(name)}<em>${list.length}</em></h5><div class="dsh-tip-cars">${list.map(card).join('')}</div></div>`).join('') || '<div class="dsh-tip-e">Немає</div>'}</div></div>`;
+  // Position in the strip's own pixels (offset*), so the zoomed window on narrow screens does not shift it.
+  const tip = box.firstChild, W = strip.offsetWidth, w = Math.min(L.cars.length > 24 ? 940 : 660, W);
+  const x = cell.offsetLeft - strip.offsetLeft + cell.offsetWidth/2, left = Math.max(0, Math.min(x - w/2, W - w));
+  tip.style.width = w+'px'; tip.style.left = left+'px'; tip.style.setProperty('--ax', (x - left - 8)+'px');
+  // open downwards; upwards when it does not fit below and there is more room above
+  const win = document.querySelector('#dashboard-panel-overlay > :first-child'), head = document.getElementById('dash-head');
+  const r = strip.getBoundingClientRect(), z = r.height / strip.offsetHeight || 1;
+  const below = (win.getBoundingClientRect().bottom - r.bottom)/z - 20, above = (r.top - head.getBoundingClientRect().bottom)/z - 20;
+  const up = tip.offsetHeight > below && above > below;
+  tip.classList.toggle('up', up);
+  tip.style.maxHeight = Math.max(150, up ? above : below)+'px';
+  if(up) tip.style.bottom = (strip.offsetHeight + 16)+'px'; else tip.style.top = '4px';
+}
+document.addEventListener('pointerdown', e => {   // touch: a tap elsewhere closes the window
+  if(dashFleetTipKey && e.pointerType!=='mouse' && !e.target.closest('#dash-fleet-pop, .dsh-strip [data-fk]')) dashFleetTip(null);
+}, true);
 function dashFleetDraw(){
   const box = document.getElementById('dash-fleet-pop');
   if(!box) return;
   const strip = box.previousElementSibling;
   strip.querySelectorAll('.on').forEach(c => c.classList.remove('on'));
+  dashFleetTipKey = null;
   const L = dashFleetPhone() ? dashFleetLists[dashFleetOpen] : null;
   if(!L){ box.innerHTML = ''; return; }
   const cell = strip.querySelector(`[data-fk="${dashFleetOpen}"]`);
@@ -16442,7 +16511,7 @@ function renderDashboard(){
   };
   const fleetCells = [
     `<div><b style="color:#334155">${totalVehicles}</b><span>Всього</span></div>`,
-    ...Object.entries(dashFleetLists).map(([k,L]) => `<div data-fk="${k}" style="--tc:${L.color}" onclick="toggleDashFleet('${k}')"><b style="color:${L.color}">${L.cars.length}</b><span>${L.tile||L.title}</span></div>`),
+    ...Object.entries(dashFleetLists).map(([k,L]) => `<div data-fk="${k}" style="--tc:${L.color}" onclick="toggleDashFleet('${k}')" onpointerdown="dashFleetPointer=event.pointerType" onpointerenter="dashFleetEnter(event,'${k}')" onpointerleave="dashFleetLeave(event)"><b style="color:${L.color}">${L.cars.length}</b><span>${L.tile||L.title}</span></div>`),
   ];
   const fleetHtml = `
     <div class="dsh-sh">🚗 Стан парку зараз</div>
