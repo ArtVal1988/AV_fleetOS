@@ -7726,6 +7726,27 @@ html body .dsh-dl .dsh-pl .pl-s:last-child{margin-left:2px!important}
   html body .lg-mtag{text-align:center;margin-top:40px}
   html body .lg-form{margin-top:28px}
 }
+/* [№148] телефон: «Стан парку» одним рядком; натискання на плажку — номери авто з цим статусом (макет 148.2) */
+@media (max-width:640px){
+  html body #dashboard-body .dsh-strip{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr}
+  html body #dashboard-body .dsh-strip div{padding:9px 0 8px;border-top:0;border-left:1px solid #e1e9f8;min-width:0}
+  html body #dashboard-body .dsh-strip div:first-child{border-left:0}
+  html body #dashboard-body .dsh-strip b{font-size:20px}
+  html body #dashboard-body .dsh-strip span{font-size:clamp(7.5px,2.45vw,9.5px);white-space:nowrap;letter-spacing:-.2px}
+}
+@media (max-width:640px), (max-height:500px){
+  html body #dashboard-body .dsh-strip div[data-fk]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html body #dashboard-body .dsh-strip div.on{background:var(--tc);border-radius:9px}
+  html body #dashboard-body .dsh-strip div.on b,html body #dashboard-body .dsh-strip div.on span{color:#fff!important}
+  .dsh-fp{position:relative;background:#fff;border:2px solid var(--tc);border-radius:12px;box-shadow:0 10px 26px rgba(15,23,42,.18);margin:6px 0 10px}
+  .dsh-fp:before{content:'';position:absolute;top:-8px;left:var(--ax);width:12px;height:12px;background:var(--tc);transform:rotate(45deg)}
+  .dsh-fp-h{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px;border-bottom:1px solid #e5e7eb;font-size:12px;font-weight:800;color:var(--tc)}
+  .dsh-fp-h button{border:0;background:none;color:#94a3b8;font-size:16px;line-height:1;padding:6px 8px;cursor:pointer;font-family:inherit}
+  .dsh-fp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;padding:2px 12px 8px}
+  .dsh-fp-g div{padding:9px 0 7px;border-bottom:1px dashed #e2e8f0;border-bottom-color:color-mix(in srgb,var(--tc) 25%,#fff);white-space:nowrap}
+  .dsh-fp-g .dsh-pl{font-size:12px;min-width:0}
+  .dsh-fp-e{padding:10px 12px;font-size:12px;color:#94a3b8;font-style:italic}
+}
 </style>
 </head>
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.38/bundle/libphonenumber-max.js"></script>
@@ -16186,7 +16207,30 @@ function pickNavDate(v){
   dashPinned = dashboardSelectedDate !== null;   // the dashboard is NOT opened here — it just gets this date for the next opening
 }
 let dashPinned = false;
+// [№148] телефон: натискання на плажку «Стану парку» — номери авто з цим статусом на обрану в Дашборді дату
+let dashFleetOpen = null, dashFleetLists = {};
+const dashFleetPhone = () => !window.matchMedia('(min-width:641px) and (min-height:501px)').matches;
+function toggleDashFleet(k){
+  if(k && !dashFleetPhone()) return;
+  dashFleetOpen = dashFleetOpen===k ? null : k;
+  dashFleetDraw();
+}
+function dashFleetDraw(){
+  const box = document.getElementById('dash-fleet-pop');
+  if(!box) return;
+  const strip = box.previousElementSibling;
+  strip.querySelectorAll('.on').forEach(c => c.classList.remove('on'));
+  const L = dashFleetPhone() ? dashFleetLists[dashFleetOpen] : null;
+  if(!L){ box.innerHTML = ''; return; }
+  const cell = strip.querySelector(`[data-fk="${dashFleetOpen}"]`);
+  cell.classList.add('on');
+  box.innerHTML = `<div class="dsh-fp" style="--tc:${L.color}"><div class="dsh-fp-h">${L.title} · ${L.cars.length} авто<button type="button" onclick="toggleDashFleet(null)" title="Закрити">✕</button></div>${
+    L.cars.length ? `<div class="dsh-fp-g">${L.cars.map(v => `<div><b class="dsh-pl">${plateTxt(v.plate)}</b></div>`).join('')}</div>` : '<div class="dsh-fp-e">Немає</div>'}</div>`;
+  const c = cell.getBoundingClientRect(), p = box.getBoundingClientRect();
+  box.firstChild.style.setProperty('--ax', (c.left + c.width/2 - p.left - 8) + 'px');
+}
 function openDashboard(){
+  dashFleetOpen = null;
   if(!dashPinned) dashboardSelectedDate = null;
   document.getElementById('dashboard-panel-overlay').style.display = 'flex';
   renderDashboard();
@@ -16364,40 +16408,46 @@ function renderDashboard(){
   ALL_VEHICLES.forEach(v => { if(catNameIn(v.category,['Інше','Партнери','Архів'])) nonFleetVehicleIds.add(v.id); });
   const countedVehicles = ALL_VEHICLES.filter(v => !nonFleetVehicleIds.has(v.id));
   const totalVehicles = countedVehicles.length;
+  const countedIds = new Set(countedVehicles.map(v => String(v.id)));
   const activeToday = new Set();
   bookings.forEach(b => {
-    if(nonFleetVehicleIds.has(b.vehicleId) || !(b.start<=todayStr && getEffectiveEnd(b)>=todayStr)) return;
+    if(!countedIds.has(String(b.vehicleId)) || !(b.start<=todayStr && getEffectiveEnd(b)>=todayStr)) return;
     const effectiveStatus = getDayRepairPause(b, todayStr) ? 'repair' : b.status;
     activeToday.add(b.vehicleId+'|'+effectiveStatus);
   });
-  const countByStatus = {};
-  activeToday.forEach(key => { const st = key.split('|')[1]; countByStatus[st] = (countByStatus[st]||0)+1; });
+  // [№148] every tile is a list of cars, so the number and the opened list always match (one car = one line).
+  const keyId = k => k.slice(0, k.indexOf('|'));
+  const carsWith = (...sts) => { const ids = new Set([...activeToday].filter(k => sts.includes(k.slice(k.indexOf('|')+1))).map(keyId)); return countedVehicles.filter(v => ids.has(String(v.id))); };
   // "В оренді" = cars currently with a client: status 'В оренді' plus 'Пролонгація без $' (extension without payment).
-  // Counted per car (a car whose rental and extension bookings touch on the same day is still one car).
-  const inRental = new Set([...activeToday].filter(k => /\|(rented|extension)$/.test(k)).map(k => k.split('|')[0])).size;
-  const reserved = (countByStatus['reserved']||0) + (countByStatus['res-docs']||0);
-  const inRepair = countByStatus['repair']||0;
+  const carsRented = carsWith('rented','extension');
+  const carsReserved = carsWith('reserved','res-docs');
+  const carsRepair = carsWith('repair');
   // На Ямській is a user-created custom status (not hardcoded) — look up
   // its key by label match rather than assuming a fixed key string.
   const yamskaKey = STATUSES.find(s => s.label === 'На Ямській')?.key;
-  const onYamska = yamskaKey ? (countByStatus[yamskaKey]||0) : 0;
-  const busyTotal = new Set([...activeToday].map(k => k.split('|')[0])).size; // cars busy with anything today, each counted once
-  const available = Math.max(0, totalVehicles - busyTotal);
+  const carsYamska = yamskaKey ? carsWith(yamskaKey) : [];
+  const busyIds = new Set([...activeToday].map(keyId)); // cars busy with anything today, each counted once
+  const carsFree = countedVehicles.filter(v => !busyIds.has(String(v.id)));
+  const inRental = carsRented.length;
   const utilization = totalVehicles ? Math.round(inRental/totalVehicles*100) : 0;
 
   // "В оренді", "Вільні" and the utilization bar are shown to administrators only.
   const dashIsAdmin = !!(_currentUser && _currentUser.role === 'admin');
+  dashFleetLists = {
+    ...(dashIsAdmin ? {rented:{title:'В оренді', color:'#dc2626', cars:carsRented}} : {}),
+    reserved:{title:'Резерв', color:'#16a34a', cars:carsReserved},
+    repair:{title:'В ремонті', color:'#ea580c', cars:carsRepair},
+    ...(yamskaKey ? {yamska:{title:'На Ямській', tile:'Ямська', color:'#7c3aed', cars:carsYamska}} : {}),
+    ...(dashIsAdmin ? {free:{title:'Вільні', color:'#2563eb', cars:carsFree}} : {}),
+  };
   const fleetCells = [
-    [totalVehicles,'Всього','#334155'],
-    ...(dashIsAdmin ? [[inRental,'В оренді','#dc2626']] : []),
-    [reserved,'Резерв','#16a34a'],
-    [inRepair,'В ремонті','#ea580c'],
-    ...(yamskaKey ? [[onYamska,'Ямська','#7c3aed']] : []),
-    ...(dashIsAdmin ? [[available,'Вільні','#2563eb']] : []),
+    `<div><b style="color:#334155">${totalVehicles}</b><span>Всього</span></div>`,
+    ...Object.entries(dashFleetLists).map(([k,L]) => `<div data-fk="${k}" style="--tc:${L.color}" onclick="toggleDashFleet('${k}')"><b style="color:${L.color}">${L.cars.length}</b><span>${L.tile||L.title}</span></div>`),
   ];
   const fleetHtml = `
     <div class="dsh-sh">🚗 Стан парку зараз</div>
-    <div class="dsh-strip">${fleetCells.map(([n,l,c]) => `<div><b style="color:${c}">${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="dsh-strip">${fleetCells.join('')}</div>
+    <div id="dash-fleet-pop"></div>
     ${dashIsAdmin ? `<div class="dsh-ut">Завантаженість парку <div class="dsh-bar"><i style="width:${utilization}%"></i></div><b>${utilization}%</b></div>` : '<div style="height:16px"></div>'}`;
 
   // ── 3. Needs attention ────────────────────────────────────────────
@@ -16504,6 +16554,7 @@ function renderDashboard(){
     </div></div>`;
 
   document.getElementById('dashboard-body').innerHTML = activityHtml + fleetHtml + attentionHtml;
+  dashFleetDraw();
 }
 // [№116] значки видів боргу: штраф — знак «60», оренда — 🚗, пошкодження — 💥
 var IC_FINE = '<svg class="ic-fine" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3.2"/><text x="12" y="16" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="800" font-size="10" fill="#111">60</text></svg>';
